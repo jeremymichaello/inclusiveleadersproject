@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Heart } from "lucide-react";
+import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Heart, Brain } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import UnitCard from "@/components/unit-card";
@@ -13,6 +13,7 @@ import AccessibilityMenu from "@/components/accessibility-menu";
 import EmojiReactions from "@/components/emoji-reactions";
 import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
+import MicroLearningObjectives from "@/components/micro-learning-objectives";
 
 interface User {
   firstName?: string;
@@ -28,6 +29,7 @@ export default function Dashboard() {
   const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
   const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
+  const [isMicroObjectivesOpen, setIsMicroObjectivesOpen] = useState(false);
 
   const { data: units = [] } = useQuery<any[]>({
     queryKey: ["/api/units"],
@@ -134,10 +136,20 @@ export default function Dashboard() {
                 <Share2 className="h-5 w-5" />
               </button>
 
+              {/* Micro Learning Objectives */}
+              <button 
+                onClick={() => setIsMicroObjectivesOpen(true)}
+                className="relative text-gray-300 hover:text-orange-400 transition-colors interactive-element"
+                aria-label="View micro learning objectives"
+                title="Track your detailed learning progress"
+              >
+                <Brain className="h-5 w-5" />
+              </button>
+
               {/* Sensory Regulation Lessons */}
               <button 
                 onClick={() => setIsSensoryLessonsOpen(true)}
-                className="relative text-gray-300 hover:text-orange-400 transition-colors"
+                className="relative text-gray-300 hover:text-orange-400 transition-colors interactive-element"
                 aria-label="Open sensory regulation lessons"
                 title="Take a moment to regulate and focus"
               >
@@ -371,6 +383,27 @@ export default function Dashboard() {
         onClose={() => setIsSensoryLessonsOpen(false)}
         currentStressLevel="medium"
       />
+      
+      {/* Micro Learning Objectives Modal */}
+      {isMicroObjectivesOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="w-full max-w-6xl max-h-[90vh] overflow-y-auto bg-gray-900 border border-gray-700 rounded-lg">
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold gradient-text">Current Learning Objectives</h2>
+                <button 
+                  onClick={() => setIsMicroObjectivesOpen(false)}
+                  className="text-gray-400 hover:text-orange-400 text-xl font-bold transition-colors"
+                  aria-label="Close objectives view"
+                >
+                  ✕
+                </button>
+              </div>
+              <MicroLearningObjectives moduleId="current" unitId="north" />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

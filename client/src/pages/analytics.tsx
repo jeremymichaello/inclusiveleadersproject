@@ -23,6 +23,8 @@ import MetricsCard from "@/components/metrics-card";
 import AnalyticsChart from "@/components/analytics-chart";
 import LearningInsights from "@/components/learning-insights";
 import TeamCollaborationChart from "@/components/team-collaboration-chart";
+import PredictiveAnalytics from "@/components/predictive-analytics";
+import SkillAssessment from "@/components/skill-assessment";
 
 interface UserAnalytics {
   loginStreak: number;
@@ -301,7 +303,7 @@ const Analytics = memo(() => {
       <div className="relative z-10 pb-12 px-4">
         <div className="max-w-7xl mx-auto">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4 bg-gray-800">
+            <TabsList className="grid w-full grid-cols-6 bg-gray-800">
               <TabsTrigger value="overview" className="flex items-center gap-2">
                 <BarChart3 className="h-4 w-4" />
                 Overview
@@ -317,6 +319,14 @@ const Analytics = memo(() => {
               <TabsTrigger value="insights" className="flex items-center gap-2">
                 <Target className="h-4 w-4" />
                 Insights
+              </TabsTrigger>
+              <TabsTrigger value="predictive" className="flex items-center gap-2">
+                <Zap className="h-4 w-4" />
+                AI Insights
+              </TabsTrigger>
+              <TabsTrigger value="skills" className="flex items-center gap-2">
+                <Award className="h-4 w-4" />
+                Skills
               </TabsTrigger>
             </TabsList>
 
@@ -812,6 +822,20 @@ const Analytics = memo(() => {
 
             <TabsContent value="insights" className="space-y-6">
               <LearningInsights insights={learningInsights} />
+            </TabsContent>
+
+            <TabsContent value="predictive" className="space-y-6">
+              <PredictiveAnalytics userId={user?.id || 'user'} teamId={teams[0]?.id} />
+            </TabsContent>
+
+            <TabsContent value="skills" className="space-y-6">
+              <SkillAssessment 
+                unitId="north" 
+                onComplete={(results) => {
+                  console.log('Skill assessment completed:', results);
+                  // Could integrate with backend to save results
+                }} 
+              />
             </TabsContent>
           </Tabs>
         </div>

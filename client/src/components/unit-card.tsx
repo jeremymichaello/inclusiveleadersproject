@@ -2,6 +2,7 @@ import { memo } from "react";
 import { Link } from "wouter";
 import { Compass, Sun, Users, Star } from "lucide-react";
 import type { Unit } from "@shared/schema";
+import ProgressiveImage from "@/components/progressive-image";
 
 interface UnitCardProps {
   unit: Unit;
@@ -30,10 +31,10 @@ const UnitCard = memo(({ unit, progress, className = "" }: UnitCardProps) => {
 
   return (
     <Link href={`/unit/${unit.id}`}>
-      <div className={`unit-card content-card p-6 ${className}`}>
+      <div className={`unit-card content-card interactive-element p-6 ${className}`} role="article" aria-label={`${unit.name} unit progress`}>
         <div className="text-center mb-6">
-          <div className={`w-20 h-20 mx-auto mb-4 bg-gradient-to-br ${colors.bg} rounded-full flex items-center justify-center`}>
-            <Icon className="text-3xl text-gray-900" size={32} />
+          <div className={`w-20 h-20 mx-auto mb-4 bg-gradient-to-br ${colors.bg} rounded-full flex items-center justify-center`} aria-hidden="true">
+            <Icon className="text-3xl text-gray-900" size={32} aria-hidden="true" />
           </div>
           <h3 className="font-serif text-2xl font-bold gradient-text mb-2">{unit.name}</h3>
           <p className={`font-medium ${colors.text}`}>{unit.description}</p>
@@ -57,11 +58,11 @@ const UnitCard = memo(({ unit, progress, className = "" }: UnitCardProps) => {
 
         <div className="space-y-2 text-sm text-gray-300 mb-6">
           <p>
-            <span className="w-3 h-3 bg-green-500 rounded-full inline-block mr-2"></span>
+            <span className="w-3 h-3 bg-green-500 rounded-full inline-block mr-2" aria-hidden="true"></span>
             {completedModules} completed
           </p>
           <p>
-            <span className="w-3 h-3 bg-gray-500 rounded-full inline-block mr-2"></span>
+            <span className="w-3 h-3 bg-gray-500 rounded-full inline-block mr-2" aria-hidden="true"></span>
             {8 - completedModules} remaining
           </p>
         </div>
