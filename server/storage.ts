@@ -21,6 +21,10 @@ import {
   userAnalytics,
   reflectionEntries,
   teamCompatibility,
+  teamRituals,
+  ritualSessions,
+  ritualParticipants,
+  ritualTemplates,
   type User,
   type UpsertUser,
   type Team,
@@ -63,6 +67,13 @@ import {
   type InsertReflectionEntry,
   type TeamCompatibility,
   type InsertTeamCompatibility,
+  type TeamRitual,
+  type InsertTeamRitual,
+  type RitualSession,
+  type InsertRitualSession,
+  type RitualParticipant,
+  type InsertRitualParticipant,
+  type RitualTemplate,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, asc } from "drizzle-orm";
@@ -78,6 +89,7 @@ export interface IStorage {
   getUserTeams(userId: string): Promise<Team[]>;
   addTeamMember(teamMember: InsertTeamMember): Promise<TeamMember>;
   getTeamMembers(teamId: string): Promise<(TeamMember & { user: User })[]>;
+  getTeamMember(teamId: string, userId: string): Promise<TeamMember | undefined>;
   
   // Learning content
   getUnits(): Promise<Unit[]>;
@@ -151,6 +163,34 @@ export interface IStorage {
   // Team Compatibility operations
   analyzeTeamCompatibility(teamId: string): Promise<TeamCompatibility>;
   getTeamCompatibility(teamId: string): Promise<TeamCompatibility | undefined>;
+
+  // Team Rituals operations
+  createTeamRitual(ritual: InsertTeamRitual): Promise<TeamRitual>;
+  getTeamRituals(teamId: string, includeInactive?: boolean): Promise<TeamRitual[]>;
+  getTeamRitualById(ritualId: string): Promise<TeamRitual | undefined>;
+  updateTeamRitual(ritualId: string, updates: Partial<TeamRitual>): Promise<TeamRitual>;
+  deleteTeamRitual(ritualId: string): Promise<void>;
+
+  // Ritual Sessions operations
+  createRitualSession(session: InsertRitualSession): Promise<RitualSession>;
+  getRitualSessions(teamId: string, filters?: { status?: string; ritualId?: string; limit?: number }): Promise<RitualSession[]>;
+  getRitualSessionById(sessionId: string): Promise<RitualSession | undefined>;
+  startRitualSession(sessionId: string, facilitatorId: string): Promise<RitualSession>;
+  completeRitualSession(sessionId: string, facilitatorId: string, data: any): Promise<RitualSession>;
+
+  // Ritual Participants operations
+  addRitualParticipant(participant: InsertRitualParticipant): Promise<RitualParticipant>;
+  getRitualParticipants(sessionId: string): Promise<(RitualParticipant & { user: User })[]>;
+  getRitualParticipantById(participantId: string): Promise<RitualParticipant | undefined>;
+  updateRitualParticipant(participantId: string, updates: Partial<RitualParticipant>): Promise<RitualParticipant>;
+
+  // Ritual Templates operations
+  getRitualTemplates(filters?: { category?: string; starCompassFocus?: string }): Promise<RitualTemplate[]>;
+  getRitualTemplateById(templateId: string): Promise<RitualTemplate | undefined>;
+
+  // Ritual Analytics operations
+  getRitualAnalytics(teamId: string, filters?: { ritualId?: string; dateRange?: string }): Promise<any>;
+  getRitualSessionEffectiveness(sessionId: string): Promise<any>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1105,6 +1145,286 @@ export class DatabaseStorage implements IStorage {
       .from(teamCompatibility)
       .where(eq(teamCompatibility.teamId, teamId));
     return compatibility;
+  }
+
+  // Missing getTeamMember method
+  async getTeamMember(teamId: string, userId: string): Promise<TeamMember | undefined> {
+    const [member] = await db
+      .select()
+      .from(teamMembers)
+      .where(and(eq(teamMembers.teamId, teamId), eq(teamMembers.userId, userId)));
+    return member;
+  }
+
+  // Team Rituals implementations
+  async createTeamRitual(ritual: InsertTeamRitual): Promise<TeamRitual> {
+    const [createdRitual] = await db
+      .insert(teamRituals)
+      .values(ritual)
+      .returning();
+    return createdRitual;
+  }
+
+  async getTeamRituals(teamId: string, includeInactive = false): Promise<TeamRitual[]> {
+    const query = db
+      .select()
+      .from(teamRituals)
+      .where(eq(teamRituals.teamId, teamId));
+    
+    if (!includeInactive) {
+      query.where(eq(teamRituals.isActive, true));
+    }
+    
+    return await query.orderBy(desc(teamRituals.createdAt));
+  }
+
+  async getTeamRitualById(ritualId: string): Promise<TeamRitual | undefined> {
+    const [ritual] = await db
+      .select()
+      .from(teamRituals)
+      .where(eq(teamRituals.id, ritualId));
+    return ritual;
+  }
+
+  async updateTeamRitual(ritualId: string, updates: Partial<TeamRitual>): Promise<TeamRitual> {
+    const [updatedRitual] = await db
+      .update(teamRituals)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(teamRituals.id, ritualId))
+      .returning();
+    return updatedRitual;
+  }
+
+  async deleteTeamRitual(ritualId: string): Promise<void> {
+    await db
+      .delete(teamRituals)
+      .where(eq(teamRituals.id, ritualId));
+  }
+
+  // Ritual Sessions implementations
+  async createRitualSession(session: InsertRitualSession): Promise<RitualSession> {
+    const [createdSession] = await db
+      .insert(ritualSessions)
+      .values(session)
+      .returning();
+    return createdSession;
+  }
+
+  async getRitualSessions(teamId: string, filters?: { status?: string; ritualId?: string; limit?: number }): Promise<RitualSession[]> {
+    let query = db
+      .select()
+      .from(ritualSessions)
+      .where(eq(ritualSessions.teamId, teamId));
+
+    if (filters?.status) {
+      query = query.where(eq(ritualSessions.status, filters.status));
+    }
+    if (filters?.ritualId) {
+      query = query.where(eq(ritualSessions.ritualId, filters.ritualId));
+    }
+
+    query = query.orderBy(desc(ritualSessions.scheduledStart));
+
+    if (filters?.limit) {
+      query = query.limit(filters.limit);
+    }
+
+    return await query;
+  }
+
+  async getRitualSessionById(sessionId: string): Promise<RitualSession | undefined> {
+    const [session] = await db
+      .select()
+      .from(ritualSessions)
+      .where(eq(ritualSessions.id, sessionId));
+    return session;
+  }
+
+  async startRitualSession(sessionId: string, facilitatorId: string): Promise<RitualSession> {
+    const [updatedSession] = await db
+      .update(ritualSessions)
+      .set({
+        status: 'in_progress',
+        actualStart: new Date(),
+        facilitatorId
+      })
+      .where(eq(ritualSessions.id, sessionId))
+      .returning();
+    return updatedSession;
+  }
+
+  async completeRitualSession(sessionId: string, facilitatorId: string, data: any): Promise<RitualSession> {
+    const [updatedSession] = await db
+      .update(ritualSessions)
+      .set({
+        status: 'completed',
+        actualEnd: new Date(),
+        effectivenessScore: data.effectivenessScore,
+        qualityMetrics: data.qualityMetrics,
+        facilitatorNotes: data.facilitatorNotes,
+        actionItems: data.actionItems,
+        completedAt: new Date()
+      })
+      .where(eq(ritualSessions.id, sessionId))
+      .returning();
+    return updatedSession;
+  }
+
+  // Ritual Participants implementations
+  async addRitualParticipant(participant: InsertRitualParticipant): Promise<RitualParticipant> {
+    const [createdParticipant] = await db
+      .insert(ritualParticipants)
+      .values({
+        ...participant,
+        joinedAt: new Date()
+      })
+      .returning();
+    return createdParticipant;
+  }
+
+  async getRitualParticipants(sessionId: string): Promise<(RitualParticipant & { user: User })[]> {
+    return await db
+      .select({
+        id: ritualParticipants.id,
+        sessionId: ritualParticipants.sessionId,
+        userId: ritualParticipants.userId,
+        role: ritualParticipants.role,
+        joinedAt: ritualParticipants.joinedAt,
+        leftAt: ritualParticipants.leftAt,
+        participationLevel: ritualParticipants.participationLevel,
+        contributionScore: ritualParticipants.contributionScore,
+        personalEffectiveness: ritualParticipants.personalEffectiveness,
+        feedbackProvided: ritualParticipants.feedbackProvided,
+        insights: ritualParticipants.insights,
+        starCompassResponse: ritualParticipants.starCompassResponse,
+        followUpCommitments: ritualParticipants.followUpCommitments,
+        createdAt: ritualParticipants.createdAt,
+        user: {
+          id: users.id,
+          email: users.email,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          profileImageUrl: users.profileImageUrl,
+          createdAt: users.createdAt,
+          updatedAt: users.updatedAt
+        }
+      })
+      .from(ritualParticipants)
+      .innerJoin(users, eq(ritualParticipants.userId, users.id))
+      .where(eq(ritualParticipants.sessionId, sessionId));
+  }
+
+  async getRitualParticipantById(participantId: string): Promise<RitualParticipant | undefined> {
+    const [participant] = await db
+      .select()
+      .from(ritualParticipants)
+      .where(eq(ritualParticipants.id, participantId));
+    return participant;
+  }
+
+  async updateRitualParticipant(participantId: string, updates: Partial<RitualParticipant>): Promise<RitualParticipant> {
+    const [updatedParticipant] = await db
+      .update(ritualParticipants)
+      .set(updates)
+      .where(eq(ritualParticipants.id, participantId))
+      .returning();
+    return updatedParticipant;
+  }
+
+  // Ritual Templates implementations
+  async getRitualTemplates(filters?: { category?: string; starCompassFocus?: string }): Promise<RitualTemplate[]> {
+    let query = db
+      .select()
+      .from(ritualTemplates)
+      .where(eq(ritualTemplates.isPublic, true));
+
+    if (filters?.category) {
+      query = query.where(eq(ritualTemplates.category, filters.category));
+    }
+    if (filters?.starCompassFocus) {
+      query = query.where(eq(ritualTemplates.starCompassFocus, filters.starCompassFocus));
+    }
+
+    return await query.orderBy(desc(ritualTemplates.averageRating), asc(ritualTemplates.name));
+  }
+
+  async getRitualTemplateById(templateId: string): Promise<RitualTemplate | undefined> {
+    const [template] = await db
+      .select()
+      .from(ritualTemplates)
+      .where(eq(ritualTemplates.id, templateId));
+    return template;
+  }
+
+  // Ritual Analytics implementations
+  async getRitualAnalytics(teamId: string, filters?: { ritualId?: string; dateRange?: string }): Promise<any> {
+    // This would contain complex analytics queries
+    // For now, return basic session count and effectiveness scores
+    let query = db
+      .select({
+        sessionCount: ritualSessions.id,
+        avgEffectiveness: ritualSessions.effectivenessScore,
+        completedSessions: ritualSessions.status
+      })
+      .from(ritualSessions)
+      .where(eq(ritualSessions.teamId, teamId));
+
+    if (filters?.ritualId) {
+      query = query.where(eq(ritualSessions.ritualId, filters.ritualId));
+    }
+
+    const results = await query;
+    
+    const completedCount = results.filter(r => r.completedSessions === 'completed').length;
+    const avgEffectiveness = results
+      .filter(r => r.avgEffectiveness)
+      .reduce((sum, r) => sum + (r.avgEffectiveness || 0), 0) / Math.max(completedCount, 1);
+
+    return {
+      totalSessions: results.length,
+      completedSessions: completedCount,
+      avgEffectivenessScore: Math.round(avgEffectiveness * 10) / 10,
+      completionRate: results.length > 0 ? Math.round((completedCount / results.length) * 100) : 0
+    };
+  }
+
+  async getRitualSessionEffectiveness(sessionId: string): Promise<any> {
+    const [session] = await db
+      .select()
+      .from(ritualSessions)
+      .where(eq(ritualSessions.id, sessionId));
+
+    if (!session) {
+      throw new Error('Session not found');
+    }
+
+    const participants = await this.getRitualParticipants(sessionId);
+    
+    const avgParticipationLevel = participants
+      .filter(p => p.participationLevel)
+      .reduce((sum, p) => sum + (p.participationLevel || 0), 0) / Math.max(participants.length, 1);
+
+    const avgContributionScore = participants
+      .filter(p => p.contributionScore)
+      .reduce((sum, p) => sum + (p.contributionScore || 0), 0) / Math.max(participants.length, 1);
+
+    const avgPersonalEffectiveness = participants
+      .filter(p => p.personalEffectiveness)
+      .reduce((sum, p) => sum + (p.personalEffectiveness || 0), 0) / Math.max(participants.length, 1);
+
+    return {
+      sessionId,
+      overallEffectiveness: session.effectivenessScore,
+      qualityMetrics: session.qualityMetrics,
+      participantMetrics: {
+        avgParticipationLevel: Math.round(avgParticipationLevel * 10) / 10,
+        avgContributionScore: Math.round(avgContributionScore * 10) / 10,
+        avgPersonalEffectiveness: Math.round(avgPersonalEffectiveness * 10) / 10
+      },
+      attendanceCount: session.attendanceCount,
+      duration: session.actualDuration,
+      actionItemsGenerated: session.actionItems ? Object.keys(session.actionItems).length : 0
+    };
   }
 }
 

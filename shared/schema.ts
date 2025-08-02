@@ -522,6 +522,92 @@ export const teamCompatibility = pgTable("team_compatibility", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Team Rituals table for custom ceremonies with STAR Compass integration
+export const teamRituals = pgTable("team_rituals", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }).notNull(),
+  createdBy: varchar("created_by").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  name: varchar("name", { length: 100 }).notNull(),
+  description: text("description"),
+  type: varchar("type", { length: 50 }).notNull(), // 'weekly_checkin', 'project_kickoff', 'retrospective', 'celebration', 'custom'
+  frequency: varchar("frequency", { length: 20 }), // 'daily', 'weekly', 'bi-weekly', 'monthly', 'project-based', 'one-time'
+  duration: integer("duration").default(30), // in minutes
+  starCompassPhase: varchar("star_compass_phase", { length: 20 }), // 'sensing', 'tracking', 'aligning', 'restoring', 'all'
+  ceremonyStructure: jsonb("ceremony_structure").notNull(), // Array of ceremony steps with timings and activities
+  rootedIntegration: jsonb("rooted_integration"), // Integration with ROOTED story prompts
+  requiredRoles: jsonb("required_roles"), // Required STAR Compass profile types for effectiveness
+  adaptiveElements: jsonb("adaptive_elements"), // Elements that adapt based on team profile distribution
+  effectivenessMetrics: jsonb("effectiveness_metrics"), // Metrics to track (engagement, clarity, action_items, etc.)
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Ritual Sessions table for tracking individual ritual executions
+export const ritualSessions = pgTable("ritual_sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  ritualId: varchar("ritual_id").references(() => teamRituals.id, { onDelete: "cascade" }).notNull(),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }).notNull(),
+  facilitatorId: varchar("facilitator_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  scheduledStart: timestamp("scheduled_start").notNull(),
+  actualStart: timestamp("actual_start"),
+  actualEnd: timestamp("actual_end"),
+  actualDuration: integer("actual_duration"), // in minutes
+  attendanceCount: integer("attendance_count").default(0),
+  profileDistribution: jsonb("profile_distribution"), // Distribution of STAR Compass profiles present
+  ceremonyAdaptations: jsonb("ceremony_adaptations"), // How ceremony was adapted for this session
+  facilitatorNotes: text("facilitator_notes"),
+  actionItems: jsonb("action_items"), // Action items generated during the ritual
+  status: varchar("status", { length: 20 }).default("scheduled"), // 'scheduled', 'in_progress', 'completed', 'cancelled'
+  effectivenessScore: integer("effectiveness_score"), // 1-10 rating from participants
+  qualityMetrics: jsonb("quality_metrics"), // Engagement, clarity, productivity scores
+  createdAt: timestamp("created_at").defaultNow(),
+  completedAt: timestamp("completed_at"),
+});
+
+// Ritual Participants table for tracking individual participation and effectiveness
+export const ritualParticipants = pgTable("ritual_participants", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  sessionId: varchar("session_id").references(() => ritualSessions.id, { onDelete: "cascade" }).notNull(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  role: varchar("role", { length: 30 }).default("participant"), // 'facilitator', 'participant', 'observer'
+  joinedAt: timestamp("joined_at"),
+  leftAt: timestamp("left_at"),
+  participationLevel: integer("participation_level"), // 1-5 engagement rating
+  contributionScore: integer("contribution_score"), // 1-5 contribution quality
+  personalEffectiveness: integer("personal_effectiveness"), // 1-5 how effective for this individual
+  feedbackProvided: text("feedback_provided"),
+  insights: jsonb("insights"), // Personal insights gained from the ritual
+  starCompassResponse: jsonb("star_compass_response"), // How they responded based on their profile
+  followUpCommitments: jsonb("follow_up_commitments"), // Personal commitments made
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => [
+  unique().on(table.sessionId, table.userId),
+]);
+
+// Ritual Templates table for pre-built ceremony templates with STAR Compass methodology
+export const ritualTemplates = pgTable("ritual_templates", {
+  id: varchar("id").primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(),
+  category: varchar("category", { length: 50 }).notNull(), // 'team_building', 'decision_making', 'reflection', 'planning', 'celebration'
+  description: text("description").notNull(),
+  recommendedFor: jsonb("recommended_for"), // Array of team compositions/situations this works best for
+  starCompassFocus: varchar("star_compass_focus", { length: 20 }), // Primary STAR Compass phase this addresses
+  ceremonyStructure: jsonb("ceremony_structure").notNull(),
+  estimatedDuration: integer("estimated_duration").notNull(), // in minutes
+  minParticipants: integer("min_participants").default(2),
+  maxParticipants: integer("max_participants").default(12),
+  facilitationLevel: varchar("facilitation_level", { length: 20 }), // 'beginner', 'intermediate', 'advanced'
+  requiredMaterials: jsonb("required_materials"), // Any materials needed
+  adaptationGuidelines: jsonb("adaptation_guidelines"), // How to adapt for different team compositions
+  effectivenessResearch: text("effectiveness_research"), // Research or reasoning behind this template
+  usageCount: integer("usage_count").default(0),
+  averageRating: integer("average_rating").default(0),
+  isPublic: boolean("is_public").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Relations for leadership profile tables
 export const leadershipProfilesRelations = relations(leadershipProfiles, ({ one }) => ({
   user: one(users, { fields: [leadershipProfiles.userId], references: [users.id] }),
@@ -548,6 +634,25 @@ export const teamCompatibilityRelations = relations(teamCompatibility, ({ one })
   team: one(teams, { fields: [teamCompatibility.teamId], references: [teams.id] }),
 }));
 
+// Relations for team ritual tables
+export const teamRitualsRelations = relations(teamRituals, ({ one, many }) => ({
+  team: one(teams, { fields: [teamRituals.teamId], references: [teams.id] }),
+  creator: one(users, { fields: [teamRituals.createdBy], references: [users.id] }),
+  sessions: many(ritualSessions),
+}));
+
+export const ritualSessionsRelations = relations(ritualSessions, ({ one, many }) => ({
+  ritual: one(teamRituals, { fields: [ritualSessions.ritualId], references: [teamRituals.id] }),
+  team: one(teams, { fields: [ritualSessions.teamId], references: [teams.id] }),
+  facilitator: one(users, { fields: [ritualSessions.facilitatorId], references: [users.id] }),
+  participants: many(ritualParticipants),
+}));
+
+export const ritualParticipantsRelations = relations(ritualParticipants, ({ one }) => ({
+  session: one(ritualSessions, { fields: [ritualParticipants.sessionId], references: [ritualSessions.id] }),
+  user: one(users, { fields: [ritualParticipants.userId], references: [users.id] }),
+}));
+
 // Types for leadership profile tables
 export type LeadershipProfile = typeof leadershipProfiles.$inferSelect;
 export type InsertLeadershipProfile = typeof leadershipProfiles.$inferInsert;
@@ -559,6 +664,14 @@ export type ReflectionEntry = typeof reflectionEntries.$inferSelect;
 export type InsertReflectionEntry = typeof reflectionEntries.$inferInsert;
 export type TeamCompatibility = typeof teamCompatibility.$inferSelect;
 export type InsertTeamCompatibility = typeof teamCompatibility.$inferInsert;
+export type TeamRitual = typeof teamRituals.$inferSelect;
+export type InsertTeamRitual = typeof teamRituals.$inferInsert;
+export type RitualSession = typeof ritualSessions.$inferSelect;
+export type InsertRitualSession = typeof ritualSessions.$inferInsert;
+export type RitualParticipant = typeof ritualParticipants.$inferSelect;
+export type InsertRitualParticipant = typeof ritualParticipants.$inferInsert;
+export type RitualTemplate = typeof ritualTemplates.$inferSelect;
+export type InsertRitualTemplate = typeof ritualTemplates.$inferInsert;
 
 // Insert schemas for leadership profile features
 export const insertLeadershipProfileSchema = createInsertSchema(leadershipProfiles).omit({
@@ -589,4 +702,29 @@ export const insertTeamCompatibilitySchema = createInsertSchema(teamCompatibilit
   id: true,
   lastAnalyzed: true,
   updatedAt: true,
+});
+
+// Insert schemas for team ritual tables
+export const insertTeamRitualSchema = createInsertSchema(teamRituals).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertRitualSessionSchema = createInsertSchema(ritualSessions).omit({
+  id: true,
+  createdAt: true,
+  completedAt: true,
+});
+
+export const insertRitualParticipantSchema = createInsertSchema(ritualParticipants).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertRitualTemplateSchema = createInsertSchema(ritualTemplates).omit({
+  createdAt: true,
+  updatedAt: true,
+  usageCount: true,
+  averageRating: true,
 });

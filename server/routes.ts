@@ -14,7 +14,10 @@ import {
   insertPeerRecognitionSchema,
   insertLeadershipProfileSchema,
   insertAssessmentSchema,
-  insertReflectionEntrySchema
+  insertReflectionEntrySchema,
+  insertTeamRitualSchema,
+  insertRitualSessionSchema,
+  insertRitualParticipantSchema
 } from "@shared/schema";
 import { z } from "zod";
 import { randomBytes } from "crypto";
@@ -677,6 +680,296 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error analyzing team compatibility:", error);
       res.status(500).json({ message: "Failed to analyze team compatibility" });
+    }
+  });
+
+  // Team Ritual routes
+  app.post('/api/team-rituals', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const ritualData = insertTeamRitualSchema.parse({
+        ...req.body,
+        createdBy: userId,
+      });
+
+      const ritual = await storage.createTeamRitual(ritualData);
+      res.json(ritual);
+    } catch (error) {
+      console.error("Error creating team ritual:", error);
+      res.status(500).json({ message: "Failed to create team ritual" });
+    }
+  });
+
+  app.get('/api/teams/:teamId/rituals', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const { includeInactive } = req.query;
+      const rituals = await storage.getTeamRituals(teamId, includeInactive === 'true');
+      res.json(rituals);
+    } catch (error) {
+      console.error("Error fetching team rituals:", error);
+      res.status(500).json({ message: "Failed to fetch team rituals" });
+    }
+  });
+
+  app.get('/api/team-rituals/:ritualId', isAuthenticated, async (req, res) => {
+    try {
+      const { ritualId } = req.params;
+      const ritual = await storage.getTeamRitualById(ritualId);
+      if (!ritual) {
+        return res.status(404).json({ message: "Ritual not found" });
+      }
+      res.json(ritual);
+    } catch (error) {
+      console.error("Error fetching team ritual:", error);
+      res.status(500).json({ message: "Failed to fetch team ritual" });
+    }
+  });
+
+  app.put('/api/team-rituals/:ritualId', isAuthenticated, async (req: any, res) => {
+    try {
+      const { ritualId } = req.params;
+      const userId = req.user.claims.sub;
+      
+      // Verify user has permission to edit this ritual
+      const ritual = await storage.getTeamRitualById(ritualId);
+      if (!ritual) {
+        return res.status(404).json({ message: "Ritual not found" });
+      }
+      
+      // Check if user is creator or team admin
+      const isCreator = ritual.createdBy === userId;
+      const teamMember = await storage.getTeamMember(ritual.teamId, userId);
+      const isAdmin = teamMember?.role === 'admin';
+      
+      if (!isCreator && !isAdmin) {
+        return res.status(403).json({ message: "Permission denied" });
+      }
+
+      const updatedRitual = await storage.updateTeamRitual(ritualId, req.body);
+      res.json(updatedRitual);
+    } catch (error) {
+      console.error("Error updating team ritual:", error);
+      res.status(500).json({ message: "Failed to update team ritual" });
+    }
+  });
+
+  app.delete('/api/team-rituals/:ritualId', isAuthenticated, async (req: any, res) => {
+    try {
+      const { ritualId } = req.params;
+      const userId = req.user.claims.sub;
+      
+      // Verify user has permission to delete this ritual
+      const ritual = await storage.getTeamRitualById(ritualId);
+      if (!ritual) {
+        return res.status(404).json({ message: "Ritual not found" });
+      }
+      
+      const isCreator = ritual.createdBy === userId;
+      const teamMember = await storage.getTeamMember(ritual.teamId, userId);
+      const isAdmin = teamMember?.role === 'admin';
+      
+      if (!isCreator && !isAdmin) {
+        return res.status(403).json({ message: "Permission denied" });
+      }
+
+      await storage.deleteTeamRitual(ritualId);
+      res.json({ message: "Ritual deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting team ritual:", error);
+      res.status(500).json({ message: "Failed to delete team ritual" });
+    }
+  });
+
+  // Ritual Session routes
+  app.post('/api/ritual-sessions', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const sessionData = insertRitualSessionSchema.parse({
+        ...req.body,
+        facilitatorId: userId,
+      });
+
+      const session = await storage.createRitualSession(sessionData);
+      res.json(session);
+    } catch (error) {
+      console.error("Error creating ritual session:", error);
+      res.status(500).json({ message: "Failed to create ritual session" });
+    }
+  });
+
+  app.get('/api/teams/:teamId/ritual-sessions', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const { status, ritualId, limit } = req.query;
+      const sessions = await storage.getRitualSessions(teamId, {
+        status: status as string,
+        ritualId: ritualId as string,
+        limit: limit ? parseInt(limit as string) : undefined
+      });
+      res.json(sessions);
+    } catch (error) {
+      console.error("Error fetching ritual sessions:", error);
+      res.status(500).json({ message: "Failed to fetch ritual sessions" });
+    }
+  });
+
+  app.get('/api/ritual-sessions/:sessionId', isAuthenticated, async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const session = await storage.getRitualSessionById(sessionId);
+      if (!session) {
+        return res.status(404).json({ message: "Session not found" });
+      }
+      res.json(session);
+    } catch (error) {
+      console.error("Error fetching ritual session:", error);
+      res.status(500).json({ message: "Failed to fetch ritual session" });
+    }
+  });
+
+  app.put('/api/ritual-sessions/:sessionId/start', isAuthenticated, async (req: any, res) => {
+    try {
+      const { sessionId } = req.params;
+      const userId = req.user.claims.sub;
+      
+      const session = await storage.startRitualSession(sessionId, userId);
+      res.json(session);
+    } catch (error) {
+      console.error("Error starting ritual session:", error);
+      res.status(500).json({ message: "Failed to start ritual session" });
+    }
+  });
+
+  app.put('/api/ritual-sessions/:sessionId/complete', isAuthenticated, async (req: any, res) => {
+    try {
+      const { sessionId } = req.params;
+      const userId = req.user.claims.sub;
+      const { effectivenessScore, qualityMetrics, facilitatorNotes, actionItems } = req.body;
+      
+      const session = await storage.completeRitualSession(sessionId, userId, {
+        effectivenessScore,
+        qualityMetrics,
+        facilitatorNotes,
+        actionItems
+      });
+      res.json(session);
+    } catch (error) {
+      console.error("Error completing ritual session:", error);
+      res.status(500).json({ message: "Failed to complete ritual session" });
+    }
+  });
+
+  // Ritual Participant routes
+  app.post('/api/ritual-sessions/:sessionId/participants', isAuthenticated, async (req: any, res) => {
+    try {
+      const { sessionId } = req.params;
+      const userId = req.user.claims.sub;
+      const participantData = insertRitualParticipantSchema.parse({
+        ...req.body,
+        sessionId,
+        userId: req.body.userId || userId,
+      });
+
+      const participant = await storage.addRitualParticipant(participantData);
+      res.json(participant);
+    } catch (error) {
+      console.error("Error adding ritual participant:", error);
+      res.status(500).json({ message: "Failed to add ritual participant" });
+    }
+  });
+
+  app.get('/api/ritual-sessions/:sessionId/participants', isAuthenticated, async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const participants = await storage.getRitualParticipants(sessionId);
+      res.json(participants);
+    } catch (error) {
+      console.error("Error fetching ritual participants:", error);
+      res.status(500).json({ message: "Failed to fetch ritual participants" });
+    }
+  });
+
+  app.put('/api/ritual-participants/:participantId/feedback', isAuthenticated, async (req: any, res) => {
+    try {
+      const { participantId } = req.params;
+      const userId = req.user.claims.sub;
+      const { participationLevel, contributionScore, personalEffectiveness, feedbackProvided, insights, followUpCommitments } = req.body;
+      
+      // Verify user can update this participant record
+      const participant = await storage.getRitualParticipantById(participantId);
+      if (!participant || participant.userId !== userId) {
+        return res.status(403).json({ message: "Permission denied" });
+      }
+
+      const updatedParticipant = await storage.updateRitualParticipant(participantId, {
+        participationLevel,
+        contributionScore,
+        personalEffectiveness,
+        feedbackProvided,
+        insights,
+        followUpCommitments
+      });
+      res.json(updatedParticipant);
+    } catch (error) {
+      console.error("Error updating ritual participant feedback:", error);
+      res.status(500).json({ message: "Failed to update participant feedback" });
+    }
+  });
+
+  // Ritual Templates routes
+  app.get('/api/ritual-templates', async (req, res) => {
+    try {
+      const { category, starCompassFocus } = req.query;
+      const templates = await storage.getRitualTemplates({
+        category: category as string,
+        starCompassFocus: starCompassFocus as string
+      });
+      res.json(templates);
+    } catch (error) {
+      console.error("Error fetching ritual templates:", error);
+      res.status(500).json({ message: "Failed to fetch ritual templates" });
+    }
+  });
+
+  app.get('/api/ritual-templates/:templateId', async (req, res) => {
+    try {
+      const { templateId } = req.params;
+      const template = await storage.getRitualTemplateById(templateId);
+      if (!template) {
+        return res.status(404).json({ message: "Template not found" });
+      }
+      res.json(template);
+    } catch (error) {
+      console.error("Error fetching ritual template:", error);
+      res.status(500).json({ message: "Failed to fetch ritual template" });
+    }
+  });
+
+  // Ritual Analytics routes
+  app.get('/api/teams/:teamId/ritual-analytics', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const { ritualId, dateRange } = req.query;
+      const analytics = await storage.getRitualAnalytics(teamId, {
+        ritualId: ritualId as string,
+        dateRange: dateRange as string
+      });
+      res.json(analytics);
+    } catch (error) {
+      console.error("Error fetching ritual analytics:", error);
+      res.status(500).json({ message: "Failed to fetch ritual analytics" });
+    }
+  });
+
+  app.get('/api/ritual-sessions/:sessionId/effectiveness', isAuthenticated, async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const effectiveness = await storage.getRitualSessionEffectiveness(sessionId);
+      res.json(effectiveness);
+    } catch (error) {
+      console.error("Error fetching session effectiveness:", error);
+      res.status(500).json({ message: "Failed to fetch session effectiveness" });
     }
   });
 
