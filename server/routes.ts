@@ -410,6 +410,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post('/api/profile/leadership/evolve', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { moduleId, moduleTitle, reflectionContent, insights, newTraits } = req.body;
+      
+      // Get current profile
+      const currentProfile = await storage.getLeadershipProfile(userId);
+      if (!currentProfile) {
+        return res.status(404).json({ message: "Leadership profile not found. Take the STAR Compass assessment first." });
+      }
+
+      // Evolve communication style and leadership philosophy based on module insights
+      let updatedCommunicationStyle = currentProfile.communicationStyle || "Direct and results-oriented";
+      let updatedLeadershipPhilosophy = currentProfile.leadershipPhilosophy || "Lead through example and clear direction";
+
+      if (moduleId === "1.5" || moduleTitle?.includes("Communication") || insights?.includes("communication")) {
+        updatedCommunicationStyle = `${updatedCommunicationStyle} | Refined through Module ${moduleId}: Incorporates insights about ${insights || 'communication effectiveness'}.`;
+      }
+
+      if (reflectionContent && reflectionContent.length > 50) {
+        updatedLeadershipPhilosophy = `${updatedLeadershipPhilosophy} | Evolved through reflection: ${reflectionContent.substring(0, 100)}...`;
+      }
+
+      // Add new traits from module learnings
+      const currentTraits = Array.isArray(currentProfile.traits) ? currentProfile.traits : [];
+      const updatedTraits = newTraits ? 
+        Array.from(new Set([...currentTraits, ...newTraits])) : 
+        currentTraits;
+
+      // Update the profile
+      const profile = await storage.updateLeadershipProfile(userId, {
+        communicationStyle: updatedCommunicationStyle,
+        leadershipPhilosophy: updatedLeadershipPhilosophy,
+        traits: updatedTraits,
+        updatedAt: new Date()
+      });
+
+      res.json({ 
+        profile, 
+        evolution: {
+          moduleId,
+          moduleTitle,
+          changesMade: [
+            updatedCommunicationStyle !== (currentProfile.communicationStyle || "Direct and results-oriented") ? 'Communication Style evolved' : null,
+            updatedLeadershipPhilosophy !== (currentProfile.leadershipPhilosophy || "Lead through example and clear direction") ? 'Leadership Philosophy evolved' : null,
+            newTraits?.length ? `Added ${newTraits.length} new traits` : null
+          ].filter(Boolean)
+        }
+      });
+    } catch (error) {
+      console.error("Error evolving leadership profile:", error);
+      res.status(500).json({ message: "Failed to evolve leadership profile" });
+    }
+  });
+
   app.get('/api/teams/:teamId/leadership-profiles', isAuthenticated, async (req, res) => {
     try {
       const { teamId } = req.params;

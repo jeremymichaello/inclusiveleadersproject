@@ -439,10 +439,15 @@ export const leadershipProfiles = pgTable("leadership_profiles", {
   profileType: varchar("profile_type", { length: 10 }).notNull(), // N/E, E/N, S/W, etc.
   primaryDirection: varchar("primary_direction", { length: 10 }).notNull(), // NORTH, EAST, SOUTH, WEST
   secondaryDirection: varchar("secondary_direction", { length: 10 }).notNull(),
-  traits: jsonb("traits").notNull(), // Core traits object
+  traits: jsonb("traits").notNull(), // Core traits array
   strengths: jsonb("strengths").notNull(), // Strengths array
   challenges: jsonb("challenges").notNull(), // Challenges array
+  naturalTendencies: jsonb("natural_tendencies"), // Natural tendencies array
+  stressResponses: jsonb("stress_responses"), // Stress responses array
+  growthAreas: jsonb("growth_areas"), // Growth areas array
+  communicationStyle: text("communication_style"), // Evolving communication style
   decisionMakingStyle: text("decision_making_style").notNull(),
+  leadershipPhilosophy: text("leadership_philosophy"), // Evolving leadership philosophy
   overallImpact: text("overall_impact").notNull(),
   assessmentScore: integer("assessment_score").default(0),
   createdAt: timestamp("created_at").defaultNow(),

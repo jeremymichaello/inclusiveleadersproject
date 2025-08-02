@@ -300,6 +300,16 @@ const Profile = memo(() => {
                       <strong>Reflect on your current headspace:</strong> You can retake the STAR Compass assessment anytime to explore how your leadership approach shifts with different challenges and situations. Each assessment captures your current mindset and helps you understand how you're showing up as a leader in the moment.
                     </p>
                   </div>
+                  <div className="bg-green-900/20 border border-green-700/30 rounded-lg p-3">
+                    <p className="text-green-200 text-sm">
+                      <strong>Growing Profile:</strong> Your leadership profile evolves as you engage with training modules. Reflections, feedback, and insights from your learning journey continuously refine your communication style and leadership philosophy to better reflect your growth.
+                    </p>
+                    {leadershipProfile.updatedAt && (
+                      <p className="text-green-300 text-xs mt-1">
+                        Last updated: {new Date(leadershipProfile.updatedAt).toLocaleDateString()}
+                      </p>
+                    )}
+                  </div>
                 </div>
               </CardHeader>
               <CardContent>
@@ -344,8 +354,14 @@ const Profile = memo(() => {
                     </h3>
                     <p className="text-gray-300 text-sm mb-4">{leadershipProfile.communicationStyle}</p>
                     
-                    <h4 className="font-semibold text-gray-100 mb-2">Leadership Philosophy</h4>
+                    <h4 className="font-semibold text-gray-100 mb-2 flex items-center gap-2">
+                      Leadership Philosophy
+                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Evolving</span>
+                    </h4>
                     <p className="text-gray-300 text-sm">{leadershipProfile.leadershipPhilosophy}</p>
+                    <p className="text-gray-500 text-xs mt-2 italic">
+                      This philosophy grows and adapts based on your module reflections and feedback.
+                    </p>
                   </section>
                 </div>
                 
