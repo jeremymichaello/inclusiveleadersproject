@@ -168,13 +168,13 @@ export default function Dashboard() {
       {/* Hero Star Image */}
       <section className="relative z-10 py-16 px-4">
         <div className="max-w-7xl mx-auto">
-          {/* Lightened Background glow */}
-          <div className="absolute inset-0 bg-gradient-to-r from-orange-400/5 via-yellow-400/7 to-orange-400/5 rounded-3xl blur-3xl"></div>
+          {/* Very light Background glow */}
+          <div className="absolute inset-0 bg-gradient-to-r from-orange-400/2 via-yellow-400/3 to-orange-400/2 rounded-3xl blur-3xl"></div>
           
           <div className="relative flex flex-col items-center">
             {/* Enhanced Star with lighter glow */}
             <div className="relative group mb-8">
-              <div className="absolute inset-0 bg-gradient-to-r from-orange-400/20 to-yellow-400/20 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500 scale-125"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-400/8 to-yellow-400/8 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500 scale-110"></div>
               <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-orange-400 shadow-2xl group-hover:border-yellow-400 transition-all duration-300 group-hover:scale-110">
                 <img 
                   src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
@@ -183,13 +183,13 @@ export default function Dashboard() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-orange-400/5 to-transparent"></div>
               </div>
-              <div className="absolute -inset-4 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-full opacity-15 animate-pulse"></div>
-              <div className="absolute -inset-6 bg-gradient-to-r from-yellow-400/10 to-orange-400/10 rounded-full opacity-25 animate-ping"></div>
+              <div className="absolute -inset-4 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-full opacity-5 animate-pulse"></div>
+              <div className="absolute -inset-6 bg-gradient-to-r from-yellow-400/5 to-orange-400/5 rounded-full opacity-10 animate-ping"></div>
             </div>
             
             {/* Bigger Enhanced Text */}
             <div className="text-center relative">
-              <div className="absolute inset-0 bg-black/15 backdrop-blur-sm rounded-2xl -m-8 p-8"></div>
+              <div className="absolute inset-0 bg-black/8 backdrop-blur-sm rounded-2xl -m-8 p-8"></div>
               <h2 className="relative font-serif text-4xl md:text-5xl font-bold bg-gradient-to-r from-orange-300 via-yellow-300 to-orange-300 bg-clip-text text-transparent mb-6 drop-shadow-2xl">
                 Choose Your Path
               </h2>
