@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { Bell, Users, BookOpen, Eye, Share2, BarChart3 } from "lucide-react";
+import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Heart } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import UnitCard from "@/components/unit-card";
@@ -12,6 +12,7 @@ import AchievementBadge from "@/components/achievement-badge";
 import AccessibilityMenu from "@/components/accessibility-menu";
 import EmojiReactions from "@/components/emoji-reactions";
 import SocialMediaShare from "@/components/social-media-share";
+import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 
 interface User {
   firstName?: string;
@@ -26,6 +27,7 @@ export default function Dashboard() {
   const { toast } = useToast();
   const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
   const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
+  const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
 
   const { data: units = [] } = useQuery<any[]>({
     queryKey: ["/api/units"],
@@ -83,7 +85,12 @@ export default function Dashboard() {
     <div className="relative min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
       
       {/* Navigation Header */}
-      <nav className="relative z-30 backdrop-blur-lg bg-black/20 border-b border-orange-400/20">
+      <nav 
+        id="navigation"
+        className="relative z-30 backdrop-blur-lg bg-black/20 border-b border-orange-400/20"
+        role="navigation"
+        aria-label="Main navigation"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
@@ -127,6 +134,16 @@ export default function Dashboard() {
                 <Share2 className="h-5 w-5" />
               </button>
 
+              {/* Sensory Regulation Lessons */}
+              <button 
+                onClick={() => setIsSensoryLessonsOpen(true)}
+                className="relative text-gray-300 hover:text-orange-400 transition-colors"
+                aria-label="Open sensory regulation lessons"
+                title="Take a moment to regulate and focus"
+              >
+                <Heart className="h-5 w-5" />
+              </button>
+
               {/* Accessibility Menu */}
               <button 
                 onClick={() => setIsAccessibilityMenuOpen(true)}
@@ -164,12 +181,16 @@ export default function Dashboard() {
       </nav>
 
       {/* Progress Overview */}
-      <section className="relative z-10 py-12 px-4">
+      <section 
+        className="relative z-10 py-12 px-4"
+        role="region"
+        aria-labelledby="progress-heading"
+      >
         <div className="max-w-7xl mx-auto">
           <div className="content-card p-8 mb-8 fade-in">
             <div className="grid md:grid-cols-3 gap-8 items-center">
               <div>
-                <h3 className="font-serif text-2xl font-bold gradient-text mb-2">Your Progress</h3>
+                <h1 id="progress-heading" className="font-serif text-2xl font-bold gradient-text mb-2">Your Progress</h1>
                 <p className="text-gray-300 mb-4">Continue your leadership journey</p>
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
@@ -193,7 +214,11 @@ export default function Dashboard() {
       </section>
 
       {/* Hero Star Image */}
-      <section className="relative z-10 py-16 px-4">
+      <section 
+        className="relative z-10 py-16 px-4"
+        role="region"
+        aria-labelledby="star-heading"
+      >
         <div className="max-w-7xl mx-auto">
           {/* Subtle radiant glow - realistic light effect */}
           <div className="absolute -inset-36 bg-gradient-radial from-yellow-200/15 via-yellow-200/8 via-transparent to-transparent rounded-full blur-[8rem]"></div>
@@ -242,7 +267,7 @@ export default function Dashboard() {
             {/* Bigger Enhanced Text */}
             <div className="text-center relative">
               <div className="absolute inset-0 bg-black/8 backdrop-blur-sm rounded-2xl -m-8 p-8"></div>
-              <h2 className="relative font-serif text-4xl md:text-5xl font-bold bg-gradient-to-r from-orange-300 via-yellow-300 to-orange-300 bg-clip-text text-transparent mb-6 drop-shadow-2xl">
+              <h2 id="star-heading" className="relative font-serif text-4xl md:text-5xl font-bold bg-gradient-to-r from-orange-300 via-yellow-300 to-orange-300 bg-clip-text text-transparent mb-6 drop-shadow-2xl">
                 Choose Your Path
               </h2>
               <p className="relative text-lg md:text-xl text-gray-100 font-medium drop-shadow-lg max-w-3xl leading-relaxed">
@@ -338,6 +363,13 @@ export default function Dashboard() {
         teamName={teams.length > 0 ? teams[0].name : "Your Team"}
         isOpen={isSocialShareOpen}
         onClose={() => setIsSocialShareOpen(false)}
+      />
+      
+      {/* Sensory Regulation Lessons */}
+      <SensoryRegulationLessons 
+        isOpen={isSensoryLessonsOpen}
+        onClose={() => setIsSensoryLessonsOpen(false)}
+        currentStressLevel="medium"
       />
     </div>
   );
