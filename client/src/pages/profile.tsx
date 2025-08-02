@@ -152,7 +152,15 @@ const Profile = memo(() => {
   const handlePreferenceChange = (field: string, value: any) => {
     setFormData(prev => ({
       ...prev,
-      preferences: { ...prev.preferences, [field]: value }
+      preferences: { 
+        emailNotifications: prev.preferences?.emailNotifications || false,
+        progressReminders: prev.preferences?.progressReminders || false,
+        teamUpdates: prev.preferences?.teamUpdates || false,
+        theme: prev.preferences?.theme || 'auto',
+        language: prev.preferences?.language || 'en',
+        ...prev.preferences, 
+        [field]: value 
+      }
     }));
   };
 
