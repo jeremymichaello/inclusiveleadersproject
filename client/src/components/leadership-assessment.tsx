@@ -301,12 +301,8 @@ export default function LeadershipAssessment({ onComplete, onCancel }: Leadershi
         traits: profile.traits,
         strengths: profile.strengths,
         challenges: profile.challenges,
-        naturalTendencies: profile.naturalTendencies,
-        stressResponses: profile.stressResponses,
-        growthAreas: profile.growthAreas,
-        communicationStyle: profile.communicationStyle,
         decisionMakingStyle: profile.decisionMakingStyle,
-        leadershipPhilosophy: profile.leadershipPhilosophy
+        overallImpact: `As a ${profile.name}, you ${profile.leadershipPhilosophy.toLowerCase()}. Your natural ${profile.communicationStyle.toLowerCase()} helps you ${profile.naturalTendencies.join(', ').toLowerCase()}. Focus on ${profile.growthAreas.join(', ').toLowerCase()} to maximize your leadership effectiveness.`
       });
     } catch (error) {
       console.error("Error creating leadership profile:", error);
