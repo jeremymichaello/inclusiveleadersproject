@@ -134,9 +134,9 @@ export default function VideoOptimized({
         </div>
       )}
       
-      {/* Video overlay */}
+      {/* Video overlay - made more transparent for starfield visibility */}
       <div 
-        className="absolute inset-0 bg-gradient-to-br from-gray-900/60 via-gray-800/40 to-gray-900/80"
+        className="absolute inset-0 bg-gradient-to-br from-gray-900/30 via-gray-800/20 to-gray-900/40"
         aria-hidden="true"
       />
     </div>
