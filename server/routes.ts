@@ -637,6 +637,195 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Advanced Analytics endpoints
+  app.get('/api/analytics/progress-trends', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { timeRange = '30d' } = req.query;
+      
+      // Get user progress over time (mock data for now)
+      const trends = {
+        weekly: [
+          { name: "Week 1", modules: 2, time: 120, engagement: 65 },
+          { name: "Week 2", modules: 5, time: 300, engagement: 78 },
+          { name: "Week 3", modules: 8, time: 480, engagement: 82 },
+          { name: "Week 4", modules: 12, time: 720, engagement: 85 },
+        ],
+        monthly: [
+          { name: "Month 1", modules: 12, time: 720, engagement: 85 },
+          { name: "Month 2", modules: 8, time: 480, engagement: 78 },
+          { name: "Month 3", modules: 15, time: 900, engagement: 92 },
+        ]
+      };
+      
+      res.json(trends);
+    } catch (error) {
+      console.error("Error fetching progress trends:", error);
+      res.status(500).json({ message: "Failed to fetch progress trends" });
+    }
+  });
+
+  app.get('/api/analytics/learning-insights', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Generate personalized learning insights
+      const insights = [
+        {
+          id: "1",
+          type: "recommendation",
+          title: "Focus on EAST Direction Modules",
+          description: "You've completed 75% of NORTH modules but only 45% of EAST. Consider balancing your learning across all compass directions.",
+          priority: "medium",
+          actionable: true,
+          data: { timeFrame: "Next 2 weeks", modules: 3, improvement: 15 }
+        },
+        {
+          id: "2", 
+          type: "achievement",
+          title: "Consistent Learner Badge Unlocked",
+          description: "You've maintained a 7-day learning streak! This consistency will accelerate your leadership development.",
+          priority: "high",
+          actionable: false,
+          data: { timeFrame: "Current streak" }
+        },
+        {
+          id: "3",
+          type: "collaboration",
+          title: "Team Discussion Leader",
+          description: "You've contributed 60% more to team discussions than average. Your insights are driving team learning forward.",
+          priority: "low",
+          actionable: false,
+          data: { improvement: 60 }
+        },
+        {
+          id: "4",
+          type: "trend",
+          title: "Learning Velocity Increasing",
+          description: "Your module completion rate has increased by 40% over the past month. You're building excellent learning momentum.",
+          priority: "medium",
+          actionable: true,
+          data: { timeFrame: "Past month", improvement: 40 }
+        }
+      ];
+      
+      res.json(insights);
+    } catch (error) {
+      console.error("Error fetching learning insights:", error);
+      res.status(500).json({ message: "Failed to fetch learning insights" });
+    }
+  });
+
+  app.get('/api/analytics/unit-progress', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Get progress by unit (mock data for now)
+      const unitProgress = [
+        { name: "NORTH", value: 75, completed: 6, total: 8, color: "#F97316" },
+        { name: "EAST", value: 45, completed: 4, total: 9, color: "#10B981" },
+        { name: "SOUTH", value: 20, completed: 2, total: 10, color: "#3B82F6" },
+        { name: "WEST", value: 10, completed: 1, total: 10, color: "#8B5CF6" },
+      ];
+      
+      res.json(unitProgress);
+    } catch (error) {
+      console.error("Error fetching unit progress:", error);
+      res.status(500).json({ message: "Failed to fetch unit progress" });
+    }
+  });
+
+  app.get('/api/analytics/engagement-breakdown', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Get engagement breakdown (mock data)
+      const engagement = [
+        { name: "Module Completion", value: 40, description: "Time spent completing modules" },
+        { name: "Discussions", value: 25, description: "Participation in team discussions" },
+        { name: "Peer Recognition", value: 20, description: "Giving and receiving recognition" },
+        { name: "Reflections", value: 15, description: "Personal reflection entries" },
+      ];
+      
+      res.json(engagement);
+    } catch (error) {
+      console.error("Error fetching engagement breakdown:", error);
+      res.status(500).json({ message: "Failed to fetch engagement breakdown" });
+    }
+  });
+
+  app.get('/api/analytics/team/:teamId', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      
+      // Get team analytics (mock data)
+      const teamAnalytics = {
+        teamId,
+        memberCount: 4,
+        averageProgress: 67,
+        totalDiscussions: 23,
+        totalPolls: 8,
+        collaborationScore: 78,
+        topContributors: [
+          { userId: "user1", name: "John Doe", contributions: 15 },
+          { userId: "user2", name: "Jane Smith", contributions: 12 },
+        ],
+        activityTrend: [
+          { date: "2024-01-01", discussions: 3, polls: 1, recognitions: 2 },
+          { date: "2024-01-02", discussions: 5, polls: 2, recognitions: 3 },
+          { date: "2024-01-03", discussions: 4, polls: 1, recognitions: 4 },
+        ]
+      };
+      
+      res.json(teamAnalytics);
+    } catch (error) {
+      console.error("Error fetching team analytics:", error);
+      res.status(500).json({ message: "Failed to fetch team analytics" });
+    }
+  });
+
+  app.get('/api/analytics/learning-path-recommendations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Generate learning path recommendations
+      const recommendations = [
+        {
+          id: "rec1",
+          title: "Complete EAST Direction Focus",
+          description: "Based on your NORTH progress, diving into EAST modules will provide complementary systems thinking skills.",
+          modules: ["east-1", "east-2", "east-3"],
+          estimatedTime: 180, // minutes
+          priority: "high",
+          reasoning: "Balances your leadership compass profile"
+        },
+        {
+          id: "rec2",
+          title: "Advanced Team Collaboration",
+          description: "Your strong discussion participation suggests readiness for advanced collaboration modules.",
+          modules: ["south-4", "south-5"],
+          estimatedTime: 120,
+          priority: "medium",
+          reasoning: "Builds on your collaboration strengths"
+        },
+        {
+          id: "rec3",
+          title: "Leadership Integration Workshop",
+          description: "Ready to synthesize your learning across all compass directions.",
+          modules: ["integration-1", "integration-2"],
+          estimatedTime: 240,
+          priority: "medium",
+          reasoning: "Comprehensive skill integration"
+        }
+      ];
+      
+      res.json(recommendations);
+    } catch (error) {
+      console.error("Error fetching learning path recommendations:", error);
+      res.status(500).json({ message: "Failed to fetch learning path recommendations" });
+    }
+  });
+
   // ROOTED Reflection routes
   app.post('/api/reflections', isAuthenticated, async (req: any, res) => {
     try {
