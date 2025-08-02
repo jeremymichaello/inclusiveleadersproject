@@ -5,6 +5,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
+import Starfield from "@/components/starfield";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
 import Unit from "@/pages/unit";
@@ -119,6 +120,9 @@ function App() {
           className="live-region"
           id="announcements"
         ></div>
+        
+        {/* Professional starfield background */}
+        <Starfield />
         
         <div role="application" aria-label="The Inclusive Leaders Project">
           <main id="main-content" role="main">
