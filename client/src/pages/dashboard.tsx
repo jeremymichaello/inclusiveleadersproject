@@ -169,7 +169,7 @@ export default function Dashboard() {
       <section className="relative z-10 py-16 px-4">
         <div className="max-w-7xl mx-auto">
           {/* Enhanced Background glow */}
-          <div className="absolute -inset-12 bg-gradient-to-r from-orange-400/8 via-yellow-400/12 to-orange-400/8 rounded-3xl blur-[5rem]"></div>
+          <div className="absolute -inset-16 bg-gradient-to-r from-orange-400/20 via-yellow-400/30 to-orange-400/20 rounded-3xl blur-[3rem]"></div>
           
           <div className="relative flex flex-col items-center">
             {/* Clean Star without glow */}
