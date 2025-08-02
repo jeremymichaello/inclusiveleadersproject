@@ -168,13 +168,13 @@ export default function Dashboard() {
       {/* Hero Star Image */}
       <section className="relative z-10 py-16 px-4">
         <div className="max-w-7xl mx-auto">
-          {/* Very light Background glow */}
-          <div className="absolute inset-0 bg-gradient-to-r from-orange-400/2 via-yellow-400/3 to-orange-400/2 rounded-3xl blur-3xl"></div>
+          {/* Expanded Background glow */}
+          <div className="absolute -inset-8 bg-gradient-to-r from-orange-400/4 via-yellow-400/6 to-orange-400/4 rounded-3xl blur-[4rem]"></div>
           
           <div className="relative flex flex-col items-center">
             {/* Enhanced Star with lighter glow */}
             <div className="relative group mb-8">
-              <div className="absolute inset-0 bg-gradient-to-r from-orange-400/8 to-yellow-400/8 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500 scale-110"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-400/5 to-yellow-400/5 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500 scale-110"></div>
               <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-orange-400 shadow-2xl group-hover:border-yellow-400 transition-all duration-300 group-hover:scale-110">
                 <img 
                   src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
