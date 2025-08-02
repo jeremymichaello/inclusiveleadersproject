@@ -33,9 +33,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import BadgeShowcase from "@/components/badge-showcase";
-import StreakTracker from "@/components/streak-tracker";
-import LeadershipSimulation from "@/components/leadership-simulation";
+import BadgeShowcase from "@/components/badge-showcase.tsx";
+import StreakTracker from "@/components/streak-tracker.tsx";
+import LeadershipSimulation from "@/components/leadership-simulation.tsx";
 
 interface UserGamificationStats {
   totalPoints: number;
