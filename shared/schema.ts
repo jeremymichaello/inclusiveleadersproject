@@ -279,3 +279,155 @@ export type UserProgress = typeof userProgress.$inferSelect;
 export type InsertUserProgress = z.infer<typeof insertUserProgressSchema>;
 export type TeamProgress = typeof teamProgress.$inferSelect;
 export type InsertTeamProgress = z.infer<typeof insertTeamProgressSchema>;
+
+// Team Discussions table
+export const discussions = pgTable("discussions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  moduleId: varchar("module_id").references(() => modules.id).notNull(),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  title: varchar("title", { length: 200 }).notNull(),
+  content: text("content").notNull(),
+  type: varchar("type", { length: 50 }).default("discussion"), // 'discussion', 'question', 'insight'
+  upvotes: integer("upvotes").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Discussion replies table
+export const discussionReplies = pgTable("discussion_replies", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  discussionId: varchar("discussion_id").references(() => discussions.id, { onDelete: "cascade" }).notNull(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  content: text("content").notNull(),
+  upvotes: integer("upvotes").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Discussion votes table
+export const discussionVotes = pgTable("discussion_votes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  discussionId: varchar("discussion_id").references(() => discussions.id, { onDelete: "cascade" }),
+  replyId: varchar("reply_id").references(() => discussionReplies.id, { onDelete: "cascade" }),
+  voteType: varchar("vote_type", { length: 10 }).notNull(), // 'up', 'down'
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => [
+  unique().on(table.userId, table.discussionId),
+  unique().on(table.userId, table.replyId),
+]);
+
+// Team polls table
+export const polls = pgTable("polls", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  moduleId: varchar("module_id").references(() => modules.id).notNull(),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  question: varchar("question", { length: 500 }).notNull(),
+  options: jsonb("options").notNull(), // Array of poll options
+  allowMultiple: boolean("allow_multiple").default(false),
+  expiresAt: timestamp("expires_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Poll votes table
+export const pollVotes = pgTable("poll_votes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  pollId: varchar("poll_id").references(() => polls.id, { onDelete: "cascade" }).notNull(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  optionIndex: integer("option_index").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => [
+  unique().on(table.pollId, table.userId, table.optionIndex),
+]);
+
+// Peer recognition table
+export const peerRecognitions = pgTable("peer_recognitions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  fromUserId: varchar("from_user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  toUserId: varchar("to_user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  moduleId: varchar("module_id").references(() => modules.id),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
+  type: varchar("type", { length: 50 }).notNull(), // 'helpful', 'insightful', 'supportive', 'leader'
+  message: text("message"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Relations for new tables
+export const discussionsRelations = relations(discussions, ({ one, many }) => ({
+  module: one(modules, { fields: [discussions.moduleId], references: [modules.id] }),
+  team: one(teams, { fields: [discussions.teamId], references: [teams.id] }),
+  user: one(users, { fields: [discussions.userId], references: [users.id] }),
+  replies: many(discussionReplies),
+  votes: many(discussionVotes),
+}));
+
+export const discussionRepliesRelations = relations(discussionReplies, ({ one, many }) => ({
+  discussion: one(discussions, { fields: [discussionReplies.discussionId], references: [discussions.id] }),
+  user: one(users, { fields: [discussionReplies.userId], references: [users.id] }),
+  votes: many(discussionVotes),
+}));
+
+export const pollsRelations = relations(polls, ({ one, many }) => ({
+  module: one(modules, { fields: [polls.moduleId], references: [modules.id] }),
+  team: one(teams, { fields: [polls.teamId], references: [teams.id] }),
+  user: one(users, { fields: [polls.userId], references: [users.id] }),
+  votes: many(pollVotes),
+}));
+
+export const peerRecognitionsRelations = relations(peerRecognitions, ({ one }) => ({
+  fromUser: one(users, { fields: [peerRecognitions.fromUserId], references: [users.id] }),
+  toUser: one(users, { fields: [peerRecognitions.toUserId], references: [users.id] }),
+  module: one(modules, { fields: [peerRecognitions.moduleId], references: [modules.id] }),
+  team: one(teams, { fields: [peerRecognitions.teamId], references: [teams.id] }),
+}));
+
+// Types for new tables
+export type Discussion = typeof discussions.$inferSelect;
+export type InsertDiscussion = typeof discussions.$inferInsert;
+export type DiscussionReply = typeof discussionReplies.$inferSelect;
+export type InsertDiscussionReply = typeof discussionReplies.$inferInsert;
+export type DiscussionVote = typeof discussionVotes.$inferSelect;
+export type InsertDiscussionVote = typeof discussionVotes.$inferInsert;
+
+export type Poll = typeof polls.$inferSelect;
+export type InsertPoll = typeof polls.$inferInsert;
+export type PollVote = typeof pollVotes.$inferSelect;
+export type InsertPollVote = typeof pollVotes.$inferInsert;
+
+export type PeerRecognition = typeof peerRecognitions.$inferSelect;
+export type InsertPeerRecognition = typeof peerRecognitions.$inferInsert;
+
+// Insert schemas for collaboration features
+export const insertDiscussionSchema = createInsertSchema(discussions).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertDiscussionReplySchema = createInsertSchema(discussionReplies).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertDiscussionVoteSchema = createInsertSchema(discussionVotes).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertPollSchema = createInsertSchema(polls).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertPollVoteSchema = createInsertSchema(pollVotes).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertPeerRecognitionSchema = createInsertSchema(peerRecognitions).omit({
+  id: true,
+  createdAt: true,
+});

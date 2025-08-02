@@ -10,6 +10,12 @@ import {
   userProfiles,
   userActivity,
   userSettings,
+  discussions,
+  discussionReplies,
+  discussionVotes,
+  polls,
+  pollVotes,
+  peerRecognitions,
   type User,
   type UpsertUser,
   type Team,
@@ -30,6 +36,18 @@ import {
   type InsertUserActivity,
   type UserSetting,
   type InsertUserSetting,
+  type Discussion,
+  type InsertDiscussion,
+  type DiscussionReply,
+  type InsertDiscussionReply,
+  type DiscussionVote,
+  type InsertDiscussionVote,
+  type Poll,
+  type InsertPoll,
+  type PollVote,
+  type InsertPollVote,
+  type PeerRecognition,
+  type InsertPeerRecognition,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, asc } from "drizzle-orm";
@@ -76,6 +94,21 @@ export interface IStorage {
   // Settings operations
   getUserSetting(userId: string, settingKey: string): Promise<UserSetting | undefined>;
   setUserSetting(userId: string, settingKey: string, settingValue: any, category?: string): Promise<UserSetting>;
+  
+  // Collaboration operations
+  createDiscussion(discussion: InsertDiscussion): Promise<Discussion>;
+  getDiscussionsByModule(moduleId: string, teamId?: string): Promise<(Discussion & { user: User; repliesCount: number })[]>;
+  createDiscussionReply(reply: InsertDiscussionReply): Promise<DiscussionReply>;
+  getDiscussionReplies(discussionId: string): Promise<(DiscussionReply & { user: User })[]>;
+  voteOnDiscussion(vote: InsertDiscussionVote): Promise<DiscussionVote>;
+  
+  createPoll(poll: InsertPoll): Promise<Poll>;
+  getPollsByModule(moduleId: string, teamId?: string): Promise<(Poll & { user: User; votes: PollVote[] })[]>;
+  voteOnPoll(vote: InsertPollVote): Promise<PollVote>;
+  
+  createPeerRecognition(recognition: InsertPeerRecognition): Promise<PeerRecognition>;
+  getPeerRecognitionsByUser(userId: string): Promise<(PeerRecognition & { giver: User; receiver: User })[]>;
+  getPeerRecognitionsByTeam(teamId: string): Promise<(PeerRecognition & { giver: User; receiver: User })[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -398,6 +431,306 @@ export class DatabaseStorage implements IStorage {
       .where(and(eq(notes.id, noteId), eq(notes.userId, userId)))
       .returning();
     return note;
+  }
+
+  // Profile operations
+  async getUserProfile(userId: string): Promise<(User & UserProfile) | undefined> {
+    const [result] = await db
+      .select({
+        id: users.id,
+        email: users.email,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        profileImageUrl: users.profileImageUrl,
+        createdAt: users.createdAt,
+        updatedAt: users.updatedAt,
+        bio: userProfiles.bio,
+        role: userProfiles.role,
+        organization: userProfiles.organization,
+        learningGoals: userProfiles.learningGoals,
+        preferences: userProfiles.preferences,
+        socialLinks: userProfiles.socialLinks,
+        skills: userProfiles.skills,
+      })
+      .from(users)
+      .leftJoin(userProfiles, eq(users.id, userProfiles.userId))
+      .where(eq(users.id, userId));
+    return result as (User & UserProfile) | undefined;
+  }
+
+  async upsertUserProfile(userId: string, profileData: Partial<InsertUserProfile>): Promise<UserProfile> {
+    const [profile] = await db
+      .insert(userProfiles)
+      .values({ ...profileData, userId })
+      .onConflictDoUpdate({
+        target: userProfiles.userId,
+        set: {
+          ...profileData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return profile;
+  }
+
+  async getUserStats(userId: string): Promise<{ modulesCompleted: number; totalTimeSpent: number; streakDays: number; achievementsCount: number }> {
+    // Get completed modules count
+    const completedModules = await db
+      .select({ count: userProgress.id })
+      .from(userProgress)
+      .where(and(eq(userProgress.userId, userId), eq(userProgress.completed, true)));
+    
+    // Get total time spent
+    const timeSpent = await db
+      .select({ total: userProgress.timeSpent })
+      .from(userProgress)
+      .where(eq(userProgress.userId, userId));
+    
+    const totalTime = timeSpent.reduce((sum, record) => sum + (record.total || 0), 0);
+    
+    return {
+      modulesCompleted: completedModules.length,
+      totalTimeSpent: totalTime,
+      streakDays: 5, // Mock for now
+      achievementsCount: 3, // Mock for now
+    };
+  }
+
+  // Activity tracking
+  async logUserActivity(activityData: InsertUserActivity): Promise<UserActivity> {
+    const [activity] = await db
+      .insert(userActivity)
+      .values(activityData)
+      .returning();
+    return activity;
+  }
+
+  async getUserActivity(userId: string, limit: number = 50): Promise<UserActivity[]> {
+    return await db
+      .select()
+      .from(userActivity)
+      .where(eq(userActivity.userId, userId))
+      .orderBy(desc(userActivity.timestamp))
+      .limit(limit);
+  }
+
+  // Settings operations
+  async getUserSetting(userId: string, settingKey: string): Promise<UserSetting | undefined> {
+    const [setting] = await db
+      .select()
+      .from(userSettings)
+      .where(and(eq(userSettings.userId, userId), eq(userSettings.settingKey, settingKey)));
+    return setting;
+  }
+
+  async setUserSetting(userId: string, settingKey: string, settingValue: any, category?: string): Promise<UserSetting> {
+    const [setting] = await db
+      .insert(userSettings)
+      .values({ userId, settingKey, settingValue, category })
+      .onConflictDoUpdate({
+        target: [userSettings.userId, userSettings.settingKey],
+        set: {
+          settingValue,
+          category,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return setting;
+  }
+
+  // Collaboration operations
+  async createDiscussion(discussionData: InsertDiscussion): Promise<Discussion> {
+    const [discussion] = await db
+      .insert(discussions)
+      .values(discussionData)
+      .returning();
+    return discussion;
+  }
+
+  async getDiscussionsByModule(moduleId: string, teamId?: string): Promise<(Discussion & { user: User; repliesCount: number })[]> {
+    const baseQuery = db
+      .select({
+        id: discussions.id,
+        moduleId: discussions.moduleId,
+        teamId: discussions.teamId,
+        userId: discussions.userId,
+        title: discussions.title,
+        content: discussions.content,
+        type: discussions.type,
+        upvotes: discussions.upvotes,
+        createdAt: discussions.createdAt,
+        updatedAt: discussions.updatedAt,
+        user: users
+      })
+      .from(discussions)
+      .innerJoin(users, eq(discussions.userId, users.id));
+    
+    let whereConditions = [eq(discussions.moduleId, moduleId)];
+    if (teamId) {
+      whereConditions.push(eq(discussions.teamId, teamId));
+    }
+    
+    const result = await baseQuery
+      .where(and(...whereConditions))
+      .orderBy(desc(discussions.createdAt));
+    
+    // Add repliesCount to each discussion
+    return result.map(discussion => ({ ...discussion, repliesCount: 0 }));
+  }
+
+  async createDiscussionReply(replyData: InsertDiscussionReply): Promise<DiscussionReply> {
+    const [reply] = await db
+      .insert(discussionReplies)
+      .values(replyData)
+      .returning();
+    return reply;
+  }
+
+  async getDiscussionReplies(discussionId: string): Promise<(DiscussionReply & { user: User })[]> {
+    return await db
+      .select({
+        id: discussionReplies.id,
+        discussionId: discussionReplies.discussionId,
+        userId: discussionReplies.userId,
+        content: discussionReplies.content,
+        upvotes: discussionReplies.upvotes,
+        createdAt: discussionReplies.createdAt,
+        updatedAt: discussionReplies.updatedAt,
+        user: users,
+      })
+      .from(discussionReplies)
+      .innerJoin(users, eq(discussionReplies.userId, users.id))
+      .where(eq(discussionReplies.discussionId, discussionId))
+      .orderBy(asc(discussionReplies.createdAt));
+  }
+
+  async voteOnDiscussion(voteData: InsertDiscussionVote): Promise<DiscussionVote> {
+    const [vote] = await db
+      .insert(discussionVotes)
+      .values(voteData)
+      .onConflictDoUpdate({
+        target: [discussionVotes.userId, discussionVotes.discussionId],
+        set: {
+          voteType: voteData.voteType,
+          createdAt: new Date(),
+        },
+      })
+      .returning();
+    return vote;
+  }
+
+  async createPoll(pollData: InsertPoll): Promise<Poll> {
+    const [poll] = await db
+      .insert(polls)
+      .values(pollData)
+      .returning();
+    return poll;
+  }
+
+  async getPollsByModule(moduleId: string, teamId?: string): Promise<(Poll & { user: User; votes: PollVote[] })[]> {
+    const baseQuery = db
+      .select({
+        id: polls.id,
+        moduleId: polls.moduleId,
+        teamId: polls.teamId,
+        userId: polls.userId,
+        question: polls.question,
+        options: polls.options,
+        allowMultiple: polls.allowMultiple,
+        expiresAt: polls.expiresAt,
+        createdAt: polls.createdAt,
+        user: users,
+      })
+      .from(polls)
+      .innerJoin(users, eq(polls.userId, users.id));
+    
+    let whereConditions = [eq(polls.moduleId, moduleId)];
+    if (teamId) {
+      whereConditions.push(eq(polls.teamId, teamId));
+    }
+    
+    const pollsResult = await baseQuery
+      .where(and(...whereConditions))
+      .orderBy(desc(polls.createdAt));
+    
+    // Get votes for each poll
+    const pollsWithVotes = await Promise.all(
+      pollsResult.map(async (poll) => {
+        const votes = await db
+          .select()
+          .from(pollVotes)
+          .where(eq(pollVotes.pollId, poll.id));
+        return { ...poll, votes };
+      })
+    );
+    
+    return pollsWithVotes;
+  }
+
+  async voteOnPoll(voteData: InsertPollVote): Promise<PollVote> {
+    const [vote] = await db
+      .insert(pollVotes)
+      .values(voteData)
+      .onConflictDoUpdate({
+        target: [pollVotes.userId, pollVotes.pollId, pollVotes.optionIndex],
+        set: {
+          createdAt: new Date(),
+        },
+      })
+      .returning();
+    return vote;
+  }
+
+  async createPeerRecognition(recognitionData: InsertPeerRecognition): Promise<PeerRecognition> {
+    const [recognition] = await db
+      .insert(peerRecognitions)
+      .values(recognitionData)
+      .returning();
+    return recognition;
+  }
+
+  async getPeerRecognitionsByUser(userId: string): Promise<(PeerRecognition & { giver: User; receiver: User })[]> {
+    const giverAlias = { ...users, table: 'giver_users' };
+    const receiverAlias = { ...users, table: 'receiver_users' };
+    
+    return await db
+      .select({
+        id: peerRecognitions.id,
+        fromUserId: peerRecognitions.fromUserId,
+        toUserId: peerRecognitions.toUserId,
+        teamId: peerRecognitions.teamId,
+        moduleId: peerRecognitions.moduleId,
+        type: peerRecognitions.type,
+        message: peerRecognitions.message,
+        createdAt: peerRecognitions.createdAt,
+        giver: users,
+        receiver: users,
+      })
+      .from(peerRecognitions)
+      .innerJoin(users, eq(peerRecognitions.fromUserId, users.id))
+      .where(eq(peerRecognitions.toUserId, userId))
+      .orderBy(desc(peerRecognitions.createdAt));
+  }
+
+  async getPeerRecognitionsByTeam(teamId: string): Promise<(PeerRecognition & { giver: User; receiver: User })[]> {
+    return await db
+      .select({
+        id: peerRecognitions.id,
+        fromUserId: peerRecognitions.fromUserId,
+        toUserId: peerRecognitions.toUserId,
+        teamId: peerRecognitions.teamId,
+        moduleId: peerRecognitions.moduleId,
+        type: peerRecognitions.type,
+        message: peerRecognitions.message,
+        createdAt: peerRecognitions.createdAt,
+        giver: users,
+        receiver: users,
+      })
+      .from(peerRecognitions)
+      .innerJoin(users, eq(peerRecognitions.fromUserId, users.id))
+      .where(eq(peerRecognitions.teamId, teamId))
+      .orderBy(desc(peerRecognitions.createdAt));
   }
 }
 

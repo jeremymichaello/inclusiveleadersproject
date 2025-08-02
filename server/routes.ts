@@ -2,7 +2,17 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertTeamSchema, insertTeamMemberSchema, insertUserProgressSchema } from "@shared/schema";
+import { 
+  insertTeamSchema, 
+  insertTeamMemberSchema, 
+  insertUserProgressSchema,
+  insertDiscussionSchema,
+  insertDiscussionReplySchema,
+  insertDiscussionVoteSchema,
+  insertPollSchema,
+  insertPollVoteSchema,
+  insertPeerRecognitionSchema
+} from "@shared/schema";
 import { z } from "zod";
 import { randomBytes } from "crypto";
 
@@ -192,6 +202,168 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching all notes:", error);
       res.status(500).json({ message: "Failed to fetch all notes" });
+    }
+  });
+
+  // Discussion routes
+  app.post('/api/discussions', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const discussionData = insertDiscussionSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const discussion = await storage.createDiscussion(discussionData);
+      res.json(discussion);
+    } catch (error) {
+      console.error("Error creating discussion:", error);
+      res.status(500).json({ message: "Failed to create discussion" });
+    }
+  });
+
+  app.get('/api/discussions/module/:moduleId', async (req, res) => {
+    try {
+      const { moduleId } = req.params;
+      const { teamId } = req.query;
+      const discussions = await storage.getDiscussionsByModule(moduleId, teamId as string);
+      res.json(discussions);
+    } catch (error) {
+      console.error("Error fetching discussions:", error);
+      res.status(500).json({ message: "Failed to fetch discussions" });
+    }
+  });
+
+  app.post('/api/discussions/:discussionId/replies', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { discussionId } = req.params;
+      const replyData = insertDiscussionReplySchema.parse({
+        ...req.body,
+        userId,
+        discussionId,
+      });
+
+      const reply = await storage.createDiscussionReply(replyData);
+      res.json(reply);
+    } catch (error) {
+      console.error("Error creating reply:", error);
+      res.status(500).json({ message: "Failed to create reply" });
+    }
+  });
+
+  app.get('/api/discussions/:discussionId/replies', async (req, res) => {
+    try {
+      const { discussionId } = req.params;
+      const replies = await storage.getDiscussionReplies(discussionId);
+      res.json(replies);
+    } catch (error) {
+      console.error("Error fetching replies:", error);
+      res.status(500).json({ message: "Failed to fetch replies" });
+    }
+  });
+
+  app.post('/api/discussions/:discussionId/vote', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { discussionId } = req.params;
+      const voteData = insertDiscussionVoteSchema.parse({
+        ...req.body,
+        userId,
+        discussionId,
+      });
+
+      const vote = await storage.voteOnDiscussion(voteData);
+      res.json(vote);
+    } catch (error) {
+      console.error("Error voting on discussion:", error);
+      res.status(500).json({ message: "Failed to vote on discussion" });
+    }
+  });
+
+  // Poll routes
+  app.post('/api/polls', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const pollData = insertPollSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const poll = await storage.createPoll(pollData);
+      res.json(poll);
+    } catch (error) {
+      console.error("Error creating poll:", error);
+      res.status(500).json({ message: "Failed to create poll" });
+    }
+  });
+
+  app.get('/api/polls/module/:moduleId', async (req, res) => {
+    try {
+      const { moduleId } = req.params;
+      const { teamId } = req.query;
+      const polls = await storage.getPollsByModule(moduleId, teamId as string);
+      res.json(polls);
+    } catch (error) {
+      console.error("Error fetching polls:", error);
+      res.status(500).json({ message: "Failed to fetch polls" });
+    }
+  });
+
+  app.post('/api/polls/:pollId/vote', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { pollId } = req.params;
+      const voteData = insertPollVoteSchema.parse({
+        ...req.body,
+        userId,
+        pollId,
+      });
+
+      const vote = await storage.voteOnPoll(voteData);
+      res.json(vote);
+    } catch (error) {
+      console.error("Error voting on poll:", error);
+      res.status(500).json({ message: "Failed to vote on poll" });
+    }
+  });
+
+  // Peer recognition routes
+  app.post('/api/peer-recognition', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const recognitionData = insertPeerRecognitionSchema.parse({
+        ...req.body,
+        fromUserId: userId,
+      });
+
+      const recognition = await storage.createPeerRecognition(recognitionData);
+      res.json(recognition);
+    } catch (error) {
+      console.error("Error creating peer recognition:", error);
+      res.status(500).json({ message: "Failed to create peer recognition" });
+    }
+  });
+
+  app.get('/api/peer-recognition/user/:userId', async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const recognitions = await storage.getPeerRecognitionsByUser(userId);
+      res.json(recognitions);
+    } catch (error) {
+      console.error("Error fetching user recognitions:", error);
+      res.status(500).json({ message: "Failed to fetch user recognitions" });
+    }
+  });
+
+  app.get('/api/peer-recognition/team/:teamId', async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const recognitions = await storage.getPeerRecognitionsByTeam(teamId);
+      res.json(recognitions);
+    } catch (error) {
+      console.error("Error fetching team recognitions:", error);
+      res.status(500).json({ message: "Failed to fetch team recognitions" });
     }
   });
 
