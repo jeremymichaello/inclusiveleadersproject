@@ -12,6 +12,7 @@ import MyNotes from "@/pages/my-notes";
 import Profile from "@/pages/profile";
 import Team from "@/pages/team";
 import Analytics from "@/pages/analytics";
+import AdminAnalytics from "@/pages/admin-analytics";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -30,6 +31,7 @@ function Router() {
           <Route path="/profile" component={Profile} />
           <Route path="/team" component={Team} />
           <Route path="/analytics" component={Analytics} />
+          <Route path="/admin-analytics" component={AdminAnalytics} />
         </>
       )}
       <Route component={NotFound} />

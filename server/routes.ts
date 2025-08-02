@@ -1129,6 +1129,119 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin Analytics routes
+  app.get('/api/admin/metrics', isAuthenticated, async (req: any, res) => {
+    try {
+      // Mock admin metrics - replace with actual database queries
+      const metrics = {
+        totalUsers: 124,
+        activeUsers: 89,
+        totalTeams: 18,
+        moduleCompletions: 562,
+        averageSessionDuration: 34,
+        platformEngagement: 78,
+        growthRate: 15
+      };
+      res.json(metrics);
+    } catch (error) {
+      console.error("Error fetching admin metrics:", error);
+      res.status(500).json({ message: "Failed to fetch admin metrics" });
+    }
+  });
+
+  app.get('/api/admin/teams', isAuthenticated, async (req: any, res) => {
+    try {
+      // Mock team overview data - replace with actual database queries
+      const teamsOverview = [
+        {
+          id: "1",
+          name: "Leadership Excellence Team",
+          memberCount: 8,
+          averageProgress: 72,
+          averageEngagement: 85,
+          totalDiscussions: 45,
+          totalPolls: 12,
+          lastActivity: "2024-08-02T10:30:00Z",
+          status: "active"
+        },
+        {
+          id: "2", 
+          name: "Innovation Leaders",
+          memberCount: 6,
+          averageProgress: 45,
+          averageEngagement: 68,
+          totalDiscussions: 28,
+          totalPolls: 8,
+          lastActivity: "2024-08-01T14:15:00Z",
+          status: "good"
+        },
+        {
+          id: "3",
+          name: "Executive Development",
+          memberCount: 12,
+          averageProgress: 28,
+          averageEngagement: 52,
+          totalDiscussions: 15,
+          totalPolls: 3,
+          lastActivity: "2024-07-30T09:45:00Z",
+          status: "at-risk"
+        }
+      ];
+      res.json(teamsOverview);
+    } catch (error) {
+      console.error("Error fetching admin teams:", error);
+      res.status(500).json({ message: "Failed to fetch admin teams" });
+    }
+  });
+
+  app.get('/api/admin/learners', isAuthenticated, async (req: any, res) => {
+    try {
+      // Mock learner analytics data - replace with actual database queries
+      const learnerAnalytics = [
+        {
+          id: "1",
+          name: "Sarah Johnson",
+          email: "sarah.j@company.com",
+          progress: 89,
+          lastLogin: "2024-08-02T08:30:00Z",
+          modulesCompleted: 12,
+          timeSpent: 780,
+          engagementScore: 92,
+          teamName: "Leadership Excellence Team",
+          status: "excellent"
+        },
+        {
+          id: "2",
+          name: "Michael Chen",
+          email: "m.chen@company.com", 
+          progress: 67,
+          lastLogin: "2024-08-01T16:20:00Z",
+          modulesCompleted: 8,
+          timeSpent: 520,
+          engagementScore: 78,
+          teamName: "Innovation Leaders",
+          status: "good"
+        },
+        {
+          id: "3",
+          name: "David Rodriguez",
+          email: "d.rodriguez@company.com",
+          progress: 23,
+          lastLogin: "2024-07-28T11:45:00Z",
+          modulesCompleted: 3,
+          timeSpent: 180,
+          engagementScore: 45,
+          teamName: "Executive Development",
+          status: "at-risk"
+        }
+      ];
+      res.json(learnerAnalytics);
+    } catch (error) {
+      console.error("Error fetching admin learners:", error);
+      res.status(500).json({ message: "Failed to fetch admin learners" });
+    }
+  });
+
   // Ritual Templates routes
   app.get('/api/ritual-templates', async (req, res) => {
     try {

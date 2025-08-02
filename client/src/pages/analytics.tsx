@@ -13,7 +13,8 @@ import {
   BookOpen,
   MessageSquare,
   Calendar,
-  Zap
+  Zap,
+  Shield
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -21,6 +22,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import MetricsCard from "@/components/metrics-card";
 import AnalyticsChart from "@/components/analytics-chart";
 import LearningInsights from "@/components/learning-insights";
+import TeamCollaborationChart from "@/components/team-collaboration-chart";
 
 interface UserAnalytics {
   loginStreak: number;
@@ -189,6 +191,12 @@ const Analytics = memo(() => {
             </div>
             
             <div className="flex items-center gap-3">
+              <Link href="/admin-analytics">
+                <button className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors">
+                  <Shield className="h-4 w-4" />
+                  Admin Analytics
+                </button>
+              </Link>
               <Select value={timeRange} onValueChange={setTimeRange}>
                 <SelectTrigger className="w-32 bg-gray-800 border-gray-700 text-gray-300">
                   <SelectValue />
@@ -629,70 +637,155 @@ const Analytics = memo(() => {
             <TabsContent value="team" className="space-y-6">
               {teams.length > 0 ? (
                 <div className="space-y-6">
-                  <Card className="bg-gray-800/50 border-gray-700">
-                    <CardHeader>
-                      <CardTitle className="text-yellow-400">Team Performance Overview</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="grid md:grid-cols-3 gap-6">
-                        <div className="text-center p-4 bg-gray-700/30 rounded-lg">
-                          <Users className="h-8 w-8 mx-auto mb-2 text-yellow-400" />
-                          <p className="text-2xl font-bold text-yellow-400">4</p>
-                          <p className="text-sm text-gray-400">Team Members</p>
-                        </div>
-                        <div className="text-center p-4 bg-gray-700/30 rounded-lg">
-                          <TrendingUp className="h-8 w-8 mx-auto mb-2 text-green-400" />
-                          <p className="text-2xl font-bold text-green-400">67%</p>
-                          <p className="text-sm text-gray-400">Avg Progress</p>
-                        </div>
-                        <div className="text-center p-4 bg-gray-700/30 rounded-lg">
-                          <MessageSquare className="h-8 w-8 mx-auto mb-2 text-blue-400" />
-                          <p className="text-2xl font-bold text-blue-400">23</p>
-                          <p className="text-sm text-gray-400">Active Discussions</p>
-                        </div>
+                  {/* Enhanced Team Analytics Header */}
+                  <div className="bg-gradient-to-br from-blue-900/20 to-purple-900/20 border border-blue-700/30 rounded-xl p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2 bg-blue-500/20 rounded-lg">
+                        <Users className="h-8 w-8 text-blue-400" />
                       </div>
-                    </CardContent>
-                  </Card>
+                      <div>
+                        <h2 className="text-2xl font-serif gradient-text">Team Collaboration Analytics</h2>
+                        <p className="text-blue-300 font-medium">Comprehensive insights into team learning dynamics and collaboration patterns</p>
+                      </div>
+                    </div>
+                    
+                    <div className="grid md:grid-cols-4 gap-4">
+                      <div className="text-center p-4 bg-blue-800/30 rounded-lg">
+                        <Users className="h-6 w-6 mx-auto mb-2 text-blue-400" />
+                        <p className="text-2xl font-bold text-blue-400">{teams[0]?.memberCount || 4}</p>
+                        <p className="text-xs text-blue-300">Active Members</p>
+                      </div>
+                      <div className="text-center p-4 bg-blue-800/30 rounded-lg">
+                        <TrendingUp className="h-6 w-6 mx-auto mb-2 text-green-400" />
+                        <p className="text-2xl font-bold text-green-400">72%</p>
+                        <p className="text-xs text-blue-300">Avg Progress</p>
+                      </div>
+                      <div className="text-center p-4 bg-blue-800/30 rounded-lg">
+                        <MessageSquare className="h-6 w-6 mx-auto mb-2 text-purple-400" />
+                        <p className="text-2xl font-bold text-purple-400">45</p>
+                        <p className="text-xs text-blue-300">Discussions</p>
+                      </div>
+                      <div className="text-center p-4 bg-blue-800/30 rounded-lg">
+                        <Target className="h-6 w-6 mx-auto mb-2 text-orange-400" />
+                        <p className="text-2xl font-bold text-orange-400">85%</p>
+                        <p className="text-xs text-blue-300">Collaboration Score</p>
+                      </div>
+                    </div>
+                  </div>
 
+                  {/* Enhanced Team Collaboration Chart */}
+                  <TeamCollaborationChart 
+                    teamData={{
+                      teamId: teams[0]?.id || "1",
+                      teamName: teams[0]?.name || "Leadership Excellence Team",
+                      memberCount: teams[0]?.memberCount || 8,
+                      averageProgress: 72,
+                      totalDiscussions: 45,
+                      totalPolls: 12,
+                      collaborationScore: 85,
+                      activityTrend: [
+                        { name: "Week 1", value: 15 },
+                        { name: "Week 2", value: 28 },
+                        { name: "Week 3", value: 42 },
+                        { name: "Week 4", value: 45 },
+                      ],
+                      memberEngagement: [
+                        { name: "Sarah", value: 95 },
+                        { name: "Mike", value: 78 },
+                        { name: "Lisa", value: 84 },
+                        { name: "David", value: 67 },
+                        { name: "Anna", value: 91 },
+                      ],
+                      lastActivity: "2024-08-02T10:30:00Z"
+                    }}
+                  />
+
+                  {/* Individual Contribution Analysis */}
                   <div className="grid md:grid-cols-2 gap-6">
-                    <Card className="bg-gray-800/50 border-gray-700">
+                    <Card className="bg-gradient-to-br from-green-900/20 to-emerald-900/20 border border-green-700/30">
                       <CardHeader>
-                        <CardTitle className="text-blue-400">Team Collaboration Score</CardTitle>
+                        <CardTitle className="text-green-400 flex items-center gap-2">
+                          <Award className="h-5 w-5" />
+                          Your Team Impact
+                        </CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <div className="text-center">
-                          <div className="relative w-32 h-32 mx-auto mb-4">
-                            <div className="absolute inset-0 rounded-full border-8 border-gray-700"></div>
-                            <div 
-                              className="absolute inset-0 rounded-full border-8 border-blue-400 border-t-transparent"
-                              style={{ transform: "rotate(252deg)" }} // 70% of 360deg
-                            ></div>
-                            <div className="absolute inset-0 flex items-center justify-center">
-                              <span className="text-2xl font-bold text-blue-400">78%</span>
+                        <div className="space-y-4">
+                          <div className="flex justify-between items-center p-3 bg-green-800/30 rounded-lg">
+                            <div className="flex items-center gap-2">
+                              <MessageSquare className="h-4 w-4 text-green-400" />
+                              <span className="text-gray-300">Discussion Leadership</span>
                             </div>
+                            <span className="text-green-400 font-semibold">35% of posts</span>
                           </div>
-                          <p className="text-gray-400">Above average team collaboration</p>
+                          <div className="flex justify-between items-center p-3 bg-green-800/30 rounded-lg">
+                            <div className="flex items-center gap-2">
+                              <Users className="h-4 w-4 text-green-400" />
+                              <span className="text-gray-300">Peer Recognition</span>
+                            </div>
+                            <span className="text-green-400 font-semibold">12 given, 8 received</span>
+                          </div>
+                          <div className="flex justify-between items-center p-3 bg-green-800/30 rounded-lg">
+                            <div className="flex items-center gap-2">
+                              <Target className="h-4 w-4 text-green-400" />
+                              <span className="text-gray-300">Poll Participation</span>
+                            </div>
+                            <span className="text-green-400 font-semibold">100% active</span>
+                          </div>
+                          <div className="flex justify-between items-center p-3 bg-green-800/30 rounded-lg">
+                            <div className="flex items-center gap-2">
+                              <BookOpen className="h-4 w-4 text-green-400" />
+                              <span className="text-gray-300">Learning Support</span>
+                            </div>
+                            <span className="text-green-400 font-semibold">6 members helped</span>
+                          </div>
                         </div>
                       </CardContent>
                     </Card>
 
-                    <Card className="bg-gray-800/50 border-gray-700">
+                    <Card className="bg-gradient-to-br from-purple-900/20 to-pink-900/20 border border-purple-700/30">
                       <CardHeader>
-                        <CardTitle className="text-green-400">Your Contribution</CardTitle>
+                        <CardTitle className="text-purple-400 flex items-center gap-2">
+                          <TrendingUp className="h-5 w-5" />
+                          Team Learning Momentum
+                        </CardTitle>
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-4">
-                          <div className="flex justify-between items-center">
-                            <span className="text-gray-300">Discussion Posts</span>
-                            <span className="text-green-400 font-semibold">35% of team total</span>
+                          <div className="p-3 bg-purple-800/30 rounded-lg">
+                            <div className="flex justify-between items-center mb-2">
+                              <span className="text-gray-300 text-sm">Weekly Progress Rate</span>
+                              <span className="text-purple-400 font-semibold">+18%</span>
+                            </div>
+                            <div className="w-full bg-gray-700 rounded-full h-2">
+                              <div className="bg-purple-500 h-2 rounded-full" style={{ width: "72%" }}></div>
+                            </div>
                           </div>
-                          <div className="flex justify-between items-center">
-                            <span className="text-gray-300">Peer Recognition</span>
-                            <span className="text-green-400 font-semibold">12 given</span>
+                          
+                          <div className="p-3 bg-purple-800/30 rounded-lg">
+                            <div className="flex justify-between items-center mb-2">
+                              <span className="text-gray-300 text-sm">Team Engagement</span>
+                              <span className="text-purple-400 font-semibold">85%</span>
+                            </div>
+                            <div className="w-full bg-gray-700 rounded-full h-2">
+                              <div className="bg-purple-500 h-2 rounded-full" style={{ width: "85%" }}></div>
+                            </div>
                           </div>
-                          <div className="flex justify-between items-center">
-                            <span className="text-gray-300">Poll Participation</span>
-                            <span className="text-green-400 font-semibold">100%</span>
+                          
+                          <div className="p-3 bg-purple-800/30 rounded-lg">
+                            <div className="flex justify-between items-center mb-2">
+                              <span className="text-gray-300 text-sm">Collaboration Quality</span>
+                              <span className="text-purple-400 font-semibold">Excellent</span>
+                            </div>
+                            <div className="w-full bg-gray-700 rounded-full h-2">
+                              <div className="bg-purple-500 h-2 rounded-full" style={{ width: "92%" }}></div>
+                            </div>
+                          </div>
+                          
+                          <div className="text-center p-3 bg-gradient-to-r from-purple-800/40 to-pink-800/40 rounded-lg">
+                            <p className="text-purple-200 text-sm font-medium">
+                              🚀 Your team is in the <span className="text-purple-100 font-semibold">top 15%</span> of all learning teams!
+                            </p>
                           </div>
                         </div>
                       </CardContent>
@@ -707,9 +800,9 @@ const Analytics = memo(() => {
                     <p className="text-gray-400 mb-6">
                       Join a team to unlock collaborative learning analytics and insights.
                     </p>
-                    <Link href="/">
+                    <Link href="/team">
                       <button className="themed-btn px-6 py-3 rounded-lg">
-                        Return to Dashboard
+                        Join a Team
                       </button>
                     </Link>
                   </CardContent>
