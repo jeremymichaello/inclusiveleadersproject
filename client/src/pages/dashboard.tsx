@@ -175,7 +175,7 @@ export default function Dashboard() {
             {/* Enhanced Star with lighter glow */}
             <div className="relative group mb-8">
               <div className="absolute inset-0 bg-gradient-to-r from-orange-400/20 to-yellow-400/20 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500 scale-125"></div>
-              <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-orange-400 shadow-2xl group-hover:border-yellow-400 transition-all duration-300 group-hover:scale-110">
+              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-orange-400 shadow-2xl group-hover:border-yellow-400 transition-all duration-300 group-hover:scale-110">
                 <img 
                   src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
                   alt="Leadership Star" 
@@ -190,10 +190,10 @@ export default function Dashboard() {
             {/* Bigger Enhanced Text */}
             <div className="text-center relative">
               <div className="absolute inset-0 bg-black/15 backdrop-blur-sm rounded-2xl -m-8 p-8"></div>
-              <h2 className="relative font-serif text-6xl md:text-7xl font-bold bg-gradient-to-r from-orange-300 via-yellow-300 to-orange-300 bg-clip-text text-transparent mb-8 drop-shadow-2xl">
+              <h2 className="relative font-serif text-4xl md:text-5xl font-bold bg-gradient-to-r from-orange-300 via-yellow-300 to-orange-300 bg-clip-text text-transparent mb-6 drop-shadow-2xl">
                 Choose Your Path
               </h2>
-              <p className="relative text-2xl md:text-3xl text-gray-100 font-medium drop-shadow-lg max-w-4xl leading-relaxed">
+              <p className="relative text-lg md:text-xl text-gray-100 font-medium drop-shadow-lg max-w-3xl leading-relaxed">
                 Each unit represents a different aspect of inclusive leadership. Work through them with your team.
               </p>
             </div>
