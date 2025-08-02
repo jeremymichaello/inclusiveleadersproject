@@ -10,6 +10,7 @@ import Unit from "@/pages/unit";
 import Module from "@/pages/module";
 import MyNotes from "@/pages/my-notes";
 import Profile from "@/pages/profile";
+import Team from "@/pages/team";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -26,6 +27,7 @@ function Router() {
           <Route path="/module/:moduleId" component={Module} />
           <Route path="/my-notes" component={MyNotes} />
           <Route path="/profile" component={Profile} />
+          <Route path="/team" component={Team} />
         </>
       )}
       <Route component={NotFound} />

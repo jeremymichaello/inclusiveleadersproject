@@ -19,12 +19,12 @@ export default function Module() {
   const queryClient = useQueryClient();
   const [startTime] = useState(Date.now());
 
-  const { data: module } = useQuery({
+  const { data: module } = useQuery<any>({
     queryKey: ["/api/modules", moduleId],
     retry: false,
   });
 
-  const { data: progress } = useQuery({
+  const { data: progress } = useQuery<any[]>({
     queryKey: ["/api/progress/user", module?.unitId],
     enabled: !!module,
     retry: false,

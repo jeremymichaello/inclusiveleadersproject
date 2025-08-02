@@ -290,9 +290,11 @@ export default function Dashboard() {
                     </div>
                   </div>
 
-                  <button className="mt-6 px-6 py-3 themed-btn rounded-lg">
-                    Start Team Session
-                  </button>
+                  <Link href="/team">
+                    <button className="mt-6 px-6 py-3 themed-btn rounded-lg">
+                      Enter Team Workspace
+                    </button>
+                  </Link>
                 </div>
 
                 <div>
