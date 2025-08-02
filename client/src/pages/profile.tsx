@@ -2,7 +2,7 @@ import { useState, useEffect, memo } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { ArrowLeft, User, Save, Camera, Settings, Target, Calendar, Award } from "lucide-react";
+import { ArrowLeft, User, Save, Camera, Settings, Target, Calendar, Award, Compass, Brain, BarChart3, MessageSquare } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -39,6 +39,45 @@ interface UserProfile {
   };
 }
 
+interface LeadershipProfile {
+  id: string;
+  userId: string;
+  profileType: string;
+  primaryDirection: string;
+  secondaryDirection: string;
+  traits: string[];
+  strengths: string[];
+  challenges: string[];
+  naturalTendencies: string[];
+  stressResponses: string[];
+  growthAreas: string[];
+  communicationStyle: string;
+  decisionMakingStyle: string;
+  leadershipPhilosophy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface UserAnalytics {
+  id: string;
+  userId: string;
+  loginStreak: number;
+  totalLogins: number;
+  modulesStarted: number;
+  modulesCompleted: number;
+  totalTimeSpent: number;
+  avgSessionDuration: number;
+  lastActiveDate: string;
+  engagementScore: number;
+  reflectionCount: number;
+  discussionParticipation: number;
+  peerRecognitionsGiven: number;
+  peerRecognitionsReceived: number;
+  assessmentsCompleted: number;
+  goalsSet: number;
+  goalsAchieved: number;
+}
+
 const Profile = memo(() => {
   const { user, isLoading } = useAuth();
   const queryClient = useQueryClient();
@@ -47,6 +86,16 @@ const Profile = memo(() => {
 
   const { data: profile } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
+    retry: false,
+  });
+
+  const { data: leadershipProfile } = useQuery<LeadershipProfile>({
+    queryKey: ["/api/profile/leadership"],
+    retry: false,
+  });
+
+  const { data: userAnalytics } = useQuery<UserAnalytics>({
+    queryKey: ["/api/analytics/user"],
     retry: false,
   });
 
@@ -211,6 +260,184 @@ const Profile = memo(() => {
         </div>
       </div>
 
+      {/* Leadership Profile Section */}
+      {leadershipProfile && (
+        <div className="relative z-10 pb-8 px-4">
+          <div className="max-w-4xl mx-auto">
+            <Card className="bg-gradient-to-r from-purple-900/50 to-blue-900/50 border-purple-700">
+              <CardHeader>
+                <CardTitle className="text-purple-400 flex items-center gap-2">
+                  <Compass className="h-6 w-6" />
+                  Leadership Profile: {leadershipProfile.profileType}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div>
+                    <h4 className="font-semibold text-purple-300 mb-3 flex items-center gap-2">
+                      <Target className="h-4 w-4" />
+                      Core Strengths
+                    </h4>
+                    <div className="space-y-2">
+                      {leadershipProfile.strengths.map((strength, index) => (
+                        <Badge key={index} variant="outline" className="text-green-300 border-green-500/30 bg-green-500/10">
+                          {strength}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h4 className="font-semibold text-purple-300 mb-3 flex items-center gap-2">
+                      <Brain className="h-4 w-4" />
+                      Natural Traits
+                    </h4>
+                    <div className="space-y-2">
+                      {leadershipProfile.traits.map((trait, index) => (
+                        <div key={index} className="text-sm text-gray-300 flex items-center gap-2">
+                          <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
+                          {trait}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h4 className="font-semibold text-purple-300 mb-3 flex items-center gap-2">
+                      <MessageSquare className="h-4 w-4" />
+                      Communication Style
+                    </h4>
+                    <p className="text-gray-300 text-sm mb-4">{leadershipProfile.communicationStyle}</p>
+                    
+                    <h4 className="font-semibold text-purple-300 mb-2">Leadership Philosophy</h4>
+                    <p className="text-gray-300 text-sm">{leadershipProfile.leadershipPhilosophy}</p>
+                  </div>
+                </div>
+                
+                <Separator className="bg-purple-700/50 my-6" />
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold text-yellow-300 mb-3">Growth Areas</h4>
+                    <div className="space-y-1">
+                      {leadershipProfile.growthAreas.map((area, index) => (
+                        <div key={index} className="text-sm text-gray-300 flex items-center gap-2">
+                          <div className="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                          {area}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h4 className="font-semibold text-red-300 mb-3">Stress Responses</h4>
+                    <div className="space-y-1">
+                      {leadershipProfile.stressResponses.map((response, index) => (
+                        <div key={index} className="text-sm text-gray-300 flex items-center gap-2">
+                          <div className="w-2 h-2 bg-red-400 rounded-full"></div>
+                          {response}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      )}
+
+      {/* Enhanced Analytics Section */}
+      {userAnalytics && (
+        <div className="relative z-10 pb-8 px-4">
+          <div className="max-w-4xl mx-auto">
+            <Card className="bg-gradient-to-r from-orange-900/50 to-red-900/50 border-orange-700">
+              <CardHeader>
+                <CardTitle className="text-orange-400 flex items-center gap-2">
+                  <BarChart3 className="h-6 w-6" />
+                  Leadership Analytics
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-orange-400">{userAnalytics.engagementScore}%</div>
+                    <p className="text-xs text-gray-400">Engagement Score</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-blue-400">{userAnalytics.reflectionCount}</div>
+                    <p className="text-xs text-gray-400">Reflections</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-green-400">{userAnalytics.peerRecognitionsGiven}</div>
+                    <p className="text-xs text-gray-400">Recognition Given</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-purple-400">{userAnalytics.assessmentsCompleted}</div>
+                    <p className="text-xs text-gray-400">Assessments</p>
+                  </div>
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold text-orange-300 mb-3">Learning Progress</h4>
+                    <div className="space-y-3">
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-gray-300">Modules Completed</span>
+                          <span className="text-orange-400">{userAnalytics.modulesCompleted}/{userAnalytics.modulesStarted}</span>
+                        </div>
+                        <div className="w-full bg-gray-700 rounded-full h-2">
+                          <div 
+                            className="bg-orange-400 h-2 rounded-full" 
+                            style={{ width: `${(userAnalytics.modulesCompleted / Math.max(userAnalytics.modulesStarted, 1)) * 100}%` }}
+                          ></div>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-gray-300">Goals Achieved</span>
+                          <span className="text-green-400">{userAnalytics.goalsAchieved}/{userAnalytics.goalsSet}</span>
+                        </div>
+                        <div className="w-full bg-gray-700 rounded-full h-2">
+                          <div 
+                            className="bg-green-400 h-2 rounded-full" 
+                            style={{ width: `${(userAnalytics.goalsAchieved / Math.max(userAnalytics.goalsSet, 1)) * 100}%` }}
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h4 className="font-semibold text-orange-300 mb-3">Collaboration Stats</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-300 text-sm">Discussion Participation</span>
+                        <span className="text-blue-400">{userAnalytics.discussionParticipation}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-300 text-sm">Recognition Received</span>
+                        <span className="text-purple-400">{userAnalytics.peerRecognitionsReceived}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-300 text-sm">Average Session</span>
+                        <span className="text-yellow-400">{Math.round(userAnalytics.avgSessionDuration)} min</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-300 text-sm">Total Time</span>
+                        <span className="text-orange-400">{Math.round(userAnalytics.totalTimeSpent / 60)}h</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      )}
+
       {/* Profile Content */}
       <div className="relative z-10 pb-12 px-4">
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
@@ -317,6 +544,36 @@ const Profile = memo(() => {
                     Add Goal
                   </Button>
                 )}
+              </CardContent>
+            </Card>
+
+            {/* Quick Actions */}
+            <Card className="bg-gray-800/50 border-gray-700">
+              <CardHeader>
+                <CardTitle className="text-orange-400 flex items-center gap-2">
+                  <Settings className="h-5 w-5" />
+                  Leadership Tools
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {!leadershipProfile && (
+                  <Button className="w-full themed-btn" size="sm">
+                    <Compass className="h-4 w-4 mr-2" />
+                    Take Leadership Assessment
+                  </Button>
+                )}
+                <Button variant="outline" className="w-full" size="sm">
+                  <MessageSquare className="h-4 w-4 mr-2" />
+                  ROOTED Reflection
+                </Button>
+                <Button variant="outline" className="w-full" size="sm">
+                  <Award className="h-4 w-4 mr-2" />
+                  360° Feedback
+                </Button>
+                <Button variant="outline" className="w-full" size="sm">
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  Progress Report
+                </Button>
               </CardContent>
             </Card>
 

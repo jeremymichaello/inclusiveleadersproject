@@ -11,7 +11,10 @@ import {
   insertDiscussionVoteSchema,
   insertPollSchema,
   insertPollVoteSchema,
-  insertPeerRecognitionSchema
+  insertPeerRecognitionSchema,
+  insertLeadershipProfileSchema,
+  insertAssessmentSchema,
+  insertReflectionEntrySchema
 } from "@shared/schema";
 import { z } from "zod";
 import { randomBytes } from "crypto";
@@ -364,6 +367,200 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching team recognitions:", error);
       res.status(500).json({ message: "Failed to fetch team recognitions" });
+    }
+  });
+
+  // Leadership Profile routes
+  app.get('/api/profile/leadership', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const profile = await storage.getLeadershipProfile(userId);
+      res.json(profile);
+    } catch (error) {
+      console.error("Error fetching leadership profile:", error);
+      res.status(500).json({ message: "Failed to fetch leadership profile" });
+    }
+  });
+
+  app.post('/api/profile/leadership', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const profileData = insertLeadershipProfileSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const profile = await storage.createLeadershipProfile(profileData);
+      res.json(profile);
+    } catch (error) {
+      console.error("Error creating leadership profile:", error);
+      res.status(500).json({ message: "Failed to create leadership profile" });
+    }
+  });
+
+  app.put('/api/profile/leadership', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const updates = req.body;
+      const profile = await storage.updateLeadershipProfile(userId, updates);
+      res.json(profile);
+    } catch (error) {
+      console.error("Error updating leadership profile:", error);
+      res.status(500).json({ message: "Failed to update leadership profile" });
+    }
+  });
+
+  app.get('/api/teams/:teamId/leadership-profiles', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const profiles = await storage.getTeamLeadershipProfiles(teamId);
+      res.json(profiles);
+    } catch (error) {
+      console.error("Error fetching team leadership profiles:", error);
+      res.status(500).json({ message: "Failed to fetch team leadership profiles" });
+    }
+  });
+
+  // Assessment routes
+  app.post('/api/assessments', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const assessmentData = insertAssessmentSchema.parse({
+        ...req.body,
+        assessorId: userId,
+      });
+
+      const assessment = await storage.createAssessment(assessmentData);
+      res.json(assessment);
+    } catch (error) {
+      console.error("Error creating assessment:", error);
+      res.status(500).json({ message: "Failed to create assessment" });
+    }
+  });
+
+  app.get('/api/assessments/received', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const assessments = await storage.getAssessmentsForUser(userId);
+      res.json(assessments);
+    } catch (error) {
+      console.error("Error fetching received assessments:", error);
+      res.status(500).json({ message: "Failed to fetch received assessments" });
+    }
+  });
+
+  app.get('/api/assessments/pending', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const assessments = await storage.getPendingAssessments(userId);
+      res.json(assessments);
+    } catch (error) {
+      console.error("Error fetching pending assessments:", error);
+      res.status(500).json({ message: "Failed to fetch pending assessments" });
+    }
+  });
+
+  app.put('/api/assessments/:assessmentId/complete', isAuthenticated, async (req: any, res) => {
+    try {
+      const { assessmentId } = req.params;
+      const { competencyScores, narrativeFeedback } = req.body;
+      const assessment = await storage.completeAssessment(assessmentId, competencyScores, narrativeFeedback);
+      res.json(assessment);
+    } catch (error) {
+      console.error("Error completing assessment:", error);
+      res.status(500).json({ message: "Failed to complete assessment" });
+    }
+  });
+
+  // User Analytics routes
+  app.get('/api/analytics/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const analytics = await storage.getUserAnalytics(userId);
+      res.json(analytics);
+    } catch (error) {
+      console.error("Error fetching user analytics:", error);
+      res.status(500).json({ message: "Failed to fetch user analytics" });
+    }
+  });
+
+  app.post('/api/analytics/login-streak', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const analytics = await storage.updateLoginStreak(userId);
+      res.json(analytics);
+    } catch (error) {
+      console.error("Error updating login streak:", error);
+      res.status(500).json({ message: "Failed to update login streak" });
+    }
+  });
+
+  // ROOTED Reflection routes
+  app.post('/api/reflections', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const reflectionData = insertReflectionEntrySchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const reflection = await storage.createReflectionEntry(reflectionData);
+      res.json(reflection);
+    } catch (error) {
+      console.error("Error creating reflection:", error);
+      res.status(500).json({ message: "Failed to create reflection" });
+    }
+  });
+
+  app.get('/api/reflections/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { moduleId } = req.query;
+      const reflections = await storage.getReflectionsByUser(userId, moduleId as string);
+      res.json(reflections);
+    } catch (error) {
+      console.error("Error fetching user reflections:", error);
+      res.status(500).json({ message: "Failed to fetch user reflections" });
+    }
+  });
+
+  app.get('/api/reflections/team/:teamId', async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const { moduleId } = req.query;
+      const reflections = await storage.getReflectionsByTeam(teamId, moduleId as string);
+      res.json(reflections);
+    } catch (error) {
+      console.error("Error fetching team reflections:", error);
+      res.status(500).json({ message: "Failed to fetch team reflections" });
+    }
+  });
+
+  // Team Compatibility routes
+  app.get('/api/teams/:teamId/compatibility', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const compatibility = await storage.getTeamCompatibility(teamId);
+      if (!compatibility) {
+        // Analyze and create new compatibility if not exists
+        const newCompatibility = await storage.analyzeTeamCompatibility(teamId);
+        return res.json(newCompatibility);
+      }
+      res.json(compatibility);
+    } catch (error) {
+      console.error("Error fetching team compatibility:", error);
+      res.status(500).json({ message: "Failed to fetch team compatibility" });
+    }
+  });
+
+  app.post('/api/teams/:teamId/analyze-compatibility', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const compatibility = await storage.analyzeTeamCompatibility(teamId);
+      res.json(compatibility);
+    } catch (error) {
+      console.error("Error analyzing team compatibility:", error);
+      res.status(500).json({ message: "Failed to analyze team compatibility" });
     }
   });
 
