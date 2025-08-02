@@ -26,7 +26,7 @@ interface AssessmentQuestion {
 const assessmentQuestions: AssessmentQuestion[] = [
   {
     id: "decision-making",
-    question: "When making important team decisions, you typically:",
+    question: "In most situations when making important team decisions, you're more likely to:",
     options: [
       { value: "north-1", text: "Focus on long-term vision and inspiring others toward the goal", direction: "north" },
       { value: "east-1", text: "Analyze data thoroughly and create detailed action plans", direction: "east" },
@@ -36,7 +36,7 @@ const assessmentQuestions: AssessmentQuestion[] = [
   },
   {
     id: "conflict-resolution",
-    question: "When team conflict arises, your first instinct is to:",
+    question: "When team conflict arises, you typically lean toward:",
     options: [
       { value: "north-2", text: "Address it directly and maintain focus on objectives", direction: "north" },
       { value: "east-2", text: "Gather facts and create a systematic resolution process", direction: "east" },
@@ -302,7 +302,7 @@ export default function LeadershipAssessment({ onComplete, onCancel }: Leadershi
         strengths: profile.strengths,
         challenges: profile.challenges,
         decisionMakingStyle: profile.decisionMakingStyle,
-        overallImpact: `As a ${profile.name}, you ${profile.leadershipPhilosophy.toLowerCase()}. Your natural ${profile.communicationStyle.toLowerCase()} helps you ${profile.naturalTendencies.join(', ').toLowerCase()}. Focus on ${profile.growthAreas.join(', ').toLowerCase()} to maximize your leadership effectiveness.`
+        overallImpact: `Your primary leadership tendency is ${profile.name}. However, remember that effective leadership is contextual - while you naturally ${profile.leadershipPhilosophy.toLowerCase()}, you can and should adapt your approach based on situational needs. In some moments you may lean more toward other compass directions. Your natural ${profile.communicationStyle.toLowerCase()} is a strength, but developing flexibility in ${profile.growthAreas.join(', ').toLowerCase()} will help you navigate diverse leadership challenges with greater effectiveness.`
       });
     } catch (error) {
       console.error("Error creating leadership profile:", error);
@@ -322,11 +322,17 @@ export default function LeadershipAssessment({ onComplete, onCancel }: Leadershi
             <div className="flex items-center justify-between">
               <CardTitle className="text-purple-400 flex items-center gap-2">
                 <Compass className="h-6 w-6" />
-                Leadership Assessment
+                Leadership Compass Assessment
               </CardTitle>
               <Button variant="ghost" onClick={onCancel} className="text-gray-400 hover:text-gray-300">
                 ✕
               </Button>
+            </div>
+            
+            <div className="bg-purple-900/30 border border-purple-700/50 rounded-lg p-4 mt-4">
+              <p className="text-purple-200 text-sm leading-relaxed">
+                <strong>Remember:</strong> Leadership traits are contextual and adaptive. In one situation you might lean North-West (visionary and creative), while in another you could be South-East (supportive and systematic). This assessment identifies your <em>primary tendencies</em>, but great leaders flex between all directions based on what their team and situation need.
+              </p>
             </div>
             
             <div className="space-y-2">

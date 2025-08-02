@@ -282,16 +282,21 @@ const Profile = memo(() => {
               <CardHeader>
                 <CardTitle className="text-purple-400 flex items-center gap-2">
                   <Compass className="h-6 w-6" />
-                  Leadership Profile: {leadershipProfile.profileType}
+                  Leadership Compass: {leadershipProfile.profileType} Primary Tendency
                 </CardTitle>
+                <p className="text-purple-200 text-sm mt-2">
+                  Your leadership style is contextual and adaptive. While {leadershipProfile.profileType} represents your primary tendency, 
+                  you naturally shift between all compass directions based on what each situation requires.
+                </p>
               </CardHeader>
               <CardContent>
                 <div className="grid md:grid-cols-3 gap-6">
                   <div>
                     <h4 className="font-semibold text-purple-300 mb-3 flex items-center gap-2">
                       <Target className="h-4 w-4" />
-                      Core Strengths
+                      Primary Strengths
                     </h4>
+                    <p className="text-xs text-purple-200 mb-2 opacity-80">Most prominent in {leadershipProfile.profileType} scenarios</p>
                     <div className="space-y-2">
                       {(leadershipProfile.strengths || []).map((strength, index) => (
                         <Badge key={index} variant="outline" className="text-green-300 border-green-500/30 bg-green-500/10">
@@ -304,8 +309,9 @@ const Profile = memo(() => {
                   <div>
                     <h4 className="font-semibold text-purple-300 mb-3 flex items-center gap-2">
                       <Brain className="h-4 w-4" />
-                      Natural Traits
+                      Contextual Traits
                     </h4>
+                    <p className="text-xs text-purple-200 mb-2 opacity-80">Emerge most in certain situations</p>
                     <div className="space-y-2">
                       {(leadershipProfile.traits || []).map((trait, index) => (
                         <div key={index} className="text-sm text-gray-300 flex items-center gap-2">
