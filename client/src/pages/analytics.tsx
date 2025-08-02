@@ -198,41 +198,53 @@ const Analytics = memo(() => {
             </div>
           </div>
 
-          {/* Key Metrics Overview */}
+          {/* Progress Report - Key Metrics Overview */}
+          <Card className="bg-gray-800/50 border-gray-700 mb-8">
+            <CardHeader>
+              <CardTitle className="text-orange-400">Your Progress Report</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="text-center p-4 bg-gray-700/30 rounded-lg">
+                  <BookOpen className="h-8 w-8 mx-auto mb-2 text-orange-400" />
+                  <p className="text-3xl font-bold text-orange-400">{mockUserAnalytics.totalModulesCompleted}</p>
+                  <p className="text-sm text-gray-300 font-medium">Modules Completed</p>
+                  <p className="text-xs text-gray-400 mt-1">+3 this week</p>
+                </div>
+                <div className="text-center p-4 bg-gray-700/30 rounded-lg">
+                  <Clock className="h-8 w-8 mx-auto mb-2 text-blue-400" />
+                  <p className="text-3xl font-bold text-blue-400">{Math.round(mockUserAnalytics.totalTimeSpent / 60)}h</p>
+                  <p className="text-sm text-gray-300 font-medium">Time Invested</p>
+                  <p className="text-xs text-gray-400 mt-1">{mockUserAnalytics.totalTimeSpent} minutes total</p>
+                </div>
+                <div className="text-center p-4 bg-gray-700/30 rounded-lg">
+                  <div className="text-4xl mb-2">🔥</div>
+                  <p className="text-3xl font-bold text-green-400">{mockUserAnalytics.loginStreak}</p>
+                  <p className="text-sm text-gray-300 font-medium">Current Streak</p>
+                  <p className="text-xs text-gray-400 mt-1">Best: {mockUserAnalytics.longestStreak} days</p>
+                </div>
+                <div className="text-center p-4 bg-gray-700/30 rounded-lg">
+                  <Award className="h-8 w-8 mx-auto mb-2 text-purple-400" />
+                  <p className="text-3xl font-bold text-purple-400">{mockUserAnalytics.achievementPoints}</p>
+                  <p className="text-sm text-gray-300 font-medium">Achievement Points</p>
+                  <p className="text-xs text-gray-400 mt-1">+45 this week</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Detailed Metrics */}
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-8">
             <MetricsCard
-              title="Modules Completed"
-              value={mockUserAnalytics.totalModulesCompleted}
-              icon={<BookOpen className="h-5 w-5" />}
+              title="Learning Velocity"
+              value={`${mockUserAnalytics.learningVelocity}/week`}
+              subtitle="modules per week"
+              icon={<TrendingUp className="h-5 w-5" />}
               color="orange"
               trend={{
                 direction: "up",
-                value: "+3",
-                label: "this week"
-              }}
-            />
-            <MetricsCard
-              title="Time Invested"
-              value={`${Math.round(mockUserAnalytics.totalTimeSpent / 60)}h`}
-              subtitle={`${mockUserAnalytics.totalTimeSpent} minutes`}
-              icon={<Clock className="h-5 w-5" />}
-              color="blue"
-              trend={{
-                direction: "up", 
-                value: "+2.5h",
-                label: "this week"
-              }}
-            />
-            <MetricsCard
-              title="Current Streak"
-              value={`${mockUserAnalytics.loginStreak} days`}
-              subtitle={`Best: ${mockUserAnalytics.longestStreak} days`}
-              icon={<Zap className="h-5 w-5" />}
-              color="green"
-              trend={{
-                direction: "up",
-                value: "+1",
-                label: "daily"
+                value: "+0.5",
+                label: "this month"
               }}
             />
             <MetricsCard
@@ -258,13 +270,13 @@ const Analytics = memo(() => {
               }}
             />
             <MetricsCard
-              title="Achievement Points"
-              value={mockUserAnalytics.achievementPoints}
-              icon={<Award className="h-5 w-5" />}
-              color="red"
+              title="Reflection Entries"
+              value={mockUserAnalytics.reflectionEntries}
+              icon={<BookOpen className="h-5 w-5" />}
+              color="yellow"
               trend={{
                 direction: "up",
-                value: "+45",
+                value: "+5",
                 label: "this week"
               }}
             />

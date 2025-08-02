@@ -247,37 +247,6 @@ const Profile = memo(() => {
               </Button>
             </div>
 
-            {/* Stats Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-              <Card className="bg-gray-800/50 border-gray-700">
-                <CardContent className="p-4 text-center">
-                  <Target className="h-6 w-6 mx-auto mb-2 text-orange-400" />
-                  <p className="text-2xl font-bold text-orange-400">{userProfile.stats.modulesCompleted}</p>
-                  <p className="text-xs text-gray-200 font-medium">Modules Completed</p>
-                </CardContent>
-              </Card>
-              <Card className="bg-gray-800/50 border-gray-700">
-                <CardContent className="p-4 text-center">
-                  <Calendar className="h-6 w-6 mx-auto mb-2 text-blue-400" />
-                  <p className="text-2xl font-bold text-blue-400">{Math.round(userProfile.stats.totalTimeSpent / 60)}h</p>
-                  <p className="text-xs text-gray-200 font-medium">Time Invested</p>
-                </CardContent>
-              </Card>
-              <Card className="bg-gray-800/50 border-gray-700">
-                <CardContent className="p-4 text-center">
-                  <div className="text-2xl mb-2">🔥</div>
-                  <p className="text-2xl font-bold text-green-400">{userProfile.stats.streakDays}</p>
-                  <p className="text-xs text-gray-200 font-medium">Day Streak</p>
-                </CardContent>
-              </Card>
-              <Card className="bg-gray-800/50 border-gray-700">
-                <CardContent className="p-4 text-center">
-                  <Award className="h-6 w-6 mx-auto mb-2 text-purple-400" />
-                  <p className="text-2xl font-bold text-purple-400">{userProfile.stats.achievementsCount}</p>
-                  <p className="text-xs text-gray-200 font-medium">Achievements</p>
-                </CardContent>
-              </Card>
-            </div>
           </div>
         </div>
       </div>
