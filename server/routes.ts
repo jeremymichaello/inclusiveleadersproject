@@ -401,11 +401,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userId,
       });
 
-      const profile = await storage.createLeadershipProfile(profileData);
+      // Check if profile already exists
+      const existingProfile = await storage.getLeadershipProfile(userId);
+      
+      let profile;
+      if (existingProfile) {
+        // Update existing profile
+        profile = await storage.updateLeadershipProfile(userId, profileData);
+      } else {
+        // Create new profile
+        profile = await storage.createLeadershipProfile(profileData);
+      }
+      
       res.json(profile);
     } catch (error) {
-      console.error("Error creating leadership profile:", error);
-      res.status(500).json({ message: "Failed to create leadership profile" });
+      console.error("Error creating/updating leadership profile:", error);
+      res.status(500).json({ message: "Failed to create/update leadership profile" });
     }
   });
 
