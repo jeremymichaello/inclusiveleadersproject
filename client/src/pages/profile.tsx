@@ -3,6 +3,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { ArrowLeft, User, Save, Camera, Settings, Target, Calendar, Award, Compass, Brain, BarChart3, MessageSquare } from "lucide-react";
+import LeadershipAssessment from "@/components/leadership-assessment";
+import RootedReflection from "@/components/rooted-reflection";
+import Feedback360 from "@/components/360-feedback";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -83,6 +86,9 @@ const Profile = memo(() => {
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState<Partial<UserProfile>>({});
+  const [showAssessment, setShowAssessment] = useState(false);
+  const [showReflection, setShowReflection] = useState(false);
+  const [showFeedback, setShowFeedback] = useState(false);
 
   const { data: profile } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
@@ -99,10 +105,10 @@ const Profile = memo(() => {
     retry: false,
   });
 
-  // Mock profile data for demonstration
+  // Mock profile data for demonstration  
   const mockProfile: UserProfile = {
     id: user?.id || "1",
-    email: user?.email || "user@example.com",
+    email: user?.email || "user@example.com", 
     firstName: user?.firstName || "John",
     lastName: user?.lastName || "Doe",
     profileImageUrl: user?.profileImageUrl || "",
@@ -565,16 +571,30 @@ const Profile = memo(() => {
               </CardHeader>
               <CardContent className="space-y-3">
                 {!leadershipProfile && (
-                  <Button className="w-full themed-btn" size="sm">
+                  <Button 
+                    onClick={() => setShowAssessment(true)}
+                    className="w-full themed-btn" 
+                    size="sm"
+                  >
                     <Compass className="h-4 w-4 mr-2" />
                     Take Leadership Assessment
                   </Button>
                 )}
-                <Button variant="outline" className="w-full" size="sm">
+                <Button 
+                  onClick={() => setShowReflection(true)}
+                  variant="outline" 
+                  className="w-full" 
+                  size="sm"
+                >
                   <MessageSquare className="h-4 w-4 mr-2" />
                   ROOTED Reflection
                 </Button>
-                <Button variant="outline" className="w-full" size="sm">
+                <Button 
+                  onClick={() => setShowFeedback(true)}
+                  variant="outline" 
+                  className="w-full" 
+                  size="sm"
+                >
                   <Award className="h-4 w-4 mr-2" />
                   360° Feedback
                 </Button>
@@ -673,6 +693,31 @@ const Profile = memo(() => {
           </div>
         </div>
       </div>
+
+      {/* Modal Components */}
+      {showAssessment && (
+        <LeadershipAssessment
+          onComplete={() => {
+            setShowAssessment(false);
+            queryClient.invalidateQueries({ queryKey: ["/api/profile/leadership"] });
+          }}
+          onCancel={() => setShowAssessment(false)}
+        />
+      )}
+
+      {showReflection && (
+        <RootedReflection
+          onComplete={() => setShowReflection(false)}
+          onCancel={() => setShowReflection(false)}
+        />
+      )}
+
+      {showFeedback && (
+        <Feedback360
+          onComplete={() => setShowFeedback(false)}
+          onCancel={() => setShowFeedback(false)}
+        />
+      )}
     </div>
   );
 });
