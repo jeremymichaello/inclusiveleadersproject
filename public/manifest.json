@@ -36,8 +36,90 @@
       "description": "North: Sense modules",
       "url": "/unit/north",
       "icons": [{ "src": "/icons/north-icon.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Time Capsule",
+      "short_name": "Time Capsule",
+      "description": "Create future messages and track goals",
+      "url": "/time-capsule",
+      "icons": [{ "src": "/icons/time-capsule-icon.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Leadership Canvas",
+      "short_name": "Canvas",
+      "description": "Build visual leadership maps",
+      "url": "/leadership-canvas",
+      "icons": [{ "src": "/icons/canvas-icon.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Team Dynamics",
+      "short_name": "Team Analytics",
+      "description": "View predictive team insights",
+      "url": "/team-dynamics",
+      "icons": [{ "src": "/icons/team-icon.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Cultural Context",
+      "short_name": "Global View",
+      "description": "Share cultural perspectives",
+      "url": "/cultural-context",
+      "icons": [{ "src": "/icons/cultural-icon.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "ROOTED Cards",
+      "short_name": "ROOTED",
+      "description": "Digital reflection cards",
+      "url": "/rooted-cards",
+      "icons": [{ "src": "/icons/rooted-icon.png", "sizes": "96x96" }]
     }
   ],
   "related_applications": [],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "scope": "/",
+  "protocol_handlers": [
+    {
+      "protocol": "web+inclusiveleadership",
+      "url": "/?handler=%s"
+    }
+  ],
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "handle_links": "preferred",
+  "capture_links": "existing-client-navigate",
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "reflection",
+          "accept": ["text/plain", ".md", ".txt"]
+        }
+      ]
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "/file-handler",
+      "accept": {
+        "text/plain": [".txt", ".md"],
+        "application/json": [".json"]
+      }
+    }
+  ],
+  "offline_enabled": true,
+  "features": [
+    "cross-origin-isolated",
+    "background-sync",
+    "push-messaging",
+    "offline-storage"
+  ]
 }

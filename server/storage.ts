@@ -16,6 +16,7 @@ import {
   polls,
   pollVotes,
   peerRecognitions,
+  recognitionAchievements,
   leadershipProfiles,
   assessments,
   userAnalytics,
@@ -25,6 +26,18 @@ import {
   ritualSessions,
   ritualParticipants,
   ritualTemplates,
+  // Phase 5 Advanced Features
+  timeCapsules,
+  leadershipCanvases,
+  teamDynamicsAnalysis,
+  teamInteractions,
+  culturalContexts,
+  rootedCards,
+  userRootedSessions,
+  learningAnalytics,
+  learningRecommendations,
+  extendedUserProfiles,
+  offlineDataSync,
   type User,
   type UpsertUser,
   type Team,
@@ -76,9 +89,32 @@ import {
   type RitualParticipant,
   type InsertRitualParticipant,
   type RitualTemplate,
+  // Phase 5 Types
+  type TimeCapsule,
+  type InsertTimeCapsule,
+  type LeadershipCanvas,
+  type InsertLeadershipCanvas,
+  type TeamDynamicsAnalysis,
+  type InsertTeamDynamicsAnalysis,
+  type TeamInteraction,
+  type InsertTeamInteraction,
+  type CulturalContext,
+  type InsertCulturalContext,
+  type RootedCard,
+  type InsertRootedCard,
+  type UserRootedSession,
+  type InsertUserRootedSession,
+  type LearningAnalytics,
+  type InsertLearningAnalytics,
+  type LearningRecommendation,
+  type InsertLearningRecommendation,
+  type ExtendedUserProfile,
+  type InsertExtendedUserProfile,
+  type OfflineDataSync,
+  type InsertOfflineDataSync,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc, asc } from "drizzle-orm";
+import { eq, and, desc, asc, count, inArray, gt, lt, isNull, notInArray, sql } from "drizzle-orm";
 
 export interface IStorage {
   // User operations - mandatory for Replit Auth
@@ -217,6 +253,66 @@ export interface IStorage {
   getCollaborationPatterns(teamId: string): Promise<any[]>;
   getTeamInsights(teamId: string): Promise<any[]>;
   getTeamComparisons(timeframe: string): Promise<any[]>;
+
+  // ===== PHASE 5: ADVANCED INNOVATION FEATURES =====
+  
+  // Time Capsule System operations
+  createTimeCapsule(capsule: InsertTimeCapsule): Promise<TimeCapsule>;
+  getTimeCapsules(userId: string, filters?: { type?: string; isDelivered?: boolean }): Promise<TimeCapsule[]>;
+  getScheduledTimeCapsules(): Promise<TimeCapsule[]>;
+  deliverTimeCapsule(capsuleId: string): Promise<TimeCapsule>;
+  updateTimeCapsule(capsuleId: string, updates: Partial<TimeCapsule>): Promise<TimeCapsule>;
+  
+  // Leadership Canvas Builder operations
+  createLeadershipCanvas(canvas: InsertLeadershipCanvas): Promise<LeadershipCanvas>;
+  getLeadershipCanvases(userId: string, teamId?: string): Promise<LeadershipCanvas[]>;
+  getLeadershipCanvas(canvasId: string): Promise<LeadershipCanvas | undefined>;
+  updateLeadershipCanvas(canvasId: string, updates: Partial<LeadershipCanvas>): Promise<LeadershipCanvas>;
+  shareLeadershipCanvas(canvasId: string, teamId: string): Promise<LeadershipCanvas>;
+  
+  // Predictive Team Dynamics operations
+  createTeamDynamicsAnalysis(analysis: InsertTeamDynamicsAnalysis): Promise<TeamDynamicsAnalysis>;
+  getTeamDynamicsAnalysis(teamId: string): Promise<TeamDynamicsAnalysis | undefined>;
+  recordTeamInteraction(interaction: InsertTeamInteraction): Promise<TeamInteraction>;
+  getTeamInteractions(teamId: string, filters?: { timeframe?: string; interactionType?: string }): Promise<TeamInteraction[]>;
+  analyzeTeamCommunicationPatterns(teamId: string): Promise<any>;
+  detectTeamFriction(teamId: string): Promise<any>;
+  generateTeamRecommendations(teamId: string): Promise<any[]>;
+  
+  // Cultural Context operations
+  createCulturalContext(context: InsertCulturalContext): Promise<CulturalContext>;
+  getCulturalContext(userId: string): Promise<CulturalContext | undefined>;
+  updateCulturalContext(userId: string, updates: Partial<CulturalContext>): Promise<CulturalContext>;
+  getPublicCulturalContexts(): Promise<CulturalContext[]>;
+  
+  // Enhanced ROOTED System operations
+  getRootedCards(filters?: { cardType?: string; category?: string; difficultyLevel?: number }): Promise<RootedCard[]>;
+  getRootedCard(cardId: string): Promise<RootedCard | undefined>;
+  createUserRootedSession(session: InsertUserRootedSession): Promise<UserRootedSession>;
+  getUserRootedSessions(userId: string, filters?: { sessionType?: string; completionStatus?: string }): Promise<UserRootedSession[]>;
+  completeRootedSession(sessionId: string, insights: any, starCompassWorkflow: any): Promise<UserRootedSession>;
+  
+  // Learning Analytics operations
+  createLearningAnalytics(analytics: InsertLearningAnalytics): Promise<LearningAnalytics>;
+  getLearningAnalytics(userId: string, analyticsType?: string): Promise<LearningAnalytics[]>;
+  getTeamLearningAnalytics(teamId: string): Promise<LearningAnalytics[]>;
+  
+  // Smart Learning Recommendations operations
+  createLearningRecommendation(recommendation: InsertLearningRecommendation): Promise<LearningRecommendation>;
+  getLearningRecommendations(userId: string, filters?: { priority?: string; recommendationType?: string }): Promise<LearningRecommendation[]>;
+  acceptLearningRecommendation(recommendationId: string): Promise<LearningRecommendation>;
+  completeLearningRecommendation(recommendationId: string): Promise<LearningRecommendation>;
+  generateSmartRecommendations(userId: string): Promise<LearningRecommendation[]>;
+  
+  // Extended User Profile operations
+  getExtendedUserProfile(userId: string): Promise<ExtendedUserProfile | undefined>;
+  upsertExtendedUserProfile(userId: string, profile: Partial<InsertExtendedUserProfile>): Promise<ExtendedUserProfile>;
+  
+  // PWA Offline Data Sync operations
+  createOfflineSync(syncData: InsertOfflineDataSync): Promise<OfflineDataSync>;
+  getPendingOfflineSync(userId: string): Promise<OfflineDataSync[]>;
+  markOfflineSyncCompleted(syncId: string): Promise<OfflineDataSync>;
+  markOfflineSyncFailed(syncId: string, error: string): Promise<OfflineDataSync>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1650,6 +1746,464 @@ export class DatabaseStorage implements IStorage {
 
   async getTeamComparisons(timeframe: string): Promise<any[]> {
     return [];
+  }
+
+  // ===== PHASE 5: ADVANCED INNOVATION FEATURES IMPLEMENTATIONS =====
+
+  // Time Capsule System implementations
+  async createTimeCapsule(capsule: InsertTimeCapsule): Promise<TimeCapsule> {
+    const [result] = await db.insert(timeCapsules).values(capsule).returning();
+    return result;
+  }
+
+  async getTimeCapsules(userId: string, filters?: { type?: string; isDelivered?: boolean }): Promise<TimeCapsule[]> {
+    let query = db.select().from(timeCapsules)
+      .where(eq(timeCapsules.userId, userId));
+
+    if (filters?.type) {
+      query = query.where(eq(timeCapsules.type, filters.type));
+    }
+    if (filters?.isDelivered !== undefined) {
+      query = query.where(eq(timeCapsules.isDelivered, filters.isDelivered));
+    }
+
+    return query.orderBy(desc(timeCapsules.createdAt));
+  }
+
+  async getScheduledTimeCapsules(): Promise<TimeCapsule[]> {
+    return db.select().from(timeCapsules)
+      .where(and(
+        eq(timeCapsules.isDelivered, false),
+        lt(timeCapsules.scheduledFor, new Date())
+      ));
+  }
+
+  async deliverTimeCapsule(capsuleId: string): Promise<TimeCapsule> {
+    const [result] = await db.update(timeCapsules)
+      .set({ 
+        isDelivered: true, 
+        deliveredAt: new Date(),
+        updatedAt: new Date()
+      })
+      .where(eq(timeCapsules.id, capsuleId))
+      .returning();
+    return result;
+  }
+
+  async updateTimeCapsule(capsuleId: string, updates: Partial<TimeCapsule>): Promise<TimeCapsule> {
+    const [result] = await db.update(timeCapsules)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(timeCapsules.id, capsuleId))
+      .returning();
+    return result;
+  }
+
+  // Leadership Canvas Builder implementations
+  async createLeadershipCanvas(canvas: InsertLeadershipCanvas): Promise<LeadershipCanvas> {
+    const [result] = await db.insert(leadershipCanvases).values(canvas).returning();
+    return result;
+  }
+
+  async getLeadershipCanvases(userId: string, teamId?: string): Promise<LeadershipCanvas[]> {
+    let query = db.select().from(leadershipCanvases)
+      .where(eq(leadershipCanvases.userId, userId));
+
+    if (teamId) {
+      query = query.where(eq(leadershipCanvases.teamId, teamId));
+    }
+
+    return query.orderBy(desc(leadershipCanvases.updatedAt));
+  }
+
+  async getLeadershipCanvas(canvasId: string): Promise<LeadershipCanvas | undefined> {
+    const [canvas] = await db.select().from(leadershipCanvases)
+      .where(eq(leadershipCanvases.id, canvasId));
+    return canvas;
+  }
+
+  async updateLeadershipCanvas(canvasId: string, updates: Partial<LeadershipCanvas>): Promise<LeadershipCanvas> {
+    const [result] = await db.update(leadershipCanvases)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(leadershipCanvases.id, canvasId))
+      .returning();
+    return result;
+  }
+
+  async shareLeadershipCanvas(canvasId: string, teamId: string): Promise<LeadershipCanvas> {
+    const [result] = await db.update(leadershipCanvases)
+      .set({ 
+        teamId, 
+        isSharedWithTeam: true, 
+        sharedAt: new Date(),
+        updatedAt: new Date()
+      })
+      .where(eq(leadershipCanvases.id, canvasId))
+      .returning();
+    return result;
+  }
+
+  // Predictive Team Dynamics implementations
+  async createTeamDynamicsAnalysis(analysis: InsertTeamDynamicsAnalysis): Promise<TeamDynamicsAnalysis> {
+    const [result] = await db.insert(teamDynamicsAnalysis).values(analysis).returning();
+    return result;
+  }
+
+  async getTeamDynamicsAnalysis(teamId: string): Promise<TeamDynamicsAnalysis | undefined> {
+    const [analysis] = await db.select().from(teamDynamicsAnalysis)
+      .where(eq(teamDynamicsAnalysis.teamId, teamId))
+      .orderBy(desc(teamDynamicsAnalysis.analysisDate));
+    return analysis;
+  }
+
+  async recordTeamInteraction(interaction: InsertTeamInteraction): Promise<TeamInteraction> {
+    const [result] = await db.insert(teamInteractions).values(interaction).returning();
+    return result;
+  }
+
+  async getTeamInteractions(teamId: string, filters?: { timeframe?: string; interactionType?: string }): Promise<TeamInteraction[]> {
+    let query = db.select().from(teamInteractions)
+      .where(eq(teamInteractions.teamId, teamId));
+
+    if (filters?.interactionType) {
+      query = query.where(eq(teamInteractions.interactionType, filters.interactionType));
+    }
+
+    if (filters?.timeframe) {
+      const timeframeDate = new Date();
+      switch (filters.timeframe) {
+        case 'day':
+          timeframeDate.setDate(timeframeDate.getDate() - 1);
+          break;
+        case 'week':
+          timeframeDate.setDate(timeframeDate.getDate() - 7);
+          break;
+        case 'month':
+          timeframeDate.setMonth(timeframeDate.getMonth() - 1);
+          break;
+      }
+      query = query.where(gt(teamInteractions.timestamp, timeframeDate));
+    }
+
+    return query.orderBy(desc(teamInteractions.timestamp));
+  }
+
+  async analyzeTeamCommunicationPatterns(teamId: string): Promise<any> {
+    const interactions = await this.getTeamInteractions(teamId, { timeframe: 'month' });
+    
+    // Analyze communication patterns
+    const patterns = {
+      totalInteractions: interactions.length,
+      averageResponseTime: interactions.reduce((acc, i) => acc + (i.responseTime || 0), 0) / interactions.length,
+      sentimentDistribution: interactions.reduce((acc, i) => {
+        acc[i.sentiment || 'neutral'] = (acc[i.sentiment || 'neutral'] || 0) + 1;
+        return acc;
+      }, {} as Record<string, number>),
+      interactionTypes: interactions.reduce((acc, i) => {
+        acc[i.interactionType] = (acc[i.interactionType] || 0) + 1;
+        return acc;
+      }, {} as Record<string, number>),
+      averageEngagement: interactions.reduce((acc, i) => acc + (i.engagementLevel || 0), 0) / interactions.length
+    };
+
+    return patterns;
+  }
+
+  async detectTeamFriction(teamId: string): Promise<any> {
+    const patterns = await this.analyzeTeamCommunicationPatterns(teamId);
+    
+    // Detect friction indicators
+    const frictionLevel = {
+      level: 'low',
+      indicators: [],
+      score: 0
+    };
+
+    if (patterns.averageResponseTime > 60) {
+      frictionLevel.indicators.push('High response times detected');
+      frictionLevel.score += 20;
+    }
+
+    if (patterns.sentimentDistribution.negative > patterns.totalInteractions * 0.3) {
+      frictionLevel.indicators.push('High negative sentiment');
+      frictionLevel.score += 30;
+    }
+
+    if (patterns.averageEngagement < 5) {
+      frictionLevel.indicators.push('Low engagement levels');
+      frictionLevel.score += 25;
+    }
+
+    if (frictionLevel.score > 50) frictionLevel.level = 'high';
+    else if (frictionLevel.score > 25) frictionLevel.level = 'medium';
+
+    return frictionLevel;
+  }
+
+  async generateTeamRecommendations(teamId: string): Promise<any[]> {
+    const friction = await this.detectTeamFriction(teamId);
+    const patterns = await this.analyzeTeamCommunicationPatterns(teamId);
+    
+    const recommendations = [];
+
+    if (friction.level === 'high') {
+      recommendations.push({
+        type: 'intervention',
+        priority: 'high',
+        title: 'Team Communication Workshop',
+        description: 'Schedule a team communication workshop to address detected friction',
+        actionSteps: ['Schedule team meeting', 'Review communication patterns', 'Implement communication guidelines']
+      });
+    }
+
+    if (patterns.averageEngagement < 6) {
+      recommendations.push({
+        type: 'engagement',
+        priority: 'medium',
+        title: 'Boost Team Engagement',
+        description: 'Implement strategies to increase team member engagement',
+        actionSteps: ['Create team challenges', 'Introduce peer recognition', 'Schedule team building activities']
+      });
+    }
+
+    return recommendations;
+  }
+
+  // Cultural Context implementations
+  async createCulturalContext(context: InsertCulturalContext): Promise<CulturalContext> {
+    const [result] = await db.insert(culturalContexts).values(context).returning();
+    return result;
+  }
+
+  async getCulturalContext(userId: string): Promise<CulturalContext | undefined> {
+    const [context] = await db.select().from(culturalContexts)
+      .where(eq(culturalContexts.userId, userId));
+    return context;
+  }
+
+  async updateCulturalContext(userId: string, updates: Partial<CulturalContext>): Promise<CulturalContext> {
+    const [result] = await db.update(culturalContexts)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(culturalContexts.userId, userId))
+      .returning();
+    return result;
+  }
+
+  async getPublicCulturalContexts(): Promise<CulturalContext[]> {
+    return db.select().from(culturalContexts)
+      .where(eq(culturalContexts.isPublic, true))
+      .orderBy(desc(culturalContexts.updatedAt));
+  }
+
+  // Enhanced ROOTED System implementations
+  async getRootedCards(filters?: { cardType?: string; category?: string; difficultyLevel?: number }): Promise<RootedCard[]> {
+    let query = db.select().from(rootedCards)
+      .where(eq(rootedCards.isActive, true));
+
+    if (filters?.cardType) {
+      query = query.where(eq(rootedCards.cardType, filters.cardType));
+    }
+    if (filters?.category) {
+      query = query.where(eq(rootedCards.category, filters.category));
+    }
+    if (filters?.difficultyLevel) {
+      query = query.where(eq(rootedCards.difficultyLevel, filters.difficultyLevel));
+    }
+
+    return query.orderBy(asc(rootedCards.createdAt));
+  }
+
+  async getRootedCard(cardId: string): Promise<RootedCard | undefined> {
+    const [card] = await db.select().from(rootedCards)
+      .where(eq(rootedCards.id, cardId));
+    return card;
+  }
+
+  async createUserRootedSession(session: InsertUserRootedSession): Promise<UserRootedSession> {
+    const [result] = await db.insert(userRootedSessions).values(session).returning();
+    return result;
+  }
+
+  async getUserRootedSessions(userId: string, filters?: { sessionType?: string; completionStatus?: string }): Promise<UserRootedSession[]> {
+    let query = db.select().from(userRootedSessions)
+      .where(eq(userRootedSessions.userId, userId));
+
+    if (filters?.sessionType) {
+      query = query.where(eq(userRootedSessions.sessionType, filters.sessionType));
+    }
+    if (filters?.completionStatus) {
+      query = query.where(eq(userRootedSessions.completionStatus, filters.completionStatus));
+    }
+
+    return query.orderBy(desc(userRootedSessions.createdAt));
+  }
+
+  async completeRootedSession(sessionId: string, insights: any, starCompassWorkflow: any): Promise<UserRootedSession> {
+    const [result] = await db.update(userRootedSessions)
+      .set({
+        insights,
+        starCompassWorkflow,
+        completionStatus: 'completed',
+        completedAt: new Date()
+      })
+      .where(eq(userRootedSessions.id, sessionId))
+      .returning();
+    return result;
+  }
+
+  // Learning Analytics implementations
+  async createLearningAnalytics(analytics: InsertLearningAnalytics): Promise<LearningAnalytics> {
+    const [result] = await db.insert(learningAnalytics).values(analytics).returning();
+    return result;
+  }
+
+  async getLearningAnalytics(userId: string, analyticsType?: string): Promise<LearningAnalytics[]> {
+    let query = db.select().from(learningAnalytics)
+      .where(eq(learningAnalytics.userId, userId));
+
+    if (analyticsType) {
+      query = query.where(eq(learningAnalytics.analyticsType, analyticsType));
+    }
+
+    return query.orderBy(desc(learningAnalytics.generatedAt));
+  }
+
+  async getTeamLearningAnalytics(teamId: string): Promise<LearningAnalytics[]> {
+    return db.select().from(learningAnalytics)
+      .where(eq(learningAnalytics.teamId, teamId))
+      .orderBy(desc(learningAnalytics.generatedAt));
+  }
+
+  // Smart Learning Recommendations implementations
+  async createLearningRecommendation(recommendation: InsertLearningRecommendation): Promise<LearningRecommendation> {
+    const [result] = await db.insert(learningRecommendations).values(recommendation).returning();
+    return result;
+  }
+
+  async getLearningRecommendations(userId: string, filters?: { priority?: string; recommendationType?: string }): Promise<LearningRecommendation[]> {
+    let query = db.select().from(learningRecommendations)
+      .where(and(
+        eq(learningRecommendations.userId, userId),
+        isNull(learningRecommendations.completedAt)
+      ));
+
+    if (filters?.priority) {
+      query = query.where(eq(learningRecommendations.priority, filters.priority));
+    }
+    if (filters?.recommendationType) {
+      query = query.where(eq(learningRecommendations.recommendationType, filters.recommendationType));
+    }
+
+    return query.orderBy(desc(learningRecommendations.createdAt));
+  }
+
+  async acceptLearningRecommendation(recommendationId: string): Promise<LearningRecommendation> {
+    const [result] = await db.update(learningRecommendations)
+      .set({ 
+        isAccepted: true, 
+        acceptedAt: new Date() 
+      })
+      .where(eq(learningRecommendations.id, recommendationId))
+      .returning();
+    return result;
+  }
+
+  async completeLearningRecommendation(recommendationId: string): Promise<LearningRecommendation> {
+    const [result] = await db.update(learningRecommendations)
+      .set({ completedAt: new Date() })
+      .where(eq(learningRecommendations.id, recommendationId))
+      .returning();
+    return result;
+  }
+
+  async generateSmartRecommendations(userId: string): Promise<LearningRecommendation[]> {
+    // Get user progress and analytics to generate personalized recommendations
+    const userProgress = await this.getAllUserProgress(userId);
+    const analytics = await this.getUserAnalytics(userId);
+    
+    const recommendations: InsertLearningRecommendation[] = [];
+
+    // Example recommendation logic
+    if (userProgress.length < 3) {
+      recommendations.push({
+        userId,
+        recommendationType: 'next_module',
+        priority: 'high',
+        title: 'Continue Your Learning Journey',
+        description: 'Complete your next recommended module to build on your current progress',
+        timeEstimate: 45,
+        difficultyLevel: 2,
+        reasoning: 'Based on your current progress, this module will help you advance your skills',
+        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) // 7 days from now
+      });
+    }
+
+    // Create recommendations in database
+    const createdRecommendations: LearningRecommendation[] = [];
+    for (const rec of recommendations) {
+      const created = await this.createLearningRecommendation(rec);
+      createdRecommendations.push(created);
+    }
+
+    return createdRecommendations;
+  }
+
+  // Extended User Profile implementations
+  async getExtendedUserProfile(userId: string): Promise<ExtendedUserProfile | undefined> {
+    const [profile] = await db.select().from(extendedUserProfiles)
+      .where(eq(extendedUserProfiles.userId, userId));
+    return profile;
+  }
+
+  async upsertExtendedUserProfile(userId: string, profile: Partial<InsertExtendedUserProfile>): Promise<ExtendedUserProfile> {
+    const [result] = await db.insert(extendedUserProfiles)
+      .values({ ...profile, userId })
+      .onConflictDoUpdate({
+        target: extendedUserProfiles.userId,
+        set: {
+          ...profile,
+          updatedAt: new Date()
+        }
+      })
+      .returning();
+    return result;
+  }
+
+  // PWA Offline Data Sync implementations
+  async createOfflineSync(syncData: InsertOfflineDataSync): Promise<OfflineDataSync> {
+    const [result] = await db.insert(offlineDataSync).values(syncData).returning();
+    return result;
+  }
+
+  async getPendingOfflineSync(userId: string): Promise<OfflineDataSync[]> {
+    return db.select().from(offlineDataSync)
+      .where(and(
+        eq(offlineDataSync.userId, userId),
+        eq(offlineDataSync.syncStatus, 'pending')
+      ))
+      .orderBy(asc(offlineDataSync.offlineTimestamp));
+  }
+
+  async markOfflineSyncCompleted(syncId: string): Promise<OfflineDataSync> {
+    const [result] = await db.update(offlineDataSync)
+      .set({ 
+        syncStatus: 'synced', 
+        syncedAt: new Date() 
+      })
+      .where(eq(offlineDataSync.id, syncId))
+      .returning();
+    return result;
+  }
+
+  async markOfflineSyncFailed(syncId: string, error: string): Promise<OfflineDataSync> {
+    const [result] = await db.update(offlineDataSync)
+      .set({ 
+        syncStatus: 'failed', 
+        errorMessage: error,
+        retryCount: sql`${offlineDataSync.retryCount} + 1`
+      })
+      .where(eq(offlineDataSync.id, syncId))
+      .returning();
+    return result;
   }
 }
 

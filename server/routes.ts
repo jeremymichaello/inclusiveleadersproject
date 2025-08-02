@@ -17,7 +17,19 @@ import {
   insertReflectionEntrySchema,
   insertTeamRitualSchema,
   insertRitualSessionSchema,
-  insertRitualParticipantSchema
+  insertRitualParticipantSchema,
+  // Phase 5 Advanced Features Schemas
+  insertTimeCapsuleSchema,
+  insertLeadershipCanvasSchema,
+  insertTeamDynamicsAnalysisSchema,
+  insertTeamInteractionSchema,
+  insertCulturalContextSchema,
+  insertRootedCardSchema,
+  insertUserRootedSessionSchema,
+  insertLearningAnalyticsSchema,
+  insertLearningRecommendationSchema,
+  insertExtendedUserProfileSchema,
+  insertOfflineDataSyncSchema
 } from "@shared/schema";
 import { z } from "zod";
 import { randomBytes } from "crypto";
@@ -1821,6 +1833,540 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching team comparisons:', error);
       res.status(500).json({ message: 'Failed to fetch team comparisons' });
+    }
+  });
+
+  // ===== PHASE 5: ADVANCED INNOVATION FEATURES API ENDPOINTS =====
+
+  // Time Capsule System API endpoints
+  app.post('/api/time-capsules', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const capsuleData = insertTimeCapsuleSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const capsule = await storage.createTimeCapsule(capsuleData);
+      res.json(capsule);
+    } catch (error) {
+      console.error("Error creating time capsule:", error);
+      res.status(500).json({ message: "Failed to create time capsule" });
+    }
+  });
+
+  app.get('/api/time-capsules', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { type, isDelivered } = req.query;
+      
+      const filters = {
+        ...(type && { type: type as string }),
+        ...(isDelivered !== undefined && { isDelivered: isDelivered === 'true' })
+      };
+
+      const capsules = await storage.getTimeCapsules(userId, filters);
+      res.json(capsules);
+    } catch (error) {
+      console.error("Error fetching time capsules:", error);
+      res.status(500).json({ message: "Failed to fetch time capsules" });
+    }
+  });
+
+  app.put('/api/time-capsules/:capsuleId/deliver', isAuthenticated, async (req, res) => {
+    try {
+      const { capsuleId } = req.params;
+      const capsule = await storage.deliverTimeCapsule(capsuleId);
+      res.json(capsule);
+    } catch (error) {
+      console.error("Error delivering time capsule:", error);
+      res.status(500).json({ message: "Failed to deliver time capsule" });
+    }
+  });
+
+  app.put('/api/time-capsules/:capsuleId', isAuthenticated, async (req, res) => {
+    try {
+      const { capsuleId } = req.params;
+      const updates = req.body;
+      const capsule = await storage.updateTimeCapsule(capsuleId, updates);
+      res.json(capsule);
+    } catch (error) {
+      console.error("Error updating time capsule:", error);
+      res.status(500).json({ message: "Failed to update time capsule" });
+    }
+  });
+
+  // Leadership Canvas Builder API endpoints
+  app.post('/api/leadership-canvas', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const canvasData = insertLeadershipCanvasSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const canvas = await storage.createLeadershipCanvas(canvasData);
+      res.json(canvas);
+    } catch (error) {
+      console.error("Error creating leadership canvas:", error);
+      res.status(500).json({ message: "Failed to create leadership canvas" });
+    }
+  });
+
+  app.get('/api/leadership-canvas', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { teamId } = req.query;
+      const canvases = await storage.getLeadershipCanvases(userId, teamId as string);
+      res.json(canvases);
+    } catch (error) {
+      console.error("Error fetching leadership canvases:", error);
+      res.status(500).json({ message: "Failed to fetch leadership canvases" });
+    }
+  });
+
+  app.get('/api/leadership-canvas/:canvasId', isAuthenticated, async (req, res) => {
+    try {
+      const { canvasId } = req.params;
+      const canvas = await storage.getLeadershipCanvas(canvasId);
+      if (!canvas) {
+        return res.status(404).json({ message: "Leadership canvas not found" });
+      }
+      res.json(canvas);
+    } catch (error) {
+      console.error("Error fetching leadership canvas:", error);
+      res.status(500).json({ message: "Failed to fetch leadership canvas" });
+    }
+  });
+
+  app.put('/api/leadership-canvas/:canvasId', isAuthenticated, async (req, res) => {
+    try {
+      const { canvasId } = req.params;
+      const updates = req.body;
+      const canvas = await storage.updateLeadershipCanvas(canvasId, updates);
+      res.json(canvas);
+    } catch (error) {
+      console.error("Error updating leadership canvas:", error);
+      res.status(500).json({ message: "Failed to update leadership canvas" });
+    }
+  });
+
+  app.put('/api/leadership-canvas/:canvasId/share', isAuthenticated, async (req, res) => {
+    try {
+      const { canvasId } = req.params;
+      const { teamId } = req.body;
+      const canvas = await storage.shareLeadershipCanvas(canvasId, teamId);
+      res.json(canvas);
+    } catch (error) {
+      console.error("Error sharing leadership canvas:", error);
+      res.status(500).json({ message: "Failed to share leadership canvas" });
+    }
+  });
+
+  // Predictive Team Dynamics API endpoints
+  app.post('/api/team-dynamics/analyze/:teamId', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const analysisData = insertTeamDynamicsAnalysisSchema.parse({
+        ...req.body,
+        teamId,
+      });
+
+      const analysis = await storage.createTeamDynamicsAnalysis(analysisData);
+      res.json(analysis);
+    } catch (error) {
+      console.error("Error creating team dynamics analysis:", error);
+      res.status(500).json({ message: "Failed to create team dynamics analysis" });
+    }
+  });
+
+  app.get('/api/team-dynamics/:teamId', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const analysis = await storage.getTeamDynamicsAnalysis(teamId);
+      res.json(analysis);
+    } catch (error) {
+      console.error("Error fetching team dynamics analysis:", error);
+      res.status(500).json({ message: "Failed to fetch team dynamics analysis" });
+    }
+  });
+
+  app.post('/api/team-interactions', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const interactionData = insertTeamInteractionSchema.parse({
+        ...req.body,
+        fromUserId: userId,
+      });
+
+      const interaction = await storage.recordTeamInteraction(interactionData);
+      res.json(interaction);
+    } catch (error) {
+      console.error("Error recording team interaction:", error);
+      res.status(500).json({ message: "Failed to record team interaction" });
+    }
+  });
+
+  app.get('/api/team-interactions/:teamId', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const { timeframe, interactionType } = req.query;
+      
+      const filters = {
+        ...(timeframe && { timeframe: timeframe as string }),
+        ...(interactionType && { interactionType: interactionType as string })
+      };
+
+      const interactions = await storage.getTeamInteractions(teamId, filters);
+      res.json(interactions);
+    } catch (error) {
+      console.error("Error fetching team interactions:", error);
+      res.status(500).json({ message: "Failed to fetch team interactions" });
+    }
+  });
+
+  app.get('/api/team-dynamics/:teamId/communication-patterns', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const patterns = await storage.analyzeTeamCommunicationPatterns(teamId);
+      res.json(patterns);
+    } catch (error) {
+      console.error("Error analyzing communication patterns:", error);
+      res.status(500).json({ message: "Failed to analyze communication patterns" });
+    }
+  });
+
+  app.get('/api/team-dynamics/:teamId/friction-detection', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const friction = await storage.detectTeamFriction(teamId);
+      res.json(friction);
+    } catch (error) {
+      console.error("Error detecting team friction:", error);
+      res.status(500).json({ message: "Failed to detect team friction" });
+    }
+  });
+
+  app.get('/api/team-dynamics/:teamId/recommendations', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const recommendations = await storage.generateTeamRecommendations(teamId);
+      res.json(recommendations);
+    } catch (error) {
+      console.error("Error generating team recommendations:", error);
+      res.status(500).json({ message: "Failed to generate team recommendations" });
+    }
+  });
+
+  // Cultural Contexts API endpoints
+  app.post('/api/cultural-context', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const contextData = insertCulturalContextSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const context = await storage.createCulturalContext(contextData);
+      res.json(context);
+    } catch (error) {
+      console.error("Error creating cultural context:", error);
+      res.status(500).json({ message: "Failed to create cultural context" });
+    }
+  });
+
+  app.get('/api/cultural-context', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const context = await storage.getCulturalContext(userId);
+      res.json(context);
+    } catch (error) {
+      console.error("Error fetching cultural context:", error);
+      res.status(500).json({ message: "Failed to fetch cultural context" });
+    }
+  });
+
+  app.put('/api/cultural-context', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const updates = req.body;
+      const context = await storage.updateCulturalContext(userId, updates);
+      res.json(context);
+    } catch (error) {
+      console.error("Error updating cultural context:", error);
+      res.status(500).json({ message: "Failed to update cultural context" });
+    }
+  });
+
+  app.get('/api/cultural-contexts/public', async (req, res) => {
+    try {
+      const contexts = await storage.getPublicCulturalContexts();
+      res.json(contexts);
+    } catch (error) {
+      console.error("Error fetching public cultural contexts:", error);
+      res.status(500).json({ message: "Failed to fetch public cultural contexts" });
+    }
+  });
+
+  // Enhanced ROOTED System API endpoints
+  app.get('/api/rooted-cards', async (req, res) => {
+    try {
+      const { cardType, category, difficultyLevel } = req.query;
+      
+      const filters = {
+        ...(cardType && { cardType: cardType as string }),
+        ...(category && { category: category as string }),
+        ...(difficultyLevel && { difficultyLevel: parseInt(difficultyLevel as string) })
+      };
+
+      const cards = await storage.getRootedCards(filters);
+      res.json(cards);
+    } catch (error) {
+      console.error("Error fetching ROOTED cards:", error);
+      res.status(500).json({ message: "Failed to fetch ROOTED cards" });
+    }
+  });
+
+  app.get('/api/rooted-cards/:cardId', async (req, res) => {
+    try {
+      const { cardId } = req.params;
+      const card = await storage.getRootedCard(cardId);
+      if (!card) {
+        return res.status(404).json({ message: "ROOTED card not found" });
+      }
+      res.json(card);
+    } catch (error) {
+      console.error("Error fetching ROOTED card:", error);
+      res.status(500).json({ message: "Failed to fetch ROOTED card" });
+    }
+  });
+
+  app.post('/api/rooted-sessions', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const sessionData = insertUserRootedSessionSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const session = await storage.createUserRootedSession(sessionData);
+      res.json(session);
+    } catch (error) {
+      console.error("Error creating ROOTED session:", error);
+      res.status(500).json({ message: "Failed to create ROOTED session" });
+    }
+  });
+
+  app.get('/api/rooted-sessions', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { sessionType, completionStatus } = req.query;
+      
+      const filters = {
+        ...(sessionType && { sessionType: sessionType as string }),
+        ...(completionStatus && { completionStatus: completionStatus as string })
+      };
+
+      const sessions = await storage.getUserRootedSessions(userId, filters);
+      res.json(sessions);
+    } catch (error) {
+      console.error("Error fetching ROOTED sessions:", error);
+      res.status(500).json({ message: "Failed to fetch ROOTED sessions" });
+    }
+  });
+
+  app.put('/api/rooted-sessions/:sessionId/complete', isAuthenticated, async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const { insights, starCompassWorkflow } = req.body;
+      const session = await storage.completeRootedSession(sessionId, insights, starCompassWorkflow);
+      res.json(session);
+    } catch (error) {
+      console.error("Error completing ROOTED session:", error);
+      res.status(500).json({ message: "Failed to complete ROOTED session" });
+    }
+  });
+
+  // Learning Analytics API endpoints
+  app.post('/api/learning-analytics', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const analyticsData = insertLearningAnalyticsSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const analytics = await storage.createLearningAnalytics(analyticsData);
+      res.json(analytics);
+    } catch (error) {
+      console.error("Error creating learning analytics:", error);
+      res.status(500).json({ message: "Failed to create learning analytics" });
+    }
+  });
+
+  app.get('/api/learning-analytics', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { analyticsType } = req.query;
+      const analytics = await storage.getLearningAnalytics(userId, analyticsType as string);
+      res.json(analytics);
+    } catch (error) {
+      console.error("Error fetching learning analytics:", error);
+      res.status(500).json({ message: "Failed to fetch learning analytics" });
+    }
+  });
+
+  app.get('/api/learning-analytics/team/:teamId', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const analytics = await storage.getTeamLearningAnalytics(teamId);
+      res.json(analytics);
+    } catch (error) {
+      console.error("Error fetching team learning analytics:", error);
+      res.status(500).json({ message: "Failed to fetch team learning analytics" });
+    }
+  });
+
+  // Smart Learning Recommendations API endpoints
+  app.post('/api/learning-recommendations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const recommendationData = insertLearningRecommendationSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const recommendation = await storage.createLearningRecommendation(recommendationData);
+      res.json(recommendation);
+    } catch (error) {
+      console.error("Error creating learning recommendation:", error);
+      res.status(500).json({ message: "Failed to create learning recommendation" });
+    }
+  });
+
+  app.get('/api/learning-recommendations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { priority, recommendationType } = req.query;
+      
+      const filters = {
+        ...(priority && { priority: priority as string }),
+        ...(recommendationType && { recommendationType: recommendationType as string })
+      };
+
+      const recommendations = await storage.getLearningRecommendations(userId, filters);
+      res.json(recommendations);
+    } catch (error) {
+      console.error("Error fetching learning recommendations:", error);
+      res.status(500).json({ message: "Failed to fetch learning recommendations" });
+    }
+  });
+
+  app.put('/api/learning-recommendations/:recommendationId/accept', isAuthenticated, async (req, res) => {
+    try {
+      const { recommendationId } = req.params;
+      const recommendation = await storage.acceptLearningRecommendation(recommendationId);
+      res.json(recommendation);
+    } catch (error) {
+      console.error("Error accepting learning recommendation:", error);
+      res.status(500).json({ message: "Failed to accept learning recommendation" });
+    }
+  });
+
+  app.put('/api/learning-recommendations/:recommendationId/complete', isAuthenticated, async (req, res) => {
+    try {
+      const { recommendationId } = req.params;
+      const recommendation = await storage.completeLearningRecommendation(recommendationId);
+      res.json(recommendation);
+    } catch (error) {
+      console.error("Error completing learning recommendation:", error);
+      res.status(500).json({ message: "Failed to complete learning recommendation" });
+    }
+  });
+
+  app.post('/api/learning-recommendations/generate', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const recommendations = await storage.generateSmartRecommendations(userId);
+      res.json(recommendations);
+    } catch (error) {
+      console.error("Error generating smart recommendations:", error);
+      res.status(500).json({ message: "Failed to generate smart recommendations" });
+    }
+  });
+
+  // Extended User Profile API endpoints
+  app.get('/api/extended-profile', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const profile = await storage.getExtendedUserProfile(userId);
+      res.json(profile);
+    } catch (error) {
+      console.error("Error fetching extended user profile:", error);
+      res.status(500).json({ message: "Failed to fetch extended user profile" });
+    }
+  });
+
+  app.put('/api/extended-profile', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const profileData = insertExtendedUserProfileSchema.parse(req.body);
+      const profile = await storage.upsertExtendedUserProfile(userId, profileData);
+      res.json(profile);
+    } catch (error) {
+      console.error("Error updating extended user profile:", error);
+      res.status(500).json({ message: "Failed to update extended user profile" });
+    }
+  });
+
+  // PWA Offline Data Sync API endpoints
+  app.post('/api/offline-sync', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const syncData = insertOfflineDataSyncSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const sync = await storage.createOfflineSync(syncData);
+      res.json(sync);
+    } catch (error) {
+      console.error("Error creating offline sync:", error);
+      res.status(500).json({ message: "Failed to create offline sync" });
+    }
+  });
+
+  app.get('/api/offline-sync/pending', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const pendingSync = await storage.getPendingOfflineSync(userId);
+      res.json(pendingSync);
+    } catch (error) {
+      console.error("Error fetching pending offline sync:", error);
+      res.status(500).json({ message: "Failed to fetch pending offline sync" });
+    }
+  });
+
+  app.put('/api/offline-sync/:syncId/complete', isAuthenticated, async (req, res) => {
+    try {
+      const { syncId } = req.params;
+      const sync = await storage.markOfflineSyncCompleted(syncId);
+      res.json(sync);
+    } catch (error) {
+      console.error("Error marking offline sync as completed:", error);
+      res.status(500).json({ message: "Failed to mark offline sync as completed" });
+    }
+  });
+
+  app.put('/api/offline-sync/:syncId/failed', isAuthenticated, async (req, res) => {
+    try {
+      const { syncId } = req.params;
+      const { error: errorMessage } = req.body;
+      const sync = await storage.markOfflineSyncFailed(syncId, errorMessage);
+      res.json(sync);
+    } catch (error) {
+      console.error("Error marking offline sync as failed:", error);
+      res.status(500).json({ message: "Failed to mark offline sync as failed" });
     }
   });
 

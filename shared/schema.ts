@@ -924,3 +924,351 @@ export const insertRitualTemplateSchema = createInsertSchema(ritualTemplates).om
   usageCount: true,
   averageRating: true,
 });
+
+// ===== PHASE 5: ADVANCED INNOVATION FEATURES =====
+
+// Time Capsule System for future message delivery and goal tracking
+export const timeCapsules = pgTable("time_capsules", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  type: varchar("type", { length: 50 }).notNull(), // 'future_message', 'goal_tracker', 'milestone_celebration', 'growth_documentation'
+  title: varchar("title", { length: 200 }).notNull(),
+  content: text("content").notNull(),
+  recipientId: varchar("recipient_id").references(() => users.id, { onDelete: "cascade" }), // can be self or others
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
+  moduleId: varchar("module_id").references(() => modules.id),
+  scheduledFor: timestamp("scheduled_for").notNull(),
+  deliveredAt: timestamp("delivered_at"),
+  isDelivered: boolean("is_delivered").default(false),
+  deliveryMethod: varchar("delivery_method", { length: 50 }).default("platform"), // 'platform', 'email', 'notification'
+  attachments: jsonb("attachments"), // Store file references, images, etc.
+  goalData: jsonb("goal_data"), // For goal tracking - targets, progress, milestones
+  celebrationData: jsonb("celebration_data"), // For milestone celebrations
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Leadership Canvas Builder for visual leadership style mapping
+export const leadershipCanvases = pgTable("leadership_canvases", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description"),
+  canvasType: varchar("canvas_type", { length: 50 }).notNull(), // 'personal', 'team_comparison', 'development_plan'
+  canvasData: jsonb("canvas_data").notNull(), // Visual elements, positioning, connections
+  visualStyle: jsonb("visual_style"), // Colors, layout preferences, themes
+  developmentGoals: jsonb("development_goals"), // Personal development planning data
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
+  isSharedWithTeam: boolean("is_shared_with_team").default(false),
+  sharedAt: timestamp("shared_at"),
+  version: integer("version").default(1),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Predictive Team Dynamics for communication pattern analysis
+export const teamDynamicsAnalysis = pgTable("team_dynamics_analysis", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }).notNull(),
+  analysisDate: timestamp("analysis_date").defaultNow(),
+  communicationPatterns: jsonb("communication_patterns").notNull(), // Interaction frequency, response times, etc.
+  frictionIndicators: jsonb("friction_indicators"), // Early warning signs, conflict patterns
+  collaborationMetrics: jsonb("collaboration_metrics"), // Team effectiveness scores
+  personalityDynamics: jsonb("personality_dynamics"), // Leadership profile interactions
+  riskLevel: varchar("risk_level", { length: 20 }).notNull(), // 'low', 'medium', 'high'
+  recommendations: jsonb("recommendations"), // Proactive intervention suggestions
+  automatedInsights: jsonb("automated_insights"), // AI-generated insights
+  accuracy: integer("accuracy").default(0), // Prediction accuracy score
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Team Interaction Tracking for predictive analysis
+export const teamInteractions = pgTable("team_interactions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }).notNull(),
+  fromUserId: varchar("from_user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  toUserId: varchar("to_user_id").references(() => users.id, { onDelete: "cascade" }),
+  interactionType: varchar("interaction_type", { length: 50 }).notNull(), // 'message', 'collaboration', 'feedback', 'recognition'
+  moduleId: varchar("module_id").references(() => modules.id),
+  sentiment: varchar("sentiment", { length: 20 }), // 'positive', 'neutral', 'negative'
+  responseTime: integer("response_time"), // in minutes
+  engagementLevel: integer("engagement_level"), // 1-10 scale
+  contextData: jsonb("context_data"), // Additional interaction context
+  timestamp: timestamp("timestamp").defaultNow(),
+});
+
+// Cultural Context System for global perspective sharing
+export const culturalContexts = pgTable("cultural_contexts", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  country: varchar("country", { length: 100 }),
+  region: varchar("region", { length: 100 }),
+  cultureIdentifier: varchar("culture_identifier", { length: 100 }),
+  languagePreferences: jsonb("language_preferences"), // Primary and secondary languages
+  culturalValues: jsonb("cultural_values"), // Hofstede dimensions, values, etc.
+  leadershipStyles: jsonb("leadership_styles"), // Cultural leadership preferences
+  communicationNorms: jsonb("communication_norms"), // Cultural communication patterns
+  sharedPerspectives: jsonb("shared_perspectives"), // User-contributed cultural insights
+  moduleAdaptations: jsonb("module_adaptations"), // How modules are adapted for culture
+  isPublic: boolean("is_public").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Enhanced ROOTED System - Digital Cards
+export const rootedCards = pgTable("rooted_cards", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  cardType: varchar("card_type", { length: 20 }).notNull(), // 'seed', 'soil', 'water'
+  category: varchar("category", { length: 50 }).notNull(), // Sub-categories within each type
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description").notNull(),
+  promptText: text("prompt_text").notNull(),
+  storyPrompts: jsonb("story_prompts"), // Associated story prompts
+  starCompassAlignment: varchar("star_compass_alignment", { length: 50 }), // 'sensing', 'tracking', 'aligning', 'restoring'
+  moduleIds: jsonb("module_ids"), // Which modules this card relates to
+  visualElements: jsonb("visual_elements"), // Card design, colors, imagery
+  difficultyLevel: integer("difficulty_level").default(1), // 1-5 scale
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// User interactions with ROOTED cards
+export const userRootedSessions = pgTable("user_rooted_sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  sessionType: varchar("session_type", { length: 50 }).notNull(), // 'individual', 'team', 'guided'
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
+  moduleId: varchar("module_id").references(() => modules.id),
+  cardsUsed: jsonb("cards_used").notNull(), // Array of card IDs used in session
+  responses: jsonb("responses").notNull(), // User responses to card prompts
+  insights: jsonb("insights"), // Generated insights from the session
+  starCompassWorkflow: jsonb("star_compass_workflow"), // STAR workflow tracking
+  duration: integer("duration"), // Session duration in minutes
+  completionStatus: varchar("completion_status", { length: 20 }).default("in_progress"),
+  createdAt: timestamp("created_at").defaultNow(),
+  completedAt: timestamp("completed_at"),
+});
+
+// Learning Analytics for advanced insights
+export const learningAnalytics = pgTable("learning_analytics", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
+  analyticsType: varchar("analytics_type", { length: 50 }).notNull(), // 'learning_path', 'competency_growth', 'engagement_pattern'
+  timeframe: varchar("timeframe", { length: 20 }).notNull(), // 'daily', 'weekly', 'monthly', 'quarterly'
+  dataPoints: jsonb("data_points").notNull(), // Analytical data points
+  insights: jsonb("insights"), // Generated insights from data
+  recommendations: jsonb("recommendations"), // Smart learning path suggestions
+  predictionAccuracy: integer("prediction_accuracy"), // How accurate predictions were
+  trendAnalysis: jsonb("trend_analysis"), // Learning trend analysis
+  comparisonData: jsonb("comparison_data"), // Comparison with peers/benchmarks
+  generatedAt: timestamp("generated_at").defaultNow(),
+  validUntil: timestamp("valid_until"),
+});
+
+// Smart Learning Recommendations
+export const learningRecommendations = pgTable("learning_recommendations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  recommendationType: varchar("recommendation_type", { length: 50 }).notNull(), // 'next_module', 'skill_development', 'peer_connection'
+  priority: varchar("priority", { length: 20 }).notNull(), // 'high', 'medium', 'low'
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description").notNull(),
+  actionableSteps: jsonb("actionable_steps"), // Specific steps to take
+  moduleIds: jsonb("module_ids"), // Recommended modules
+  timeEstimate: integer("time_estimate"), // Estimated time in minutes
+  difficultyLevel: integer("difficulty_level"), // 1-5 scale
+  reasoning: text("reasoning"), // Why this recommendation was made
+  basedOnData: jsonb("based_on_data"), // What data influenced this recommendation
+  isAccepted: boolean("is_accepted"),
+  acceptedAt: timestamp("accepted_at"),
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  expiresAt: timestamp("expires_at"),
+});
+
+// Extended User Profiles for Phase 5 features
+export const extendedUserProfiles = pgTable("extended_user_profiles", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull().unique(),
+  learningAnalytics: jsonb("learning_analytics"), // Advanced learning analytics data
+  predictionPreferences: jsonb("prediction_preferences"), // How user wants predictive features
+  timeCapsuleSettings: jsonb("time_capsule_settings"), // Time capsule preferences
+  canvasPreferences: jsonb("canvas_preferences"), // Leadership canvas preferences
+  culturalProfile: jsonb("cultural_profile"), // Enhanced cultural information
+  rootedJourneyData: jsonb("rooted_journey_data"), // ROOTED system progress and insights
+  aiInsightsEnabled: boolean("ai_insights_enabled").default(true),
+  predictiveAnalyticsEnabled: boolean("predictive_analytics_enabled").default(true),
+  globalPerspectiveSharing: boolean("global_perspective_sharing").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// PWA Enhancement - Offline Data Sync
+export const offlineDataSync = pgTable("offline_data_sync", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  dataType: varchar("data_type", { length: 50 }).notNull(), // 'module_content', 'progress', 'notes', 'discussions'
+  entityId: varchar("entity_id").notNull(), // ID of the synced entity
+  actionType: varchar("action_type", { length: 20 }).notNull(), // 'create', 'update', 'delete'
+  data: jsonb("data").notNull(), // The actual data to sync
+  syncStatus: varchar("sync_status", { length: 20 }).default("pending"), // 'pending', 'synced', 'failed'
+  createdOffline: boolean("created_offline").default(false),
+  offlineTimestamp: timestamp("offline_timestamp").notNull(),
+  syncedAt: timestamp("synced_at"),
+  retryCount: integer("retry_count").default(0),
+  errorMessage: text("error_message"),
+});
+
+// Phase 5 Advanced Features Relations
+export const timeCapsulesRelations = relations(timeCapsules, ({ one }) => ({
+  user: one(users, { fields: [timeCapsules.userId], references: [users.id] }),
+  recipient: one(users, { fields: [timeCapsules.recipientId], references: [users.id] }),
+  team: one(teams, { fields: [timeCapsules.teamId], references: [teams.id] }),
+  module: one(modules, { fields: [timeCapsules.moduleId], references: [modules.id] }),
+}));
+
+export const leadershipCanvasesRelations = relations(leadershipCanvases, ({ one }) => ({
+  user: one(users, { fields: [leadershipCanvases.userId], references: [users.id] }),
+  team: one(teams, { fields: [leadershipCanvases.teamId], references: [teams.id] }),
+}));
+
+export const teamDynamicsAnalysisRelations = relations(teamDynamicsAnalysis, ({ one }) => ({
+  team: one(teams, { fields: [teamDynamicsAnalysis.teamId], references: [teams.id] }),
+}));
+
+export const teamInteractionsRelations = relations(teamInteractions, ({ one }) => ({
+  team: one(teams, { fields: [teamInteractions.teamId], references: [teams.id] }),
+  fromUser: one(users, { fields: [teamInteractions.fromUserId], references: [users.id] }),
+  toUser: one(users, { fields: [teamInteractions.toUserId], references: [users.id] }),
+  module: one(modules, { fields: [teamInteractions.moduleId], references: [modules.id] }),
+}));
+
+export const culturalContextsRelations = relations(culturalContexts, ({ one }) => ({
+  user: one(users, { fields: [culturalContexts.userId], references: [users.id] }),
+}));
+
+export const userRootedSessionsRelations = relations(userRootedSessions, ({ one }) => ({
+  user: one(users, { fields: [userRootedSessions.userId], references: [users.id] }),
+  team: one(teams, { fields: [userRootedSessions.teamId], references: [teams.id] }),
+  module: one(modules, { fields: [userRootedSessions.moduleId], references: [modules.id] }),
+}));
+
+export const learningAnalyticsRelations = relations(learningAnalytics, ({ one }) => ({
+  user: one(users, { fields: [learningAnalytics.userId], references: [users.id] }),
+  team: one(teams, { fields: [learningAnalytics.teamId], references: [teams.id] }),
+}));
+
+export const learningRecommendationsRelations = relations(learningRecommendations, ({ one }) => ({
+  user: one(users, { fields: [learningRecommendations.userId], references: [users.id] }),
+}));
+
+export const extendedUserProfilesRelations = relations(extendedUserProfiles, ({ one }) => ({
+  user: one(users, { fields: [extendedUserProfiles.userId], references: [users.id] }),
+}));
+
+export const offlineDataSyncRelations = relations(offlineDataSync, ({ one }) => ({
+  user: one(users, { fields: [offlineDataSync.userId], references: [users.id] }),
+}));
+
+// Phase 5 Advanced Features Types
+export type TimeCapsule = typeof timeCapsules.$inferSelect;
+export type InsertTimeCapsule = typeof timeCapsules.$inferInsert;
+
+export type LeadershipCanvas = typeof leadershipCanvases.$inferSelect;
+export type InsertLeadershipCanvas = typeof leadershipCanvases.$inferInsert;
+
+export type TeamDynamicsAnalysis = typeof teamDynamicsAnalysis.$inferSelect;
+export type InsertTeamDynamicsAnalysis = typeof teamDynamicsAnalysis.$inferInsert;
+
+export type TeamInteraction = typeof teamInteractions.$inferSelect;
+export type InsertTeamInteraction = typeof teamInteractions.$inferInsert;
+
+export type CulturalContext = typeof culturalContexts.$inferSelect;
+export type InsertCulturalContext = typeof culturalContexts.$inferInsert;
+
+export type RootedCard = typeof rootedCards.$inferSelect;
+export type InsertRootedCard = typeof rootedCards.$inferInsert;
+
+export type UserRootedSession = typeof userRootedSessions.$inferSelect;
+export type InsertUserRootedSession = typeof userRootedSessions.$inferInsert;
+
+export type LearningAnalytics = typeof learningAnalytics.$inferSelect;
+export type InsertLearningAnalytics = typeof learningAnalytics.$inferInsert;
+
+export type LearningRecommendation = typeof learningRecommendations.$inferSelect;
+export type InsertLearningRecommendation = typeof learningRecommendations.$inferInsert;
+
+export type ExtendedUserProfile = typeof extendedUserProfiles.$inferSelect;
+export type InsertExtendedUserProfile = typeof extendedUserProfiles.$inferInsert;
+
+export type OfflineDataSync = typeof offlineDataSync.$inferSelect;
+export type InsertOfflineDataSync = typeof offlineDataSync.$inferInsert;
+
+// Insert schemas for Phase 5 features
+export const insertTimeCapsuleSchema = createInsertSchema(timeCapsules).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  deliveredAt: true,
+  isDelivered: true,
+});
+
+export const insertLeadershipCanvasSchema = createInsertSchema(leadershipCanvases).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  sharedAt: true,
+  version: true,
+});
+
+export const insertTeamDynamicsAnalysisSchema = createInsertSchema(teamDynamicsAnalysis).omit({
+  id: true,
+  analysisDate: true,
+  updatedAt: true,
+});
+
+export const insertTeamInteractionSchema = createInsertSchema(teamInteractions).omit({
+  id: true,
+  timestamp: true,
+});
+
+export const insertCulturalContextSchema = createInsertSchema(culturalContexts).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertRootedCardSchema = createInsertSchema(rootedCards).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertUserRootedSessionSchema = createInsertSchema(userRootedSessions).omit({
+  id: true,
+  createdAt: true,
+  completedAt: true,
+});
+
+export const insertLearningAnalyticsSchema = createInsertSchema(learningAnalytics).omit({
+  id: true,
+  generatedAt: true,
+});
+
+export const insertLearningRecommendationSchema = createInsertSchema(learningRecommendations).omit({
+  id: true,
+  createdAt: true,
+  acceptedAt: true,
+  completedAt: true,
+});
+
+export const insertExtendedUserProfileSchema = createInsertSchema(extendedUserProfiles).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertOfflineDataSyncSchema = createInsertSchema(offlineDataSync).omit({
+  id: true,
+  syncedAt: true,
+});
