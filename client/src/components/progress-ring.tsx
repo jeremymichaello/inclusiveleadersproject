@@ -1,10 +1,12 @@
+import { memo } from "react";
+
 interface ProgressRingProps {
   progress: number;
   total: number;
   size?: number;
 }
 
-export default function ProgressRing({ progress, total, size = 128 }: ProgressRingProps) {
+const ProgressRing = memo(({ progress, total, size = 128 }: ProgressRingProps) => {
   const radius = (size - 16) / 2;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (progress / total) * circumference;
@@ -39,4 +41,7 @@ export default function ProgressRing({ progress, total, size = 128 }: ProgressRi
       </div>
     </div>
   );
-}
+});
+
+ProgressRing.displayName = "ProgressRing";
+export default ProgressRing;

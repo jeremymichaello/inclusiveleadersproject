@@ -7,6 +7,8 @@ import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import UnitCard from "@/components/unit-card";
 import ProgressRing from "@/components/progress-ring";
+import RealTimeActivity from "@/components/real-time-activity";
+import AchievementBadge from "@/components/achievement-badge";
 
 export default function Dashboard() {
   const { user, isLoading } = useAuth();
@@ -139,26 +141,7 @@ export default function Dashboard() {
                 <ProgressRing progress={23} total={32} />
               </div>
 
-              <div className="space-y-3">
-                <h4 className="font-semibold text-orange-400">Team Activity</h4>
-                {teams.length > 0 ? (
-                  <div className="space-y-2">
-                    <div className="team-member">
-                      <div className="w-6 h-6 bg-green-500 rounded-full"></div>
-                      <span className="text-sm">Team member completed Module 1.3</span>
-                    </div>
-                    <div className="team-member">
-                      <div className="w-6 h-6 bg-blue-500 rounded-full"></div>
-                      <span className="text-sm">New member joined team</span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="text-center p-4 bg-gray-800/50 rounded-lg">
-                    <Users className="h-8 w-8 mx-auto mb-2 text-gray-500" />
-                    <p className="text-sm text-gray-400">Join a team to see activity</p>
-                  </div>
-                )}
-              </div>
+              <RealTimeActivity teamId={teams.length > 0 ? teams[0].id : undefined} />
             </div>
           </div>
         </div>

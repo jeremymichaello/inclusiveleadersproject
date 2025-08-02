@@ -8,6 +8,9 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import VideoBackground from "@/components/video-background";
 import ModuleContent from "@/components/module-content";
+import NoteTaking from "@/components/note-taking";
+import ModulePreview from "@/components/module-preview";
+import AchievementBadge from "@/components/achievement-badge";
 
 export default function Module() {
   const { moduleId } = useParams();
@@ -180,6 +183,25 @@ export default function Module() {
       {/* Module Content */}
       <div className="relative z-10 pb-12 px-4">
         <div className="max-w-4xl mx-auto">
+          {/* Module Preview (only show if not started) */}
+          {!currentProgress && (
+            <ModulePreview 
+              module={{
+                id: module.id,
+                title: module.title,
+                description: module.description,
+                duration: module.estimatedDuration || 60,
+                objectives: [
+                  "Develop deeper awareness of personal leadership style",
+                  "Practice inclusive communication techniques",
+                  "Build skills for collaborative decision-making"
+                ],
+                difficulty: 'intermediate' as const,
+                collaborativeActivity: true
+              }}
+            />
+          )}
+
           <ModuleContent 
             module={module}
             progress={currentProgress}
@@ -187,6 +209,38 @@ export default function Module() {
             onComplete={handleComplete}
             isCompleted={isCompleted}
             isSaving={updateProgressMutation.isPending}
+          />
+
+          {/* Note Taking */}
+          <NoteTaking 
+            moduleId={module.id}
+            userId={user.id}
+          />
+
+          {/* Achievement Badges */}
+          <AchievementBadge 
+            achievements={[
+              {
+                id: 'first-module',
+                title: 'First Steps',
+                description: 'Complete your first module',
+                type: 'completion',
+                icon: 'trophy',
+                earnedAt: isCompleted ? new Date().toISOString() : undefined,
+                progress: isCompleted ? 1 : 0,
+                total: 1
+              },
+              {
+                id: 'note-taker',
+                title: 'Thoughtful Learner',
+                description: 'Add notes to 5 different modules',
+                type: 'consistency',
+                icon: 'star',
+                progress: 1,
+                total: 5
+              }
+            ]}
+            showAll={true}
           />
         </div>
       </div>

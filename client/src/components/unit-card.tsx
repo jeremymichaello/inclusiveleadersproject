@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "wouter";
 import { Compass, Sun, Users, Star } from "lucide-react";
 import type { Unit } from "@shared/schema";
@@ -22,7 +23,7 @@ const colorMap = {
   west: { bg: "from-purple-400 to-indigo-400", text: "text-purple-300", border: "border-purple-400" },
 };
 
-export default function UnitCard({ unit, progress, className = "" }: UnitCardProps) {
+const UnitCard = memo(({ unit, progress, className = "" }: UnitCardProps) => {
   const Icon = iconMap[unit.icon as keyof typeof iconMap] || Compass;
   const colors = colorMap[unit.id as keyof typeof colorMap] || colorMap.north;
   const completedModules = Math.floor((progress / 100) * 8);
@@ -75,4 +76,7 @@ export default function UnitCard({ unit, progress, className = "" }: UnitCardPro
       </div>
     </Link>
   );
-}
+});
+
+UnitCard.displayName = "UnitCard";
+export default UnitCard;
