@@ -165,6 +165,24 @@ export default function Dashboard() {
         </div>
       </section>
 
+      {/* Hero Star Image */}
+      <section className="relative z-10 py-8 px-4">
+        <div className="max-w-7xl mx-auto flex justify-center">
+          <div className="relative group">
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-400/20 to-yellow-400/20 rounded-full blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+            <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-orange-400/50 shadow-2xl group-hover:border-orange-400 transition-all duration-300 group-hover:scale-105">
+              <img 
+                src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
+                alt="Leadership Star" 
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-50"></div>
+            </div>
+            <div className="absolute -inset-2 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-full opacity-20 animate-pulse"></div>
+          </div>
+        </div>
+      </section>
+
       {/* Learning Units */}
       <section className="relative z-10 py-12 px-4">
         <div className="max-w-7xl mx-auto">
