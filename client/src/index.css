@@ -305,3 +305,8 @@ html[style*="font-size: 20px"] .text-sm { font-size: 1rem !important; }
 html[style*="font-size: 20px"] .text-xs { font-size: 0.875rem !important; }
 html[style*="font-size: 24px"] .text-sm { font-size: 1.125rem !important; }
 html[style*="font-size: 24px"] .text-xs { font-size: 1rem !important; }
+
+/* Radial Gradient Support */
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
+}
