@@ -1,0 +1,89 @@
+# The Inclusive Leader's Project
+
+## Overview
+
+The Inclusive Leader's Project is a professional development web application designed to facilitate collaborative learning through structured educational modules. The platform combines individual progress tracking with team-based collaboration, providing a comprehensive learning management system for leadership development.
+
+The application is built as a full-stack solution using React with TypeScript for the frontend, Express.js for the backend, and PostgreSQL for data persistence. It features a module-based learning structure organized into four thematic units (North, East, South, West), each containing multiple educational modules with interactive content, progress tracking, and team collaboration features.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+The client application is built using **React 18** with **TypeScript** and follows a component-based architecture. The application uses **Vite** as the build tool for fast development and optimized production builds. Key architectural decisions include:
+
+- **UI Framework**: Utilizes **shadcn/ui** components built on top of **Radix UI** primitives for accessibility and customization
+- **Styling**: **Tailwind CSS** for utility-first styling with custom theme variables for consistent branding
+- **State Management**: **TanStack Query (React Query)** for server state management and caching
+- **Routing**: **Wouter** for lightweight client-side routing
+- **Form Handling**: **React Hook Form** with **Zod** for validation
+
+The frontend follows a page-based structure with reusable components, implementing a responsive design with video backgrounds and themed interfaces for different learning units.
+
+### Backend Architecture
+
+The server is built using **Express.js** with **TypeScript** in ESM format. The architecture emphasizes type safety and modular organization:
+
+- **API Design**: RESTful API endpoints with consistent error handling and response formatting
+- **Authentication**: **Replit Auth** integration using OpenID Connect with **Passport.js** strategies
+- **Session Management**: PostgreSQL-based session storage using **connect-pg-simple**
+- **Request Logging**: Custom middleware for API request logging and performance monitoring
+- **Error Handling**: Centralized error handling with proper HTTP status codes and user-friendly messages
+
+### Data Storage Solutions
+
+The application uses **PostgreSQL** as the primary database with **Drizzle ORM** for type-safe database interactions:
+
+- **Database Provider**: **Neon** serverless PostgreSQL for scalable cloud hosting
+- **Schema Management**: **Drizzle Kit** for migrations and schema synchronization
+- **Connection Pooling**: Neon serverless connection pooling for efficient database access
+- **Type Safety**: Full TypeScript integration between database schema and application code
+
+The database schema supports user management, team collaboration, learning content organization, and detailed progress tracking with JSONB fields for flexible data storage.
+
+### Authentication and Authorization
+
+Authentication is handled through **Replit Auth** which provides:
+
+- **SSO Integration**: Single sign-on with Google and Microsoft accounts
+- **Session Persistence**: Secure session management with PostgreSQL storage
+- **User Profile Management**: Automatic user creation and profile synchronization
+- **Team-based Access Control**: Role-based permissions within team contexts
+
+The system supports both individual learning paths and team-based collaborative learning with invite code functionality.
+
+## External Dependencies
+
+### Core Framework Dependencies
+- **@neondatabase/serverless**: Serverless PostgreSQL database connectivity
+- **drizzle-orm**: Type-safe ORM for database operations
+- **@tanstack/react-query**: Server state management and caching
+- **@radix-ui/***: Accessible UI component primitives
+- **express**: Web server framework
+- **passport**: Authentication middleware
+
+### Development and Build Tools
+- **vite**: Frontend build tool and development server
+- **typescript**: Static type checking
+- **tailwindcss**: Utility-first CSS framework
+- **esbuild**: Backend bundling for production
+
+### Authentication Services
+- **Replit Auth**: Primary authentication provider
+- **OpenID Connect**: Authentication protocol implementation
+
+### Media and Assets
+- **Cloudinary**: Video and image hosting for educational content
+- **Google Fonts**: Typography (Playfair Display, Inter)
+
+### UI and Styling
+- **shadcn/ui**: Pre-built component library
+- **lucide-react**: Icon library
+- **class-variance-authority**: Component variant management
+- **tailwind-merge**: Utility class merging
+
+The application is designed to run on Replit's infrastructure with automatic provisioning of database and authentication services, making it easily deployable and scalable for educational institutions and professional development organizations.

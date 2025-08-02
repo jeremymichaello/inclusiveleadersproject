@@ -1,0 +1,238 @@
+import { useEffect } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
+import { Bell, Users } from "lucide-react";
+import { isUnauthorizedError } from "@/lib/authUtils";
+import { useToast } from "@/hooks/use-toast";
+import UnitCard from "@/components/unit-card";
+import ProgressRing from "@/components/progress-ring";
+import VideoBackground from "@/components/video-background";
+
+export default function Dashboard() {
+  const { user, isLoading } = useAuth();
+  const { toast } = useToast();
+
+  const { data: units = [] } = useQuery({
+    queryKey: ["/api/units"],
+    retry: false,
+  });
+
+  const { data: teams = [] } = useQuery({
+    queryKey: ["/api/teams/my"],
+    retry: false,
+    meta: {
+      onError: (error: Error) => {
+        if (isUnauthorizedError(error)) {
+          toast({
+            title: "Unauthorized",
+            description: "You are logged out. Logging in again...",
+            variant: "destructive",
+          });
+          setTimeout(() => {
+            window.location.href = "/api/login";
+          }, 500);
+          return;
+        }
+      }
+    }
+  });
+
+  // Redirect to home if not authenticated
+  useEffect(() => {
+    if (!isLoading && !user) {
+      toast({
+        title: "Unauthorized",
+        description: "You are logged out. Logging in again...",
+        variant: "destructive",
+      });
+      setTimeout(() => {
+        window.location.href = "/api/login";
+      }, 500);
+      return;
+    }
+  }, [user, isLoading, toast]);
+
+  if (isLoading || !user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-400"></div>
+      </div>
+    );
+  }
+
+  const userInitials = user.firstName && user.lastName 
+    ? `${user.firstName[0]}${user.lastName[0]}`
+    : user.email?.[0]?.toUpperCase() || "U";
+
+  return (
+    <div className="relative min-h-screen">
+      <VideoBackground />
+      
+      {/* Navigation Header */}
+      <nav className="relative z-30 backdrop-blur-lg bg-black/20 border-b border-orange-400/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center">
+              <h2 className="font-serif text-xl font-bold gradient-text">Inclusive Leadership</h2>
+            </div>
+            
+            <div className="flex items-center space-x-4">
+              {/* Team Status */}
+              {teams.length > 0 && (
+                <div className="hidden md:flex items-center space-x-2">
+                  <span className="text-sm text-gray-300">Team:</span>
+                  <span className="text-orange-400 font-medium">{teams[0].code}</span>
+                  <div className="flex -space-x-2">
+                    <div className="w-6 h-6 bg-green-500 rounded-full border-2 border-gray-800"></div>
+                    <div className="w-6 h-6 bg-blue-500 rounded-full border-2 border-gray-800"></div>
+                    <div className="w-6 h-6 bg-purple-500 rounded-full border-2 border-gray-800"></div>
+                  </div>
+                </div>
+              )}
+
+              {/* Notifications */}
+              <button className="relative text-gray-300 hover:text-orange-400 transition-colors">
+                <Bell className="h-5 w-5" />
+                <span className="notification-badge">2</span>
+              </button>
+
+              {/* User Menu */}
+              <div className="relative">
+                <button className="flex items-center space-x-2 text-gray-300 hover:text-orange-400 transition-colors">
+                  <div className="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center">
+                    <span className="text-gray-900 font-semibold text-sm">{userInitials}</span>
+                  </div>
+                </button>
+              </div>
+
+              {/* Logout */}
+              <button 
+                onClick={() => window.location.href = "/api/logout"}
+                className="text-sm text-gray-400 hover:text-orange-400 transition-colors"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Progress Overview */}
+      <section className="relative z-10 py-12 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="content-card p-8 mb-8 fade-in">
+            <div className="grid md:grid-cols-3 gap-8 items-center">
+              <div>
+                <h3 className="font-serif text-2xl font-bold gradient-text mb-2">Your Progress</h3>
+                <p className="text-gray-300 mb-4">Continue your leadership journey</p>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span>Overall Completion</span>
+                    <span className="text-orange-400">23%</span>
+                  </div>
+                  <div className="w-full bg-gray-700 rounded-full h-2">
+                    <div className="bg-orange-400 h-2 rounded-full" style={{ width: "23%" }}></div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <ProgressRing progress={23} total={32} />
+              </div>
+
+              <div className="space-y-3">
+                <h4 className="font-semibold text-orange-400">Team Activity</h4>
+                {teams.length > 0 ? (
+                  <div className="space-y-2">
+                    <div className="team-member">
+                      <div className="w-6 h-6 bg-green-500 rounded-full"></div>
+                      <span className="text-sm">Team member completed Module 1.3</span>
+                    </div>
+                    <div className="team-member">
+                      <div className="w-6 h-6 bg-blue-500 rounded-full"></div>
+                      <span className="text-sm">New member joined team</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="text-center p-4 bg-gray-800/50 rounded-lg">
+                    <Users className="h-8 w-8 mx-auto mb-2 text-gray-500" />
+                    <p className="text-sm text-gray-400">Join a team to see activity</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Learning Units */}
+      <section className="relative z-10 py-12 px-4">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="font-serif text-4xl font-bold gradient-text text-center mb-4 fade-in">
+            Choose Your Path
+          </h2>
+          <p className="text-xl text-gray-300 text-center mb-12 fade-in stagger-1">
+            Each unit represents a different aspect of inclusive leadership. Work through them with your team.
+          </p>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {units.map((unit, index) => (
+              <UnitCard
+                key={unit.id}
+                unit={unit}
+                progress={index === 0 ? 37.5 : 0} // Mock progress for first unit
+                className={`fade-in stagger-${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team Collaboration Section */}
+      {teams.length > 0 && (
+        <section className="relative z-10 py-12 px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="content-card p-8 fade-in">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h3 className="font-serif text-3xl font-bold gradient-text mb-4">Team Workspace</h3>
+                  <p className="text-gray-300 mb-6">
+                    Collaborate with your colleagues in real-time, whether you're meeting in person or connecting virtually.
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3">
+                      <Users className="text-orange-400" />
+                      <span>Team Code: <strong className="text-orange-400">{teams[0].code}</strong></span>
+                    </div>
+                  </div>
+
+                  <button className="mt-6 px-6 py-3 themed-btn rounded-lg">
+                    Start Team Session
+                  </button>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-orange-400 mb-4">Team Members</h4>
+                  <div className="space-y-3">
+                    <div className="team-member">
+                      <div className="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center text-gray-900 font-semibold text-sm">
+                        {userInitials}
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium">{user.firstName} {user.lastName} (You)</div>
+                        <div className="text-sm text-gray-400">Working on Module 1.2</div>
+                      </div>
+                      <span className="w-3 h-3 bg-green-500 rounded-full"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

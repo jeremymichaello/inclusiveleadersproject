@@ -1,0 +1,322 @@
+import {
+  users,
+  teams,
+  teamMembers,
+  units,
+  modules,
+  userProgress,
+  teamProgress,
+  type User,
+  type UpsertUser,
+  type Team,
+  type InsertTeam,
+  type TeamMember,
+  type InsertTeamMember,
+  type Unit,
+  type Module,
+  type UserProgress,
+  type InsertUserProgress,
+  type TeamProgress,
+  type InsertTeamProgress,
+} from "@shared/schema";
+import { db } from "./db";
+import { eq, and, desc, asc } from "drizzle-orm";
+
+export interface IStorage {
+  // User operations - mandatory for Replit Auth
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  
+  // Team operations
+  createTeam(team: InsertTeam): Promise<Team>;
+  getTeamByCode(code: string): Promise<Team | undefined>;
+  getUserTeams(userId: string): Promise<Team[]>;
+  addTeamMember(teamMember: InsertTeamMember): Promise<TeamMember>;
+  getTeamMembers(teamId: string): Promise<(TeamMember & { user: User })[]>;
+  
+  // Learning content
+  getUnits(): Promise<Unit[]>;
+  getModulesByUnit(unitId: string): Promise<Module[]>;
+  getModule(moduleId: string): Promise<Module | undefined>;
+  
+  // Progress tracking
+  getUserProgress(userId: string, moduleId: string): Promise<UserProgress | undefined>;
+  updateUserProgress(progress: InsertUserProgress): Promise<UserProgress>;
+  getUserProgressByUnit(userId: string, unitId: string): Promise<UserProgress[]>;
+  getTeamProgress(teamId: string): Promise<(TeamProgress & { module: Module })[]>;
+  updateTeamProgress(teamId: string, moduleId: string): Promise<void>;
+}
+
+export class DatabaseStorage implements IStorage {
+  // User operations
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
+  // Team operations
+  async createTeam(teamData: InsertTeam): Promise<Team> {
+    const [team] = await db.insert(teams).values(teamData).returning();
+    return team;
+  }
+
+  async getTeamByCode(code: string): Promise<Team | undefined> {
+    const [team] = await db.select().from(teams).where(eq(teams.code, code));
+    return team;
+  }
+
+  async getUserTeams(userId: string): Promise<Team[]> {
+    const userTeams = await db
+      .select({ team: teams })
+      .from(teamMembers)
+      .innerJoin(teams, eq(teamMembers.teamId, teams.id))
+      .where(eq(teamMembers.userId, userId));
+    
+    return userTeams.map(row => row.team);
+  }
+
+  async addTeamMember(teamMemberData: InsertTeamMember): Promise<TeamMember> {
+    const [teamMember] = await db.insert(teamMembers).values(teamMemberData).returning();
+    return teamMember;
+  }
+
+  async getTeamMembers(teamId: string): Promise<(TeamMember & { user: User })[]> {
+    const members = await db
+      .select({
+        id: teamMembers.id,
+        teamId: teamMembers.teamId,
+        userId: teamMembers.userId,
+        role: teamMembers.role,
+        joinedAt: teamMembers.joinedAt,
+        user: users,
+      })
+      .from(teamMembers)
+      .innerJoin(users, eq(teamMembers.userId, users.id))
+      .where(eq(teamMembers.teamId, teamId));
+    
+    return members;
+  }
+
+  // Learning content
+  async getUnits(): Promise<Unit[]> {
+    return await db.select().from(units).orderBy(asc(units.order));
+  }
+
+  async getModulesByUnit(unitId: string): Promise<Module[]> {
+    return await db
+      .select()
+      .from(modules)
+      .where(eq(modules.unitId, unitId))
+      .orderBy(asc(modules.order));
+  }
+
+  async getModule(moduleId: string): Promise<Module | undefined> {
+    const [module] = await db.select().from(modules).where(eq(modules.id, moduleId));
+    return module;
+  }
+
+  // Progress tracking
+  async getUserProgress(userId: string, moduleId: string): Promise<UserProgress | undefined> {
+    const [progress] = await db
+      .select()
+      .from(userProgress)
+      .where(and(eq(userProgress.userId, userId), eq(userProgress.moduleId, moduleId)));
+    return progress;
+  }
+
+  async updateUserProgress(progressData: InsertUserProgress): Promise<UserProgress> {
+    const [progress] = await db
+      .insert(userProgress)
+      .values(progressData)
+      .onConflictDoUpdate({
+        target: [userProgress.userId, userProgress.moduleId],
+        set: {
+          ...progressData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return progress;
+  }
+
+  async getUserProgressByUnit(userId: string, unitId: string): Promise<UserProgress[]> {
+    return await db
+      .select({ progress: userProgress })
+      .from(userProgress)
+      .innerJoin(modules, eq(userProgress.moduleId, modules.id))
+      .where(and(eq(userProgress.userId, userId), eq(modules.unitId, unitId)))
+      .then(rows => rows.map(row => row.progress));
+  }
+
+  async getTeamProgress(teamId: string): Promise<(TeamProgress & { module: Module })[]> {
+    return await db
+      .select({
+        id: teamProgress.id,
+        teamId: teamProgress.teamId,
+        moduleId: teamProgress.moduleId,
+        completedMembers: teamProgress.completedMembers,
+        totalMembers: teamProgress.totalMembers,
+        lastActivity: teamProgress.lastActivity,
+        updatedAt: teamProgress.updatedAt,
+        module: modules,
+      })
+      .from(teamProgress)
+      .innerJoin(modules, eq(teamProgress.moduleId, modules.id))
+      .where(eq(teamProgress.teamId, teamId));
+  }
+
+  async updateTeamProgress(teamId: string, moduleId: string): Promise<void> {
+    // Count completed members for this module
+    const completedCount = await db
+      .select({ count: userProgress.userId })
+      .from(userProgress)
+      .innerJoin(teamMembers, eq(userProgress.userId, teamMembers.userId))
+      .where(
+        and(
+          eq(teamMembers.teamId, teamId),
+          eq(userProgress.moduleId, moduleId),
+          eq(userProgress.completed, true)
+        )
+      );
+
+    // Count total team members
+    const totalCount = await db
+      .select({ count: teamMembers.userId })
+      .from(teamMembers)
+      .where(eq(teamMembers.teamId, teamId));
+
+    await db
+      .insert(teamProgress)
+      .values({
+        teamId,
+        moduleId,
+        completedMembers: completedCount.length,
+        totalMembers: totalCount.length,
+        lastActivity: new Date(),
+      })
+      .onConflictDoUpdate({
+        target: [teamProgress.teamId, teamProgress.moduleId],
+        set: {
+          completedMembers: completedCount.length,
+          totalMembers: totalCount.length,
+          lastActivity: new Date(),
+          updatedAt: new Date(),
+        },
+      });
+  }
+
+  // Initialize default data
+  async initializeDefaultData(): Promise<void> {
+    // Check if units already exist
+    const existingUnits = await this.getUnits();
+    if (existingUnits.length > 0) return;
+
+    // Insert units
+    await db.insert(units).values([
+      {
+        id: "north",
+        name: "NORTH",
+        description: "Knowing Yourself",
+        color: "#f39c12",
+        icon: "compass",
+        order: 1,
+      },
+      {
+        id: "east", 
+        name: "EAST",
+        description: "Seeing the System",
+        color: "#10b981",
+        icon: "sun",
+        order: 2,
+      },
+      {
+        id: "south",
+        name: "SOUTH", 
+        description: "Aligning with Others",
+        color: "#f97316",
+        icon: "users",
+        order: 3,
+      },
+      {
+        id: "west",
+        name: "WEST",
+        description: "Repairing & Rejoicing", 
+        color: "#8b5cf6",
+        icon: "star",
+        order: 4,
+      },
+    ]);
+
+    // Insert modules for each unit
+    const moduleData = [
+      // North Unit modules
+      { unitId: "north", title: "Module 1.1: Foundational Identity", description: "Explore your core identity and values", order: 1 },
+      { unitId: "north", title: "Module 1.2: Narrative Memory", description: "Craft your collective story", order: 2 },
+      { unitId: "north", title: "Module 1.3: Contextual Embedding", description: "Understand your environmental context", order: 3 },
+      { unitId: "north", title: "Module 1.4: Purpose Activation", description: "Activate your core purpose", order: 4 },
+      { unitId: "north", title: "Module 1.5: Reflection Practice", description: "Develop reflective inquiry habits", order: 5 },
+      { unitId: "north", title: "Module 1.6: Wisdom Integration", description: "Integrate learnings into practice", order: 6 },
+      { unitId: "north", title: "Module 1.7: Identity Evolution", description: "Navigate identity development", order: 7 },
+      { unitId: "north", title: "Module 1.8: Future Self", description: "Envision your future leadership", order: 8 },
+
+      // East Unit modules  
+      { unitId: "east", title: "Module 2.1: System Mapping", description: "Map organizational systems", order: 1 },
+      { unitId: "east", title: "Module 2.2: Process Flow", description: "Analyze organizational processes", order: 2 },
+      { unitId: "east", title: "Module 2.3: Resource Alignment", description: "Align resources with goals", order: 3 },
+      { unitId: "east", title: "Module 2.4: Feedback Loops", description: "Create effective feedback systems", order: 4 },
+      { unitId: "east", title: "Module 2.5: Change Dynamics", description: "Understand organizational change", order: 5 },
+      { unitId: "east", title: "Module 2.6: Systems Thinking", description: "Apply systems thinking principles", order: 6 },
+      { unitId: "east", title: "Module 2.7: Network Analysis", description: "Analyze organizational networks", order: 7 },
+      { unitId: "east", title: "Module 2.8: System Integration", description: "Integrate system improvements", order: 8 },
+
+      // South Unit modules
+      { unitId: "south", title: "Module 3.1: Impact Assessment", description: "Assess organizational impact", order: 1 },
+      { unitId: "south", title: "Module 3.2: Change Catalysis", description: "Catalyze organizational change", order: 2 },
+      { unitId: "south", title: "Module 3.3: Stakeholder Engagement", description: "Engage key stakeholders", order: 3 },
+      { unitId: "south", title: "Module 3.4: Resource Mobilization", description: "Mobilize resources for change", order: 4 },
+      { unitId: "south", title: "Module 3.5: Coalition Building", description: "Build strategic coalitions", order: 5 },
+      { unitId: "south", title: "Module 3.6: Communication Strategy", description: "Develop communication plans", order: 6 },
+      { unitId: "south", title: "Module 3.7: Influence Networks", description: "Navigate influence networks", order: 7 },
+      { unitId: "south", title: "Module 3.8: Sustainable Change", description: "Create sustainable change", order: 8 },
+
+      // West Unit modules
+      { unitId: "west", title: "Module 4.1: Reflection Practice", description: "Establish reflective inquiry habits", order: 1 },
+      { unitId: "west", title: "Module 4.2: Knowledge Reframing", description: "Reinterpret insights for fresh perspectives", order: 2 },
+      { unitId: "west", title: "Module 4.3: Cultural Embedding", description: "Integrate practices into organizational culture", order: 3 },
+      { unitId: "west", title: "Module 4.4: Renewal Pathways", description: "Orchestrate rituals to reinvigorate purpose", order: 4 },
+      { unitId: "west", title: "Module 4.5: Wisdom Synthesis", description: "Combine collective learnings into artifacts", order: 5 },
+      { unitId: "west", title: "Module 4.6: Holistic Integration", description: "Connect insights across quadrants", order: 6 },
+      { unitId: "west", title: "Module 4.7: Narrative Reiteration", description: "Reinforce your evolving story", order: 7 },
+      { unitId: "west", title: "Module 4.8: Future Seeding", description: "Set aspirational challenges for next cycle", order: 8 },
+    ];
+
+    for (const module of moduleData) {
+      await db.insert(modules).values({
+        id: `${module.unitId}-${module.order}`,
+        unitId: module.unitId,
+        title: module.title,
+        description: module.description,
+        order: module.order,
+        estimatedDuration: 60, // Default 60 minutes
+        content: {}, // Empty content for now
+      });
+    }
+  }
+}
+
+export const storage = new DatabaseStorage();
