@@ -62,10 +62,10 @@ export default function Unit() {
 
   const getUnitInfo = (id: string) => {
     const unitData = {
-      north: { name: "NORTH", description: "Knowing Yourself", color: "#f39c12", textColor: "text-orange-400" },
-      east: { name: "EAST", description: "Seeing the System", color: "#10b981", textColor: "text-green-400" },
-      south: { name: "SOUTH", description: "Aligning with Others", color: "#f97316", textColor: "text-orange-400" },
-      west: { name: "WEST", description: "Repairing & Rejoicing", color: "#8b5cf6", textColor: "text-purple-400" },
+      north: { name: "NORTH", description: "Sense", color: "#f39c12", textColor: "text-orange-400" },
+      east: { name: "EAST", description: "Track", color: "#10b981", textColor: "text-green-400" },
+      south: { name: "SOUTH", description: "Align", color: "#f97316", textColor: "text-orange-400" },
+      west: { name: "WEST", description: "Repair, Restore, Rejoice", color: "#8b5cf6", textColor: "text-purple-400" },
     };
     return unitData[id as keyof typeof unitData] || unitData.north;
   };

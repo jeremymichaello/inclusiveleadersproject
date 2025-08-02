@@ -231,7 +231,7 @@ export class DatabaseStorage implements IStorage {
       {
         id: "north",
         name: "NORTH",
-        description: "Knowing Yourself",
+        description: "Sense",
         color: "#f39c12",
         icon: "compass",
         order: 1,
@@ -239,7 +239,7 @@ export class DatabaseStorage implements IStorage {
       {
         id: "east", 
         name: "EAST",
-        description: "Seeing the System",
+        description: "Track",
         color: "#10b981",
         icon: "sun",
         order: 2,
@@ -247,7 +247,7 @@ export class DatabaseStorage implements IStorage {
       {
         id: "south",
         name: "SOUTH", 
-        description: "Aligning with Others",
+        description: "Align",
         color: "#f97316",
         icon: "users",
         order: 3,
@@ -255,7 +255,7 @@ export class DatabaseStorage implements IStorage {
       {
         id: "west",
         name: "WEST",
-        description: "Repairing & Rejoicing", 
+        description: "Repair, Restore, Rejoice", 
         color: "#8b5cf6",
         icon: "star",
         order: 4,
