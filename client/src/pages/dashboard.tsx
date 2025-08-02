@@ -181,7 +181,6 @@ export default function Dashboard() {
                   alt="Leadership Star" 
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-orange-400/5 to-transparent"></div>
               </div>
               <div className="absolute -inset-4 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-full opacity-5 animate-pulse"></div>
               <div className="absolute -inset-6 bg-gradient-to-r from-yellow-400/5 to-orange-400/5 rounded-full opacity-10 animate-ping"></div>
