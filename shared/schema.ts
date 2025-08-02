@@ -421,6 +421,175 @@ export type InsertPeerRecognition = typeof peerRecognitions.$inferInsert;
 export type RecognitionAchievement = typeof recognitionAchievements.$inferSelect;
 export type InsertRecognitionAchievement = typeof recognitionAchievements.$inferInsert;
 
+// Gamification tables
+export const badges = pgTable("badges", {
+  id: varchar("id").primaryKey(),
+  type: varchar("type", { length: 50 }).notNull(),
+  title: varchar("title", { length: 100 }).notNull(),
+  description: text("description").notNull(),
+  icon: varchar("icon", { length: 50 }),
+  rarity: varchar("rarity", { length: 20 }).notNull(),
+  category: varchar("category", { length: 50 }).notNull(),
+  points: integer("points").default(0),
+  criteria: jsonb("criteria"),
+});
+
+export const userBadges = pgTable("user_badges", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  badgeId: varchar("badge_id").references(() => badges.id).notNull(),
+  earnedAt: timestamp("earned_at").defaultNow(),
+  progress: integer("progress").default(0),
+}, (table) => [
+  unique().on(table.userId, table.badgeId),
+]);
+
+export const streakData = pgTable("streak_data", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull().unique(),
+  currentStreak: integer("current_streak").default(0),
+  longestStreak: integer("longest_streak").default(0),
+  lastActivityDate: timestamp("last_activity_date"),
+  weeklyGoal: integer("weekly_goal").default(5),
+  weeklyProgress: integer("weekly_progress").default(0),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const habits = pgTable("habits", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  name: varchar("name", { length: 100 }).notNull(),
+  description: text("description"),
+  category: varchar("category", { length: 50 }).notNull(),
+  target: integer("target").notNull(),
+  currentStreak: integer("current_streak").default(0),
+  bestStreak: integer("best_streak").default(0),
+  lastCompleted: timestamp("last_completed"),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const simulationScenarios = pgTable("simulation_scenarios", {
+  id: varchar("id").primaryKey(),
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description").notNull(),
+  category: varchar("category", { length: 50 }).notNull(),
+  difficulty: varchar("difficulty", { length: 20 }).notNull(),
+  estimatedTime: integer("estimated_time").notNull(),
+  prerequisiteId: varchar("prerequisite_id"),
+  profileTypes: jsonb("profile_types").notNull(),
+  scenarioData: jsonb("scenario_data").notNull(),
+  isActive: boolean("is_active").default(true),
+});
+
+export const simulationResults = pgTable("simulation_results", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  scenarioId: varchar("scenario_id").references(() => simulationScenarios.id).notNull(),
+  score: integer("score").notNull(),
+  timeSpent: integer("time_spent").notNull(),
+  decisions: jsonb("decisions").notNull(),
+  feedback: jsonb("feedback"),
+  completedAt: timestamp("completed_at").defaultNow(),
+});
+
+export const teamChallenges = pgTable("team_challenges", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description").notNull(),
+  type: varchar("type", { length: 50 }).notNull(),
+  status: varchar("status", { length: 20 }).default("upcoming"),
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  targetMetric: varchar("target_metric", { length: 50 }).notNull(),
+  targetValue: integer("target_value").notNull(),
+  reward: text("reward").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const challengeParticipants = pgTable("challenge_participants", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  challengeId: varchar("challenge_id").references(() => teamChallenges.id, { onDelete: "cascade" }).notNull(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  joinedAt: timestamp("joined_at").defaultNow(),
+  progress: integer("progress").default(0),
+}, (table) => [
+  unique().on(table.challengeId, table.userId),
+]);
+
+// Gamification relations
+export const badgesRelations = relations(badges, ({ many }) => ({
+  userBadges: many(userBadges),
+}));
+
+export const userBadgesRelations = relations(userBadges, ({ one }) => ({
+  user: one(users, { fields: [userBadges.userId], references: [users.id] }),
+  badge: one(badges, { fields: [userBadges.badgeId], references: [badges.id] }),
+}));
+
+export const streakDataRelations = relations(streakData, ({ one }) => ({
+  user: one(users, { fields: [streakData.userId], references: [users.id] }),
+}));
+
+export const habitsRelations = relations(habits, ({ one }) => ({
+  user: one(users, { fields: [habits.userId], references: [users.id] }),
+}));
+
+export const simulationScenariosRelations = relations(simulationScenarios, ({ many }) => ({
+  results: many(simulationResults),
+}));
+
+export const simulationResultsRelations = relations(simulationResults, ({ one }) => ({
+  user: one(users, { fields: [simulationResults.userId], references: [users.id] }),
+  scenario: one(simulationScenarios, { fields: [simulationResults.scenarioId], references: [simulationScenarios.id] }),
+}));
+
+export const teamChallengesRelations = relations(teamChallenges, ({ many }) => ({
+  participants: many(challengeParticipants),
+}));
+
+export const challengeParticipantsRelations = relations(challengeParticipants, ({ one }) => ({
+  challenge: one(teamChallenges, { fields: [challengeParticipants.challengeId], references: [teamChallenges.id] }),
+  user: one(users, { fields: [challengeParticipants.userId], references: [users.id] }),
+}));
+
+// Gamification types
+export type Badge = typeof badges.$inferSelect;
+export type UserBadge = typeof userBadges.$inferSelect;
+export type StreakData = typeof streakData.$inferSelect;
+export type Habit = typeof habits.$inferSelect;
+export type SimulationScenario = typeof simulationScenarios.$inferSelect;
+export type SimulationResult = typeof simulationResults.$inferSelect;
+export type TeamChallenge = typeof teamChallenges.$inferSelect;
+export type ChallengeParticipant = typeof challengeParticipants.$inferSelect;
+
+// Gamification insert schemas
+export const insertBadgeSchema = createInsertSchema(badges);
+export const insertUserBadgeSchema = createInsertSchema(userBadges).omit({
+  id: true,
+  earnedAt: true,
+});
+export const insertStreakDataSchema = createInsertSchema(streakData).omit({
+  id: true,
+  updatedAt: true,
+});
+export const insertHabitSchema = createInsertSchema(habits).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertSimulationResultSchema = createInsertSchema(simulationResults).omit({
+  id: true,
+  completedAt: true,
+});
+export const insertTeamChallengeSchema = createInsertSchema(teamChallenges).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertChallengeParticipantSchema = createInsertSchema(challengeParticipants).omit({
+  id: true,
+  joinedAt: true,
+});
+
 // Insert schemas for collaboration features
 export const insertDiscussionSchema = createInsertSchema(discussions).omit({
   id: true,

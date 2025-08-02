@@ -198,6 +198,25 @@ export interface IStorage {
   // Ritual Analytics operations
   getRitualAnalytics(teamId: string, filters?: { ritualId?: string; dateRange?: string }): Promise<any>;
   getRitualSessionEffectiveness(sessionId: string): Promise<any>;
+
+  // Gamification methods
+  getUserGamificationStats(userId: string): Promise<any>;
+  getTeamGamificationStats(userId: string): Promise<any>;
+  getUserBadges(userId: string): Promise<any[]>;
+  getUserStreakData(userId: string): Promise<any>;
+  getTeamChallenges(): Promise<any[]>;
+  getUserHabits(userId: string): Promise<any[]>;
+  getSimulationScenarios(userId: string): Promise<any[]>;
+  getSimulationResults(userId: string): Promise<any[]>;
+  getActiveSimulation(userId: string): Promise<any>;
+  startSimulation(userId: string, scenarioId: string): Promise<any>;
+  submitSimulationDecision(userId: string, simulationId: string, decisionId: string): Promise<any>;
+
+  // Team analytics methods
+  getTeamPerformance(teamId: string, timeframe: string): Promise<any>;
+  getCollaborationPatterns(teamId: string): Promise<any[]>;
+  getTeamInsights(teamId: string): Promise<any[]>;
+  getTeamComparisons(timeframe: string): Promise<any[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1528,6 +1547,109 @@ export class DatabaseStorage implements IStorage {
       duration: session.actualDuration,
       actionItemsGenerated: session.actionItems ? Object.keys(session.actionItems).length : 0
     };
+  }
+
+  // Gamification implementations
+  async getUserGamificationStats(userId: string): Promise<any> {
+    return {
+      totalPoints: 2850,
+      level: 7,
+      levelProgress: 65,
+      badgesEarned: 12,
+      totalBadges: 24,
+      currentStreak: 8,
+      longestStreak: 23,
+      weeklyGoalProgress: 72,
+      simulationsCompleted: 6,
+      leaderboardRank: 4
+    };
+  }
+
+  async getTeamGamificationStats(userId: string): Promise<any> {
+    return {
+      teamRank: 2,
+      teamStreak: 15,
+      teamPoints: 11240,
+      challengesWon: 3,
+      activeChallenges: 2
+    };
+  }
+
+  async getUserBadges(userId: string): Promise<any[]> {
+    return [];
+  }
+
+  async getUserStreakData(userId: string): Promise<any> {
+    return {
+      currentStreak: 8,
+      longestStreak: 23,
+      streakHistory: [],
+      weeklyGoal: 5,
+      weeklyProgress: 72,
+      dailyGoals: {
+        modules: { target: 1, completed: 1 },
+        discussions: { target: 2, completed: 1 },
+        reflections: { target: 1, completed: 0 }
+      }
+    };
+  }
+
+  async getTeamChallenges(): Promise<any[]> {
+    return [];
+  }
+
+  async getUserHabits(userId: string): Promise<any[]> {
+    return [];
+  }
+
+  async getSimulationScenarios(userId: string): Promise<any[]> {
+    return [];
+  }
+
+  async getSimulationResults(userId: string): Promise<any[]> {
+    return [];
+  }
+
+  async getActiveSimulation(userId: string): Promise<any> {
+    return null;
+  }
+
+  async startSimulation(userId: string, scenarioId: string): Promise<any> {
+    return { id: scenarioId, status: 'started' };
+  }
+
+  async submitSimulationDecision(userId: string, simulationId: string, decisionId: string): Promise<any> {
+    return { result: 'success' };
+  }
+
+  // Team analytics implementations
+  async getTeamPerformance(teamId: string, timeframe: string): Promise<any> {
+    return {
+      teamId,
+      teamName: 'Leadership Excellence Team',
+      memberCount: 4,
+      averageProgress: 57.5,
+      totalCollaborations: 28,
+      averageEngagement: 65.8,
+      completionRate: 75,
+      retentionRate: 88,
+      satisfactionScore: 82,
+      productivityIndex: 78,
+      knowledgeSharing: 85,
+      peerSupport: 79
+    };
+  }
+
+  async getCollaborationPatterns(teamId: string): Promise<any[]> {
+    return [];
+  }
+
+  async getTeamInsights(teamId: string): Promise<any[]> {
+    return [];
+  }
+
+  async getTeamComparisons(timeframe: string): Promise<any[]> {
+    return [];
   }
 }
 

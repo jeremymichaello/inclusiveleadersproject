@@ -1644,6 +1644,186 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Gamification API routes
+  app.get('/api/gamification/user-stats', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const stats = await storage.getUserGamificationStats(userId);
+      res.json(stats);
+    } catch (error) {
+      console.error('Error fetching user gamification stats:', error);
+      res.status(500).json({ message: 'Failed to fetch gamification stats' });
+    }
+  });
+
+  app.get('/api/gamification/team-stats', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const stats = await storage.getTeamGamificationStats(userId);
+      res.json(stats);
+    } catch (error) {
+      console.error('Error fetching team gamification stats:', error);
+      res.status(500).json({ message: 'Failed to fetch team gamification stats' });
+    }
+  });
+
+  app.get('/api/gamification/badges', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const badges = await storage.getUserBadges(userId);
+      res.json(badges);
+    } catch (error) {
+      console.error('Error fetching user badges:', error);
+      res.status(500).json({ message: 'Failed to fetch badges' });
+    }
+  });
+
+  app.get('/api/gamification/streak-data', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const streakData = await storage.getUserStreakData(userId);
+      res.json(streakData);
+    } catch (error) {
+      console.error('Error fetching streak data:', error);
+      res.status(500).json({ message: 'Failed to fetch streak data' });
+    }
+  });
+
+  app.get('/api/gamification/team-challenges', isAuthenticated, async (req: any, res) => {
+    try {
+      const challenges = await storage.getTeamChallenges();
+      res.json(challenges);
+    } catch (error) {
+      console.error('Error fetching team challenges:', error);
+      res.status(500).json({ message: 'Failed to fetch challenges' });
+    }
+  });
+
+  app.get('/api/gamification/habits', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const habits = await storage.getUserHabits(userId);
+      res.json(habits);
+    } catch (error) {
+      console.error('Error fetching habits:', error);
+      res.status(500).json({ message: 'Failed to fetch habits' });
+    }
+  });
+
+  app.get('/api/gamification/simulation-scenarios', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const scenarios = await storage.getSimulationScenarios(userId);
+      res.json(scenarios);
+    } catch (error) {
+      console.error('Error fetching simulation scenarios:', error);
+      res.status(500).json({ message: 'Failed to fetch scenarios' });
+    }
+  });
+
+  app.get('/api/gamification/simulation-results', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const results = await storage.getSimulationResults(userId);
+      res.json(results);
+    } catch (error) {
+      console.error('Error fetching simulation results:', error);
+      res.status(500).json({ message: 'Failed to fetch results' });
+    }
+  });
+
+  app.get('/api/gamification/active-simulation', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const activeSimulation = await storage.getActiveSimulation(userId);
+      res.json(activeSimulation);
+    } catch (error) {
+      console.error('Error fetching active simulation:', error);
+      res.status(500).json({ message: 'Failed to fetch active simulation' });
+    }
+  });
+
+  app.post('/api/gamification/start-simulation', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { scenarioId } = req.body;
+      const simulation = await storage.startSimulation(userId, scenarioId);
+      res.json(simulation);
+    } catch (error) {
+      console.error('Error starting simulation:', error);
+      res.status(500).json({ message: 'Failed to start simulation' });
+    }
+  });
+
+  app.post('/api/gamification/submit-decision', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { simulationId, decisionId } = req.body;
+      const result = await storage.submitSimulationDecision(userId, simulationId, decisionId);
+      res.json(result);
+    } catch (error) {
+      console.error('Error submitting decision:', error);
+      res.status(500).json({ message: 'Failed to submit decision' });
+    }
+  });
+
+  // Team analytics API routes
+  app.get('/api/teams/members/:teamId?', isAuthenticated, async (req: any, res) => {
+    try {
+      const { teamId } = req.params;
+      const members = await storage.getTeamMembers(teamId || 'all');
+      res.json(members);
+    } catch (error) {
+      console.error('Error fetching team members:', error);
+      res.status(500).json({ message: 'Failed to fetch team members' });
+    }
+  });
+
+  app.get('/api/teams/performance/:teamId', isAuthenticated, async (req: any, res) => {
+    try {
+      const { teamId } = req.params;
+      const { timeframe } = req.query;
+      const performance = await storage.getTeamPerformance(teamId, timeframe as string);
+      res.json(performance);
+    } catch (error) {
+      console.error('Error fetching team performance:', error);
+      res.status(500).json({ message: 'Failed to fetch team performance' });
+    }
+  });
+
+  app.get('/api/teams/collaboration-patterns/:teamId', isAuthenticated, async (req: any, res) => {
+    try {
+      const { teamId } = req.params;
+      const patterns = await storage.getCollaborationPatterns(teamId);
+      res.json(patterns);
+    } catch (error) {
+      console.error('Error fetching collaboration patterns:', error);
+      res.status(500).json({ message: 'Failed to fetch collaboration patterns' });
+    }
+  });
+
+  app.get('/api/teams/insights/:teamId', isAuthenticated, async (req: any, res) => {
+    try {
+      const { teamId } = req.params;
+      const insights = await storage.getTeamInsights(teamId);
+      res.json(insights);
+    } catch (error) {
+      console.error('Error fetching team insights:', error);
+      res.status(500).json({ message: 'Failed to fetch team insights' });
+    }
+  });
+
+  app.get('/api/teams/comparisons', isAuthenticated, async (req: any, res) => {
+    try {
+      const { timeframe } = req.query;
+      const comparisons = await storage.getTeamComparisons(timeframe as string);
+      res.json(comparisons);
+    } catch (error) {
+      console.error('Error fetching team comparisons:', error);
+      res.status(500).json({ message: 'Failed to fetch team comparisons' });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

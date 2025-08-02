@@ -15,6 +15,8 @@ import Analytics from "@/pages/analytics";
 import AdminAnalytics from "@/pages/admin-analytics";
 import AIAnalytics from "@/pages/ai-analytics";
 import RealTimeAnalytics from "@/pages/realtime-analytics";
+import TeamAnalytics from "@/pages/team-analytics";
+import Gamification from "@/pages/gamification";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -36,6 +38,8 @@ function Router() {
           <Route path="/admin-analytics" component={AdminAnalytics} />
           <Route path="/ai-analytics" component={AIAnalytics} />
           <Route path="/realtime-analytics" component={RealTimeAnalytics} />
+          <Route path="/team-analytics" component={TeamAnalytics} />
+          <Route path="/gamification" component={Gamification} />
         </>
       )}
       <Route component={NotFound} />
