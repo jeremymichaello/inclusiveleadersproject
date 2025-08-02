@@ -929,61 +929,6 @@ const Profile = memo(() => {
           </Card>
 
           <div className="space-y-8">
-            {/* Quick Actions */}
-            <Card className="bg-gray-800/50 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-orange-400 flex items-center gap-2">
-                  <Settings className="h-5 w-5" />
-                  Leadership Tools
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {!leadershipProfile ? (
-                  <div className="space-y-3">
-                    <Button 
-                      onClick={() => setShowAssessment(true)}
-                      className="w-full themed-btn" 
-                      size="sm"
-                    >
-                      <Compass className="h-4 w-4 mr-2" />
-                      Take STAR Compass Assessment
-                    </Button>
-                    <div className="bg-orange-900/20 border border-orange-700/30 rounded-lg p-3">
-                      <p className="text-orange-200 text-xs">
-                        <strong>Take it anytime:</strong> You can retake this assessment whenever you face new challenges or want to reflect on how your leadership headspace has evolved.
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    <Button 
-                      onClick={() => setShowAssessment(true)}
-                      className="w-full themed-btn" 
-                      size="sm"
-                    >
-                      <Compass className="h-4 w-4 mr-2" />
-                      Retake STAR Compass
-                    </Button>
-                    <div className="bg-blue-900/20 border border-blue-700/30 rounded-lg p-3">
-                      <p className="text-blue-200 text-xs">
-                        <strong>Reflect on your current headspace:</strong> Retake anytime to explore how your leadership approach shifts with different challenges.
-                      </p>
-                    </div>
-                  </div>
-                )}
-                <Button 
-                  variant="outline" 
-                  className="w-full" 
-                  size="sm"
-                  disabled
-                  title="Progress Report feature coming soon"
-                >
-                  <BarChart3 className="h-4 w-4 mr-2" />
-                  Progress Report (Coming Soon)
-                </Button>
-              </CardContent>
-            </Card>
-
             {/* Preferences */}
             <Card className="bg-gray-800/50 border-gray-700">
               <CardHeader>
