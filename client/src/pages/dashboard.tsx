@@ -16,12 +16,12 @@ export default function Dashboard() {
   const { toast } = useToast();
   const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
 
-  const { data: units = [] } = useQuery({
+  const { data: units = [] } = useQuery<any[]>({
     queryKey: ["/api/units"],
     retry: false,
   });
 
-  const { data: teams = [] } = useQuery({
+  const { data: teams = [] } = useQuery<any[]>({
     queryKey: ["/api/teams/my"],
     retry: false,
     meta: {
@@ -64,9 +64,9 @@ export default function Dashboard() {
     );
   }
 
-  const userInitials = user.firstName && user.lastName 
+  const userInitials = user?.firstName && user?.lastName 
     ? `${user.firstName[0]}${user.lastName[0]}`
-    : user.email?.[0]?.toUpperCase() || "U";
+    : user?.email?.[0]?.toUpperCase() || "U";
 
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
@@ -166,19 +166,37 @@ export default function Dashboard() {
       </section>
 
       {/* Hero Star Image */}
-      <section className="relative z-10 py-8 px-4">
-        <div className="max-w-7xl mx-auto flex justify-center">
-          <div className="relative group">
-            <div className="absolute inset-0 bg-gradient-to-r from-orange-400/20 to-yellow-400/20 rounded-full blur-xl group-hover:blur-2xl transition-all duration-500"></div>
-            <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-orange-400/50 shadow-2xl group-hover:border-orange-400 transition-all duration-300 group-hover:scale-105">
-              <img 
-                src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
-                alt="Leadership Star" 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-50"></div>
+      <section className="relative z-10 py-16 px-4">
+        <div className="max-w-7xl mx-auto">
+          {/* Background glow */}
+          <div className="absolute inset-0 bg-gradient-to-r from-orange-400/10 via-yellow-400/15 to-orange-400/10 rounded-3xl blur-3xl"></div>
+          
+          <div className="relative flex flex-col items-center">
+            {/* Enhanced Star */}
+            <div className="relative group mb-8">
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-400/40 to-yellow-400/40 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500 scale-150"></div>
+              <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-orange-400 shadow-2xl group-hover:border-yellow-400 transition-all duration-300 group-hover:scale-110">
+                <img 
+                  src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
+                  alt="Leadership Star" 
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-orange-400/10 to-transparent"></div>
+              </div>
+              <div className="absolute -inset-4 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-full opacity-30 animate-pulse"></div>
+              <div className="absolute -inset-8 bg-gradient-to-r from-yellow-400/20 to-orange-400/20 rounded-full opacity-50 animate-ping"></div>
             </div>
-            <div className="absolute -inset-2 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-full opacity-20 animate-pulse"></div>
+            
+            {/* Enhanced Text */}
+            <div className="text-center relative">
+              <div className="absolute inset-0 bg-black/20 backdrop-blur-sm rounded-2xl -m-8 p-8"></div>
+              <h2 className="relative font-serif text-5xl md:text-6xl font-bold bg-gradient-to-r from-orange-300 via-yellow-300 to-orange-300 bg-clip-text text-transparent mb-6 drop-shadow-2xl">
+                Choose Your Path
+              </h2>
+              <p className="relative text-xl md:text-2xl text-gray-100 font-medium drop-shadow-lg max-w-3xl">
+                Each unit represents a different aspect of inclusive leadership. Work through them with your team.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -186,12 +204,6 @@ export default function Dashboard() {
       {/* Learning Units */}
       <section className="relative z-10 py-12 px-4">
         <div className="max-w-7xl mx-auto">
-          <h2 className="font-serif text-4xl font-bold gradient-text text-center mb-4 fade-in">
-            Choose Your Path
-          </h2>
-          <p className="text-xl text-gray-300 text-center mb-12 fade-in stagger-1">
-            Each unit represents a different aspect of inclusive leadership. Work through them with your team.
-          </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {units.map((unit, index) => (
@@ -238,7 +250,7 @@ export default function Dashboard() {
                         {userInitials}
                       </div>
                       <div className="flex-1">
-                        <div className="font-medium">{user.firstName} {user.lastName} (You)</div>
+                        <div className="font-medium">{user?.firstName} {user?.lastName} (You)</div>
                         <div className="text-sm text-gray-400">Working on Module 1.2</div>
                       </div>
                       <span className="w-3 h-3 bg-green-500 rounded-full"></span>
