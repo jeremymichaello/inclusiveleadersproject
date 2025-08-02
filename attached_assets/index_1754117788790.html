@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1.2 Narrative Memory: Craft Your Collective Story</title>
+    <script src="https://cdn-tailwindcss.vercel.app/"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #f39c12; --gold-light: #fde68a; --teal-dark: #002a36; --teal-card: rgba(0, 60, 76, 0.75); --teal-input: rgba(0, 21, 28, 0.7); }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--teal-dark); color: #e5e7eb; overflow-x: hidden; font-size: 1.125rem; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .gradient-text { background: linear-gradient(to right, var(--gold), var(--gold-light), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        #video-bg { position: fixed; top: 0; left: 0; min-width: 100%; min-height: 100%; width: auto; height: auto; z-index: -2; object-fit: cover; filter: blur(4px); }
+        .video-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(10, 25, 15, 0.88); z-index: -1; }
+        .section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 5rem 1rem; position: relative; border-bottom: 1px solid rgba(253, 230, 138, 0.1); opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .section.is-visible { opacity: 1; transform: translateY(0); }
+        .content-card { background: var(--teal-card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(243, 156, 18, 0.2); border-radius: 1.5rem; color: #e5e7eb; width: 100%; max-width: 56rem; box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37); }
+        .themed-textarea, .themed-input { background-color: var(--teal-input); border: 1px solid rgba(243, 156, 18, 0.4); color: #e5e7eb; transition: all 0.3s ease; border-radius: 0.5rem; font-size: 1.125rem; }
+        .themed-btn { background-color: var(--gold); color: var(--teal-dark); font-weight: 600; border: 2px solid rgba(243, 156, 18, 0.4); transition: all 0.2s ease-in-out; }
+        .themed-btn:hover { background-color: rgba(253, 230, 138, 0.2); border-color: var(--gold-light); transform: scale(1.02); color: var(--gold-light); }
+        .reading-card { background: rgba(0, 21, 28, 0.4); border-left: 4px solid var(--gold); }
+        #side-nav { position: fixed; top: 50%; right: 1rem; transform: translateY(-50%); display: flex; flex-direction: column; gap: 1rem; z-index: 10; }
+        .nav-dot { width: 12px; height: 12px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.3); transition: all 0.3s ease; cursor: pointer; border: 2px solid transparent; }
+        .nav-dot.active { background-color: var(--gold); transform: scale(1.3); }
+        .themed-checkbox { accent-color: var(--gold); width: 1.25rem; height: 1.25rem; }
+        .video-container { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 0.75rem; border: 2px solid rgba(243, 156, 18, 0.2); }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .organizer-btn { border: 2px solid var(--gold-light); color: var(--gold-light); transition: all 0.3s; }
+        .organizer-btn.active, .organizer-btn:hover { background-color: var(--gold); color: var(--teal-dark); }
+        
+        /* Flip Card Styles */
+        .flip-card-container { perspective: 1000px; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d; }
+        .flip-card-container.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; }
+        .flip-card-back { transform: rotateY(180deg); }
+    </style>
+</head>
+<body>
+    <div class="video-overlay"></div>
+    <video playsinline autoplay muted loop id="video-bg">
+        <source src="https://res.cloudinary.com/do7xjiqlw/video/upload/v1753188687/Forest_Video_Ready_Now__nxlpip.mp4" type="video/mp4">
+    </video>
+    
+    <nav id="side-nav" aria-label="Module Sections"></nav>
+    <main id="main-content"></main>
+
+    <script type="module">
+        // Firebase SDK Imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- App State ---
+        let db, auth, userId;
+        let narrativeData = {}; // All user data stored here
+        let unsubscribe;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        // --- UI Element References ---
+        const mainContent = document.getElementById('main-content');
+        const sideNav = document.getElementById('side-nav');
+
+        // --- Lesson Plan Data ---
+        const lessonData = [
+            {
+                id: 'welcome',
+                title: 'The Journey Begins',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 text-center space-y-6"><h1 class="font-serif text-5xl md:text-6xl font-bold gradient-text">Module 1.2 Narrative Memory: Craft Your Collective Story</h1><p class="text-2xl leading-relaxed text-gray-300">Every team has a story. Most are written by accident. This journey is about crafting yours with intention, heart, and purpose.</p><div class="mt-8 animate-bounce flex flex-col items-center"><p class="text-xl text-gold">Scroll to begin your story</p><svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mt-2 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></div></div>`
+            },
+            {
+                id: 'purpose-and-objectives',
+                title: 'Purpose & Objectives',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-8"><h2 class="font-serif text-5xl md:text-6xl font-bold gradient-text text-center">Purpose & Objectives</h2><p class="text-2xl leading-relaxed text-gray-300 text-center">You are now embarking on the first part of your journey. This module is designed to help you explore the "why" behind narrative memory and prepare you for the adventure ahead by exploring the courage and inclusive mindset required to begin.</p><div class="reading-card p-6 rounded-lg text-left"><h3 class="font-serif text-2xl text-gold-light mb-2">Key Objectives</h3><ul class="text-xl text-gray-300 list-disc list-inside space-y-2"><li>Create an inclusive, heartwarming narrative that authentically represents your team.</li><li>Build empathy, belonging, and a shared sense of pride.</li><li>Enhance trust and psychological safety through shared stories.</li></ul></div></div>`
+            },
+            {
+                id: 'educator-spotlight',
+                title: 'A Leader\'s Perspective',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-8"><div class="space-y-4 text-center"><h3 class="font-serif text-3xl text-gold-light">A Leader's Perspective on Community</h3><p class="text-xl text-gray-300 mb-4">With our objectives clear, let's ground this work in the perspective of a St. Louis leader dedicated to building a stronger, more connected community.</p><div class="reading-card p-6 rounded-lg text-left my-6"><h3 class="font-serif text-2xl text-gold-light mb-2">Educator Spotlight: Dr. Yemi Akande-Bartsch</h3><p class="text-xl text-gray-300">As you explore these concepts, channel the work of Dr. Yemi Akande-Bartsch, President & CEO of FOCUS St. Louis. Her career is dedicated to developing leaders who can navigate complex conversations and build a more inclusive region—skills that begin with the courage and empathy discussed here.</p></div><div class="video-container"><iframe src="https://www.youtube.com/embed/D2FgNPO57to" title="Dr. Yemi Akande-Bartsch on Leadership" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div></div>`
+            },
+            {
+                id: 'brene-brown-interactive',
+                title: 'The Courage to Begin',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-8"><div class="space-y-4 text-center"><h3 class="font-serif text-3xl text-gold-light">Video & Activity: The Power of Vulnerability</h3><p class="text-xl text-gray-300 mb-4">Dr. Akande-Bartsch's work highlights the importance of leadership in community building. Now, let's explore the core personal emotion required for that leadership: courage. Watch Brené Brown's seminal talk, then interact with the "Courage Catalog" below to deepen your understanding.</p><div class="video-container"><iframe src="https://www.youtube.com/embed/iCvmsMzlF7o" title="Brené Brown: The Power of Vulnerability" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div><div class="p-6 bg-black/20 rounded-lg mt-8"><h3 class="font-serif text-2xl text-gold-light mb-4 text-center">Courage Catalog</h3><div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center" id="organizer-controls-courage"><button class="organizer-btn p-3 rounded-lg text-lg" data-term="vulnerability">Vulnerability</button><button class="organizer-btn p-3 rounded-lg text-lg" data-term="courage">Courage</button><button class="organizer-btn p-3 rounded-lg text-lg" data-term="shame">Shame</button><button class="organizer-btn p-3 rounded-lg text-lg" data-term="empathy">Empathy</button></div><div id="organizer-display-courage" class="reading-card p-4 mt-4 rounded-lg text-left min-h-[100px]"></div></div></div>`
+            },
+            {
+                id: 'deia-intro',
+                title: 'The Neuroscience of Exclusion',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-8"><div class="space-y-4 text-center"><h3 class="font-serif text-3xl text-gold-light">Video & Activity: The Neuroscience of Exclusion</h3><p class="text-xl text-gray-300 mb-4">Understanding courage is the first step. Now, we must apply a lens of inclusion by understanding its opposite: exclusion. Watch David Rock's talk on how our brains process social pain, then use the interactive organizer to reflect on how to build a truly inclusive story.</p><div class="video-container"><iframe src="https://www.youtube.com/embed/l_5oGqSfL-Y" title="David Rock: The Brain - The Pain of Social Exclusion" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div><div class="p-6 bg-black/20 rounded-lg mt-8"><h3 class="font-serif text-2xl text-gold-light mb-4 text-center">Inclusion Lens</h3><div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center" id="organizer-controls-deia"><button class="organizer-btn p-3 rounded-lg text-lg" data-term="diversity">Diversity</button><button class="organizer-btn p-3 rounded-lg text-lg" data-term="equity">Equity</button><button class="organizer-btn p-3 rounded-lg text-lg" data-term="inclusion">Inclusion</button><button class="organizer-btn p-3 rounded-lg text-lg" data-term="belonging">Belonging</button></div><div id="organizer-display-deia" class="reading-card p-4 mt-4 rounded-lg text-left min-h-[100px]"></div></div></div>`
+            },
+            {
+                id: 'stl-case-study',
+                title: 'A St. Louis Case Study',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-6">
+                            <h2 class="font-serif text-4xl font-bold gradient-text text-center">A St. Louis Case Study: The Roots of Mistrust</h2>
+                            <p class="text-xl text-gray-300 text-center mb-6">The previous video explained that social exclusion is processed like physical pain in the brain. The St. Louis region provides a powerful, real-world case study of how decades of exclusionary policies have created conflicting narrative memories, leading to deep-seated mistrust between communities. First, watch this video for context.</p>
+                            <div class="video-container mb-8"><iframe src="https://www.youtube.com/embed/FAR1mC_wEK0" title="The Delmar Divide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                            <div class="reading-card p-6 rounded-lg text-left space-y-4 text-lg">
+                                <h3 class="font-serif text-2xl text-gold-light">The Core Concept: Conflicting Narrative Memories</h3>
+                                <p>The central issue is that different communities in the St. Louis region have vastly different narrative memories about the city and its institutions. A narrative memory isn't just a collection of historical facts; it's the story a community tells itself about who it is, where it came from, and what it can expect from others. These stories are passed down through generations and shape a community's present-day reactions.</p>
+                            </div>
+                            <div class="flip-card-container h-[500px] w-full mt-8" id="narrative-flip-card">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front bg-teal-900/50 rounded-lg p-6 overflow-y-auto">
+                                        <h3 class="font-serif text-2xl text-gold-light mb-4">The Narrative of Affluent (Primarily White) Counties</h3>
+                                        <p class="mb-4">For many affluent communities in St. Louis County, the narrative memory is one of justified separation and self-preservation.</p>
+                                        <strong class="text-gold-light">The Origin Story:</strong> The "Great Divorce" of 1876, when the city separated from the county, was initially driven by wealthy city leaders who wanted to stop their tax dollars from being spent on what they saw as "rural" county infrastructure. This created the foundational "us vs. them" story.
+                                        <strong class="text-gold-light mt-4 block">The Reinforcing Events (Their "Why"):</strong>
+                                        <ul class="list-disc list-inside mt-2 space-y-2">
+                                            <li><strong>White Flight & Municipal Fragmentation:</strong> In the mid-20th century, as Black families moved into the city, white families moved out to the county, creating dozens of small, independent municipalities to protect property values and social homogeneity.</li>
+                                            <li><strong>Economic Grievance:</strong> The 1% city earnings tax reinforces the original narrative: "The city wants our money but gives us nothing in return."</li>
+                                            <li><strong>Perception of Crime:</strong> News coverage often focuses on crime within the city limits, solidifying the belief that their separation is what keeps them safe.</li>
+                                        </ul>
+                                        <strong class="text-gold-light mt-4 block">How This Shapes Mistrust:</strong> Their narrative memory tells them that the city is a source of problems (crime, financial drain) that they have successfully walled themselves off from. Therefore, a city-based organization is often viewed with suspicion.
+                                    </div>
+                                    <div class="flip-card-back bg-teal-900/50 rounded-lg p-6 overflow-y-auto">
+                                        <h3 class="font-serif text-2xl text-gold-light mb-4">The Narrative of Marginalized (Often Black and Lower-Income) Communities</h3>
+                                        <p class="mb-4">For many lower-income communities, the narrative memory is one of betrayal, disinvestment, and systemic exclusion.</p>
+                                        <strong class="text-gold-light">The Origin Story:</strong> Their story is not one of choosing to leave, but of being actively pushed out or contained by forces beyond their control.
+                                        <strong class="text-gold-light mt-4 block">The Reinforcing Events (Their "Why"):</strong>
+                                        <ul class="list-disc list-inside mt-2 space-y-2">
+                                            <li><strong>Redlining & Racial Covenants:</strong> For decades, it was legal and official policy to deny loans to Black families and prevent them from buying homes in white neighborhoods, creating stark lines of segregation like the "Delmar Divide."</li>
+                                            <li><strong>Urban Renewal & Displacement:</strong> The demolition of thriving Black communities like Mill Creek Valley in the 1950s is a profound trauma. The story is that "progress" for the city often meant destruction for them.</li>
+                                            <li><strong>Predatory Governance:</strong> The 2014 Ferguson uprising revealed how many small municipalities funded themselves through excessive fines targeted at their Black and low-income residents.</li>
+                                        </ul>
+                                        <strong class="text-gold-light mt-4 block">How This Shapes Mistrust:</strong> Their narrative memory tells them that large institutions have historically either ignored them or actively harmed them for the benefit of others. Therefore, a city-based organization is viewed with deep skepticism.
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="flip-card-btn" class="themed-btn py-2 px-6 rounded-lg mt-4 w-full">Flip to See the Other Narrative</button>
+                             <div class="reading-card p-6 rounded-lg text-left space-y-4 text-lg mt-8">
+                                <h3 class="font-serif text-2xl text-gold-light">The Unifying Challenge: The Narrative of the Special School District</h3>
+                                <p>A Special School District, designed to serve all students, becomes a lightning rod for these conflicting narratives. Both affluent and marginalized communities often view it from a deficit perspective, but for opposite reasons shaped by their unique stories.</p>
+                                <p><strong>The Affluent Deficit View:</strong> "Is this district pulling resources from our 'good' schools? Is it bringing 'problems' into our community? Is it a bureaucracy that doesn't understand our standards?" This perspective is rooted in a narrative of protecting exclusivity and resources.</p>
+                                <p><strong>The Marginalized Deficit View:</strong> "Is this just another underfunded mandate? Is this where they send our kids to forget about them? Does this district have the resources to truly meet our children's complex needs, or is it just a holding pen?" This perspective is rooted in a narrative of systemic neglect and broken promises.</p>
+                            </div>
+                        </div>`
+            },
+            {
+                id: 'journey-intro',
+                title: 'The Inner Journey',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-8 text-center"><h2 class="font-serif text-4xl font-bold gradient-text">The Inner Journey</h2><p class="text-2xl text-gray-300">With the lenses of courage and inclusion in hand, you are now ready to begin your own inner journey. This next phase is about moving from theory to practice by documenting and organizing the raw materials of your own story.</p><div class="p-6 bg-black/20 rounded-lg"><h3 class="font-serif text-2xl text-gold-light mb-4">Your Path Ahead</h3><svg width="100%" viewBox="0 0 800 100" class="text-gray-400"><path d="M100 50 Q 250 20, 400 50 T 700 50" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="5,5"/><circle cx="100" cy="50" r="10" fill="var(--gold)"/><text x="100" y="85" text-anchor="middle" fill="white" font-size="18">Gather</text><circle cx="400" cy="50" r="10" fill="var(--gold)"/><text x="400" y="85" text-anchor="middle" fill="white" font-size="18">Curate</text><circle cx="700" cy="50" r="10" fill="var(--gold)"/><text x="700" y="85" text-anchor="middle" fill="white" font-size="18">Synthesize</text></svg></div></div>`
+            },
+            {
+                id: 'milestone-mapping',
+                title: 'Gather Your Memories',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-6"><div class="reading-card p-6 rounded-lg"><h3 class="font-serif text-2xl text-gold-light mb-2 text-center">Step 1: Gather Your Memories</h3><p class="text-lg text-gray-300 mb-4 text-center">Your journey begins with gathering your memories. This first step is about creating a comprehensive inventory of the significant moments that have shaped your experience. As you gather, consider: Whose voices were centered in these moments? Whose were quiet?</p><div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4"><label for="milestone-input" class="sr-only">Milestone Description</label><input type="text" id="milestone-input" class="themed-input p-3 md:col-span-2" placeholder="A key moment..."><label for="milestone-type" class="sr-only">Milestone Type</label><select id="milestone-type" class="themed-input p-3"><option value="Triumph">Triumph</option><option value="Challenge">Challenge</option><option value="Growth">Growth</option><option value="Connection">Connection</option></select></div><button id="add-milestone-btn" class="w-full themed-btn py-3 rounded-lg text-xl">Add Milestone</button><div id="milestones-list" class="mt-6 space-y-3"></div></div></div>`
+            },
+            {
+                id: 'journey-media',
+                title: 'Understanding Your Story',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-8"><div class="space-y-4 text-center"><h3 class="font-serif text-3xl text-gold-light">Video: The Identity Loop</h3><p class="text-xl text-gray-300 mb-4">Now that you've gathered your memories, this video will help you understand how these stories actively shape your identity. This provides a powerful lens to use as you begin to curate your core story in the next step.</p><div class="video-container"><iframe src="https://www.youtube.com/embed/CIjI3TmEzrs" title="Herminia Ibarra: The Identity Loop" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div><div class="reading-card p-6 rounded-lg mt-8 text-left"><h3 class="font-serif text-2xl text-gold-light mb-2">Reflection: Your Working Identity</h3><p class="text-xl text-gray-300">Herminia Ibarra talks about "working identities" that we try on like coats. As you prepare to curate your milestones, consider: What "working identity" do they point to? What story are you already telling about yourself?</p></div></div>`
+            },
+            {
+                id: 'curating-story',
+                title: 'Find the Core',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-6"><div class="reading-card p-6 rounded-lg"><h3 class="font-serif text-2xl text-gold-light mb-2 text-center">Step 2: Curate Your Core Story</h3><p class="text-lg text-gray-300 mb-4 text-center">With the concept of "working identity" in mind, you can now curate with purpose. From your full list, select the moments that form the true heart of the story you want to tell by checking the box next to each memory. Ask yourself: Does this collection represent the full, diverse experience, or just one perspective?</p><div id="curated-feed" class="max-h-96 overflow-y-auto p-4 bg-black/20 rounded-lg space-y-4 mt-4"></div></div></div>`
+            },
+            {
+                id: 'boyle-video',
+                title: 'Bridging Divides',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-6 text-center"><div class="space-y-4"><h3 class="font-serif text-3xl text-gold-light">Video: Storytelling to Bridge Divides</h3><p class="text-xl text-gray-300 mb-4">Having curated your personal story, this talk from Father Gregory Boyle is a powerful reminder of the ultimate goal: connection. He explains how seeing the humanity in others and sharing our stories is the foundation of creating a community of kinship.</p><div class="video-container"><iframe src="https://www.youtube.com/embed/k6YGrwz_JwI" title="Gregory Boyle: Storytelling to Bridge Divides" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div></div>`
+            },
+            {
+                id: 'transformation-media',
+                title: 'The Craft of Story',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-6 text-center"><div class="space-y-4"><h3 class="font-serif text-3xl text-gold-light">Video: The Business of Storytelling</h3><p class="text-xl text-gray-300 mb-4">Before you give your story its final structure, this video will provide insights into the craft of storytelling and its practical impact. Use these ideas to inform how you frame your own narrative in the next step.</p><div class="video-container"><iframe src="https://www.youtube.com/embed/HYQOW34b-0g" title="The Business of Storytelling" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div></div>`
+            },
+            {
+                id: 'transformation-intro',
+                title: 'The Transformation',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-6 text-center"><h2 class="font-serif text-4xl font-bold gradient-text">The Transformation</h2><p class="text-2xl text-gray-300">Now, apply what you've just learned about the craft of storytelling. In this final part, you will synthesize your curated moments into a powerful, cohesive narrative by giving your story structure and a central theme.</p><div class="reading-card p-6 rounded-lg space-y-6 mt-6 text-left"><div><label for="chapter-titles-input" class="font-serif text-2xl text-gold-light mb-2 block">The Chapter Titles</label><p class="text-lg text-gray-300 mb-2">Give your story structure. What are 3-4 chapter titles for your journey?</p><input type="text" id="chapter-titles-input" class="themed-input w-full p-3" placeholder="e.g., Humble Beginnings, The Great Challenge..."></div><div><label for="core-sentence-input" class="font-serif text-2xl text-gold-light mb-2 block">The Core Sentence</label><p class="text-lg text-gray-300 mb-2">Distill its essence. What single sentence captures the heart of this story?</p><input type="text" id="core-sentence-input" class="themed-input w-full p-3" placeholder="e.g., This is a story about..."></div></div></div>`
+            },
+            {
+                id: 'conclusion',
+                title: 'Your Path Forward',
+                content: `<div class="max-w-4xl w-full content-card p-6 md:p-8 lg:p-12 space-y-8"><h2 class="font-serif text-5xl font-bold gradient-text text-center">Your Path Forward</h2><p class="text-2xl text-gray-300 text-center">You have completed the foundational work for this journey. You now have the tools to navigate your environment with greater confidence and inclusivity.</p><div class="space-y-6 text-left text-xl"><div class="flex items-start gap-4"><div class="flex-shrink-0 text-green-400 mt-1"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></div><p><strong>An Inclusive Narrative:</strong> A story that intentionally includes diverse experiences and perspectives builds a culture of belonging.</p></div><div class="flex items-start gap-4"><div class="flex-shrink-0 text-green-400 mt-1"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></div><p><strong>Improved Trust & Connection:</strong> Sequencing emotional memories (challenges and triumphs) improves trust and connection.</p></div><div class="flex items-start gap-4"><div class="flex-shrink-0 text-green-400 mt-1"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></div><p><strong>Empowered Leadership:</strong> As a leader, you have the power to choose which story shapes your team's culture and future.</p></div></div><div class="text-center pt-6"><button id="print-btn" class="themed-btn inline-flex items-center py-4 px-8 rounded-lg text-2xl"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" /><path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" /></svg>Generate & Print My Field Guide</button></div></div>`
+            }
+        ];
+        
+        const organizerContent = {
+            courage: {
+                vulnerability: { title: "Vulnerability", text: "The emotion that we experience during times of uncertainty, risk, and emotional exposure. It's not weakness; it's our most accurate measure of courage. <strong>Reflection:</strong> When have you felt vulnerable with this team?" },
+                courage: { title: "Courage", text: "Defined as 'speaking one's mind by telling all one's heart.' It's about showing up and being seen when you can't control the outcome. <strong>Reflection:</strong> What does courage look like on this team?" },
+                shame: { title: "Shame", text: "The intensely painful feeling or experience of believing that we are flawed and therefore unworthy of love and belonging. <strong>Reflection:</strong> How can this team create a space where shame has no power?" },
+                empathy: { title: "Empathy", text: "Feeling *with* people. It's a skill that can be taught and is a crucial component of connection. It fuels connection; sympathy drives disconnection. <strong>Reflection:</strong> How does this team practice empathy?" }
+            },
+            deia: {
+                diversity: { title: "Diversity", text: "The presence of difference. In a team narrative, this means ensuring stories from various backgrounds, roles, and perspectives are represented. <strong>Reflection:</strong> Whose perspective is most often heard on your team? Whose is missing?" },
+                equity: { title: "Equity", text: "Ensuring everyone has fair access and opportunity. In storytelling, this means creating a process where everyone has an equal chance to contribute to the collective narrative. <strong>Reflection:</strong> What barriers might prevent some team members from sharing their story?" },
+                inclusion: { title: "Inclusion", text: "The act of creating environments in which any individual or group can be and feel welcomed, respected, supported, and valued to fully participate. <strong>Reflection:</strong> What actions can make storytelling feel more inclusive and less like a performance?" },
+                belonging: { title: "Belonging", text: "The feeling of security and support when there is a sense of acceptance, inclusion, and identity for a member of a certain group. This is the ultimate goal of an inclusive narrative. <strong>Reflection:</strong> What does a story need to contain to make every team member feel they truly belong?" }
+            }
+        };
+
+        // --- Core Functions ---
+        function buildUI() {
+            mainContent.innerHTML = '';
+            sideNav.innerHTML = '';
+            lessonData.forEach((sectionData) => {
+                const sectionEl = document.createElement('section');
+                sectionEl.id = sectionData.id;
+                sectionEl.classList.add('section');
+                sectionEl.innerHTML = sectionData.content;
+                mainContent.appendChild(sectionEl);
+
+                const dot = document.createElement('a');
+                dot.classList.add('nav-dot');
+                dot.href = `#${sectionData.id}`;
+                dot.setAttribute('aria-label', `Go to ${sectionData.title}`);
+                sideNav.appendChild(dot);
+            });
+            setupEventListeners();
+            setupIntersectionObserver();
+        }
+
+        function setupEventListeners() {
+            mainContent.addEventListener('click', (e) => {
+                if (e.target.matches('#add-milestone-btn')) addMilestone();
+                if (e.target.closest('.delete-milestone-btn')) deleteMilestone(e);
+                if (e.target.matches('#print-btn')) handlePrint();
+                if (e.target.closest('#organizer-controls-courage .organizer-btn')) handleOrganizerClick(e, 'courage');
+                if (e.target.closest('#organizer-controls-deia .organizer-btn')) handleOrganizerClick(e, 'deia');
+                if (e.target.matches('#flip-card-btn')) {
+                    document.getElementById('narrative-flip-card').classList.toggle('is-flipped');
+                }
+            });
+             mainContent.addEventListener('input', (e) => {
+                if (e.target.matches('.toggle-curated-btn')) toggleCurated(e);
+                if (e.target.matches('#chapter-titles-input')) saveData({ chapterTitles: e.target.value });
+                if (e.target.matches('#core-sentence-input')) saveData({ coreSentence: e.target.value });
+            });
+        }
+
+        // --- Firestore Listener & Saver ---
+        function listenToData() {
+            if (unsubscribe) unsubscribe();
+            const docRef = doc(db, "artifacts", appId, "users", userId);
+            unsubscribe = onSnapshot(docRef, (docSnap) => {
+                narrativeData = docSnap.exists() ? docSnap.data() : { milestones: [], chapterTitles: '', coreSentence: '' };
+                renderUI();
+            });
+        }
+
+        async function saveData(newData) {
+            await setDoc(doc(db, "artifacts", appId, "users", userId), newData, { merge: true });
+        }
+        
+        // --- UI Rendering ---
+        function renderUI() {
+            // Milestone List
+            const listEl = document.getElementById('milestones-list');
+            if (listEl) {
+                listEl.innerHTML = '';
+                (narrativeData.milestones || []).forEach((m, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'flex justify-between items-center bg-teal-900/50 p-3 rounded-lg text-lg';
+                    div.innerHTML = `<label class="flex items-center space-x-4 flex-grow"><input type="checkbox" data-index="${i}" class="themed-checkbox toggle-curated-btn" ${m.isCurated ? 'checked' : ''} aria-label="Select milestone: ${m.text}"><span>${m.text} <span class="text-sm text-gold">[${m.type}]</span></span></label><button data-index="${i}" class="delete-milestone-btn text-red-400 hover:text-red-600 font-bold ml-4 text-2xl" aria-label="Delete milestone: ${m.text}">&times;</button>`;
+                    listEl.appendChild(div);
+                });
+            }
+            
+            // Curated Feed
+            const curatedFeed = document.getElementById('curated-feed');
+            if(curatedFeed) {
+                curatedFeed.innerHTML = '';
+                const curatedMilestones = (narrativeData.milestones || []).filter(m => m.isCurated);
+                if(curatedMilestones.length === 0) curatedFeed.innerHTML = '<p class="text-center text-gray-400 text-lg">Check the boxes above to add milestones to your core story.</p>';
+                else curatedMilestones.forEach(m => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-teal-900/50 p-4 rounded-lg text-xl';
+                    div.innerHTML = `<p class="text-gray-200">${m.text} <span class="text-base text-gold">[${m.type}]</span></p>`;
+                    curatedFeed.appendChild(div);
+                });
+            }
+
+            // Synthesis Inputs
+            const chapterInput = document.getElementById('chapter-titles-input');
+            const sentenceInput = document.getElementById('core-sentence-input');
+            if(chapterInput) chapterInput.value = narrativeData.chapterTitles || '';
+            if(sentenceInput) sentenceInput.value = narrativeData.coreSentence || '';
+        }
+
+        // --- Event Handlers ---
+        function addMilestone() {
+            const input = document.getElementById('milestone-input');
+            const typeSelect = document.getElementById('milestone-type');
+            if (!input.value.trim()) return;
+            const newMilestone = { text: input.value, type: typeSelect.value, isCurated: false };
+            saveData({ milestones: [...(narrativeData.milestones || []), newMilestone] });
+            input.value = '';
+        }
+
+        function deleteMilestone(e) {
+            const button = e.target.closest('.delete-milestone-btn');
+            const index = button.dataset.index;
+            const updatedMilestones = narrativeData.milestones.filter((_, i) => i != index);
+            saveData({ milestones: updatedMilestones });
+        }
+        
+        function toggleCurated(e) {
+            const index = parseInt(e.target.dataset.index, 10);
+            const updatedMilestones = [...narrativeData.milestones];
+            updatedMilestones[index].isCurated = e.target.checked;
+            saveData({ milestones: updatedMilestones });
+        }
+
+        function handleOrganizerClick(e, type) {
+            const term = e.target.dataset.term;
+            const content = organizerContent[type][term];
+            const display = document.getElementById(`organizer-display-${type}`);
+            const buttons = document.querySelectorAll(`#organizer-controls-${type} .organizer-btn`);
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            e.target.classList.add('active');
+
+            display.innerHTML = `<h4 class="font-serif text-xl text-gold-light mb-2">${content.title}</h4><p class="text-lg">${content.text}</p>`;
+        }
+        
+        function handlePrint() { alert('Print functionality coming soon!'); }
+
+        // --- Utilities ---
+        function setupIntersectionObserver() {
+            const sections = Array.from(document.querySelectorAll('.section'));
+            const navDots = Array.from(sideNav.querySelectorAll('.nav-dot'));
+            if (sections.length > 0) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        const targetId = entry.target.id;
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            const activeIndex = lessonData.findIndex(sec => sec.id === targetId);
+                            navDots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
+                        }
+                    });
+                }, { rootMargin: '0px', threshold: 0.2 });
+                sections.forEach(section => observer.observe(section));
+            }
+        }
+
+        // --- App Initialization ---
+        async function initialize() {
+            if (!firebaseConfig) {
+                mainContent.innerHTML = `<div class="text-center text-gold p-8">Firebase configuration is missing. The application cannot run.</div>`; return;
+            }
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                onAuthStateChanged(auth, user => {
+                    if (user) {
+                        userId = user.uid;
+                        console.log("User authenticated:", userId);
+                        buildUI();
+                        listenToData();
+                    }
+                });
+
+                const initialToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+                if (initialToken) await signInWithCustomToken(auth, initialToken);
+                else await signInAnonymously(auth);
+
+            } catch (error) {
+                console.error("Firebase initialization failed:", error);
+                mainContent.innerHTML = `<div class="text-center text-gold p-8">Error initializing the application. See console for details.</div>`;
+            }
+        }
+
+        initialize();
+
+    </script>
+</body>
+</html>

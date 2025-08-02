@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North Unit - Table of Contents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --gold: #f39c12; 
+            --gold-light: #fde68a; 
+            --teal-dark: #002a36; 
+            --teal-card: rgba(0, 60, 76, 0.65); 
+        }
+        html { 
+            scroll-behavior: smooth; 
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--teal-dark); 
+            color: #e5e7eb; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .font-serif { 
+            font-family: 'Playfair Display', serif; 
+        }
+        .gradient-text { 
+            background: linear-gradient(to right, var(--gold), var(--gold-light), var(--gold)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .content-card { 
+            background: var(--teal-card); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            border: 1px solid rgba(243, 156, 18, 0.2); 
+            border-radius: 1.5rem; 
+            width: 100%; 
+            max-width: 56rem; 
+            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37); 
+            padding: 3rem;
+            z-index: 1;
+        }
+        .module-entry {
+            display: block;
+            border-left: 3px solid var(--gold);
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .module-entry:hover {
+            background-color: rgba(243, 156, 18, 0.05);
+            transform: translateY(-2px);
+            border-left-color: var(--gold-light);
+        }
+        /* WCAG Enhancement: Added visible focus style for keyboard navigation */
+        .module-entry:focus-visible {
+            outline: 3px solid var(--gold-light);
+            outline-offset: 3px;
+            background-color: rgba(243, 156, 18, 0.05);
+        }
+        .module-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+        .module-description {
+            font-size: 1rem;
+            color: #d1d5db;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <main class="content-card">
+        <h1 class="font-serif text-5xl font-bold gradient-text text-center mb-10">North Unit: Table of Contents</h1>
+        
+        <div>
+            <!-- Module 1.1 -->
+            <a href="modules/module1.1.html" class="module-entry">
+                <h2 class="module-title">Module 1.1: Foundational Identity</h2>
+                <p class="module-description">Articulate your personal and team core values to establish a shared identity. Owning your core beliefs is the first step to shaping your role in the community and its systems.</p>
+            </a>
+
+            <!-- Module 1.2 -->
+            <a href="modules/module1.2.html" class="module-entry">
+                <h2 class="module-title">Module 1.2: Narrative Memory</h2>
+                <p class="module-description">Weave key experiences and milestones into a coherent story that underpins your shared purpose. Your story holds the emotional lessons that guide your work.</p>
+            </a>
+
+            <!-- Module 1.3 -->
+            <a href="modules/module1.3.html" class="module-entry">
+                <h2 class="module-title">Module 1.3: Contextual Embedding</h2>
+                <p class="module-description">Ground your decisions in real-world dynamics, community voices, and historical awareness. Examine the external forces and system variables affecting your goals.</p>
+            </a>
+
+            <!-- Module 1.4 -->
+            <a href="modules/module1.4.html" class="module-entry">
+                <h2 class="module-title">Module 1.4: Purpose Activation</h2>
+                <p class="module-description">Translate your shared purpose into daily actions. This module guides the crafting of a mission and designing rituals to sustain team commitment.</p>
+            </a>
+
+            <!-- Module 1.5 -->
+            <a href="modules/module1.5.html" class="module-entry">
+                <h2 class="module-title">Module 1.5: Value Networks</h2>
+                <p class="module-description">Map your stakeholder groups and the exchanges between them to optimize the flow of value. Who do you serve, and who serves you?</p>
+            </a>
+
+            <!-- Module 1.6 -->
+            <a href="modules/module1.6.html" class="module-entry">
+                <h2 class="module-title">Module 1.6: Relational Dynamics</h2>
+                <p class="module-description">Explore the relationship archetypes and interaction patterns within your team to diagnose strengths and deepen key connections.</p>
+            </a>
+
+            <!-- Module 1.7 -->
+            <a href="modules/module1.7.html" class="module-entry">
+                <h2 class="module-title">Module 1.7: Cognitive Resonance</h2>
+                <p class="module-description">Surface the common cognitive biases and collective mindsets that may be influencing your team's decisions and actions.</p>
+            </a>
+
+            <!-- Module 1.8 -->
+            <a href="modules/module1.8.html" class="module-entry">
+                <h2 class="module-title">Module 1.8: Vision Realization</h2>
+                <p class="module-description">Define your aspirational goals and establish the practices and rituals that will maintain momentum and bring your collective vision to life.</p>
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>

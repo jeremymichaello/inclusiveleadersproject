@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Unit - Table of Contents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --accent: #E9967A; 
+            --accent-light: #FFA07A; 
+            --bg-dark: #3D0000; 
+            --card-bg: rgba(61, 0, 0, 0.65); 
+        }
+        html { 
+            scroll-behavior: smooth; 
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #e5e7eb; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .font-serif { 
+            font-family: 'Playfair Display', serif; 
+        }
+        .gradient-text { 
+            background: linear-gradient(to right, var(--accent), var(--accent-light), var(--accent)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .content-card { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            border: 1px solid rgba(233, 150, 122, 0.2); 
+            border-radius: 1.5rem; 
+            width: 100%; 
+            max-width: 56rem; 
+            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37); 
+            padding: 3rem;
+            z-index: 1;
+        }
+        .module-entry {
+            display: block;
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .module-entry:hover {
+            background-color: rgba(233, 150, 122, 0.05);
+            transform: translateY(-2px);
+            border-left-color: var(--accent-light);
+        }
+        /* WCAG Enhancement: Added visible focus style for keyboard navigation */
+        .module-entry:focus-visible {
+            outline: 3px solid var(--accent-light);
+            outline-offset: 3px;
+            background-color: rgba(233, 150, 122, 0.05);
+        }
+        .module-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+        .module-description {
+            font-size: 1rem;
+            color: #d1d5db;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <main class="content-card">
+        <h1 class="font-serif text-5xl font-bold gradient-text text-center mb-10">South Unit: Table of Contents</h1>
+        <div>
+            <a href="modules/module3.1.html" class="module-entry">
+                <h2 class="module-title">Module 3.1: Impact Assessment</h2>
+                <p class="module-description">Participants measure outcomes against intended goals; objectives include selecting performance indicators and evaluating recent data.</p>
+            </a>
+            <a href="modules/module3.2.html" class="module-entry">
+                <h2 class="module-title">Module 3.2: Change Catalysis</h2>
+                <p class="module-description">Teams identify leverage points to accelerate initiatives; participants will pinpoint high-impact levers and design an initial intervention.</p>
+            </a>
+            <a href="modules/module3.3.html" class="module-entry">
+                <h2 class="module-title">Module 3.3: Stakeholder Engagement</h2>
+                <p class="module-description">This module develops inclusive involvement strategies; objectives include mapping stakeholder groups and crafting two engagement tactics.</p>
+            </a>
+            <a href="modules/module3.4.html" class="module-entry">
+                <h2 class="module-title">Module 3.4: Resource Mobilization</h2>
+                <p class="module-description">Participants coordinate people, funding, and materials; objectives include creating a mobilization plan and assigning clear roles.</p>
+            </a>
+            <a href="modules/module3.5.html" class="module-entry">
+                <h2 class="module-title">Module 3.5: Scalability Engineering</h2>
+                <p class="module-description">Teams design programs for sustainable growth; objectives include outlining scalability criteria and drafting a replication framework.</p>
+            </a>
+            <a href="modules/module3.6.html" class="module-entry">
+                <h2 class="module-title">Module 3.6: Resilience Modeling</h2>
+                <p class="module-description">This lesson builds capacity to withstand setbacks; participants will identify resilience factors and integrate them into a contingency plan.</p>
+            </a>
+            <a href="modules/module3.7.html" class="module-entry">
+                <h2 class="module-title">Module 3.7: Sustainability Integration</h2>
+                <p class="module-description">Participants embed equitable practices into routines; objectives include selecting sustainable practices and developing implementation steps.</p>
+            </a>
+            <a href="modules/module3.8.html" class="module-entry">
+                <h2 class="module-title">Module 3.8: Legacy Formation</h2>
+                <p class="module-description">Teams plan for long-term impact transfer; objectives include drafting a succession plan and capturing critical lessons for future use.</p>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

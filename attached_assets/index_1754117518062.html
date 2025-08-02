@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>East Unit - Table of Contents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --accent: #90EE90; 
+            --accent-light: #C1FFC1; 
+            --bg-dark: #013220; 
+            --card-bg: rgba(1, 50, 32, 0.65); 
+        }
+        html { 
+            scroll-behavior: smooth; 
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #e5e7eb; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .font-serif { 
+            font-family: 'Playfair Display', serif; 
+        }
+        .gradient-text { 
+            background: linear-gradient(to right, var(--accent), var(--accent-light), var(--accent)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .content-card { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            border: 1px solid rgba(144, 238, 144, 0.2); 
+            border-radius: 1.5rem; 
+            width: 100%; 
+            max-width: 56rem; 
+            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37); 
+            padding: 3rem;
+            z-index: 1;
+        }
+        .module-entry {
+            display: block;
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .module-entry:hover {
+            background-color: rgba(144, 238, 144, 0.05);
+            transform: translateY(-2px);
+            border-left-color: var(--accent-light);
+        }
+        /* WCAG Enhancement: Added visible focus style for keyboard navigation */
+        .module-entry:focus-visible {
+            outline: 3px solid var(--accent-light);
+            outline-offset: 3px;
+            background-color: rgba(144, 238, 144, 0.05);
+        }
+        .module-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+        .module-description {
+            font-size: 1rem;
+            color: #d1d5db;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <main class="content-card">
+        <h1 class="font-serif text-5xl font-bold gradient-text text-center mb-10">East Unit: Table of Contents</h1>
+        <div>
+            <a href="modules/module2.1.html" class="module-entry">
+                <h2 class="module-title">Module 2.1: System Mapping</h2>
+                <p class="module-description">Participants chart the structures and relationships in their operating environment; objectives include creating a system map and identifying two key nodes affecting performance.</p>
+            </a>
+            <a href="modules/module2.2.html" class="module-entry">
+                <h2 class="module-title">Module 2.2: Process Flow</h2>
+                <p class="module-description">This module teaches teams to trace workflows and locate bottlenecks; objectives include mapping a core process and proposing improvements for identified bottlenecks.</p>
+            </a>
+            <a href="modules/module2.3.html" class="module-entry">
+                <h2 class="module-title">Module 2.3: Resource Alignment</h2>
+                <p class="module-description">Participants align tangible and intangible resources with strategic objectives; objectives are to audit current resource distribution and align major resources to priority goals.</p>
+            </a>
+            <a href="modules/module2.4.html" class="module-entry">
+                <h2 class="module-title">Module 2.4: Feedback Loops</h2>
+                <p class="module-description">This lesson guides the design of iterative feedback mechanisms; participants will construct a feedback loop for a current initiative and schedule regular check-ins.</p>
+            </a>
+            <a href="modules/module2.5.html" class="module-entry">
+                <h2 class="module-title">Module 2.5: Emergent Patterns</h2>
+                <p class="module-description">Teams detect and interpret recurring system dynamics; objectives include identifying patterns in current operations and analyzing their impact on outcomes.</p>
+            </a>
+            <a href="modules/module2.6.html" class="module-entry">
+                <h2 class="module-title">Module 2.6: Adaptation Pathways</h2>
+                <p class="module-description">Participants plan adaptive responses to evolving conditions; objectives include mapping potential scenarios and outlining response strategies for each.</p>
+            </a>
+            <a href="modules/module2.7.html" class="module-entry">
+                <h2 class="module-title">Module 2.7: Strategic Planning</h2>
+                <p class="module-description">This module translates insights into actionable roadmaps; participants will develop a strategic plan outline with defined milestones.</p>
+            </a>
+            <a href="modules/module2.8.html" class="module-entry">
+                <h2 class="module-title">Module 2.8: Operational Revitalization</h2>
+                <p class="module-description">Participants refresh core operations to maintain alignment with strategy; objectives include auditing the key success criteria and a success plan.</p>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

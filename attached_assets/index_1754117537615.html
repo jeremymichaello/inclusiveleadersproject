@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>West Unit - Table of Contents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --accent: #9370DB; 
+            --accent-light: #B19CD9; 
+            --bg-dark: #191970; 
+            --card-bg: rgba(25, 25, 112, 0.65); 
+        }
+        html { 
+            scroll-behavior: smooth; 
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #e5e7eb; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .font-serif { 
+            font-family: 'Playfair Display', serif; 
+        }
+        .gradient-text { 
+            background: linear-gradient(to right, var(--accent), var(--accent-light), var(--accent)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .content-card { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            border: 1px solid rgba(147, 112, 219, 0.2); 
+            border-radius: 1.5rem; 
+            width: 100%; 
+            max-width: 56rem; 
+            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37); 
+            padding: 3rem;
+            z-index: 1;
+        }
+        .module-entry {
+            display: block;
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .module-entry:hover {
+            background-color: rgba(147, 112, 219, 0.05);
+            transform: translateY(-2px);
+            border-left-color: var(--accent-light);
+        }
+        /* WCAG Enhancement: Added visible focus style for keyboard navigation */
+        .module-entry:focus-visible {
+            outline: 3px solid var(--accent-light);
+            outline-offset: 3px;
+            background-color: rgba(147, 112, 219, 0.05);
+        }
+        .module-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+        .module-description {
+            font-size: 1rem;
+            color: #d1d5db;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <main class="content-card">
+        <h1 class="font-serif text-5xl font-bold gradient-text text-center mb-10">West Unit: Table of Contents</h1>
+        <div>
+            <a href="modules/module4.1.html" class="module-entry">
+                <h2 class="module-title">Module 4.1: Reflection Practice</h2>
+                <p class="module-description">Participants establish reflective inquiry habits; objectives include conducting a structured reflection and summarizing key takeaways.</p>
+            </a>
+            <a href="modules/module4.2.html" class="module-entry">
+                <h2 class="module-title">Module 4.2: Knowledge Reframing</h2>
+                <p class="module-description">This module helps teams reinterpret insights for fresh perspectives; participants will reframe past experiences and identify new action options.</p>
+            </a>
+            <a href="modules/module4.3.html" class="module-entry">
+                <h2 class="module-title">Module 4.3: Cultural Embedding</h2>
+                <p class="module-description">Participants integrate new practices into organizational culture; objectives include proposing integration tactics and creating a timeline.</p>
+            </a>
+            <a href="modules/module4.4.html" class="module-entry">
+                <h2 class="module-title">Module 4.4: Renewal Pathways</h2>
+                <p class="module-description">Teams orchestrate rituals to reinvigorate purpose; objectives include designing renewal rituals and piloting it with the group.</p>
+            </a>
+            <a href="modules/module4.5.html" class="module-entry">
+                <h2 class="module-title">Module 4.5: Wisdom Synthesis</h2>
+                <p class="module-description">This lesson combines collective learnings into artifacts; participants will create a shared guide or infographic that captures team wisdom.</p>
+            </a>
+            <a href="modules/module4.6.html" class="module-entry">
+                <h2 class="module-title">Module 4.6: Holistic Integration</h2>
+                <p class="module-description">Participants connect insights across quadrants; objectives include mapping cross-quadrant linkages and planning an integrated action.</p>
+            </a>
+            <a href="modules/module4.7.html" class="module-entry">
+                <h2 class="module-title">Module 4.7: Narrative Reiteration</h2>
+                <p class="module-description">Teams reinforce their evolving story; objectives include updating the narrative and identifying new elements to include.</p>
+            </a>
+            <a href="modules/module4.8.html" class="module-entry">
+                <h2 class="module-title">Module 4.8: Future Seeding</h2>
+                <p class="module-description">This module sets aspirational challenges for the next cycle; participants will draft challenge statements and schedule future review sessions.</p>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

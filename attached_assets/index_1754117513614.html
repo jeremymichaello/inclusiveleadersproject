@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Inclusive Leader's Project: A Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #002a36;
+            color: white;
+            overflow-x: hidden;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body::-webkit-scrollbar { display: none; }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .text-gold { color: #f39c12; }
+        .bg-gold { background-color: #f39c12; }
+        
+        #journey-container {
+            width: 400vw; /* 4 scenes */
+            height: 100vh;
+            height: calc(var(--vh, 1vh) * 100);
+            display: flex;
+            flex-wrap: nowrap;
+        }
+        .scene {
+            width: 100vw;
+            height: 100vh;
+            height: calc(var(--vh, 1vh) * 100);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .video-bg, .canvas-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        .overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 2;
+            background: radial-gradient(circle, rgba(0, 42, 54, 0.4) 0%, rgba(0, 42, 54, 0.6) 100%);
+        }
+        .content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 2rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 300px;
+            perspective: 1500px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.is-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            background-color: rgba(0, 60, 76, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            text-align: left;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+        
+        .icon-svg { 
+            width: 80px;
+            height: 80px;
+            margin-bottom: 0.5rem; 
+        }
+        .icon-svg path, .icon-svg circle { 
+            stroke: #f39c12; 
+            stroke-width: 1.5; 
+            fill: rgba(243, 156, 18, 0.1); 
+        }
+        
+        .timeline-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            padding: 1rem;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0, 42, 54, 0.7), transparent);
+        }
+        .timeline-dot {
+            position: relative;
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .timeline-dot.active {
+            background-color: #f39c12;
+            transform: scale(1.5);
+        }
+        .timeline-label {
+            position: absolute;
+            top: 150%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .timeline-dot:hover .timeline-label {
+            opacity: 1;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 5;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #journey-container { width: 100%; height: auto; flex-direction: column; }
+            .scene { height: auto; min-height: 100vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="timeline-nav">
+        <a href="#intro" class="timeline-dot active" data-index="0"><span class="timeline-label">Introduction</span></a>
+        <a href="#flipped-learning" class="timeline-dot" data-index="1"><span class="timeline-label">Flipped Learning</span></a>
+        <a href="#curriculum" class="timeline-dot" data-index="2"><span class="timeline-label">The Curriculum</span></a>
+        <a href="#author" class="timeline-dot" data-index="3"><span class="timeline-label">The Guide</span></a>
+    </nav>
+
+    <div id="journey-container">
+        
+        <section class="scene" id="intro" role="region" aria-labelledby="intro-title">
+            <video playsinline autoplay muted loop class="video-bg"><source src="https://res.cloudinary.com/do7xjiqlw/video/upload/v1716301323/Video_Generated_Link_Provided_wzxb4f.mp4" type="video/mp4"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <h1 id="intro-title" class="font-serif text-6xl md:text-7xl mt-4">The Inclusive Leader's Project</h1>
+                <p class="mt-4 text-2xl md:text-3xl">A journey to lead with coherence.</p>
+            </div>
+            <div class="page-number">1 / 4</div>
+        </section>
+
+        <section class="scene" id="flipped-learning" role="region" aria-labelledby="flipped-title">
+            <video playsinline autoplay muted loop class="video-bg"><source src="https://videos.pexels.com/video-files/853870/853870-hd_1920_1080_25fps.mp4" type="video/mp4"></video>
+            <div class="overlay" style="background: radial-gradient(circle, rgba(0, 42, 54, 0.7) 0%, rgba(0, 42, 54, 0.9) 100%);"></div>
+            <div class="content max-w-4xl text-left">
+                <h2 id="flipped-title" class="font-serif text-5xl md:text-6xl mb-6">Prepare for the Journey: A Flipped Approach</h2>
+                <div class="text-xl md:text-2xl space-y-6 bg-black/20 backdrop-blur-sm p-8 rounded-lg">
+                    <p>This curriculum uses a <strong>flipped learning model</strong>. The modules you are about to explore are designed as activities to be completed with your school or leadership teams <strong>prior to our training sessions</strong>.</p>
+                    <p>This approach honors the collective wisdom you already hold. We suggest dedicating time during your Professional Learning Community (PLC) or leadership team meetings to engage with these materials.</p>
+                    <p>The goal is not just preparation, but to begin the essential work of <strong>team building, fostering psychological safety, and creating a foundation of trust</strong> before we even begin.</p>
+                </div>
+            </div>
+            <div class="page-number">2 / 4</div>
+        </section>
+
+        <section class="scene" id="curriculum" role="region" aria-labelledby="curriculum-title">
+            <video playsinline autoplay muted loop class="video-bg"><source src="https://res.cloudinary.com/do7xjiqlw/video/upload/v1716301323/Video_Generated_Link_Provided_wzxb4f.mp4" type="video/mp4"></video>
+            <div class="overlay"></div>
+            <div class="content w-full max-w-7xl">
+                <h2 id="curriculum-title" class="font-serif text-4xl mb-4">Explore the Curriculum</h2>
+                <div class="grid md:grid-cols-3 gap-6 items-center">
+                    <div class="flex flex-col gap-6">
+                        <div class="flip-card" onclick="this.classList.toggle('is-flipped')" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><svg id="icon-north" class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C12 21 4 17 4 12C4 7 8 3 12 3C16 3 20 7 20 12C20 17 12 21 12 21Z"/><path d="M15 13C15 14.6569 13.6569 16 12 16C10.3431 16 9 14.6569 9 13C9 11.3431 10.3431 10 12 10C13.6569 10 15 11.3431 15 13Z"/></svg><h3 class="font-serif text-xl">NORTH<br>Sensing the Space</h3></div><div class="flip-card-back"><h4 class="font-serif text-xl text-gold mb-2">Sensing the Space</h4><p class="text-base">This journey begins by exploring the heartbeat of your team.</p><a href="./ilp-north/index.html" class="mt-3 text-gold font-bold self-end">Learn More &rarr;</a></div></div></div>
+                        <div class="flip-card" onclick="this.classList.toggle('is-flipped')" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><svg id="icon-west" class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L9 9L2 12L9 15L12 22L15 15L22 12L15 9L12 2Z"/></svg><h3 class="font-serif text-xl">WEST<br>Repairing, Restoring, & Rejoicing</h3></div><div class="flip-card-back"><h4 class="font-serif text-xl text-gold mb-2">Repairing, Restoring, & Rejoicing</h4><p class="text-base">Together, we dream boldly about the future, developing clear pathways and heartfelt rituals.</p><a href="./ilp-west/index.html" class="mt-3 text-gold font-bold self-end">Learn More &rarr;</a></div></div></div>
+                    </div>
+                    <img src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" alt="The STAR Compass" class="w-full max-w-sm mx-auto rounded-full shadow-2xl" style="mix-blend-mode: screen; opacity: 0.8;">
+                    <div class="flex flex-col gap-6">
+                        <div class="flip-card" onclick="this.classList.toggle('is-flipped')" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><svg id="icon-east" class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"/><path d="M12 4V6M12 18V20M16.9282 5.0718L15.514 6.4859M8.4858 17.5141L7.07159 18.9283M20 12H18M6 12H4M16.9282 18.9282L15.514 17.514M8.4858 6.4858L7.07159 5.07159"/></svg><h3 class="font-serif text-xl">EAST<br>Tracking the Signs</h3></div><div class="flip-card-back"><h4 class="font-serif text-xl text-gold mb-2">Tracking the Signs</h4><p class="text-base">Here, we empower your team to confidently navigate the complex world around you.</p><a href="./ilp-east/index.html" class="mt-3 text-gold font-bold self-end">Learn More &rarr;</a></div></div></div>
+                        <div class="flip-card" onclick="this.classList.toggle('is-flipped')" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><svg id="icon-south" class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><h3 class="font-serif text-xl">SOUTH<br>Aligning with Others</h3></div><div class="flip-card-back"><h4 class="font-serif text-xl text-gold mb-2">Aligning with Others</h4><p class="text-base">Unlock the power of meaningful connections. We thoughtfully explore the diverse roles of everyone in your network.</p><a href="./ilp-south/index.html" class="mt-3 text-gold font-bold self-end">Learn More &rarr;</a></div></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-number">3 / 4</div>
+        </section>
+        
+        <section class="scene" id="author" role="region" aria-labelledby="author-title">
+            <video playsinline autoplay muted loop class="video-bg"><source src="https://videos.pexels.com/video-files/853870/853870-hd_1920_1080_25fps.mp4" type="video/mp4"></video>
+            <div class="overlay" style="background-color: rgba(0, 42, 54, 0.8);"></div>
+            <div class="content flex flex-col justify-center items-center w-full max-w-4xl">
+                <div class="w-full p-8 md:p-12 bg-gray-900/70 backdrop-blur-md rounded-2xl border border-white/10">
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">From the Ground Up</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-10 text-center max-w-3xl mx-auto">This project was not a top-down mandate. It was built by district staff for district staff—bus drivers, counselors, educators, principals, and front-office heroes—drawing from hundreds of real conversations.</p>
+                    
+                    <img src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752783614/13FCE646-1771-4A61-8B3D-BA1EE1082D61_dtyvww.jpg" alt="A headshot of Jeremy Lo" class="rounded-3xl w-64 h-64 md:w-80 md:h-80 object-cover shadow-xl border-8 border-white mb-6 mx-auto">
+                    <h2 id="author-title" class="font-serif text-4xl md:text-5xl text-white mb-2">Meet the Guide: Jeremy Lo</h2>
+                    <div class="w-24 h-1 bg-gold mb-6 mx-auto"></div>
+                    <p class="text-lg md:text-xl text-gray-300 mb-6 max-w-2xl mx-auto">With over 20 years in education as a teacher, coach, and administrator, his work is animated by a central question: How can we lead with coherence in a world that rarely offers it?</p>
+                    <a href="mailto:jmlo@ssdmo.org" class="bg-gold text-white px-8 py-3 rounded-full font-semibold text-lg hover:bg-gold-dark transition-colors duration-300 inline-block">Begin a Conversation</a>
+                </div>
+            </div>
+            <div class="page-number">4 / 4</div>
+        </section>
+
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+        function setVh() {
+          let vh = window.innerHeight * 0.01;
+          document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        window.addEventListener('resize', setVh);
+        window.addEventListener('orientationchange', setVh);
+        setVh();
+
+        const container = document.querySelector("#journey-container");
+        const scenes = gsap.utils.toArray(".scene");
+        const dots = gsap.utils.toArray(".timeline-dot");
+        
+        const mm = gsap.matchMedia();
+
+        mm.add("(min-width: 768px)", () => {
+            let scrollTween = gsap.to(scenes, {
+                xPercent: -100 * (scenes.length - 1),
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#journey-container",
+                    pin: true,
+                    scrub: 1,
+                    end: () => "+=" + (container.scrollWidth - window.innerWidth),
+                    onUpdate: self => {
+                        const activeIndex = Math.round(self.progress * (scenes.length - 1));
+                        dots.forEach(dot => dot.classList.remove("active"));
+                        if(dots[activeIndex]) dots[activeIndex].classList.add("active");
+                    }
+                }
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener("click", e => {
+                    e.preventDefault();
+                    const targetIndex = parseInt(dot.dataset.index);
+                    const yPos = (ScrollTrigger.maxScroll(window) / (scenes.length - 1)) * targetIndex;
+                    gsap.to(window, {
+                        scrollTo: { y: yPos, autoKill: false },
+                        duration: 1.5,
+                        ease: "power3.inOut"
+                    });
+                });
+            });
+            
+        });
+        
+         mm.add("(max-width: 767px)", () => {
+             document.querySelector('.timeline-nav').style.display = 'none';
+             gsap.set("#journey-container", {width: "100%", height: "auto", display: "block"});
+             gsap.set(".scene", {height: "auto", minHeight: "calc(var(--vh, 1vh) * 100)"});
+         });
+    </script>
+</body>
+</html>
