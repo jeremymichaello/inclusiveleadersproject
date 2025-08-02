@@ -413,7 +413,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/profile/leadership/evolve', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { moduleId, moduleTitle, reflectionContent, insights, newTraits } = req.body;
+      const { 
+        moduleId, 
+        moduleTitle, 
+        reflectionContent, 
+        insights, 
+        newTraits,
+        newStrengths,
+        newGrowthAreas,
+        newStressResponses,
+        moduleType // 'communication', 'leadership', 'teamwork', 'innovation', etc.
+      } = req.body;
       
       // Get current profile
       const currentProfile = await storage.getLeadershipProfile(userId);
@@ -421,29 +431,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Leadership profile not found. Take the STAR Compass assessment first." });
       }
 
-      // Evolve communication style and leadership philosophy based on module insights
+      // Evolve all aspects of the profile based on module content
       let updatedCommunicationStyle = currentProfile.communicationStyle || "Direct and results-oriented";
       let updatedLeadershipPhilosophy = currentProfile.leadershipPhilosophy || "Lead through example and clear direction";
-
-      if (moduleId === "1.5" || moduleTitle?.includes("Communication") || insights?.includes("communication")) {
-        updatedCommunicationStyle = `${updatedCommunicationStyle} | Refined through Module ${moduleId}: Incorporates insights about ${insights || 'communication effectiveness'}.`;
+      
+      // Evolve communication style based on module type and insights
+      if (moduleType === 'communication' || moduleTitle?.toLowerCase().includes('communication') || insights?.includes('communication')) {
+        updatedCommunicationStyle = `${updatedCommunicationStyle} | Module ${moduleId} (${moduleTitle}): Enhanced ${insights || 'communication effectiveness'}.`;
+      }
+      
+      if (moduleType === 'leadership' || insights?.includes('leadership')) {
+        updatedCommunicationStyle = `${updatedCommunicationStyle} | Leadership Module ${moduleId}: Integrated ${insights}.`;
       }
 
+      // Evolve leadership philosophy with reflections and insights
       if (reflectionContent && reflectionContent.length > 50) {
-        updatedLeadershipPhilosophy = `${updatedLeadershipPhilosophy} | Evolved through reflection: ${reflectionContent.substring(0, 100)}...`;
+        updatedLeadershipPhilosophy = `${updatedLeadershipPhilosophy} | Module ${moduleId} Reflection: ${reflectionContent.substring(0, 80)}...`;
+      }
+      
+      if (moduleType && insights) {
+        updatedLeadershipPhilosophy = `${updatedLeadershipPhilosophy} | ${moduleTitle}: Applied ${insights} to leadership approach.`;
       }
 
-      // Add new traits from module learnings
+      // Evolve traits, strengths, growth areas, and stress responses
       const currentTraits = Array.isArray(currentProfile.traits) ? currentProfile.traits : [];
+      const currentStrengths = Array.isArray(currentProfile.strengths) ? currentProfile.strengths : [];
+      const currentGrowthAreas = Array.isArray(currentProfile.growthAreas) ? currentProfile.growthAreas : [];
+      const currentStressResponses = Array.isArray(currentProfile.stressResponses) ? currentProfile.stressResponses : [];
+      
       const updatedTraits = newTraits ? 
-        Array.from(new Set([...currentTraits, ...newTraits])) : 
-        currentTraits;
+        Array.from(new Set([...currentTraits, ...newTraits])) : currentTraits;
+      
+      const updatedStrengths = newStrengths ? 
+        Array.from(new Set([...currentStrengths, ...newStrengths])) : currentStrengths;
+        
+      const updatedGrowthAreas = newGrowthAreas ? 
+        Array.from(new Set([...currentGrowthAreas, ...newGrowthAreas])) : currentGrowthAreas;
+        
+      const updatedStressResponses = newStressResponses ? 
+        Array.from(new Set([...currentStressResponses, ...newStressResponses])) : currentStressResponses;
 
-      // Update the profile
+      // Update the profile with all evolved aspects
       const profile = await storage.updateLeadershipProfile(userId, {
         communicationStyle: updatedCommunicationStyle,
         leadershipPhilosophy: updatedLeadershipPhilosophy,
         traits: updatedTraits,
+        strengths: updatedStrengths,
+        growthAreas: updatedGrowthAreas,
+        stressResponses: updatedStressResponses,
         updatedAt: new Date()
       });
 
@@ -452,10 +487,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         evolution: {
           moduleId,
           moduleTitle,
+          moduleType,
           changesMade: [
             updatedCommunicationStyle !== (currentProfile.communicationStyle || "Direct and results-oriented") ? 'Communication Style evolved' : null,
             updatedLeadershipPhilosophy !== (currentProfile.leadershipPhilosophy || "Lead through example and clear direction") ? 'Leadership Philosophy evolved' : null,
-            newTraits?.length ? `Added ${newTraits.length} new traits` : null
+            newTraits?.length ? `Added ${newTraits.length} new traits` : null,
+            newStrengths?.length ? `Added ${newStrengths.length} new strengths` : null,
+            newGrowthAreas?.length ? `Added ${newGrowthAreas.length} new growth areas` : null,
+            newStressResponses?.length ? `Added ${newStressResponses.length} new stress responses` : null
           ].filter(Boolean)
         }
       });

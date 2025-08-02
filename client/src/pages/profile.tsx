@@ -302,7 +302,7 @@ const Profile = memo(() => {
                   </div>
                   <div className="bg-green-900/20 border border-green-700/30 rounded-lg p-3">
                     <p className="text-green-200 text-sm">
-                      <strong>Growing Profile:</strong> Your leadership profile evolves as you engage with training modules. Reflections, feedback, and insights from your learning journey continuously refine your communication style and leadership philosophy to better reflect your growth.
+                      <strong>Comprehensive Evolution:</strong> Your entire leadership profile evolves as you engage with training modules. Each module can update your strengths, traits, growth areas, stress responses, communication style, and leadership philosophy based on your learning and reflections.
                     </p>
                     {leadershipProfile.updatedAt && (
                       <p className="text-green-300 text-xs mt-1">
@@ -318,8 +318,9 @@ const Profile = memo(() => {
                     <h3 id="strengths-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
                       <Target className="h-4 w-4 text-orange-400" aria-hidden="true" />
                       Primary Strengths
+                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Evolving</span>
                     </h3>
-                    <p className="text-sm text-gray-400 mb-2">Most prominent in {leadershipProfile.profileType} scenarios</p>
+                    <p className="text-sm text-gray-400 mb-2">Most prominent in {leadershipProfile.profileType} scenarios • Grows with module completion</p>
                     <ul className="space-y-2" role="list">
                       {(leadershipProfile.strengths || []).map((strength, index) => (
                         <li key={index}>
@@ -335,8 +336,9 @@ const Profile = memo(() => {
                     <h3 id="traits-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
                       <Brain className="h-4 w-4 text-orange-400" aria-hidden="true" />
                       Contextual Traits
+                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Evolving</span>
                     </h3>
-                    <p className="text-sm text-gray-400 mb-2">Emerge most in certain situations</p>
+                    <p className="text-sm text-gray-400 mb-2">Emerge most in certain situations • Develops through training modules</p>
                     <ul className="space-y-2" role="list">
                       {(leadershipProfile.traits || []).map((trait, index) => (
                         <li key={index} className="text-sm text-gray-300 flex items-center gap-2">
@@ -369,7 +371,11 @@ const Profile = memo(() => {
                 
                 <div className="grid md:grid-cols-2 gap-6">
                   <section aria-labelledby="growth-areas-heading">
-                    <h3 id="growth-areas-heading" className="font-semibold text-gray-100 mb-3">Growth Areas</h3>
+                    <h3 id="growth-areas-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
+                      Growth Areas
+                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Evolving</span>
+                    </h3>
+                    <p className="text-sm text-gray-400 mb-2">Updated based on module insights and reflections</p>
                     <ul className="space-y-1" role="list">
                       {(leadershipProfile.growthAreas || []).map((area, index) => (
                         <li key={index} className="text-sm text-gray-300 flex items-center gap-2">
@@ -381,7 +387,11 @@ const Profile = memo(() => {
                   </section>
                   
                   <section aria-labelledby="stress-responses-heading">
-                    <h3 id="stress-responses-heading" className="font-semibold text-gray-100 mb-3">Stress Responses</h3>
+                    <h3 id="stress-responses-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
+                      Stress Responses
+                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Evolving</span>
+                    </h3>
+                    <p className="text-sm text-gray-400 mb-2">Adapts as you learn better coping strategies</p>
                     <ul className="space-y-1" role="list">
                       {(leadershipProfile.stressResponses || []).map((response, index) => (
                         <li key={index} className="text-sm text-gray-300 flex items-center gap-2">
