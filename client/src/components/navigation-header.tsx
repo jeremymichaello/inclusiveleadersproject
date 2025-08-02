@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
-import { Home, Users, BookOpen, User, FileText } from "lucide-react";
+import { Home, Users, BookOpen, User, FileText, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -26,6 +26,7 @@ export default function NavigationHeader() {
 
   const navItems = [
     { href: "/", label: "Dashboard", icon: Home },
+    { href: "/gamification", label: "Gamification", icon: Trophy },
     { href: "/my-notes", label: "My Notes", icon: FileText },
     { href: "/profile", label: "Profile", icon: User },
   ];
