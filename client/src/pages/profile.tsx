@@ -192,32 +192,36 @@ const Profile = memo(() => {
                     {userProfile.profileImageUrl ? (
                       <img
                         src={userProfile.profileImageUrl}
-                        alt="Profile"
+                        alt={`Profile picture of ${userProfile.firstName} ${userProfile.lastName}`}
                         className="w-24 h-24 rounded-full object-cover"
                       />
                     ) : (
-                      <span className="text-3xl font-bold text-gray-900">
+                      <span className="text-3xl font-bold text-gray-900" aria-label={`${userProfile.firstName} ${userProfile.lastName} initials`}>
                         {userProfile.firstName?.[0]}{userProfile.lastName?.[0]}
                       </span>
                     )}
                   </div>
-                  <button className="absolute bottom-0 right-0 bg-gray-700 rounded-full p-2 hover:bg-gray-600 transition-colors">
-                    <Camera className="h-4 w-4 text-gray-300" />
+                  <button 
+                    className="absolute bottom-0 right-0 bg-gray-700 rounded-full p-2 hover:bg-gray-600 focus:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-gray-900 transition-colors"
+                    aria-label="Change profile picture"
+                  >
+                    <Camera className="h-4 w-4 text-gray-100" aria-hidden="true" />
                   </button>
                 </div>
                 <div>
                   <h1 className="font-serif text-3xl font-bold gradient-text mb-2">
                     {userProfile.firstName} {userProfile.lastName}
                   </h1>
-                  <p className="text-gray-300 mb-1">{userProfile.role} • {userProfile.organization}</p>
-                  <p className="text-gray-400">{userProfile.email}</p>
+                  <p className="text-gray-100 mb-1 font-medium">{userProfile.role} • {userProfile.organization}</p>
+                  <p className="text-gray-200">{userProfile.email}</p>
                 </div>
               </div>
               
               <Button
                 onClick={() => isEditing ? handleSave() : setIsEditing(true)}
                 disabled={updateProfileMutation.isPending}
-                className="themed-btn"
+                className="bg-orange-600 hover:bg-orange-700 focus:bg-orange-700 text-white border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-gray-900"
+                aria-describedby={isEditing ? "save-profile-help" : "edit-profile-help"}
               >
                 {isEditing ? (
                   <>
@@ -239,28 +243,28 @@ const Profile = memo(() => {
                 <CardContent className="p-4 text-center">
                   <Target className="h-6 w-6 mx-auto mb-2 text-orange-400" />
                   <p className="text-2xl font-bold text-orange-400">{userProfile.stats.modulesCompleted}</p>
-                  <p className="text-xs text-gray-400">Modules Completed</p>
+                  <p className="text-xs text-gray-200 font-medium">Modules Completed</p>
                 </CardContent>
               </Card>
               <Card className="bg-gray-800/50 border-gray-700">
                 <CardContent className="p-4 text-center">
                   <Calendar className="h-6 w-6 mx-auto mb-2 text-blue-400" />
                   <p className="text-2xl font-bold text-blue-400">{Math.round(userProfile.stats.totalTimeSpent / 60)}h</p>
-                  <p className="text-xs text-gray-400">Time Invested</p>
+                  <p className="text-xs text-gray-200 font-medium">Time Invested</p>
                 </CardContent>
               </Card>
               <Card className="bg-gray-800/50 border-gray-700">
                 <CardContent className="p-4 text-center">
                   <div className="text-2xl mb-2">🔥</div>
                   <p className="text-2xl font-bold text-green-400">{userProfile.stats.streakDays}</p>
-                  <p className="text-xs text-gray-400">Day Streak</p>
+                  <p className="text-xs text-gray-200 font-medium">Day Streak</p>
                 </CardContent>
               </Card>
               <Card className="bg-gray-800/50 border-gray-700">
                 <CardContent className="p-4 text-center">
                   <Award className="h-6 w-6 mx-auto mb-2 text-purple-400" />
                   <p className="text-2xl font-bold text-purple-400">{userProfile.stats.achievementsCount}</p>
-                  <p className="text-xs text-gray-400">Achievements</p>
+                  <p className="text-xs text-gray-200 font-medium">Achievements</p>
                 </CardContent>
               </Card>
             </div>
@@ -288,12 +292,16 @@ const Profile = memo(() => {
                   </div>
                   <Button
                     onClick={() => setShowAssessment(true)}
-                    className="bg-orange-600 hover:bg-orange-700 text-white border-orange-500 flex items-center gap-2 shadow-lg"
+                    className="bg-orange-600 hover:bg-orange-700 focus:bg-orange-700 text-white border-orange-500 flex items-center gap-2 shadow-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-gray-800"
                     size="sm"
+                    aria-describedby="retake-assessment-help"
                   >
-                    <Compass className="h-4 w-4" />
+                    <Compass className="h-4 w-4" aria-hidden="true" />
                     Retake Assessment
                   </Button>
+                  <div id="retake-assessment-help" className="sr-only">
+                    Opens the STAR Compass assessment to reflect your current leadership headspace
+                  </div>
                 </div>
                 
                 {/* Key Messaging About Evolution */}
@@ -304,22 +312,22 @@ const Profile = memo(() => {
                     </div>
                     <div className="space-y-3">
                       <h3 className="text-blue-200 font-semibold text-lg">Your Evolving Leadership Profile</h3>
-                      <p className="text-blue-100 leading-relaxed">
+                      <p className="text-blue-50 leading-relaxed font-medium">
                         Leadership is contextual and adaptive. Your profile represents patterns and tendencies, not fixed traits. 
-                        As you engage with training modules, <strong>every aspect of this profile evolves</strong> — your strengths deepen, 
+                        As you engage with training modules, <strong className="text-white">every aspect of this profile evolves</strong> — your strengths deepen, 
                         new traits emerge, growth areas are identified, and your leadership philosophy matures.
                       </p>
                       <div className="grid md:grid-cols-2 gap-4 mt-4">
-                        <div className="bg-blue-800/20 rounded-lg p-3">
-                          <p className="text-blue-200 text-sm font-medium mb-1">Contextual Nature</p>
-                          <p className="text-blue-100 text-sm">
+                        <div className="bg-blue-800/40 border border-blue-600/30 rounded-lg p-3">
+                          <p className="text-blue-100 text-sm font-semibold mb-1">📍 Contextual Nature</p>
+                          <p className="text-blue-50 text-sm font-medium">
                             While {leadershipProfile.profileType} represents your primary tendency, you naturally shift between 
                             all compass directions based on what each situation requires.
                           </p>
                         </div>
-                        <div className="bg-purple-800/20 rounded-lg p-3">
-                          <p className="text-purple-200 text-sm font-medium mb-1">Continuous Growth</p>
-                          <p className="text-purple-100 text-sm">
+                        <div className="bg-purple-800/40 border border-purple-600/30 rounded-lg p-3">
+                          <p className="text-purple-100 text-sm font-semibold mb-1">🌱 Continuous Growth</p>
+                          <p className="text-purple-50 text-sm font-medium">
                             Each module updates your profile based on new insights, reflections, and learning experiences. 
                             Your leadership identity grows with you.
                           </p>
@@ -337,14 +345,14 @@ const Profile = memo(() => {
                     </div>
                     <div>
                       <p className="text-green-200 text-sm font-medium">Reflect Your Current Headspace</p>
-                      <p className="text-green-100 text-sm">
+                      <p className="text-green-50 text-sm font-medium">
                         Retake the STAR Compass assessment anytime to explore how your leadership approach shifts with different challenges. 
                         Each assessment captures your current mindset and perspective.
                       </p>
                     </div>
                   </div>
                   {leadershipProfile.updatedAt && (
-                    <p className="text-green-300 text-xs mt-2 text-center">
+                    <p className="text-green-100 text-xs mt-2 text-center font-medium">
                       Profile last evolved: {new Date(leadershipProfile.updatedAt).toLocaleDateString('en-US', { 
                         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
                       })}
@@ -366,20 +374,20 @@ const Profile = memo(() => {
                         <div>
                           <h3 id="strengths-heading" className="text-lg font-semibold text-orange-200 flex items-center gap-2">
                             Primary Strengths
-                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
+                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm font-semibold" role="status" aria-label="This section evolves with module completion">🔄 Evolving</span>
                           </h3>
-                          <p className="text-orange-300/80 text-sm">Most prominent in {leadershipProfile.profileType} scenarios</p>
+                          <p className="text-orange-100 text-sm font-medium">Most prominent in {leadershipProfile.profileType} scenarios</p>
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {(leadershipProfile.strengths || []).map((strength, index) => (
-                          <span key={index} className="px-3 py-2 text-sm bg-gradient-to-r from-orange-700/40 to-red-700/40 text-orange-100 rounded-lg border border-orange-600/30 shadow-sm">
+                          <span key={index} className="px-3 py-2 text-sm bg-gradient-to-r from-orange-700/60 to-red-700/60 text-orange-50 rounded-lg border border-orange-500/50 shadow-sm font-medium">
                             ✦ {strength}
                           </span>
                         ))}
                       </div>
-                      <p className="text-orange-300/60 text-xs mt-3 italic">
-                        These strengths deepen and expand as you complete training modules
+                      <p className="text-orange-100 text-xs mt-3 italic font-medium">
+                        💡 These strengths deepen and expand as you complete training modules
                       </p>
                     </section>
                     
@@ -391,21 +399,21 @@ const Profile = memo(() => {
                         <div>
                           <h3 id="traits-heading" className="text-lg font-semibold text-blue-200 flex items-center gap-2">
                             Contextual Traits
-                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
+                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm font-semibold" role="status" aria-label="This section evolves with module completion">🔄 Evolving</span>
                           </h3>
-                          <p className="text-blue-300/80 text-sm">Emerge most in certain situations</p>
+                          <p className="text-blue-100 text-sm font-medium">Emerge most in certain situations</p>
                         </div>
                       </div>
                       <ul className="space-y-2" role="list">
                         {(leadershipProfile.traits || []).map((trait, index) => (
-                          <li key={index} className="flex items-center gap-3 text-sm text-blue-100 bg-blue-800/20 rounded-lg p-2">
-                            <span className="w-2 h-2 bg-blue-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
+                          <li key={index} className="flex items-center gap-3 text-sm text-blue-50 bg-blue-800/40 border border-blue-600/30 rounded-lg p-2 font-medium">
+                            <span className="w-2 h-2 bg-blue-300 rounded-full flex-shrink-0" aria-hidden="true"></span>
                             <span>{trait}</span>
                           </li>
                         ))}
                       </ul>
-                      <p className="text-blue-300/60 text-xs mt-3 italic">
-                        New traits emerge as you develop through module experiences
+                      <p className="text-blue-100 text-xs mt-3 italic font-medium">
+                        🌟 New traits emerge as you develop through module experiences
                       </p>
                     </section>
                   </div>
@@ -420,15 +428,15 @@ const Profile = memo(() => {
                         <div>
                           <h3 id="communication-heading" className="text-lg font-semibold text-purple-200 flex items-center gap-2">
                             Communication Style
-                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
+                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm font-semibold" role="status" aria-label="This section evolves with module completion">🔄 Evolving</span>
                           </h3>
                         </div>
                       </div>
-                      <div className="bg-purple-800/20 rounded-lg p-4 mb-4">
-                        <p className="text-purple-100 leading-relaxed">{leadershipProfile.communicationStyle}</p>
+                      <div className="bg-purple-800/40 border border-purple-600/30 rounded-lg p-4 mb-4">
+                        <p className="text-purple-50 leading-relaxed font-medium">{leadershipProfile.communicationStyle}</p>
                       </div>
-                      <p className="text-purple-300/60 text-xs italic">
-                        Your communication style refines through feedback and module insights
+                      <p className="text-purple-100 text-xs italic font-medium">
+                        💬 Your communication style refines through feedback and module insights
                       </p>
                     </section>
                     
@@ -440,15 +448,15 @@ const Profile = memo(() => {
                         <div>
                           <h3 className="text-lg font-semibold text-amber-200 flex items-center gap-2">
                             Leadership Philosophy
-                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
+                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm font-semibold" role="status" aria-label="This section evolves with module completion">🔄 Evolving</span>
                           </h3>
                         </div>
                       </div>
-                      <div className="bg-amber-800/20 rounded-lg p-4 mb-4">
-                        <p className="text-amber-100 leading-relaxed">{leadershipProfile.leadershipPhilosophy}</p>
+                      <div className="bg-amber-800/40 border border-amber-600/30 rounded-lg p-4 mb-4">
+                        <p className="text-amber-50 leading-relaxed font-medium">{leadershipProfile.leadershipPhilosophy}</p>
                       </div>
-                      <p className="text-amber-300/60 text-xs italic">
-                        This philosophy grows and adapts based on your module reflections and feedback
+                      <p className="text-amber-100 text-xs italic font-medium">
+                        🎯 This philosophy grows and adapts based on your module reflections and feedback
                       </p>
                     </section>
                   </div>
@@ -468,19 +476,19 @@ const Profile = memo(() => {
                           Growth Areas
                           <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
                         </h3>
-                        <p className="text-teal-300/80 text-sm">Identified through module insights</p>
+                        <p className="text-teal-100 text-sm font-medium">Identified through module insights</p>
                       </div>
                     </div>
                     <ul className="space-y-2" role="list">
                       {(leadershipProfile.growthAreas || []).map((area, index) => (
-                        <li key={index} className="flex items-center gap-3 text-sm text-teal-100 bg-teal-800/20 rounded-lg p-3">
-                          <span className="w-2 h-2 bg-teal-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
+                        <li key={index} className="flex items-center gap-3 text-sm text-teal-50 bg-teal-800/40 border border-teal-600/30 rounded-lg p-3 font-medium">
+                          <span className="w-2 h-2 bg-teal-300 rounded-full flex-shrink-0" aria-hidden="true"></span>
                           <span>{area}</span>
                         </li>
                       ))}
                     </ul>
-                    <p className="text-teal-300/60 text-xs mt-3 italic">
-                      New growth opportunities identified as you progress through modules
+                    <p className="text-teal-100 text-xs mt-3 italic font-medium">
+                      📈 New growth opportunities identified as you progress through modules
                     </p>
                   </section>
                   
@@ -494,19 +502,19 @@ const Profile = memo(() => {
                           Stress Responses
                           <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
                         </h3>
-                        <p className="text-rose-300/80 text-sm">How you typically respond under pressure</p>
+                        <p className="text-rose-100 text-sm font-medium">How you typically respond under pressure</p>
                       </div>
                     </div>
                     <ul className="space-y-2" role="list">
                       {(leadershipProfile.stressResponses || []).map((response, index) => (
-                        <li key={index} className="flex items-center gap-3 text-sm text-rose-100 bg-rose-800/20 rounded-lg p-3">
-                          <span className="w-2 h-2 bg-rose-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
+                        <li key={index} className="flex items-center gap-3 text-sm text-rose-50 bg-rose-800/40 border border-rose-600/30 rounded-lg p-3 font-medium">
+                          <span className="w-2 h-2 bg-rose-300 rounded-full flex-shrink-0" aria-hidden="true"></span>
                           <span>{response}</span>
                         </li>
                       ))}
                     </ul>
-                    <p className="text-rose-300/60 text-xs mt-3 italic">
-                      These responses adapt as you learn better coping strategies through training
+                    <p className="text-rose-100 text-xs mt-3 italic font-medium">
+                      🧠 These responses adapt as you learn better coping strategies through training
                     </p>
                   </section>
                 </div>
