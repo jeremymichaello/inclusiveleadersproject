@@ -1406,6 +1406,188 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Real-time Analytics routes
+  app.get('/api/realtime/activities', isAuthenticated, async (req: any, res) => {
+    try {
+      // Mock real-time activities - replace with actual real-time data source
+      const activities = [
+        {
+          id: "1",
+          userId: "user1",
+          userName: "Sarah Johnson",
+          type: "module_complete",
+          description: "Completed 'Leading with Emotional Intelligence' module",
+          timestamp: new Date(Date.now() - 30000).toISOString(),
+          metadata: { moduleId: "NORTH-3", completionTime: "18 minutes" }
+        },
+        {
+          id: "2",
+          userId: "user2",
+          userName: "Michael Chen",
+          type: "discussion_post",
+          description: "Posted in 'Leadership Challenges' discussion",
+          timestamp: new Date(Date.now() - 120000).toISOString(),
+          metadata: { discussionId: "disc-1", postLength: 250 }
+        },
+        {
+          id: "3",
+          userId: "user3",
+          userName: "Lisa Rodriguez",
+          type: "achievement_unlock",
+          description: "Unlocked 'Collaboration Master' achievement",
+          timestamp: new Date(Date.now() - 180000).toISOString(),
+          metadata: { achievementId: "collab-master", points: 100 }
+        },
+        {
+          id: "4",
+          userId: "user4",
+          userName: "David Kim",
+          type: "peer_recognition",
+          description: "Gave recognition to Alex for insightful contribution",
+          timestamp: new Date(Date.now() - 240000).toISOString(),
+          metadata: { recipientId: "user5", category: "helpful" }
+        }
+      ];
+      res.json(activities);
+    } catch (error) {
+      console.error("Error fetching real-time activities:", error);
+      res.status(500).json({ message: "Failed to fetch real-time activities" });
+    }
+  });
+
+  app.get('/api/realtime/metrics', isAuthenticated, async (req: any, res) => {
+    try {
+      // Mock real-time metrics - replace with actual metrics collection
+      const metrics = [
+        {
+          id: "active_users",
+          name: "Active Users",
+          value: Math.floor(40 + Math.random() * 20), // Simulate changing values
+          previousValue: 42,
+          trend: "up",
+          changePercent: 11.9,
+          lastUpdated: new Date().toISOString(),
+          isActive: true
+        },
+        {
+          id: "live_sessions",
+          name: "Live Learning Sessions",
+          value: Math.floor(8 + Math.random() * 8),
+          previousValue: 15,
+          trend: "down",
+          changePercent: -20,
+          lastUpdated: new Date().toISOString(),
+          isActive: true
+        },
+        {
+          id: "module_completions",
+          name: "Modules Completed (Today)",
+          value: Math.floor(80 + Math.random() * 20),
+          previousValue: 83,
+          trend: "up",
+          changePercent: 7.2,
+          lastUpdated: new Date().toISOString(),
+          isActive: true
+        },
+        {
+          id: "team_collaborations",
+          name: "Active Team Sessions",
+          value: Math.floor(5 + Math.random() * 6),
+          previousValue: 8,
+          trend: "stable",
+          changePercent: 0,
+          lastUpdated: new Date().toISOString(),
+          isActive: true
+        }
+      ];
+      res.json(metrics);
+    } catch (error) {
+      console.error("Error fetching real-time metrics:", error);
+      res.status(500).json({ message: "Failed to fetch real-time metrics" });
+    }
+  });
+
+  app.get('/api/realtime/collaborations', isAuthenticated, async (req: any, res) => {
+    try {
+      // Mock live collaborations - replace with actual collaboration tracking
+      const collaborations = [
+        {
+          sessionId: "collab-1",
+          type: "discussion",
+          participants: ["Sarah J.", "Mike C.", "Lisa R."],
+          topic: "Navigating Difficult Conversations",
+          startTime: new Date(Date.now() - 900000).toISOString(),
+          isActive: true,
+          engagement: Math.floor(75 + Math.random() * 20)
+        },
+        {
+          sessionId: "collab-2",
+          type: "study_group",
+          participants: ["David K.", "Anna L."],
+          topic: "SOUTH Direction - Building Relationships",
+          startTime: new Date(Date.now() - 600000).toISOString(),
+          isActive: true,
+          engagement: Math.floor(85 + Math.random() * 15)
+        },
+        {
+          sessionId: "collab-3",
+          type: "peer_review",
+          participants: ["John D.", "Maria S.", "Tom W."],
+          topic: "Leadership Assessment Review",
+          startTime: new Date(Date.now() - 300000).toISOString(),
+          isActive: true,
+          engagement: Math.floor(70 + Math.random() * 20)
+        }
+      ];
+      res.json(collaborations);
+    } catch (error) {
+      console.error("Error fetching live collaborations:", error);
+      res.status(500).json({ message: "Failed to fetch live collaborations" });
+    }
+  });
+
+  app.get('/api/realtime/alerts', isAuthenticated, async (req: any, res) => {
+    try {
+      // Mock instant alerts - replace with actual alert system
+      const alerts = [
+        {
+          id: "alert-1",
+          type: "risk",
+          priority: "high",
+          title: "Learner Engagement Drop",
+          message: "David Rodriguez hasn't logged in for 3 days - intervention recommended",
+          timestamp: new Date(Date.now() - 60000).toISOString(),
+          acknowledged: false,
+          actionRequired: true
+        },
+        {
+          id: "alert-2",
+          type: "achievement",
+          priority: "medium",
+          title: "Team Milestone Reached",
+          message: "Leadership Excellence Team completed 75% of all modules",
+          timestamp: new Date(Date.now() - 300000).toISOString(),
+          acknowledged: false,
+          actionRequired: false
+        },
+        {
+          id: "alert-3",
+          type: "system",
+          priority: "low",
+          title: "High Platform Activity",
+          message: "Current user activity is 40% above normal - system performing well",
+          timestamp: new Date(Date.now() - 600000).toISOString(),
+          acknowledged: true,
+          actionRequired: false
+        }
+      ];
+      res.json(alerts);
+    } catch (error) {
+      console.error("Error fetching instant alerts:", error);
+      res.status(500).json({ message: "Failed to fetch instant alerts" });
+    }
+  });
+
   // Ritual Templates routes
   app.get('/api/ritual-templates', async (req, res) => {
     try {

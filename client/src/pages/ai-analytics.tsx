@@ -19,7 +19,8 @@ import {
   Sparkles,
   Bot,
   Cpu,
-  BarChart3
+  BarChart3,
+  Activity
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -334,6 +335,12 @@ const AIAnalytics = memo(() => {
             </div>
             
             <div className="flex items-center gap-3">
+              <Link href="/realtime-analytics">
+                <button className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors">
+                  <Activity className="h-4 w-4" />
+                  Real-time Analytics
+                </button>
+              </Link>
               <div className="flex items-center gap-2 px-3 py-2 bg-purple-900/30 rounded-lg border border-purple-700/30">
                 <Bot className="h-4 w-4 text-purple-400" />
                 <span className="text-purple-300 text-sm font-medium">AI Engine Active</span>
