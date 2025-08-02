@@ -31,12 +31,9 @@ const NoteTaking = memo(({ moduleId, userId }: NoteTakingProps) => {
 
   const saveNoteMutation = useMutation({
     mutationFn: async (content: string) => {
-      return apiRequest(`/api/notes`, {
-        method: "POST",
-        body: JSON.stringify({
-          moduleId,
-          content,
-        }),
+      return apiRequest("POST", `/api/notes`, {
+        moduleId,
+        content,
       });
     },
     onSuccess: () => {
@@ -48,10 +45,7 @@ const NoteTaking = memo(({ moduleId, userId }: NoteTakingProps) => {
 
   const updateNoteMutation = useMutation({
     mutationFn: async ({ noteId, content }: { noteId: string; content: string }) => {
-      return apiRequest(`/api/notes/${noteId}`, {
-        method: "PATCH",
-        body: JSON.stringify({ content }),
-      });
+      return apiRequest("PATCH", `/api/notes/${noteId}`, { content });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/notes", moduleId] });
