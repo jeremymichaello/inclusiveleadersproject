@@ -11,8 +11,16 @@ import RealTimeActivity from "@/components/real-time-activity";
 import AchievementBadge from "@/components/achievement-badge";
 import AccessibilityMenu from "@/components/accessibility-menu";
 
+interface User {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  id?: string;
+  profileImageUrl?: string;
+}
+
 export default function Dashboard() {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading } = useAuth() as { user: User | null; isLoading: boolean };
   const { toast } = useToast();
   const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
 
@@ -174,14 +182,41 @@ export default function Dashboard() {
           <div className="absolute -inset-12 bg-gradient-radial from-yellow-300/10 via-yellow-200/5 to-transparent rounded-full blur-[3rem]"></div>
           
           <div className="relative flex flex-col items-center">
-            {/* Clean Star without glow */}
-            <div className="relative group mb-8">
-              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-orange-400 shadow-2xl group-hover:border-yellow-400 transition-all duration-300 group-hover:scale-110">
+            {/* Enhanced Interactive Star */}
+            <div 
+              className="relative group mb-8 cursor-pointer"
+              onClick={() => {
+                // Subtle click feedback
+                const element = document.querySelector('.star-container');
+                if (element) {
+                  element.classList.add('animate-bounce');
+                  setTimeout(() => element.classList.remove('animate-bounce'), 1000);
+                }
+              }}
+            >
+              <div className="star-container">
+              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-orange-400 shadow-2xl group-hover:border-yellow-400 transition-all duration-500 group-hover:scale-105 animate-pulse-slow">
                 <img 
                   src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
                   alt="Leadership Star" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 group-hover:brightness-110"
+                  loading="lazy"
                 />
+                {/* Shimmer effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-shimmer opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                {/* Rotating light rays */}
+                <div className="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-500 star-rays">
+                  <div className="absolute top-1/2 left-1/2 w-full h-0.5 bg-gradient-to-r from-transparent via-yellow-200/60 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-0"></div>
+                  <div className="absolute top-1/2 left-1/2 w-full h-0.5 bg-gradient-to-r from-transparent via-yellow-200/40 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-30"></div>
+                  <div className="absolute top-1/2 left-1/2 w-full h-0.5 bg-gradient-to-r from-transparent via-yellow-200/60 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-60"></div>
+                  <div className="absolute top-1/2 left-1/2 w-full h-0.5 bg-gradient-to-r from-transparent via-yellow-200/40 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-90"></div>
+                  <div className="absolute top-1/2 left-1/2 w-full h-0.5 bg-gradient-to-r from-transparent via-yellow-200/60 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-120"></div>
+                  <div className="absolute top-1/2 left-1/2 w-full h-0.5 bg-gradient-to-r from-transparent via-yellow-200/40 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-150"></div>
+                </div>
+              </div>
+              
+              {/* Progress-based glow intensity */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-yellow-300/5 to-amber-300/5 blur-xl group-hover:from-yellow-300/15 group-hover:to-amber-300/15 transition-all duration-700"></div>
               </div>
             </div>
             
