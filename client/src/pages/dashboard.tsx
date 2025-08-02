@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { Bell, Users, BookOpen, Eye } from "lucide-react";
+import { Bell, Users, BookOpen, Eye, Share2 } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import UnitCard from "@/components/unit-card";
@@ -10,6 +10,8 @@ import ProgressRing from "@/components/progress-ring";
 import RealTimeActivity from "@/components/real-time-activity";
 import AchievementBadge from "@/components/achievement-badge";
 import AccessibilityMenu from "@/components/accessibility-menu";
+import EmojiReactions from "@/components/emoji-reactions";
+import SocialMediaShare from "@/components/social-media-share";
 
 interface User {
   firstName?: string;
@@ -23,6 +25,7 @@ export default function Dashboard() {
   const { user, isLoading } = useAuth() as { user: User | null; isLoading: boolean };
   const { toast } = useToast();
   const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
+  const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
 
   const { data: units = [] } = useQuery<any[]>({
     queryKey: ["/api/units"],
@@ -107,6 +110,15 @@ export default function Dashboard() {
                   <BookOpen className="h-5 w-5" />
                 </button>
               </Link>
+
+              {/* Share Achievement */}
+              <button 
+                onClick={() => setIsSocialShareOpen(true)}
+                className="relative text-gray-300 hover:text-orange-400 transition-colors"
+                aria-label="Share team achievements"
+              >
+                <Share2 className="h-5 w-5" />
+              </button>
 
               {/* Accessibility Menu */}
               <button 
@@ -195,7 +207,7 @@ export default function Dashboard() {
               }}
             >
               <div className="star-container">
-              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-orange-400 shadow-2xl group-hover:border-yellow-400 transition-all duration-500 group-hover:scale-105 animate-pulse-slow">
+              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-orange-400 shadow-2xl group-hover:border-yellow-400 transition-all duration-500 group-hover:scale-105">
                 <img 
                   src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
                   alt="Leadership Star" 
@@ -240,12 +252,20 @@ export default function Dashboard() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {units.map((unit, index) => (
-              <UnitCard
-                key={unit.id}
-                unit={unit}
-                progress={index === 0 ? 37.5 : 0} // Mock progress for first unit
-                className={`fade-in stagger-${index + 1}`}
-              />
+              <div key={unit.id} className="space-y-4">
+                <UnitCard
+                  unit={unit}
+                  progress={index === 0 ? 37.5 : 0} // Mock progress for first unit
+                  className={`fade-in stagger-${index + 1}`}
+                />
+                {/* Show reactions for units with progress */}
+                {(index === 0 && unit.id === 'north') && (
+                  <EmojiReactions 
+                    moduleId={unit.id} 
+                    onReaction={(emoji) => console.log(`Reacted with ${emoji} to ${unit.name}`)} 
+                  />
+                )}
+              </div>
             ))}
           </div>
         </div>
@@ -300,6 +320,15 @@ export default function Dashboard() {
       <AccessibilityMenu 
         isOpen={isAccessibilityMenuOpen} 
         onClose={() => setIsAccessibilityMenuOpen(false)} 
+      />
+      
+      {/* Social Media Share */}
+      <SocialMediaShare 
+        moduleTitle="Module 1.3: Contextual Embedding"
+        unitName="NORTH (Sense)"
+        teamName={teams.length > 0 ? teams[0].name : "Your Team"}
+        isOpen={isSocialShareOpen}
+        onClose={() => setIsSocialShareOpen(false)}
       />
     </div>
   );
