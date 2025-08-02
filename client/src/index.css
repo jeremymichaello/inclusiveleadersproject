@@ -210,3 +210,98 @@
     gap: 1.5rem;
   }
 }
+
+/* Accessibility Styles */
+
+/* High Contrast Mode */
+.high-contrast {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 10%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 100%);
+  --input: hsl(0, 0%, 20%);
+}
+
+.high-contrast .content-card {
+  background: hsl(0, 0%, 10%) !important;
+  border: 2px solid hsl(0, 0%, 100%) !important;
+  color: hsl(0, 0%, 100%) !important;
+}
+
+.high-contrast .themed-btn {
+  background: hsl(0, 0%, 100%) !important;
+  color: hsl(0, 0%, 0%) !important;
+  border: 2px solid hsl(0, 0%, 100%) !important;
+}
+
+/* Low Contrast Mode */
+.low-contrast {
+  filter: contrast(0.7);
+}
+
+/* Color Blind Support */
+.deuteranopia {
+  filter: url(#deuteranopia-filter);
+}
+
+.protanopia {
+  filter: url(#protanopia-filter);
+}
+
+.tritanopia {
+  filter: url(#tritanopia-filter);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduce-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Enhanced Focus Indicators */
+.enhanced-focus button:focus,
+.enhanced-focus input:focus,
+.enhanced-focus textarea:focus,
+.enhanced-focus select:focus,
+.enhanced-focus [tabindex]:focus {
+  outline: 3px solid #fb923c !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.3) !important;
+}
+
+/* Screen Reader Only Content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keyboard Navigation Enhancement */
+.keyboard-nav-enhanced [tabindex="0"]:focus,
+.keyboard-nav-enhanced button:focus {
+  transform: scale(1.05);
+  z-index: 10;
+  position: relative;
+}
+
+/* Large Text Support */
+html[style*="font-size: 20px"] .text-sm { font-size: 1rem !important; }
+html[style*="font-size: 20px"] .text-xs { font-size: 0.875rem !important; }
+html[style*="font-size: 24px"] .text-sm { font-size: 1.125rem !important; }
+html[style*="font-size: 24px"] .text-xs { font-size: 1rem !important; }

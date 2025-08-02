@@ -1,18 +1,20 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { Bell, Users, BookOpen } from "lucide-react";
+import { Bell, Users, BookOpen, Eye } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import UnitCard from "@/components/unit-card";
 import ProgressRing from "@/components/progress-ring";
 import RealTimeActivity from "@/components/real-time-activity";
 import AchievementBadge from "@/components/achievement-badge";
+import AccessibilityMenu from "@/components/accessibility-menu";
 
 export default function Dashboard() {
   const { user, isLoading } = useAuth();
   const { toast } = useToast();
+  const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
 
   const { data: units = [] } = useQuery({
     queryKey: ["/api/units"],
@@ -97,6 +99,15 @@ export default function Dashboard() {
                   <BookOpen className="h-5 w-5" />
                 </button>
               </Link>
+
+              {/* Accessibility Menu */}
+              <button 
+                onClick={() => setIsAccessibilityMenuOpen(true)}
+                className="relative text-gray-300 hover:text-orange-400 transition-colors"
+                aria-label="Open accessibility settings"
+              >
+                <Eye className="h-5 w-5" />
+              </button>
 
               {/* Notifications */}
               <button className="relative text-gray-300 hover:text-orange-400 transition-colors">
@@ -221,6 +232,12 @@ export default function Dashboard() {
           </div>
         </section>
       )}
+
+      {/* Accessibility Menu */}
+      <AccessibilityMenu 
+        isOpen={isAccessibilityMenuOpen} 
+        onClose={() => setIsAccessibilityMenuOpen(false)} 
+      />
     </div>
   );
 }
