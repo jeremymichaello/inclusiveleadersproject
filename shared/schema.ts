@@ -198,6 +198,46 @@ export const userAchievements = pgTable("user_achievements", {
   unique().on(table.userId, table.achievementId),
 ]);
 
+// User profiles table for extended user data
+export const userProfiles = pgTable("user_profiles", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull().unique(),
+  bio: text("bio"),
+  role: varchar("role", { length: 100 }),
+  organization: varchar("organization", { length: 200 }),
+  learningGoals: jsonb("learning_goals"), // Array of learning goals
+  preferences: jsonb("preferences"), // User preferences object
+  socialLinks: jsonb("social_links"), // Social media links
+  skills: jsonb("skills"), // Skills and competencies
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// User activity log for data persistence and analytics
+export const userActivity = pgTable("user_activity", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  activityType: varchar("activity_type", { length: 50 }).notNull(), // 'login', 'module_start', 'module_complete', 'note_create', etc.
+  entityType: varchar("entity_type", { length: 50 }), // 'module', 'team', 'note', etc.
+  entityId: varchar("entity_id"), // ID of the related entity
+  metadata: jsonb("metadata"), // Additional activity data
+  timestamp: timestamp("timestamp").defaultNow(),
+  ipAddress: varchar("ip_address", { length: 45 }),
+  userAgent: text("user_agent"),
+});
+
+// User settings for granular preferences
+export const userSettings = pgTable("user_settings", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  settingKey: varchar("setting_key", { length: 100 }).notNull(),
+  settingValue: jsonb("setting_value").notNull(),
+  category: varchar("category", { length: 50 }), // 'notification', 'privacy', 'display', etc.
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  unique().on(table.userId, table.settingKey),
+]);
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -206,6 +246,29 @@ export type InsertNote = typeof notes.$inferInsert;
 export type Achievement = typeof achievements.$inferSelect;
 export type UserAchievement = typeof userAchievements.$inferSelect;
 export type InsertUserAchievement = typeof userAchievements.$inferInsert;
+export type UserProfile = typeof userProfiles.$inferSelect;
+export type InsertUserProfile = typeof userProfiles.$inferInsert;
+export type UserActivity = typeof userActivity.$inferSelect;
+export type InsertUserActivity = typeof userActivity.$inferInsert;
+export type UserSetting = typeof userSettings.$inferSelect;
+export type InsertUserSetting = typeof userSettings.$inferInsert;
+
+// Extended schemas for profile operations
+export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertUserActivitySchema = createInsertSchema(userActivity).omit({
+  id: true,
+  timestamp: true,
+});
+
+export const insertUserSettingSchema = createInsertSchema(userSettings).omit({
+  id: true,
+  updatedAt: true,
+});
 export type Team = typeof teams.$inferSelect;
 export type InsertTeam = z.infer<typeof insertTeamSchema>;
 export type TeamMember = typeof teamMembers.$inferSelect;

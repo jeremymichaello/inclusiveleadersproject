@@ -105,13 +105,13 @@ export default function Dashboard() {
               </button>
 
               {/* User Menu */}
-              <div className="relative">
+              <Link href="/profile">
                 <button className="flex items-center space-x-2 text-gray-300 hover:text-orange-400 transition-colors">
                   <div className="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center">
                     <span className="text-gray-900 font-semibold text-sm">{userInitials}</span>
                   </div>
                 </button>
-              </div>
+              </Link>
 
               {/* Logout */}
               <button 

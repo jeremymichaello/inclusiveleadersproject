@@ -7,6 +7,9 @@ import {
   userProgress,
   teamProgress,
   notes,
+  userProfiles,
+  userActivity,
+  userSettings,
   type User,
   type UpsertUser,
   type Team,
@@ -21,6 +24,12 @@ import {
   type InsertTeamProgress,
   type Note,
   type InsertNote,
+  type UserProfile,
+  type InsertUserProfile,
+  type UserActivity,
+  type InsertUserActivity,
+  type UserSetting,
+  type InsertUserSetting,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, asc } from "drizzle-orm";
@@ -54,6 +63,19 @@ export interface IStorage {
   getNotesByModule(userId: string, moduleId: string): Promise<Note[]>;
   getAllUserNotes(userId: string): Promise<(Note & { moduleTitle: string; unitId: string; unitName: string })[]>;
   updateNote(noteId: string, userId: string, updates: Partial<Pick<Note, 'content'>>): Promise<Note>;
+  
+  // Profile operations
+  getUserProfile(userId: string): Promise<(User & UserProfile) | undefined>;
+  upsertUserProfile(userId: string, profileData: Partial<InsertUserProfile>): Promise<UserProfile>;
+  getUserStats(userId: string): Promise<{ modulesCompleted: number; totalTimeSpent: number; streakDays: number; achievementsCount: number }>;
+  
+  // Activity tracking
+  logUserActivity(activity: InsertUserActivity): Promise<UserActivity>;
+  getUserActivity(userId: string, limit?: number): Promise<UserActivity[]>;
+  
+  // Settings operations
+  getUserSetting(userId: string, settingKey: string): Promise<UserSetting | undefined>;
+  setUserSetting(userId: string, settingKey: string, settingValue: any, category?: string): Promise<UserSetting>;
 }
 
 export class DatabaseStorage implements IStorage {
