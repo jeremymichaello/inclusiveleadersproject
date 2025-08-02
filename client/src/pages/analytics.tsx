@@ -60,6 +60,11 @@ const Analytics = memo(() => {
     retry: false,
   });
 
+  const { data: units = [] } = useQuery<any[]>({
+    queryKey: ["/api/units"],
+    retry: false,
+  });
+
   const { data: teams = [] } = useQuery<any[]>({
     queryKey: ["/api/teams/my"],
     retry: false,
@@ -356,6 +361,214 @@ const Analytics = memo(() => {
             </TabsContent>
 
             <TabsContent value="progress" className="space-y-6">
+              {/* Learning Progress Report */}
+              <Card className="bg-gradient-to-br from-gray-800/60 via-gray-800/40 to-gray-900/60 border-blue-700/50 shadow-2xl">
+                <CardHeader className="pb-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="p-2 bg-blue-500/20 rounded-lg">
+                      <BarChart3 className="h-8 w-8 text-blue-400" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-2xl font-serif gradient-text">
+                        Learning Progress Report
+                      </CardTitle>
+                      <p className="text-blue-300 font-medium">Module completion across all compass directions</p>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-blue-900/30 to-indigo-900/30 border border-blue-700/40 rounded-xl p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-1.5 bg-blue-500/20 rounded-lg">
+                        <Target className="h-4 w-4 text-blue-400" />
+                      </div>
+                      <div>
+                        <p className="text-blue-200 text-sm font-medium">Comprehensive Learning Journey</p>
+                        <p className="text-blue-100 text-sm font-medium">
+                          Track your progress through each compass direction and module. Your learning journey is unique 
+                          and builds leadership capabilities across all dimensions.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </CardHeader>
+                
+                <CardContent>
+                  <div className="grid md:grid-cols-2 gap-8">
+                    {units.map((unit, unitIndex) => {
+                      const unitProgress = userProgress.filter(p => p.module?.unitId === unit.id) || [];
+                      const completedModules = unitProgress.filter(p => p.status === 'completed').length;
+                      const totalModules = 8; // Each unit has 8 modules
+                      const progressPercentage = Math.round((completedModules / totalModules) * 100);
+                      
+                      // Unit color mapping
+                      const unitColors = {
+                        'NORTH': { 
+                          bg: 'from-red-900/20 to-orange-900/20', 
+                          border: 'border-red-700/30',
+                          text: 'text-red-200',
+                          accent: 'text-red-400',
+                          progress: 'bg-red-500',
+                          icon: '🧭'
+                        },
+                        'EAST': { 
+                          bg: 'from-yellow-900/20 to-amber-900/20', 
+                          border: 'border-yellow-700/30',
+                          text: 'text-yellow-200',
+                          accent: 'text-yellow-400',
+                          progress: 'bg-yellow-500',
+                          icon: '⚡'
+                        },
+                        'SOUTH': { 
+                          bg: 'from-green-900/20 to-emerald-900/20', 
+                          border: 'border-green-700/30',
+                          text: 'text-green-200',
+                          accent: 'text-green-400',
+                          progress: 'bg-green-500',
+                          icon: '🤝'
+                        },
+                        'WEST': { 
+                          bg: 'from-blue-900/20 to-indigo-900/20', 
+                          border: 'border-blue-700/30',
+                          text: 'text-blue-200',
+                          accent: 'text-blue-400',
+                          progress: 'bg-blue-500',
+                          icon: '🎯'
+                        }
+                      };
+                      
+                      const unitColor = unitColors[unit.name as keyof typeof unitColors] || unitColors['NORTH'];
+                      
+                      return (
+                        <div key={unit.id} className={`bg-gradient-to-br ${unitColor.bg} ${unitColor.border} border rounded-xl p-6`}>
+                          <div className="flex items-center gap-3 mb-6">
+                            <div className="text-2xl">{unitColor.icon}</div>
+                            <div>
+                              <h3 className={`text-lg font-semibold ${unitColor.text} flex items-center gap-2`}>
+                                {unit.name}
+                              </h3>
+                              <p className={`text-sm ${unitColor.accent} font-medium`}>
+                                {unit.name} • {completedModules}/{totalModules} completed
+                              </p>
+                            </div>
+                          </div>
+                          
+                          {/* Overall Unit Progress Bar */}
+                          <div className="mb-6">
+                            <div className="flex justify-between items-center mb-2">
+                              <span className={`text-sm font-medium ${unitColor.text}`}>Overall Progress</span>
+                              <span className={`text-sm font-bold ${unitColor.accent}`}>{progressPercentage}%</span>
+                            </div>
+                            <div className="w-full bg-gray-700 rounded-full h-3 shadow-inner">
+                              <div 
+                                className={`${unitColor.progress} h-3 rounded-full transition-all duration-500 shadow-sm`} 
+                                style={{ width: `${progressPercentage}%` }}
+                              ></div>
+                            </div>
+                          </div>
+                          
+                          {/* Individual Module Progress Grid */}
+                          <div>
+                            <h4 className={`text-sm font-semibold ${unitColor.text} mb-3 flex items-center gap-2`}>
+                              <span className="w-1.5 h-1.5 bg-current rounded-full"></span>
+                              Module Progress
+                            </h4>
+                            <div className="grid grid-cols-4 gap-2">
+                              {Array.from({ length: 8 }, (_, moduleIndex) => {
+                                const moduleNumber = moduleIndex + 1;
+                                const moduleId = `${unit.id}-${moduleNumber}`;
+                                const moduleProgress = unitProgress.find(p => p.module?.id === moduleId);
+                                const isCompleted = moduleProgress?.status === 'completed';
+                                const isInProgress = moduleProgress?.status === 'in_progress';
+                                const progressValue = moduleProgress?.progressPercentage || 0;
+                                
+                                return (
+                                  <div 
+                                    key={moduleIndex}
+                                    className={`relative aspect-square rounded-lg border-2 flex items-center justify-center text-xs font-bold transition-all duration-300 hover:scale-105 ${
+                                      isCompleted 
+                                        ? `${unitColor.progress} border-current text-white shadow-lg` 
+                                        : isInProgress 
+                                        ? `bg-gray-600 ${unitColor.border} ${unitColor.text} border-dashed` 
+                                        : 'bg-gray-800 border-gray-600 text-gray-500'
+                                    }`}
+                                    title={`Module ${moduleNumber}: ${isCompleted ? 'Completed' : isInProgress ? `${progressValue}% complete` : 'Not started'}`}
+                                  >
+                                    {isCompleted && (
+                                      <span className="absolute -top-1 -right-1 text-xs">✨</span>
+                                    )}
+                                    <span>{moduleNumber}</span>
+                                    {isInProgress && progressValue > 0 && (
+                                      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-700 rounded-b">
+                                        <div 
+                                          className={`h-full ${unitColor.progress} rounded-b transition-all duration-300`}
+                                          style={{ width: `${progressValue}%` }}
+                                        ></div>
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                            
+                            {/* Module Legend */}
+                            <div className="mt-4 flex flex-wrap gap-3 text-xs">
+                              <div className="flex items-center gap-1">
+                                <div className={`w-3 h-3 ${unitColor.progress} rounded border`}></div>
+                                <span className={unitColor.text}>Completed</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <div className={`w-3 h-3 bg-gray-600 rounded border-dashed ${unitColor.border} border`}></div>
+                                <span className={unitColor.text}>In Progress</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <div className="w-3 h-3 bg-gray-800 rounded border border-gray-600"></div>
+                                <span className={unitColor.text}>Not Started</span>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          {unit.description && (
+                            <div className="mt-4 pt-4 border-t border-gray-600/30">
+                              <p className={`text-sm ${unitColor.text} opacity-90 leading-relaxed`}>
+                                {unit.description}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  
+                  {/* Overall Summary */}
+                  <div className="mt-8 bg-gradient-to-r from-gray-800/40 to-gray-700/40 border border-gray-600/30 rounded-xl p-6">
+                    <h3 className="text-lg font-semibold text-gray-100 mb-4 flex items-center gap-2">
+                      <BarChart3 className="h-5 w-5 text-orange-400" />
+                      Learning Journey Summary
+                    </h3>
+                    <div className="grid md:grid-cols-3 gap-6">
+                      <div className="text-center">
+                        <div className="text-3xl font-bold text-orange-400 mb-1">
+                          {userProgress.filter(p => p.status === 'completed').length}
+                        </div>
+                        <p className="text-sm text-gray-300 font-medium">Modules Completed</p>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-3xl font-bold text-blue-400 mb-1">
+                          {userProgress.filter(p => p.status === 'in_progress').length}
+                        </div>
+                        <p className="text-sm text-gray-300 font-medium">In Progress</p>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-3xl font-bold text-green-400 mb-1">
+                          {Math.round((userProgress.filter(p => p.status === 'completed').length / (units.length * 8)) * 100) || 0}%
+                        </div>
+                        <p className="text-sm text-gray-300 font-medium">Overall Completion</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
               <div className="grid md:grid-cols-2 gap-6">
                 <Card className="bg-gray-800/50 border-gray-700">
                   <CardHeader>
