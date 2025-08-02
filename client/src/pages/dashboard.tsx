@@ -7,7 +7,6 @@ import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import UnitCard from "@/components/unit-card";
 import ProgressRing from "@/components/progress-ring";
-import VideoBackground from "@/components/video-background";
 
 export default function Dashboard() {
   const { user, isLoading } = useAuth();
@@ -66,8 +65,7 @@ export default function Dashboard() {
     : user.email?.[0]?.toUpperCase() || "U";
 
   return (
-    <div className="relative min-h-screen">
-      <VideoBackground />
+    <div className="relative min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
       
       {/* Navigation Header */}
       <nav className="relative z-30 backdrop-blur-lg bg-black/20 border-b border-orange-400/20">
