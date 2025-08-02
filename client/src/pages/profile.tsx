@@ -24,7 +24,6 @@ interface UserProfile {
   bio?: string;
   role?: string;
   organization?: string;
-  learningGoals?: string[];
   preferences: {
     emailNotifications: boolean;
     progressReminders: boolean;
@@ -111,7 +110,6 @@ const Profile = memo(() => {
     bio: "Passionate about inclusive leadership and creating positive organizational change.",
     role: "Developer",
     organization: "Inclusive Leaders Project",
-    learningGoals: ["Develop inclusive communication skills", "Build diverse teams", "Create psychological safety"],
     preferences: {
       emailNotifications: true,
       progressReminders: true,
@@ -274,132 +272,242 @@ const Profile = memo(() => {
       {leadershipProfile && (
         <section className="relative z-10 pb-8 px-4" aria-labelledby="leadership-profile-heading">
           <div className="max-w-4xl mx-auto">
-            <Card className="bg-gray-800/50 border-gray-700">
-              <CardHeader>
-                <div className="flex items-center justify-between mb-4">
-                  <CardTitle id="leadership-profile-heading" className="text-gray-100 flex items-center gap-2">
-                    <Compass className="h-6 w-6 text-orange-400" aria-hidden="true" />
-                    Leadership Compass: {leadershipProfile.profileType} Primary Tendency
-                  </CardTitle>
+            <Card className="bg-gradient-to-br from-gray-800/60 via-gray-800/40 to-gray-900/60 border-orange-700/50 shadow-2xl">
+              <CardHeader className="pb-6">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 bg-orange-500/20 rounded-lg">
+                      <Compass className="h-8 w-8 text-orange-400" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <CardTitle id="leadership-profile-heading" className="text-2xl font-serif gradient-text">
+                        Your Leadership Compass
+                      </CardTitle>
+                      <p className="text-orange-300 font-medium">{leadershipProfile.profileType} Primary Tendency</p>
+                    </div>
+                  </div>
                   <Button
                     onClick={() => setShowAssessment(true)}
-                    className="themed-btn flex items-center gap-2"
+                    className="bg-orange-600 hover:bg-orange-700 text-white border-orange-500 flex items-center gap-2 shadow-lg"
                     size="sm"
                   >
                     <Compass className="h-4 w-4" />
                     Retake Assessment
                   </Button>
                 </div>
-                <div className="space-y-3">
-                  <p className="text-gray-300 text-sm">
-                    Your leadership style is contextual and adaptive. While {leadershipProfile.profileType} represents your primary tendency, 
-                    you naturally shift between all compass directions based on what each situation requires.
-                  </p>
-                  <div className="bg-blue-900/20 border border-blue-700/30 rounded-lg p-3">
-                    <p className="text-blue-200 text-sm">
-                      <strong>Reflect on your current headspace:</strong> You can retake the STAR Compass assessment anytime to explore how your leadership approach shifts with different challenges and situations. Each assessment captures your current mindset and helps you understand how you're showing up as a leader in the moment.
-                    </p>
-                  </div>
-                  <div className="bg-green-900/20 border border-green-700/30 rounded-lg p-3">
-                    <p className="text-green-200 text-sm">
-                      <strong>Comprehensive Evolution:</strong> Your entire leadership profile evolves as you engage with training modules. Each module can update your strengths, traits, growth areas, stress responses, communication style, and leadership philosophy based on your learning and reflections.
-                    </p>
-                    {leadershipProfile.updatedAt && (
-                      <p className="text-green-300 text-xs mt-1">
-                        Last updated: {new Date(leadershipProfile.updatedAt).toLocaleDateString()}
+                
+                {/* Key Messaging About Evolution */}
+                <div className="bg-gradient-to-r from-blue-900/30 to-purple-900/30 border border-blue-700/40 rounded-xl p-6 mb-6">
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 bg-blue-500/20 rounded-lg flex-shrink-0 mt-1">
+                      <Brain className="h-5 w-5 text-blue-400" />
+                    </div>
+                    <div className="space-y-3">
+                      <h3 className="text-blue-200 font-semibold text-lg">Your Evolving Leadership Profile</h3>
+                      <p className="text-blue-100 leading-relaxed">
+                        Leadership is contextual and adaptive. Your profile represents patterns and tendencies, not fixed traits. 
+                        As you engage with training modules, <strong>every aspect of this profile evolves</strong> — your strengths deepen, 
+                        new traits emerge, growth areas are identified, and your leadership philosophy matures.
                       </p>
-                    )}
+                      <div className="grid md:grid-cols-2 gap-4 mt-4">
+                        <div className="bg-blue-800/20 rounded-lg p-3">
+                          <p className="text-blue-200 text-sm font-medium mb-1">Contextual Nature</p>
+                          <p className="text-blue-100 text-sm">
+                            While {leadershipProfile.profileType} represents your primary tendency, you naturally shift between 
+                            all compass directions based on what each situation requires.
+                          </p>
+                        </div>
+                        <div className="bg-purple-800/20 rounded-lg p-3">
+                          <p className="text-purple-200 text-sm font-medium mb-1">Continuous Growth</p>
+                          <p className="text-purple-100 text-sm">
+                            Each module updates your profile based on new insights, reflections, and learning experiences. 
+                            Your leadership identity grows with you.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
+                </div>
+                
+                {/* Assessment Retake Info */}
+                <div className="bg-gradient-to-r from-green-900/30 to-emerald-900/30 border border-green-700/40 rounded-xl p-4">
+                  <div className="flex items-center gap-3">
+                    <div className="p-1.5 bg-green-500/20 rounded-lg">
+                      <Compass className="h-4 w-4 text-green-400" />
+                    </div>
+                    <div>
+                      <p className="text-green-200 text-sm font-medium">Reflect Your Current Headspace</p>
+                      <p className="text-green-100 text-sm">
+                        Retake the STAR Compass assessment anytime to explore how your leadership approach shifts with different challenges. 
+                        Each assessment captures your current mindset and perspective.
+                      </p>
+                    </div>
+                  </div>
+                  {leadershipProfile.updatedAt && (
+                    <p className="text-green-300 text-xs mt-2 text-center">
+                      Profile last evolved: {new Date(leadershipProfile.updatedAt).toLocaleDateString('en-US', { 
+                        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+                      })}
+                    </p>
+                  )}
                 </div>
               </CardHeader>
-              <CardContent>
-                <div className="grid md:grid-cols-3 gap-6">
-                  <section aria-labelledby="strengths-heading">
-                    <h3 id="strengths-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
-                      <Target className="h-4 w-4 text-orange-400" aria-hidden="true" />
-                      Primary Strengths
-                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Evolving</span>
-                    </h3>
-                    <p className="text-sm text-gray-400 mb-2">Most prominent in {leadershipProfile.profileType} scenarios • Grows with module completion</p>
-                    <ul className="space-y-2" role="list">
-                      {(leadershipProfile.strengths || []).map((strength, index) => (
-                        <li key={index}>
-                          <span className="inline-block px-3 py-1 text-sm bg-gray-700 text-gray-200 rounded border border-gray-600">
-                            ✓ {strength}
+              
+              <CardContent className="space-y-8">
+                {/* Core Leadership Dimensions */}
+                <div className="grid lg:grid-cols-2 gap-8">
+                  {/* Left Column: Strengths & Traits */}
+                  <div className="space-y-6">
+                    <section aria-labelledby="strengths-heading" className="bg-gradient-to-br from-orange-900/20 to-red-900/20 border border-orange-700/30 rounded-xl p-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="p-2 bg-orange-500/20 rounded-lg">
+                          <Target className="h-5 w-5 text-orange-400" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <h3 id="strengths-heading" className="text-lg font-semibold text-orange-200 flex items-center gap-2">
+                            Primary Strengths
+                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
+                          </h3>
+                          <p className="text-orange-300/80 text-sm">Most prominent in {leadershipProfile.profileType} scenarios</p>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {(leadershipProfile.strengths || []).map((strength, index) => (
+                          <span key={index} className="px-3 py-2 text-sm bg-gradient-to-r from-orange-700/40 to-red-700/40 text-orange-100 rounded-lg border border-orange-600/30 shadow-sm">
+                            ✦ {strength}
                           </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                  
-                  <section aria-labelledby="traits-heading">
-                    <h3 id="traits-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
-                      <Brain className="h-4 w-4 text-orange-400" aria-hidden="true" />
-                      Contextual Traits
-                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Evolving</span>
-                    </h3>
-                    <p className="text-sm text-gray-400 mb-2">Emerge most in certain situations • Develops through training modules</p>
-                    <ul className="space-y-2" role="list">
-                      {(leadershipProfile.traits || []).map((trait, index) => (
-                        <li key={index} className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="w-2 h-2 bg-orange-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
-                          <span>{trait}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                  
-                  <section aria-labelledby="communication-heading">
-                    <h3 id="communication-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
-                      <MessageSquare className="h-4 w-4 text-orange-400" aria-hidden="true" />
-                      Communication Style
-                    </h3>
-                    <p className="text-gray-300 text-sm mb-4">{leadershipProfile.communicationStyle}</p>
+                        ))}
+                      </div>
+                      <p className="text-orange-300/60 text-xs mt-3 italic">
+                        These strengths deepen and expand as you complete training modules
+                      </p>
+                    </section>
                     
-                    <h4 className="font-semibold text-gray-100 mb-2 flex items-center gap-2">
-                      Leadership Philosophy
-                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Evolving</span>
-                    </h4>
-                    <p className="text-gray-300 text-sm">{leadershipProfile.leadershipPhilosophy}</p>
-                    <p className="text-gray-500 text-xs mt-2 italic">
-                      This philosophy grows and adapts based on your module reflections and feedback.
-                    </p>
-                  </section>
+                    <section aria-labelledby="traits-heading" className="bg-gradient-to-br from-blue-900/20 to-indigo-900/20 border border-blue-700/30 rounded-xl p-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="p-2 bg-blue-500/20 rounded-lg">
+                          <Brain className="h-5 w-5 text-blue-400" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <h3 id="traits-heading" className="text-lg font-semibold text-blue-200 flex items-center gap-2">
+                            Contextual Traits
+                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
+                          </h3>
+                          <p className="text-blue-300/80 text-sm">Emerge most in certain situations</p>
+                        </div>
+                      </div>
+                      <ul className="space-y-2" role="list">
+                        {(leadershipProfile.traits || []).map((trait, index) => (
+                          <li key={index} className="flex items-center gap-3 text-sm text-blue-100 bg-blue-800/20 rounded-lg p-2">
+                            <span className="w-2 h-2 bg-blue-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
+                            <span>{trait}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="text-blue-300/60 text-xs mt-3 italic">
+                        New traits emerge as you develop through module experiences
+                      </p>
+                    </section>
+                  </div>
+                  
+                  {/* Right Column: Communication & Philosophy */}
+                  <div className="space-y-6">
+                    <section aria-labelledby="communication-heading" className="bg-gradient-to-br from-purple-900/20 to-pink-900/20 border border-purple-700/30 rounded-xl p-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="p-2 bg-purple-500/20 rounded-lg">
+                          <MessageSquare className="h-5 w-5 text-purple-400" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <h3 id="communication-heading" className="text-lg font-semibold text-purple-200 flex items-center gap-2">
+                            Communication Style
+                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
+                          </h3>
+                        </div>
+                      </div>
+                      <div className="bg-purple-800/20 rounded-lg p-4 mb-4">
+                        <p className="text-purple-100 leading-relaxed">{leadershipProfile.communicationStyle}</p>
+                      </div>
+                      <p className="text-purple-300/60 text-xs italic">
+                        Your communication style refines through feedback and module insights
+                      </p>
+                    </section>
+                    
+                    <section className="bg-gradient-to-br from-amber-900/20 to-yellow-900/20 border border-amber-700/30 rounded-xl p-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="p-2 bg-amber-500/20 rounded-lg">
+                          <Compass className="h-5 w-5 text-amber-400" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-semibold text-amber-200 flex items-center gap-2">
+                            Leadership Philosophy
+                            <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
+                          </h3>
+                        </div>
+                      </div>
+                      <div className="bg-amber-800/20 rounded-lg p-4 mb-4">
+                        <p className="text-amber-100 leading-relaxed">{leadershipProfile.leadershipPhilosophy}</p>
+                      </div>
+                      <p className="text-amber-300/60 text-xs italic">
+                        This philosophy grows and adapts based on your module reflections and feedback
+                      </p>
+                    </section>
+                  </div>
                 </div>
                 
-                <Separator className="bg-gray-600 my-6" />
+                <Separator className="bg-gradient-to-r from-transparent via-gray-600 to-transparent" />
                 
+                {/* Growth & Development Areas */}
                 <div className="grid md:grid-cols-2 gap-6">
-                  <section aria-labelledby="growth-areas-heading">
-                    <h3 id="growth-areas-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
-                      Growth Areas
-                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Evolving</span>
-                    </h3>
-                    <p className="text-sm text-gray-400 mb-2">Updated based on module insights and reflections</p>
-                    <ul className="space-y-1" role="list">
+                  <section aria-labelledby="growth-areas-heading" className="bg-gradient-to-br from-teal-900/20 to-cyan-900/20 border border-teal-700/30 rounded-xl p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2 bg-teal-500/20 rounded-lg">
+                        <Target className="h-5 w-5 text-teal-400" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h3 id="growth-areas-heading" className="text-lg font-semibold text-teal-200 flex items-center gap-2">
+                          Growth Areas
+                          <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
+                        </h3>
+                        <p className="text-teal-300/80 text-sm">Identified through module insights</p>
+                      </div>
+                    </div>
+                    <ul className="space-y-2" role="list">
                       {(leadershipProfile.growthAreas || []).map((area, index) => (
-                        <li key={index} className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="w-2 h-2 bg-blue-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
-                          <span>Growth area: {area}</span>
+                        <li key={index} className="flex items-center gap-3 text-sm text-teal-100 bg-teal-800/20 rounded-lg p-3">
+                          <span className="w-2 h-2 bg-teal-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
+                          <span>{area}</span>
                         </li>
                       ))}
                     </ul>
+                    <p className="text-teal-300/60 text-xs mt-3 italic">
+                      New growth opportunities identified as you progress through modules
+                    </p>
                   </section>
                   
-                  <section aria-labelledby="stress-responses-heading">
-                    <h3 id="stress-responses-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
-                      Stress Responses
-                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Evolving</span>
-                    </h3>
-                    <p className="text-sm text-gray-400 mb-2">Adapts as you learn better coping strategies</p>
-                    <ul className="space-y-1" role="list">
+                  <section aria-labelledby="stress-responses-heading" className="bg-gradient-to-br from-rose-900/20 to-pink-900/20 border border-rose-700/30 rounded-xl p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2 bg-rose-500/20 rounded-lg">
+                        <Brain className="h-5 w-5 text-rose-400" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h3 id="stress-responses-heading" className="text-lg font-semibold text-rose-200 flex items-center gap-2">
+                          Stress Responses
+                          <span className="text-xs bg-gradient-to-r from-green-600 to-emerald-600 text-white px-2 py-1 rounded-full shadow-sm">Evolving</span>
+                        </h3>
+                        <p className="text-rose-300/80 text-sm">How you typically respond under pressure</p>
+                      </div>
+                    </div>
+                    <ul className="space-y-2" role="list">
                       {(leadershipProfile.stressResponses || []).map((response, index) => (
-                        <li key={index} className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="w-2 h-2 bg-orange-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
-                          <span>Under stress: {response}</span>
+                        <li key={index} className="flex items-center gap-3 text-sm text-rose-100 bg-rose-800/20 rounded-lg p-3">
+                          <span className="w-2 h-2 bg-rose-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
+                          <span>{response}</span>
                         </li>
                       ))}
                     </ul>
+                    <p className="text-rose-300/60 text-xs mt-3 italic">
+                      These responses adapt as you learn better coping strategies through training
+                    </p>
                   </section>
                 </div>
               </CardContent>
