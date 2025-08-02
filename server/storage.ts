@@ -6,6 +6,7 @@ import {
   modules,
   userProgress,
   teamProgress,
+  notes,
   type User,
   type UpsertUser,
   type Team,
@@ -18,6 +19,8 @@ import {
   type InsertUserProgress,
   type TeamProgress,
   type InsertTeamProgress,
+  type Note,
+  type InsertNote,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, asc } from "drizzle-orm";
@@ -45,6 +48,12 @@ export interface IStorage {
   getUserProgressByUnit(userId: string, unitId: string): Promise<UserProgress[]>;
   getTeamProgress(teamId: string): Promise<(TeamProgress & { module: Module })[]>;
   updateTeamProgress(teamId: string, moduleId: string): Promise<void>;
+  
+  // Notes operations
+  createNote(note: InsertNote): Promise<Note>;
+  getNotesByModule(userId: string, moduleId: string): Promise<Note[]>;
+  getAllUserNotes(userId: string): Promise<(Note & { moduleTitle: string; unitId: string; unitName: string })[]>;
+  updateNote(noteId: string, userId: string, updates: Partial<Pick<Note, 'content'>>): Promise<Note>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -316,6 +325,57 @@ export class DatabaseStorage implements IStorage {
         content: {}, // Empty content for now
       });
     }
+  }
+
+  // Notes operations
+  async createNote(noteData: InsertNote): Promise<Note> {
+    const [note] = await db
+      .insert(notes)
+      .values(noteData)
+      .returning();
+    return note;
+  }
+
+  async getNotesByModule(userId: string, moduleId: string): Promise<Note[]> {
+    return await db
+      .select()
+      .from(notes)
+      .where(and(eq(notes.userId, userId), eq(notes.moduleId, moduleId)))
+      .orderBy(desc(notes.createdAt));
+  }
+
+  async getAllUserNotes(userId: string): Promise<(Note & { moduleTitle: string; unitId: string; unitName: string })[]> {
+    const result = await db
+      .select({
+        id: notes.id,
+        userId: notes.userId,
+        moduleId: notes.moduleId,
+        content: notes.content,
+        createdAt: notes.createdAt,
+        updatedAt: notes.updatedAt,
+        moduleTitle: modules.title,
+        unitId: modules.unitId,
+        unitName: units.name,
+      })
+      .from(notes)
+      .innerJoin(modules, eq(notes.moduleId, modules.id))
+      .innerJoin(units, eq(modules.unitId, units.id))
+      .where(eq(notes.userId, userId))
+      .orderBy(desc(notes.createdAt));
+    
+    return result;
+  }
+
+  async updateNote(noteId: string, userId: string, updates: Partial<Pick<Note, 'content'>>): Promise<Note> {
+    const [note] = await db
+      .update(notes)
+      .set({
+        ...updates,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(notes.id, noteId), eq(notes.userId, userId)))
+      .returning();
+    return note;
   }
 }
 

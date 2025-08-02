@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { Bell, Users } from "lucide-react";
+import { Bell, Users, BookOpen } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import UnitCard from "@/components/unit-card";
@@ -90,6 +90,13 @@ export default function Dashboard() {
                   </div>
                 </div>
               )}
+
+              {/* My Notes */}
+              <Link href="/my-notes">
+                <button className="relative text-gray-300 hover:text-orange-400 transition-colors">
+                  <BookOpen className="h-5 w-5" />
+                </button>
+              </Link>
 
               {/* Notifications */}
               <button className="relative text-gray-300 hover:text-orange-400 transition-colors">

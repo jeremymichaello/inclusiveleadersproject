@@ -183,6 +183,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Notes routes  
+  app.get('/api/notes/all', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const notes = await storage.getAllUserNotes(userId);
+      res.json(notes);
+    } catch (error) {
+      console.error("Error fetching all notes:", error);
+      res.status(500).json({ message: "Failed to fetch all notes" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
