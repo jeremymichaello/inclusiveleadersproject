@@ -168,32 +168,32 @@ export default function Dashboard() {
       {/* Hero Star Image */}
       <section className="relative z-10 py-16 px-4">
         <div className="max-w-7xl mx-auto">
-          {/* Background glow */}
-          <div className="absolute inset-0 bg-gradient-to-r from-orange-400/10 via-yellow-400/15 to-orange-400/10 rounded-3xl blur-3xl"></div>
+          {/* Lightened Background glow */}
+          <div className="absolute inset-0 bg-gradient-to-r from-orange-400/5 via-yellow-400/7 to-orange-400/5 rounded-3xl blur-3xl"></div>
           
           <div className="relative flex flex-col items-center">
-            {/* Enhanced Star */}
+            {/* Enhanced Star with lighter glow */}
             <div className="relative group mb-8">
-              <div className="absolute inset-0 bg-gradient-to-r from-orange-400/40 to-yellow-400/40 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500 scale-150"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-400/20 to-yellow-400/20 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500 scale-125"></div>
               <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-orange-400 shadow-2xl group-hover:border-yellow-400 transition-all duration-300 group-hover:scale-110">
                 <img 
                   src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
                   alt="Leadership Star" 
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-orange-400/10 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-orange-400/5 to-transparent"></div>
               </div>
-              <div className="absolute -inset-4 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-full opacity-30 animate-pulse"></div>
-              <div className="absolute -inset-8 bg-gradient-to-r from-yellow-400/20 to-orange-400/20 rounded-full opacity-50 animate-ping"></div>
+              <div className="absolute -inset-4 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-full opacity-15 animate-pulse"></div>
+              <div className="absolute -inset-6 bg-gradient-to-r from-yellow-400/10 to-orange-400/10 rounded-full opacity-25 animate-ping"></div>
             </div>
             
-            {/* Enhanced Text */}
+            {/* Bigger Enhanced Text */}
             <div className="text-center relative">
-              <div className="absolute inset-0 bg-black/20 backdrop-blur-sm rounded-2xl -m-8 p-8"></div>
-              <h2 className="relative font-serif text-5xl md:text-6xl font-bold bg-gradient-to-r from-orange-300 via-yellow-300 to-orange-300 bg-clip-text text-transparent mb-6 drop-shadow-2xl">
+              <div className="absolute inset-0 bg-black/15 backdrop-blur-sm rounded-2xl -m-8 p-8"></div>
+              <h2 className="relative font-serif text-6xl md:text-7xl font-bold bg-gradient-to-r from-orange-300 via-yellow-300 to-orange-300 bg-clip-text text-transparent mb-8 drop-shadow-2xl">
                 Choose Your Path
               </h2>
-              <p className="relative text-xl md:text-2xl text-gray-100 font-medium drop-shadow-lg max-w-3xl">
+              <p className="relative text-2xl md:text-3xl text-gray-100 font-medium drop-shadow-lg max-w-4xl leading-relaxed">
                 Each unit represents a different aspect of inclusive leadership. Work through them with your team.
               </p>
             </div>
