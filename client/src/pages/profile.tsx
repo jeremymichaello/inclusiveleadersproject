@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { ArrowLeft, User, Save, Camera, Settings, Target, Calendar, Award, Compass, Brain, BarChart3, MessageSquare } from "lucide-react";
-import LeadershipAssessment from "@/components/leadership-assessment";
+import StarCompassAssessment from "@/components/leadership-assessment";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -688,7 +688,7 @@ const Profile = memo(() => {
 
       {/* Modal Components */}
       {showAssessment && (
-        <LeadershipAssessment
+        <StarCompassAssessment
           onComplete={() => {
             setShowAssessment(false);
             queryClient.invalidateQueries({ queryKey: ["/api/profile/leadership"] });

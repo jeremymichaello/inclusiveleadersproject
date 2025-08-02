@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Compass, ChevronRight, ChevronLeft, Check } from "lucide-react";
+import { Star, ChevronRight, ChevronLeft, Check } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { apiRequest } from "@/lib/queryClient";
 
-interface LeadershipAssessmentProps {
+interface StarCompassAssessmentProps {
   onComplete: () => void;
   onCancel: () => void;
 }
@@ -23,20 +25,28 @@ interface AssessmentQuestion {
   }[];
 }
 
+interface UserInfo {
+  firstName: string;
+  lastName: string;
+  email: string;
+  currentSituation: string;
+}
+
+// STAR Compass Assessment Questions - Based on current challenging situations
 const assessmentQuestions: AssessmentQuestion[] = [
   {
-    id: "decision-making",
-    question: "In most situations when making important team decisions, you're more likely to:",
+    id: "decision-making-current",
+    question: "In your current challenging situation, when making important decisions, you find yourself:",
     options: [
-      { value: "north-1", text: "Focus on long-term vision and inspiring others toward the goal", direction: "north" },
-      { value: "east-1", text: "Analyze data thoroughly and create detailed action plans", direction: "east" },
-      { value: "south-1", text: "Consider how the decision affects team relationships and morale", direction: "south" },
-      { value: "west-1", text: "Encourage brainstorming and explore creative alternatives", direction: "west" }
+      { value: "north-1", text: "Focusing on the long-term vision and inspiring others toward the goal", direction: "north" },
+      { value: "east-1", text: "Analyzing data thoroughly and creating detailed action plans", direction: "east" },
+      { value: "south-1", text: "Considering how decisions affect relationships and team morale", direction: "south" },
+      { value: "west-1", text: "Encouraging brainstorming and exploring creative alternatives", direction: "west" }
     ]
   },
   {
-    id: "conflict-resolution",
-    question: "When team conflict arises, you typically lean toward:",
+    id: "current-conflict",
+    question: "When conflict arises in your current situation, you are naturally inclined to:",
     options: [
       { value: "north-2", text: "Address it directly and maintain focus on objectives", direction: "north" },
       { value: "east-2", text: "Gather facts and create a systematic resolution process", direction: "east" },
@@ -45,8 +55,8 @@ const assessmentQuestions: AssessmentQuestion[] = [
     ]
   },
   {
-    id: "communication-style",
-    question: "In team meetings, you tend to:",
+    id: "communication-now",
+    question: "In meetings related to your current challenge, you tend to:",
     options: [
       { value: "north-3", text: "Drive the agenda and keep discussions focused on outcomes", direction: "north" },
       { value: "east-3", text: "Present structured information and ask clarifying questions", direction: "east" },
@@ -55,8 +65,8 @@ const assessmentQuestions: AssessmentQuestion[] = [
     ]
   },
   {
-    id: "stress-response",
-    question: "Under pressure, you typically:",
+    id: "stress-response-current",
+    question: "Under the pressure of your current situation, you typically:",
     options: [
       { value: "north-4", text: "Take charge and push through obstacles with determination", direction: "north" },
       { value: "east-4", text: "Create detailed plans and break problems into manageable steps", direction: "east" },
@@ -65,8 +75,8 @@ const assessmentQuestions: AssessmentQuestion[] = [
     ]
   },
   {
-    id: "motivation",
-    question: "What motivates you most as a leader?",
+    id: "motivation-current",
+    question: "What is motivating you most in your current leadership challenge?",
     options: [
       { value: "north-5", text: "Achieving ambitious goals and driving meaningful change", direction: "north" },
       { value: "east-5", text: "Building efficient systems and delivering quality results", direction: "east" },
@@ -75,8 +85,8 @@ const assessmentQuestions: AssessmentQuestion[] = [
     ]
   },
   {
-    id: "planning-approach",
-    question: "When planning a new project, you prefer to:",
+    id: "planning-current",
+    question: "When planning to address your current challenge, you prefer to:",
     options: [
       { value: "north-6", text: "Set the vision and delegate detailed planning to others", direction: "north" },
       { value: "east-6", text: "Create comprehensive timelines and resource allocation plans", direction: "east" },
@@ -85,8 +95,8 @@ const assessmentQuestions: AssessmentQuestion[] = [
     ]
   },
   {
-    id: "feedback-style",
-    question: "When giving feedback to team members, you:",
+    id: "feedback-current",
+    question: "When giving feedback in your current situation, you:",
     options: [
       { value: "north-7", text: "Are direct and focus on performance outcomes", direction: "north" },  
       { value: "east-7", text: "Provide specific examples and actionable improvement steps", direction: "east" },
@@ -95,8 +105,8 @@ const assessmentQuestions: AssessmentQuestion[] = [
     ]
   },
   {
-    id: "team-building",
-    question: "To build team effectiveness, you emphasize:",
+    id: "team-building-current",
+    question: "To address your current challenge effectively, you emphasize:",
     options: [
       { value: "north-8", text: "Clear roles, accountability, and results orientation", direction: "north" },
       { value: "east-8", text: "Processes, standards, and continuous improvement", direction: "east" },
@@ -190,110 +200,97 @@ const directionProfiles = {
     traits: ["People-focused", "Organized", "Dependable", "Patient"],
     strengths: ["Team building", "Conflict resolution", "Steady progress"],
     challenges: ["May avoid tough decisions", "Can be indecisive", "Slow to change"],
-    naturalTendencies: ["Supports team development", "Builds consensus", "Maintains stability"],
-    stressResponses: ["Becomes withdrawn", "Avoids difficult conversations", "Over-accommodates"],
-    growthAreas: ["Assertive leadership", "Speed of decision-making", "Comfort with change"],
-    communicationStyle: "Warm and systematic, emphasizes collaboration and clear processes",
-    decisionMakingStyle: "Consensus-building with structured analysis, prioritizes team harmony",
-    leadershipPhilosophy: "Lead through supportive structure and systematic attention to team needs"
+    naturalTendencies: ["Builds consensus", "Supports team members", "Maintains stability"],
+    stressResponses: ["Becomes withdrawn", "Avoids confrontation", "Over-accommodates"],
+    growthAreas: ["Decisiveness", "Comfort with change", "Direct communication"],
+    communicationStyle: "Empathetic and supportive, creates safe spaces for dialogue",
+    decisionMakingStyle: "Consensus-building approach with careful consideration of people impact",
+    leadershipPhilosophy: "Lead through empathy and methodical support to build strong, cohesive teams"
   },
   "S/W": {
-    type: "S/W", 
+    type: "S/W",
     primary: "south",
     secondary: "west",
-    name: "Collaborative Facilitator",
-    traits: ["Empathetic", "Adaptable", "Inclusive", "Creative"],
-    strengths: ["Team harmony", "Facilitation", "Inclusive innovation"],
-    challenges: ["May lack direction", "Can be indecisive", "Avoids confrontation"],  
-    naturalTendencies: ["Facilitates collaboration", "Seeks win-win solutions", "Values diversity"],
-    stressResponses: ["Becomes people-pleasing", "Avoids decisions", "Seeks consensus at all costs"],
-    growthAreas: ["Decisiveness", "Goal focus", "Comfort with conflict"],
-    communicationStyle: "Inclusive and creative, encourages participation and diverse perspectives",
-    decisionMakingStyle: "Collaborative and adaptive, seeks input and creative alternatives",
+    name: "Collaborative Innovator",
+    traits: ["People-focused", "Creative", "Flexible", "Empathetic"],
+    strengths: ["Team collaboration", "Creative problem-solving", "Cultural sensitivity"],
+    challenges: ["May lack structure", "Can be indecisive", "Avoids conflict"],
+    naturalTendencies: ["Facilitates collaboration", "Encourages creativity", "Adapts to team needs"],
+    stressResponses: ["Becomes people-pleasing", "Avoids difficult decisions", "Seeks harmony over results"],
+    growthAreas: ["Structure and planning", "Decisive leadership", "Performance accountability"],
+    communicationStyle: "Warm and inclusive, encourages participation and creative thinking",
+    decisionMakingStyle: "Collaborative and creative, seeks input from diverse perspectives",
     leadershipPhilosophy: "Lead through inclusive collaboration and creative problem-solving"
   },
   "W/S": {
     type: "W/S",
-    primary: "west", 
+    primary: "west",
     secondary: "south",
-    name: "Inclusive Innovator",
-    traits: ["Creative", "Empathetic", "Flexible", "Inspiring"],
-    strengths: ["Innovation facilitation", "Inclusive leadership", "Change management"],
-    challenges: ["May lack focus", "Can be unrealistic", "Difficulty with tough decisions"],
-    naturalTendencies: ["Generates inclusive solutions", "Adapts to team needs", "Seeks creative harmony"],
-    stressResponses: ["Becomes scattered", "Avoids conflict", "Over-accommodates differences"],
-    growthAreas: ["Focus and prioritization", "Decisive action", "Results orientation"],
-    communicationStyle: "Creative and empathetic, fosters innovation while ensuring inclusion",
-    decisionMakingStyle: "Creative and people-centered, balances innovation with team harmony", 
-    leadershipPhilosophy: "Lead through creative inclusion and innovative collaboration"
+    name: "Adaptive Facilitator",
+    traits: ["Creative", "People-focused", "Flexible", "Innovative"],
+    strengths: ["Change facilitation", "Team engagement", "Creative solutions"],
+    challenges: ["May lack follow-through", "Can be unfocused", "Avoids structure"],
+    naturalTendencies: ["Adapts to situations", "Engages team creatively", "Explores possibilities"],
+    stressResponses: ["Becomes scattered", "Avoids routine tasks", "Over-accommodates"],
+    growthAreas: ["Focus and prioritization", "Systematic execution", "Results orientation"],
+    communicationStyle: "Engaging and adaptive, tailors approach to individual and team needs",
+    decisionMakingStyle: "Flexible and people-centered, adapts decisions based on team input",
+    leadershipPhilosophy: "Lead through adaptive facilitation and creative engagement of diverse perspectives"
   }
 };
 
-export default function LeadershipAssessment({ onComplete, onCancel }: LeadershipAssessmentProps) {
+export default function StarCompassAssessment({ onComplete, onCancel }: StarCompassAssessmentProps) {
   const queryClient = useQueryClient();
+  const [step, setStep] = useState<'intro' | 'userInfo' | 'situation' | 'questions' | 'results'>('intro');
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [userInfo, setUserInfo] = useState<UserInfo>({
+    firstName: '',
+    lastName: '',
+    email: '',
+    currentSituation: ''
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const createLeadershipProfileMutation = useMutation({
-    mutationFn: (profileData: any) => apiRequest("POST", "/api/profile/leadership", profileData),
+    mutationFn: async (profileData: any) => {
+      return apiRequest("POST", "/api/profile/leadership", profileData);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile/leadership"] });
       onComplete();
     },
   });
 
-  const handleAnswerChange = (value: string) => {
-    setAnswers(prev => ({
-      ...prev,
-      [assessmentQuestions[currentQuestion].id]: value
-    }));
-  };
-
-  const goToNext = () => {
-    if (currentQuestion < assessmentQuestions.length - 1) {
-      setCurrentQuestion(currentQuestion + 1);
-    }
-  };
-
-  const goToPrevious = () => {
-    if (currentQuestion > 0) {
-      setCurrentQuestion(currentQuestion - 1);
-    }
+  const handleAnswerChange = (questionId: string, value: string) => {
+    setAnswers(prev => ({ ...prev, [questionId]: value }));
   };
 
   const calculateProfile = () => {
-    const directionScores = { north: 0, east: 0, south: 0, west: 0 };
+    const directionCounts = { north: 0, east: 0, south: 0, west: 0 };
     
     Object.values(answers).forEach(answer => {
-      const question = assessmentQuestions.find(q => 
-        q.options.some(opt => opt.value === answer)
-      );
-      const option = question?.options.find(opt => opt.value === answer);
-      if (option) {
-        directionScores[option.direction]++;
-      }
+      const direction = answer.split('-')[0] as 'north' | 'east' | 'south' | 'west';
+      directionCounts[direction]++;
     });
 
-    // Find primary and secondary directions
-    const sortedDirections = Object.entries(directionScores)
-      .sort(([,a], [,b]) => b - a);
-    
-    const primary = sortedDirections[0][0];
-    const secondary = sortedDirections[1][0];
-    
-    // Create profile type key
-    const profileTypeKey = `${primary.charAt(0).toUpperCase()}/${secondary.charAt(0).toUpperCase()}` as keyof typeof directionProfiles;
-    const profile = directionProfiles[profileTypeKey];
+    const sortedDirections = Object.entries(directionCounts)
+      .sort(([,a], [,b]) => b - a)
+      .map(([direction]) => direction);
 
-    return profile;
+    const primary = sortedDirections[0];
+    const secondary = sortedDirections[1];
+    
+    const profileKey = `${primary.charAt(0).toUpperCase()}/${secondary.charAt(0).toUpperCase()}` as keyof typeof directionProfiles;
+    return directionProfiles[profileKey] || directionProfiles["N/E"];
   };
 
   const handleSubmit = async () => {
     setIsSubmitting(true);
-    const profile = calculateProfile();
     
     try {
+      const profile = calculateProfile();
+      
       await createLeadershipProfileMutation.mutateAsync({
         profileType: profile.type,
         primaryDirection: profile.primary,
@@ -301,8 +298,13 @@ export default function LeadershipAssessment({ onComplete, onCancel }: Leadershi
         traits: profile.traits,
         strengths: profile.strengths,
         challenges: profile.challenges,
+        naturalTendencies: profile.naturalTendencies,
+        stressResponses: profile.stressResponses,
+        growthAreas: profile.growthAreas,
+        communicationStyle: profile.communicationStyle,
         decisionMakingStyle: profile.decisionMakingStyle,
-        overallImpact: `Your primary leadership tendency is ${profile.name}. However, remember that effective leadership is contextual - while you naturally ${profile.leadershipPhilosophy.toLowerCase()}, you can and should adapt your approach based on situational needs. In some moments you may lean more toward other compass directions. Your natural ${profile.communicationStyle.toLowerCase()} is a strength, but developing flexibility in ${profile.growthAreas.join(', ').toLowerCase()} will help you navigate diverse leadership challenges with greater effectiveness.`
+        leadershipPhilosophy: profile.leadershipPhilosophy,
+        overallImpact: `Based on your current challenging situation, you demonstrate ${profile.name} tendencies. Remember that leadership is adaptive - while this represents your current approach, you have the capacity to grow and adapt to meet each unique challenge fairly and effectively.`
       });
     } catch (error) {
       console.error("Error creating leadership profile:", error);
@@ -311,101 +313,235 @@ export default function LeadershipAssessment({ onComplete, onCancel }: Leadershi
     }
   };
 
-  const progress = ((currentQuestion + 1) / assessmentQuestions.length) * 100;
-  const currentAnswer = answers[assessmentQuestions[currentQuestion].id];
+  const question = assessmentQuestions[currentQuestion];
+
+  const renderIntroStep = () => (
+    <CardContent className="space-y-6">
+      <div className="text-center space-y-4">
+        <Star className="h-16 w-16 text-orange-400 mx-auto" />
+        <div>
+          <h2 className="text-2xl font-bold text-gray-100 mb-2">STAR Compass</h2>
+          <p className="text-lg text-orange-300 font-medium mb-4">
+            You are never just one thing. You are a full human being that grows and changes, and that is the beauty of being us.
+          </p>
+          <p className="text-gray-300 mb-4">
+            Leadership is fluid and adaptive. While you may have inclinations, leaders <em>must always grow and adapt</em> to meet each unique challenge fairly and adaptively.
+          </p>
+        </div>
+      </div>
+      
+      <div className="bg-gray-800/50 rounded-lg p-4 border border-gray-700">
+        <h3 className="font-semibold text-orange-300 mb-2">Purpose:</h3>
+        <p className="text-gray-300 text-sm mb-3">
+          The STAR Compass is a tool to help ground you in the current moment. Think about your current challenging situation and then take this assessment to:
+        </p>
+        <ol className="text-gray-300 text-sm space-y-1 ml-4">
+          <li>1. <strong>Identify what direction you are currently leading,</strong></li>
+          <li>2. <strong>Describe your dominant and subdominant work styles at the moment, and</strong></li>
+          <li>3. <strong>Support your reflection on your growth areas and next steps in your leadership journey.</strong></li>
+        </ol>
+      </div>
+      
+      <div className="flex justify-center">
+        <Button onClick={() => setStep('userInfo')} className="themed-btn">
+          Begin Assessment
+          <ChevronRight className="h-4 w-4 ml-2" />
+        </Button>
+      </div>
+    </CardContent>
+  );
+
+  const renderUserInfoStep = () => (
+    <CardContent className="space-y-6">
+      <div>
+        <h3 className="text-lg font-semibold text-gray-100 mb-4">Your Information</h3>
+        <div className="space-y-4">
+          <div>
+            <Label htmlFor="firstName" className="text-gray-300">First Name *</Label>
+            <Input
+              id="firstName"
+              value={userInfo.firstName}
+              onChange={(e) => setUserInfo(prev => ({ ...prev, firstName: e.target.value }))}
+              className="bg-gray-700 border-gray-600 text-gray-300 mt-1"
+              required
+            />
+          </div>
+          <div>
+            <Label htmlFor="lastName" className="text-gray-300">Last Name *</Label>
+            <Input
+              id="lastName"
+              value={userInfo.lastName}
+              onChange={(e) => setUserInfo(prev => ({ ...prev, lastName: e.target.value }))}
+              className="bg-gray-700 border-gray-600 text-gray-300 mt-1"
+              required
+            />
+          </div>
+          <div>
+            <Label htmlFor="email" className="text-gray-300">Email *</Label>
+            <Input
+              id="email"
+              type="email"
+              value={userInfo.email}
+              onChange={(e) => setUserInfo(prev => ({ ...prev, email: e.target.value }))}
+              className="bg-gray-700 border-gray-600 text-gray-300 mt-1"
+              required
+            />
+          </div>
+        </div>
+      </div>
+      
+      <div className="flex justify-between">
+        <Button variant="outline" onClick={() => setStep('intro')} className="text-gray-300 border-gray-600">
+          <ChevronLeft className="h-4 w-4 mr-2" />
+          Back
+        </Button>
+        <Button 
+          onClick={() => setStep('situation')} 
+          className="themed-btn"
+          disabled={!userInfo.firstName || !userInfo.lastName || !userInfo.email}
+        >
+          Next
+          <ChevronRight className="h-4 w-4 ml-2" />
+        </Button>
+      </div>
+    </CardContent>
+  );
+
+  const renderSituationStep = () => (
+    <CardContent className="space-y-6">
+      <div>
+        <h3 className="text-lg font-semibold text-gray-100 mb-4">Current Challenging Situation</h3>
+        <p className="text-gray-300 text-sm mb-4">
+          Think about a current challenging leadership situation you're facing. Describe it briefly to help ground your responses in the present moment.
+        </p>
+        <Textarea
+          value={userInfo.currentSituation}
+          onChange={(e) => setUserInfo(prev => ({ ...prev, currentSituation: e.target.value }))}
+          placeholder="Describe your current challenging leadership situation..."
+          className="bg-gray-700 border-gray-600 text-gray-300 min-h-[100px]"
+        />
+      </div>
+      
+      <div className="flex justify-between">
+        <Button variant="outline" onClick={() => setStep('userInfo')} className="text-gray-300 border-gray-600">
+          <ChevronLeft className="h-4 w-4 mr-2" />
+          Back
+        </Button>
+        <Button 
+          onClick={() => setStep('questions')} 
+          className="themed-btn"
+          disabled={!userInfo.currentSituation.trim()}
+        >
+          Start Questions
+          <ChevronRight className="h-4 w-4 ml-2" />
+        </Button>
+      </div>
+    </CardContent>
+  );
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div className="bg-gray-900 rounded-xl max-w-2xl w-full max-h-[90vh] overflow-auto">
-        <Card className="border-purple-700 bg-gradient-to-b from-purple-900/50 to-gray-900">
+        <Card className="border-orange-700 bg-gradient-to-b from-orange-900/30 to-gray-900">
           <CardHeader className="pb-4">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-purple-400 flex items-center gap-2">
-                <Compass className="h-6 w-6" />
-                Leadership Compass Assessment
+              <CardTitle className="text-orange-400 flex items-center gap-2">
+                <Star className="h-6 w-6" />
+                STAR Compass Assessment
               </CardTitle>
               <Button variant="ghost" onClick={onCancel} className="text-gray-400 hover:text-gray-300">
-                ✕
+                ×
               </Button>
             </div>
             
-            <div className="bg-purple-900/30 border border-purple-700/50 rounded-lg p-4 mt-4">
-              <p className="text-purple-200 text-sm leading-relaxed">
-                <strong>Remember:</strong> Leadership traits are contextual and adaptive. In one situation you might lean North-West (visionary and creative), while in another you could be South-East (supportive and systematic). This assessment identifies your <em>primary tendencies</em>, but great leaders flex between all directions based on what their team and situation need.
-              </p>
-            </div>
-            
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-400">Progress</span>
-                <span className="text-purple-400">{currentQuestion + 1} of {assessmentQuestions.length}</span>
+            {step === 'questions' && (
+              <div className="space-y-2">
+                <p className="text-gray-400 text-sm">
+                  Think about your current challenging situation as you answer these questions.
+                </p>
+                <Progress value={(currentQuestion / assessmentQuestions.length) * 100} className="h-2" />
+                <p className="text-xs text-gray-500">
+                  Question {currentQuestion + 1} of {assessmentQuestions.length}
+                </p>
               </div>
-              <Progress value={progress} className="h-2" />
-            </div>
+            )}
           </CardHeader>
 
-          <CardContent className="space-y-6">
-            <div>
-              <h3 className="text-xl font-semibold text-gray-200 mb-4">
-                {assessmentQuestions[currentQuestion].question}
-              </h3>
-              
-              <RadioGroup value={currentAnswer || ""} onValueChange={handleAnswerChange}>
-                <div className="space-y-3">
-                  {assessmentQuestions[currentQuestion].options.map((option) => (
-                    <div key={option.value} className="flex items-start space-x-3">
-                      <RadioGroupItem value={option.value} id={option.value} className="mt-1" />
-                      <Label 
-                        htmlFor={option.value}
-                        className="text-gray-300 leading-relaxed cursor-pointer flex-1"
-                      >
-                        {option.text}
-                      </Label>
-                    </div>
-                  ))}
+          {step === 'intro' && renderIntroStep()}
+          {step === 'userInfo' && renderUserInfoStep()}
+          {step === 'situation' && renderSituationStep()}
+          
+          {step === 'questions' && (
+            <CardContent>
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-200 mb-4">
+                    {question.question}
+                  </h3>
+                  
+                  <RadioGroup
+                    value={answers[question.id] || ""}
+                    onValueChange={(value) => handleAnswerChange(question.id, value)}
+                    className="space-y-3"
+                  >
+                    {question.options.map((option) => (
+                      <div key={option.value} className="flex items-start space-x-3">
+                        <RadioGroupItem
+                          value={option.value}
+                          id={option.value}
+                          className="mt-1 border-orange-400 text-orange-400"
+                        />
+                        <Label
+                          htmlFor={option.value}
+                          className="text-gray-300 leading-relaxed cursor-pointer flex-1"
+                        >
+                          {option.text}
+                        </Label>
+                      </div>
+                    ))}
+                  </RadioGroup>
                 </div>
-              </RadioGroup>
-            </div>
-
-            {/* Navigation */}
-            <div className="flex justify-between pt-6">
-              <Button
-                variant="outline"
-                onClick={goToPrevious}
-                disabled={currentQuestion === 0}
-                className="text-gray-300 border-gray-600"
-              >
-                <ChevronLeft className="h-4 w-4 mr-1" />
-                Previous
-              </Button>
-
-              {currentQuestion === assessmentQuestions.length - 1 ? (
-                <Button
-                  onClick={handleSubmit}
-                  disabled={!currentAnswer || isSubmitting}
-                  className="bg-purple-600 hover:bg-purple-700 text-white"
-                >
-                  {isSubmitting ? (
-                    "Creating Profile..."
+                
+                <div className="flex justify-between pt-4">
+                  <Button
+                    variant="outline"
+                    onClick={() => setCurrentQuestion(Math.max(0, currentQuestion - 1))}
+                    disabled={currentQuestion === 0}
+                    className="text-gray-300 border-gray-600"
+                  >
+                    <ChevronLeft className="h-4 w-4 mr-2" />
+                    Previous
+                  </Button>
+                  
+                  {currentQuestion === assessmentQuestions.length - 1 ? (
+                    <Button
+                      onClick={handleSubmit}
+                      disabled={!answers[question.id] || isSubmitting}
+                      className="themed-btn"
+                    >
+                      {isSubmitting ? (
+                        "Creating Your Profile..."
+                      ) : (
+                        <>
+                          <Check className="h-4 w-4 mr-2" />
+                          Complete Assessment
+                        </>
+                      )}
+                    </Button>
                   ) : (
-                    <>
-                      <Check className="h-4 w-4 mr-1" />
-                      Complete Assessment
-                    </>
+                    <Button
+                      onClick={() => setCurrentQuestion(currentQuestion + 1)}
+                      disabled={!answers[question.id]}
+                      className="themed-btn"
+                    >
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </Button>
                   )}
-                </Button>
-              ) : (
-                <Button
-                  onClick={goToNext}
-                  disabled={!currentAnswer}
-                  className="bg-purple-600 hover:bg-purple-700 text-white"
-                >
-                  Next
-                  <ChevronRight className="h-4 w-4 ml-1" />
-                </Button>
-              )}
-            </div>
-          </CardContent>
+                </div>
+              </div>
+            </CardContent>
+          )}
         </Card>
       </div>
     </div>
