@@ -4,8 +4,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { ArrowLeft, User, Save, Camera, Settings, Target, Calendar, Award, Compass, Brain, BarChart3, MessageSquare } from "lucide-react";
 import LeadershipAssessment from "@/components/leadership-assessment";
-import RootedReflection from "@/components/rooted-reflection";
-import Feedback360 from "@/components/360-feedback";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -87,8 +85,6 @@ const Profile = memo(() => {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState<Partial<UserProfile>>({});
   const [showAssessment, setShowAssessment] = useState(false);
-  const [showReflection, setShowReflection] = useState(false);
-  const [showFeedback, setShowFeedback] = useState(false);
 
   const { data: profile } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
@@ -276,95 +272,97 @@ const Profile = memo(() => {
 
       {/* Leadership Profile Section */}
       {leadershipProfile && (
-        <div className="relative z-10 pb-8 px-4">
+        <section className="relative z-10 pb-8 px-4" aria-labelledby="leadership-profile-heading">
           <div className="max-w-4xl mx-auto">
-            <Card className="bg-gradient-to-r from-purple-900/50 to-blue-900/50 border-purple-700">
+            <Card className="bg-gray-800/50 border-gray-700">
               <CardHeader>
-                <CardTitle className="text-purple-400 flex items-center gap-2">
-                  <Compass className="h-6 w-6" />
+                <CardTitle id="leadership-profile-heading" className="text-gray-100 flex items-center gap-2">
+                  <Compass className="h-6 w-6 text-orange-400" aria-hidden="true" />
                   Leadership Compass: {leadershipProfile.profileType} Primary Tendency
                 </CardTitle>
-                <p className="text-purple-200 text-sm mt-2">
+                <p className="text-gray-300 text-sm mt-2">
                   Your leadership style is contextual and adaptive. While {leadershipProfile.profileType} represents your primary tendency, 
                   you naturally shift between all compass directions based on what each situation requires.
                 </p>
               </CardHeader>
               <CardContent>
                 <div className="grid md:grid-cols-3 gap-6">
-                  <div>
-                    <h4 className="font-semibold text-purple-300 mb-3 flex items-center gap-2">
-                      <Target className="h-4 w-4" />
+                  <section aria-labelledby="strengths-heading">
+                    <h3 id="strengths-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
+                      <Target className="h-4 w-4 text-orange-400" aria-hidden="true" />
                       Primary Strengths
-                    </h4>
-                    <p className="text-xs text-purple-200 mb-2 opacity-80">Most prominent in {leadershipProfile.profileType} scenarios</p>
-                    <div className="space-y-2">
+                    </h3>
+                    <p className="text-sm text-gray-400 mb-2">Most prominent in {leadershipProfile.profileType} scenarios</p>
+                    <ul className="space-y-2" role="list">
                       {(leadershipProfile.strengths || []).map((strength, index) => (
-                        <Badge key={index} variant="outline" className="text-green-300 border-green-500/30 bg-green-500/10">
-                          {strength}
-                        </Badge>
+                        <li key={index}>
+                          <span className="inline-block px-3 py-1 text-sm bg-gray-700 text-gray-200 rounded border border-gray-600">
+                            ✓ {strength}
+                          </span>
+                        </li>
                       ))}
-                    </div>
-                  </div>
+                    </ul>
+                  </section>
                   
-                  <div>
-                    <h4 className="font-semibold text-purple-300 mb-3 flex items-center gap-2">
-                      <Brain className="h-4 w-4" />
+                  <section aria-labelledby="traits-heading">
+                    <h3 id="traits-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
+                      <Brain className="h-4 w-4 text-orange-400" aria-hidden="true" />
                       Contextual Traits
-                    </h4>
-                    <p className="text-xs text-purple-200 mb-2 opacity-80">Emerge most in certain situations</p>
-                    <div className="space-y-2">
+                    </h3>
+                    <p className="text-sm text-gray-400 mb-2">Emerge most in certain situations</p>
+                    <ul className="space-y-2" role="list">
                       {(leadershipProfile.traits || []).map((trait, index) => (
-                        <div key={index} className="text-sm text-gray-300 flex items-center gap-2">
-                          <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
-                          {trait}
-                        </div>
+                        <li key={index} className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="w-2 h-2 bg-orange-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
+                          <span>{trait}</span>
+                        </li>
                       ))}
-                    </div>
-                  </div>
+                    </ul>
+                  </section>
                   
-                  <div>
-                    <h4 className="font-semibold text-purple-300 mb-3 flex items-center gap-2">
-                      <MessageSquare className="h-4 w-4" />
+                  <section aria-labelledby="communication-heading">
+                    <h3 id="communication-heading" className="font-semibold text-gray-100 mb-3 flex items-center gap-2">
+                      <MessageSquare className="h-4 w-4 text-orange-400" aria-hidden="true" />
                       Communication Style
-                    </h4>
+                    </h3>
                     <p className="text-gray-300 text-sm mb-4">{leadershipProfile.communicationStyle}</p>
                     
-                    <h4 className="font-semibold text-purple-300 mb-2">Leadership Philosophy</h4>
+                    <h4 className="font-semibold text-gray-100 mb-2">Leadership Philosophy</h4>
                     <p className="text-gray-300 text-sm">{leadershipProfile.leadershipPhilosophy}</p>
-                  </div>
+                  </section>
                 </div>
                 
-                <Separator className="bg-purple-700/50 my-6" />
+                <Separator className="bg-gray-600 my-6" />
                 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="font-semibold text-yellow-300 mb-3">Growth Areas</h4>
-                    <div className="space-y-1">
+                  <section aria-labelledby="growth-areas-heading">
+                    <h3 id="growth-areas-heading" className="font-semibold text-gray-100 mb-3">Growth Areas</h3>
+                    <ul className="space-y-1" role="list">
                       {(leadershipProfile.growthAreas || []).map((area, index) => (
-                        <div key={index} className="text-sm text-gray-300 flex items-center gap-2">
-                          <div className="w-2 h-2 bg-yellow-400 rounded-full"></div>
-                          {area}
-                        </div>
+                        <li key={index} className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="w-2 h-2 bg-blue-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
+                          <span>Growth area: {area}</span>
+                        </li>
                       ))}
-                    </div>
-                  </div>
+                    </ul>
+                  </section>
                   
-                  <div>
-                    <h4 className="font-semibold text-red-300 mb-3">Stress Responses</h4>
-                    <div className="space-y-1">
+                  <section aria-labelledby="stress-responses-heading">
+                    <h3 id="stress-responses-heading" className="font-semibold text-gray-100 mb-3">Stress Responses</h3>
+                    <ul className="space-y-1" role="list">
                       {(leadershipProfile.stressResponses || []).map((response, index) => (
-                        <div key={index} className="text-sm text-gray-300 flex items-center gap-2">
-                          <div className="w-2 h-2 bg-red-400 rounded-full"></div>
-                          {response}
-                        </div>
+                        <li key={index} className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="w-2 h-2 bg-orange-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
+                          <span>Under stress: {response}</span>
+                        </li>
                       ))}
-                    </div>
-                  </div>
+                    </ul>
+                  </section>
                 </div>
               </CardContent>
             </Card>
           </div>
-        </div>
+        </section>
       )}
 
       {/* Enhanced Analytics Section */}
@@ -587,26 +585,14 @@ const Profile = memo(() => {
                   </Button>
                 )}
                 <Button 
-                  onClick={() => setShowReflection(true)}
                   variant="outline" 
                   className="w-full" 
                   size="sm"
+                  disabled
+                  title="Progress Report feature coming soon"
                 >
-                  <MessageSquare className="h-4 w-4 mr-2" />
-                  ROOTED Reflection
-                </Button>
-                <Button 
-                  onClick={() => setShowFeedback(true)}
-                  variant="outline" 
-                  className="w-full" 
-                  size="sm"
-                >
-                  <Award className="h-4 w-4 mr-2" />
-                  360° Feedback
-                </Button>
-                <Button variant="outline" className="w-full" size="sm">
                   <BarChart3 className="h-4 w-4 mr-2" />
-                  Progress Report
+                  Progress Report (Coming Soon)
                 </Button>
               </CardContent>
             </Card>
@@ -708,20 +694,6 @@ const Profile = memo(() => {
             queryClient.invalidateQueries({ queryKey: ["/api/profile/leadership"] });
           }}
           onCancel={() => setShowAssessment(false)}
-        />
-      )}
-
-      {showReflection && (
-        <RootedReflection
-          onComplete={() => setShowReflection(false)}
-          onCancel={() => setShowReflection(false)}
-        />
-      )}
-
-      {showFeedback && (
-        <Feedback360
-          onComplete={() => setShowFeedback(false)}
-          onCancel={() => setShowFeedback(false)}
         />
       )}
     </div>
