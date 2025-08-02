@@ -169,9 +169,9 @@ export default function Dashboard() {
       <section className="relative z-10 py-16 px-4">
         <div className="max-w-7xl mx-auto">
           {/* Multi-layer radiant glow - 1 to 1.5 inches */}
-          <div className="absolute -inset-36 bg-gradient-radial from-yellow-400/40 via-orange-400/25 to-transparent rounded-full blur-[6rem]"></div>
-          <div className="absolute -inset-24 bg-gradient-to-r from-orange-500/30 via-yellow-300/45 to-orange-500/30 rounded-3xl blur-[4rem]"></div>
-          <div className="absolute -inset-12 bg-gradient-to-br from-amber-400/35 via-orange-300/50 to-yellow-400/35 rounded-2xl blur-[2rem]"></div>
+          <div className="absolute -inset-36 bg-gradient-radial from-yellow-300/35 via-amber-300/20 to-transparent rounded-full blur-[6rem]"></div>
+          <div className="absolute -inset-24 bg-gradient-to-r from-yellow-400/25 via-yellow-200/40 to-yellow-400/25 rounded-3xl blur-[4rem]"></div>
+          <div className="absolute -inset-12 bg-gradient-to-br from-amber-300/30 via-yellow-300/35 to-amber-200/30 rounded-2xl blur-[2rem]"></div>
           
           <div className="relative flex flex-col items-center">
             {/* Clean Star without glow */}
