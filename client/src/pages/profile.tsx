@@ -276,14 +276,31 @@ const Profile = memo(() => {
           <div className="max-w-4xl mx-auto">
             <Card className="bg-gray-800/50 border-gray-700">
               <CardHeader>
-                <CardTitle id="leadership-profile-heading" className="text-gray-100 flex items-center gap-2">
-                  <Compass className="h-6 w-6 text-orange-400" aria-hidden="true" />
-                  Leadership Compass: {leadershipProfile.profileType} Primary Tendency
-                </CardTitle>
-                <p className="text-gray-300 text-sm mt-2">
-                  Your leadership style is contextual and adaptive. While {leadershipProfile.profileType} represents your primary tendency, 
-                  you naturally shift between all compass directions based on what each situation requires.
-                </p>
+                <div className="flex items-center justify-between mb-4">
+                  <CardTitle id="leadership-profile-heading" className="text-gray-100 flex items-center gap-2">
+                    <Compass className="h-6 w-6 text-orange-400" aria-hidden="true" />
+                    Leadership Compass: {leadershipProfile.profileType} Primary Tendency
+                  </CardTitle>
+                  <Button
+                    onClick={() => setShowAssessment(true)}
+                    className="themed-btn flex items-center gap-2"
+                    size="sm"
+                  >
+                    <Compass className="h-4 w-4" />
+                    Retake Assessment
+                  </Button>
+                </div>
+                <div className="space-y-3">
+                  <p className="text-gray-300 text-sm">
+                    Your leadership style is contextual and adaptive. While {leadershipProfile.profileType} represents your primary tendency, 
+                    you naturally shift between all compass directions based on what each situation requires.
+                  </p>
+                  <div className="bg-blue-900/20 border border-blue-700/30 rounded-lg p-3">
+                    <p className="text-blue-200 text-sm">
+                      <strong>Reflect on your current headspace:</strong> You can retake the STAR Compass assessment anytime to explore how your leadership approach shifts with different challenges and situations. Each assessment captures your current mindset and helps you understand how you're showing up as a leader in the moment.
+                    </p>
+                  </div>
+                </div>
               </CardHeader>
               <CardContent>
                 <div className="grid md:grid-cols-3 gap-6">
@@ -573,16 +590,39 @@ const Profile = memo(() => {
                   Leadership Tools
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3">
-                {!leadershipProfile && (
-                  <Button 
-                    onClick={() => setShowAssessment(true)}
-                    className="w-full themed-btn" 
-                    size="sm"
-                  >
-                    <Compass className="h-4 w-4 mr-2" />
-                    Take Leadership Assessment
-                  </Button>
+              <CardContent className="space-y-4">
+                {!leadershipProfile ? (
+                  <div className="space-y-3">
+                    <Button 
+                      onClick={() => setShowAssessment(true)}
+                      className="w-full themed-btn" 
+                      size="sm"
+                    >
+                      <Compass className="h-4 w-4 mr-2" />
+                      Take STAR Compass Assessment
+                    </Button>
+                    <div className="bg-orange-900/20 border border-orange-700/30 rounded-lg p-3">
+                      <p className="text-orange-200 text-xs">
+                        <strong>Take it anytime:</strong> You can retake this assessment whenever you face new challenges or want to reflect on how your leadership headspace has evolved.
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <Button 
+                      onClick={() => setShowAssessment(true)}
+                      className="w-full themed-btn" 
+                      size="sm"
+                    >
+                      <Compass className="h-4 w-4 mr-2" />
+                      Retake STAR Compass
+                    </Button>
+                    <div className="bg-blue-900/20 border border-blue-700/30 rounded-lg p-3">
+                      <p className="text-blue-200 text-xs">
+                        <strong>Reflect on your current headspace:</strong> Retake anytime to explore how your leadership approach shifts with different challenges.
+                      </p>
+                    </div>
+                  </div>
                 )}
                 <Button 
                   variant="outline" 
