@@ -86,6 +86,7 @@ export interface IStorage {
   
   // Progress tracking
   getUserProgress(userId: string, moduleId: string): Promise<UserProgress | undefined>;
+  getAllUserProgress(userId: string): Promise<any[]>;
   updateUserProgress(progress: InsertUserProgress): Promise<UserProgress>;
   getUserProgressByUnit(userId: string, unitId: string): Promise<UserProgress[]>;
   getTeamProgress(teamId: string): Promise<(TeamProgress & { module: Module })[]>;
@@ -257,6 +258,42 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return progress;
+  }
+
+  async getAllUserProgress(userId: string): Promise<any[]> {
+    return await db
+      .select({
+        id: userProgress.id,
+        userId: userProgress.userId,
+        moduleId: userProgress.moduleId,
+        completed: userProgress.completed,
+        completedAt: userProgress.completedAt,
+        timeSpent: userProgress.timeSpent,
+        data: userProgress.data,
+        updatedAt: userProgress.updatedAt,
+        module: {
+          id: modules.id,
+          unitId: modules.unitId,
+          title: modules.title,
+          description: modules.description,
+          content: modules.content,
+          order: modules.order,
+          estimatedDuration: modules.estimatedDuration,
+          unit: {
+            id: units.id,
+            name: units.name,
+            description: units.description,
+            color: units.color,
+            icon: units.icon,
+            order: units.order
+          }
+        }
+      })
+      .from(userProgress)
+      .innerJoin(modules, eq(userProgress.moduleId, modules.id))
+      .innerJoin(units, eq(modules.unitId, units.id))
+      .where(eq(userProgress.userId, userId))
+      .orderBy(asc(units.order), asc(modules.order));
   }
 
   async getUserProgressByUnit(userId: string, unitId: string): Promise<UserProgress[]> {
