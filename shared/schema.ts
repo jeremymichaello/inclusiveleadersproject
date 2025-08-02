@@ -342,17 +342,32 @@ export const pollVotes = pgTable("poll_votes", {
   unique().on(table.pollId, table.userId, table.optionIndex),
 ]);
 
-// Peer recognition table
+// Peer recognition table with STAR Compass integration
 export const peerRecognitions = pgTable("peer_recognitions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   fromUserId: varchar("from_user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
   toUserId: varchar("to_user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
   moduleId: varchar("module_id").references(() => modules.id),
   teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
-  type: varchar("type", { length: 50 }).notNull(), // 'helpful', 'insightful', 'supportive', 'leader'
+  category: varchar("category", { length: 20 }).notNull(), // 'north', 'east', 'south', 'west'
+  type: varchar("type", { length: 50 }).notNull(), // specific recognition type within category
   message: text("message"),
   createdAt: timestamp("created_at").defaultNow(),
 });
+
+// Recognition-specific achievements table
+export const recognitionAchievements = pgTable("recognition_achievements", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  type: varchar("type", { length: 50 }).notNull(), // 'recognition_received', 'recognition_given', etc.
+  category: varchar("category", { length: 50 }).notNull(), // 'leadership_diversity', 'team_impact', etc.
+  level: integer("level").notNull().default(1), // achievement level (1-5)
+  threshold: integer("threshold").notNull(), // threshold reached to unlock this achievement
+  metadata: jsonb("metadata"), // additional achievement data
+  unlockedAt: timestamp("unlocked_at").defaultNow(),
+}, (table) => [
+  unique().on(table.userId, table.type, table.category, table.level),
+]);
 
 // Relations for new tables
 export const discussionsRelations = relations(discussions, ({ one, many }) => ({
@@ -383,6 +398,10 @@ export const peerRecognitionsRelations = relations(peerRecognitions, ({ one }) =
   team: one(teams, { fields: [peerRecognitions.teamId], references: [teams.id] }),
 }));
 
+export const recognitionAchievementsRelations = relations(recognitionAchievements, ({ one }) => ({
+  user: one(users, { fields: [recognitionAchievements.userId], references: [users.id] }),
+}));
+
 // Types for new tables
 export type Discussion = typeof discussions.$inferSelect;
 export type InsertDiscussion = typeof discussions.$inferInsert;
@@ -398,6 +417,9 @@ export type InsertPollVote = typeof pollVotes.$inferInsert;
 
 export type PeerRecognition = typeof peerRecognitions.$inferSelect;
 export type InsertPeerRecognition = typeof peerRecognitions.$inferInsert;
+
+export type RecognitionAchievement = typeof recognitionAchievements.$inferSelect;
+export type InsertRecognitionAchievement = typeof recognitionAchievements.$inferInsert;
 
 // Insert schemas for collaboration features
 export const insertDiscussionSchema = createInsertSchema(discussions).omit({
@@ -430,6 +452,11 @@ export const insertPollVoteSchema = createInsertSchema(pollVotes).omit({
 export const insertPeerRecognitionSchema = createInsertSchema(peerRecognitions).omit({
   id: true,
   createdAt: true,
+});
+
+export const insertRecognitionAchievementSchema = createInsertSchema(recognitionAchievements).omit({
+  id: true,
+  unlockedAt: true,
 });
 
 // Leadership Profiles table

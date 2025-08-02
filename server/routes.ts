@@ -384,6 +384,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Recognition Achievement routes
+  app.get('/api/recognition-achievements/team/:teamId', isAuthenticated, async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const achievements = await storage.getRecognitionAchievementsByTeam(teamId);
+      res.json(achievements);
+    } catch (error) {
+      console.error("Error fetching team recognition achievements:", error);
+      res.status(500).json({ message: "Failed to fetch team recognition achievements" });
+    }
+  });
+
+  app.get('/api/recognition-achievements/user/:userId', isAuthenticated, async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const achievements = await storage.getRecognitionAchievementsByUser(userId);
+      res.json(achievements);
+    } catch (error) {
+      console.error("Error fetching user recognition achievements:", error);
+      res.status(500).json({ message: "Failed to fetch user recognition achievements" });
+    }
+  });
+
   // Leadership Profile routes
   app.get('/api/profile/leadership', isAuthenticated, async (req: any, res) => {
     try {

@@ -57,6 +57,8 @@ import {
   type InsertPollVote,
   type PeerRecognition,
   type InsertPeerRecognition,
+  type RecognitionAchievement,
+  type InsertRecognitionAchievement,
   type LeadershipProfile,
   type InsertLeadershipProfile,
   type Assessment,
@@ -137,6 +139,11 @@ export interface IStorage {
   createPeerRecognition(recognition: InsertPeerRecognition): Promise<PeerRecognition>;
   getPeerRecognitionsByUser(userId: string): Promise<(PeerRecognition & { giver: User; receiver: User })[]>;
   getPeerRecognitionsByTeam(teamId: string): Promise<(PeerRecognition & { giver: User; receiver: User })[]>;
+  
+  // Recognition Achievement operations
+  getRecognitionAchievementsByTeam(teamId: string): Promise<RecognitionAchievement[]>;
+  getRecognitionAchievementsByUser(userId: string): Promise<RecognitionAchievement[]>;
+  updateRecognitionAchievements(giverId: string, receiverId: string): Promise<void>;
   
   // Leadership Profile operations
   createLeadershipProfile(profile: InsertLeadershipProfile): Promise<LeadershipProfile>;
@@ -805,6 +812,10 @@ export class DatabaseStorage implements IStorage {
       .insert(peerRecognitions)
       .values(recognitionData)
       .returning();
+    
+    // Update recognition achievements
+    await this.updateRecognitionAchievements(recognitionData.fromUserId, recognitionData.toUserId);
+    
     return recognition;
   }
 
@@ -820,6 +831,7 @@ export class DatabaseStorage implements IStorage {
         teamId: peerRecognitions.teamId,
         moduleId: peerRecognitions.moduleId,
         type: peerRecognitions.type,
+        category: peerRecognitions.category,
         message: peerRecognitions.message,
         createdAt: peerRecognitions.createdAt,
         giver: users,
@@ -839,6 +851,7 @@ export class DatabaseStorage implements IStorage {
         toUserId: peerRecognitions.toUserId,
         teamId: peerRecognitions.teamId,
         moduleId: peerRecognitions.moduleId,
+        category: peerRecognitions.category,
         type: peerRecognitions.type,
         message: peerRecognitions.message,
         createdAt: peerRecognitions.createdAt,
@@ -849,6 +862,96 @@ export class DatabaseStorage implements IStorage {
       .innerJoin(users, eq(peerRecognitions.fromUserId, users.id))
       .where(eq(peerRecognitions.teamId, teamId))
       .orderBy(desc(peerRecognitions.createdAt));
+  }
+
+  // Recognition Achievement operations
+  async getRecognitionAchievementsByTeam(teamId: string): Promise<RecognitionAchievement[]> {
+    const teamMemberUsers = await db  
+      .select({ userId: teamMembers.userId })
+      .from(teamMembers)
+      .where(eq(teamMembers.teamId, teamId));
+    
+    const userIds = teamMemberUsers.map(tm => tm.userId);
+    
+    if (userIds.length === 0) return [];
+    
+    return await db
+      .select()
+      .from(recognitionAchievements)
+      .where(inArray(recognitionAchievements.userId, userIds))
+      .orderBy(desc(recognitionAchievements.unlockedAt));
+  }
+
+  async getRecognitionAchievementsByUser(userId: string): Promise<RecognitionAchievement[]> {
+    return await db
+      .select()
+      .from(recognitionAchievements)
+      .where(eq(recognitionAchievements.userId, userId))
+      .orderBy(desc(recognitionAchievements.unlockedAt));
+  }
+
+  async updateRecognitionAchievements(giverId: string, receiverId: string): Promise<void> {
+    try {
+      // Count recognitions given by giver
+      const givenCount = await db
+        .select({ count: count() })
+        .from(peerRecognitions)
+        .where(eq(peerRecognitions.fromUserId, giverId));
+      
+      // Count recognitions received by receiver
+      const receivedCount = await db
+        .select({ count: count() })
+        .from(peerRecognitions)
+        .where(eq(peerRecognitions.toUserId, receiverId));
+      
+      const achievementLevels = [1, 3, 5, 10, 20];
+      
+      // Update giver achievements
+      for (const threshold of achievementLevels) {
+        if (givenCount[0].count >= threshold) {
+          const level = achievementLevels.indexOf(threshold) + 1;
+          try {
+            await db
+              .insert(recognitionAchievements)
+              .values({
+                userId: giverId,
+                type: 'recognition_given',
+                category: 'recognition_giver',
+                level,
+                threshold,
+                metadata: { count: givenCount[0].count }
+              })
+              .onConflictDoNothing();
+          } catch (error) {
+            // Ignore duplicate key errors
+          }
+        }
+      }
+      
+      // Update receiver achievements
+      for (const threshold of achievementLevels) {
+        if (receivedCount[0].count >= threshold) {
+          const level = achievementLevels.indexOf(threshold) + 1;
+          try {
+            await db
+              .insert(recognitionAchievements)
+              .values({
+                userId: receiverId,
+                type: 'recognition_received',
+                category: 'recognition_received',
+                level,
+                threshold,
+                metadata: { count: receivedCount[0].count }
+              })
+              .onConflictDoNothing();
+          } catch (error) {
+            // Ignore duplicate key errors
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Error updating recognition achievements:', error);
+    }
   }
 
   // Leadership Profile operations
