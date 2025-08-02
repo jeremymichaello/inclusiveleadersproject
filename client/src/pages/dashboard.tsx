@@ -168,10 +168,10 @@ export default function Dashboard() {
       {/* Hero Star Image */}
       <section className="relative z-10 py-16 px-4">
         <div className="max-w-7xl mx-auto">
-          {/* Multi-layer radiant glow - 1 to 1.5 inches */}
-          <div className="absolute -inset-36 bg-gradient-radial from-yellow-300/35 via-amber-300/20 to-transparent rounded-full blur-[6rem]"></div>
-          <div className="absolute -inset-24 bg-gradient-to-r from-yellow-400/25 via-yellow-200/40 to-yellow-400/25 rounded-3xl blur-[4rem]"></div>
-          <div className="absolute -inset-12 bg-gradient-to-br from-amber-300/30 via-yellow-300/35 to-amber-200/30 rounded-2xl blur-[2rem]"></div>
+          {/* Subtle radiant glow - realistic light effect */}
+          <div className="absolute -inset-36 bg-gradient-radial from-yellow-200/15 via-yellow-200/8 via-transparent to-transparent rounded-full blur-[8rem]"></div>
+          <div className="absolute -inset-24 bg-gradient-radial from-amber-200/12 via-amber-200/6 to-transparent rounded-full blur-[5rem]"></div>
+          <div className="absolute -inset-12 bg-gradient-radial from-yellow-300/10 via-yellow-200/5 to-transparent rounded-full blur-[3rem]"></div>
           
           <div className="relative flex flex-col items-center">
             {/* Clean Star without glow */}
