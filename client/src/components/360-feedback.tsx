@@ -277,14 +277,21 @@ export default function Feedback360({ onComplete, onCancel }: FeedbackProps) {
                                   </p>
                                 </div>
                               </div>
-                              <Slider
-                                value={[competencyScores[competency.key] || 3]}
-                                onValueChange={(value) => handleScoreChange(competency.key, value)}
-                                max={5}
-                                min={1}
-                                step={0.5}
-                                className="w-full"
-                              />
+                              <div className="flex gap-1 justify-center">
+                                {[1, 2, 3, 4, 5].map((score) => (
+                                  <button
+                                    key={score}
+                                    onClick={() => handleScoreChange(competency.key, [score])}
+                                    className={`w-8 h-8 rounded border ${
+                                      (competencyScores[competency.key] || 3) >= score
+                                        ? "bg-blue-600 border-blue-500 text-white"
+                                        : "bg-gray-700 border-gray-600 text-gray-400 hover:bg-gray-600"
+                                    }`}
+                                  >
+                                    {score}
+                                  </button>
+                                ))}
+                              </div>
                             </div>
                           ))}
                         </div>

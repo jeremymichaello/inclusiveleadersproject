@@ -107,11 +107,11 @@ const Profile = memo(() => {
 
   // Mock profile data for demonstration  
   const mockProfile: UserProfile = {
-    id: user?.id || "1",
-    email: user?.email || "user@example.com", 
-    firstName: user?.firstName || "John",
-    lastName: user?.lastName || "Doe",
-    profileImageUrl: user?.profileImageUrl || "",
+    id: (user as any)?.id || "1",
+    email: (user as any)?.email || "user@example.com", 
+    firstName: (user as any)?.firstName || "John",
+    lastName: (user as any)?.lastName || "Doe",
+    profileImageUrl: (user as any)?.profileImageUrl || "",
     bio: "Passionate about inclusive leadership and creating positive organizational change.",
     role: "Developer",
     organization: "Inclusive Leaders Project",
@@ -293,7 +293,7 @@ const Profile = memo(() => {
                       Core Strengths
                     </h4>
                     <div className="space-y-2">
-                      {leadershipProfile.strengths.map((strength, index) => (
+                      {(leadershipProfile.strengths || []).map((strength, index) => (
                         <Badge key={index} variant="outline" className="text-green-300 border-green-500/30 bg-green-500/10">
                           {strength}
                         </Badge>
@@ -307,7 +307,7 @@ const Profile = memo(() => {
                       Natural Traits
                     </h4>
                     <div className="space-y-2">
-                      {leadershipProfile.traits.map((trait, index) => (
+                      {(leadershipProfile.traits || []).map((trait, index) => (
                         <div key={index} className="text-sm text-gray-300 flex items-center gap-2">
                           <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
                           {trait}
@@ -334,7 +334,7 @@ const Profile = memo(() => {
                   <div>
                     <h4 className="font-semibold text-yellow-300 mb-3">Growth Areas</h4>
                     <div className="space-y-1">
-                      {leadershipProfile.growthAreas.map((area, index) => (
+                      {(leadershipProfile.growthAreas || []).map((area, index) => (
                         <div key={index} className="text-sm text-gray-300 flex items-center gap-2">
                           <div className="w-2 h-2 bg-yellow-400 rounded-full"></div>
                           {area}
@@ -346,7 +346,7 @@ const Profile = memo(() => {
                   <div>
                     <h4 className="font-semibold text-red-300 mb-3">Stress Responses</h4>
                     <div className="space-y-1">
-                      {leadershipProfile.stressResponses.map((response, index) => (
+                      {(leadershipProfile.stressResponses || []).map((response, index) => (
                         <div key={index} className="text-sm text-gray-300 flex items-center gap-2">
                           <div className="w-2 h-2 bg-red-400 rounded-full"></div>
                           {response}

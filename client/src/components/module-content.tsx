@@ -23,8 +23,8 @@ export default function ModuleContent({
   isCompleted, 
   isSaving 
 }: ModuleContentProps) {
-  const [reflections, setReflections] = useState(progress?.data?.reflections || "");
-  const [milestones, setMilestones] = useState<string[]>(progress?.data?.milestones || []);
+  const [reflections, setReflections] = useState((progress?.data as any)?.reflections || "");
+  const [milestones, setMilestones] = useState<string[]>((progress?.data as any)?.milestones || []);
   const [newMilestone, setNewMilestone] = useState("");
 
   const handleSave = () => {
