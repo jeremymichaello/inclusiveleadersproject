@@ -16,6 +16,11 @@ import {
   polls,
   pollVotes,
   peerRecognitions,
+  leadershipProfiles,
+  assessments,
+  userAnalytics,
+  reflectionEntries,
+  teamCompatibility,
   type User,
   type UpsertUser,
   type Team,
@@ -48,6 +53,16 @@ import {
   type InsertPollVote,
   type PeerRecognition,
   type InsertPeerRecognition,
+  type LeadershipProfile,
+  type InsertLeadershipProfile,
+  type Assessment,
+  type InsertAssessment,
+  type UserAnalytics,
+  type InsertUserAnalytics,
+  type ReflectionEntry,
+  type InsertReflectionEntry,
+  type TeamCompatibility,
+  type InsertTeamCompatibility,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, asc } from "drizzle-orm";
@@ -109,6 +124,32 @@ export interface IStorage {
   createPeerRecognition(recognition: InsertPeerRecognition): Promise<PeerRecognition>;
   getPeerRecognitionsByUser(userId: string): Promise<(PeerRecognition & { giver: User; receiver: User })[]>;
   getPeerRecognitionsByTeam(teamId: string): Promise<(PeerRecognition & { giver: User; receiver: User })[]>;
+  
+  // Leadership Profile operations
+  createLeadershipProfile(profile: InsertLeadershipProfile): Promise<LeadershipProfile>;
+  getLeadershipProfile(userId: string): Promise<LeadershipProfile | undefined>;
+  updateLeadershipProfile(userId: string, updates: Partial<InsertLeadershipProfile>): Promise<LeadershipProfile>;
+  getTeamLeadershipProfiles(teamId: string): Promise<(LeadershipProfile & { user: User })[]>;
+  
+  // Assessment operations
+  createAssessment(assessment: InsertAssessment): Promise<Assessment>;
+  getAssessmentsForUser(userId: string): Promise<(Assessment & { assessorUser: User })[]>;
+  getPendingAssessments(userId: string): Promise<(Assessment & { subjectUser: User })[]>;
+  completeAssessment(assessmentId: string, competencyScores: any, narrativeFeedback?: string): Promise<Assessment>;
+  
+  // User Analytics operations
+  getUserAnalytics(userId: string): Promise<UserAnalytics | undefined>;
+  upsertUserAnalytics(userId: string, analytics: Partial<InsertUserAnalytics>): Promise<UserAnalytics>;
+  updateLoginStreak(userId: string): Promise<UserAnalytics>;
+  
+  // ROOTED Reflection operations
+  createReflectionEntry(reflection: InsertReflectionEntry): Promise<ReflectionEntry>;
+  getReflectionsByUser(userId: string, moduleId?: string): Promise<ReflectionEntry[]>;
+  getReflectionsByTeam(teamId: string, moduleId?: string): Promise<(ReflectionEntry & { user: User })[]>;
+  
+  // Team Compatibility operations
+  analyzeTeamCompatibility(teamId: string): Promise<TeamCompatibility>;
+  getTeamCompatibility(teamId: string): Promise<TeamCompatibility | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -731,6 +772,302 @@ export class DatabaseStorage implements IStorage {
       .innerJoin(users, eq(peerRecognitions.fromUserId, users.id))
       .where(eq(peerRecognitions.teamId, teamId))
       .orderBy(desc(peerRecognitions.createdAt));
+  }
+
+  // Leadership Profile operations
+  async createLeadershipProfile(profileData: InsertLeadershipProfile): Promise<LeadershipProfile> {
+    const [profile] = await db
+      .insert(leadershipProfiles)
+      .values(profileData)
+      .returning();
+    return profile;
+  }
+
+  async getLeadershipProfile(userId: string): Promise<LeadershipProfile | undefined> {
+    const [profile] = await db
+      .select()
+      .from(leadershipProfiles)
+      .where(eq(leadershipProfiles.userId, userId));
+    return profile;
+  }
+
+  async updateLeadershipProfile(userId: string, updates: Partial<InsertLeadershipProfile>): Promise<LeadershipProfile> {
+    const [profile] = await db
+      .update(leadershipProfiles)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(leadershipProfiles.userId, userId))
+      .returning();
+    return profile;
+  }
+
+  async getTeamLeadershipProfiles(teamId: string): Promise<(LeadershipProfile & { user: User })[]> {
+    return await db
+      .select({
+        id: leadershipProfiles.id,
+        userId: leadershipProfiles.userId,
+        profileType: leadershipProfiles.profileType,
+        primaryDirection: leadershipProfiles.primaryDirection,
+        secondaryDirection: leadershipProfiles.secondaryDirection,
+        traits: leadershipProfiles.traits,
+        strengths: leadershipProfiles.strengths,
+        challenges: leadershipProfiles.challenges,
+        decisionMakingStyle: leadershipProfiles.decisionMakingStyle,
+        overallImpact: leadershipProfiles.overallImpact,
+        assessmentScore: leadershipProfiles.assessmentScore,
+        createdAt: leadershipProfiles.createdAt,
+        updatedAt: leadershipProfiles.updatedAt,
+        user: users,
+      })
+      .from(leadershipProfiles)
+      .innerJoin(teamMembers, eq(leadershipProfiles.userId, teamMembers.userId))
+      .innerJoin(users, eq(leadershipProfiles.userId, users.id))
+      .where(eq(teamMembers.teamId, teamId));
+  }
+
+  // Assessment operations
+  async createAssessment(assessmentData: InsertAssessment): Promise<Assessment> {
+    const [assessment] = await db
+      .insert(assessments)
+      .values(assessmentData)
+      .returning();
+    return assessment;
+  }
+
+  async getAssessmentsForUser(userId: string): Promise<(Assessment & { assessorUser: User })[]> {
+    return await db
+      .select({
+        id: assessments.id,
+        subjectUserId: assessments.subjectUserId,
+        assessorUserId: assessments.assessorUserId,
+        assessmentType: assessments.assessmentType,
+        moduleId: assessments.moduleId,
+        teamId: assessments.teamId,
+        competencyScores: assessments.competencyScores,
+        narrativeFeedback: assessments.narrativeFeedback,
+        isAnonymous: assessments.isAnonymous,
+        status: assessments.status,
+        createdAt: assessments.createdAt,
+        completedAt: assessments.completedAt,
+        assessorUser: users,
+      })
+      .from(assessments)
+      .innerJoin(users, eq(assessments.assessorUserId, users.id))
+      .where(eq(assessments.subjectUserId, userId))
+      .orderBy(desc(assessments.createdAt));
+  }
+
+  async getPendingAssessments(userId: string): Promise<(Assessment & { subjectUser: User })[]> {
+    return await db
+      .select({
+        id: assessments.id,
+        subjectUserId: assessments.subjectUserId,
+        assessorUserId: assessments.assessorUserId,
+        assessmentType: assessments.assessmentType,
+        moduleId: assessments.moduleId,
+        teamId: assessments.teamId,
+        competencyScores: assessments.competencyScores,
+        narrativeFeedback: assessments.narrativeFeedback,
+        isAnonymous: assessments.isAnonymous,
+        status: assessments.status,
+        createdAt: assessments.createdAt,
+        completedAt: assessments.completedAt,
+        subjectUser: users,
+      })
+      .from(assessments)
+      .innerJoin(users, eq(assessments.subjectUserId, users.id))
+      .where(and(eq(assessments.assessorUserId, userId), eq(assessments.status, "pending")))
+      .orderBy(desc(assessments.createdAt));
+  }
+
+  async completeAssessment(assessmentId: string, competencyScores: any, narrativeFeedback?: string): Promise<Assessment> {
+    const [assessment] = await db
+      .update(assessments)
+      .set({
+        competencyScores,
+        narrativeFeedback,
+        status: "completed",
+        completedAt: new Date(),
+      })
+      .where(eq(assessments.id, assessmentId))
+      .returning();
+    return assessment;
+  }
+
+  // User Analytics operations
+  async getUserAnalytics(userId: string): Promise<UserAnalytics | undefined> {
+    const [analytics] = await db
+      .select()
+      .from(userAnalytics)
+      .where(eq(userAnalytics.userId, userId));
+    return analytics;
+  }
+
+  async upsertUserAnalytics(userId: string, analyticsData: Partial<InsertUserAnalytics>): Promise<UserAnalytics> {
+    const [analytics] = await db
+      .insert(userAnalytics)
+      .values({ ...analyticsData, userId })
+      .onConflictDoUpdate({
+        target: userAnalytics.userId,
+        set: {
+          ...analyticsData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return analytics;
+  }
+
+  async updateLoginStreak(userId: string): Promise<UserAnalytics> {
+    const currentAnalytics = await this.getUserAnalytics(userId);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    let newStreak = 1;
+    let newLongestStreak = 1;
+    
+    if (currentAnalytics) {
+      const lastLogin = new Date(currentAnalytics.lastLoginDate || 0);
+      lastLogin.setHours(0, 0, 0, 0);
+      
+      const dayDiff = (today.getTime() - lastLogin.getTime()) / (1000 * 60 * 60 * 24);
+      
+      if (dayDiff === 1) {
+        newStreak = (currentAnalytics.loginStreak || 0) + 1;
+      } else if (dayDiff === 0) {
+        newStreak = currentAnalytics.loginStreak || 0;
+      }
+      
+      newLongestStreak = Math.max(currentAnalytics.longestStreak || 0, newStreak);
+    }
+    
+    return await this.upsertUserAnalytics(userId, {
+      loginStreak: newStreak,
+      longestStreak: newLongestStreak,
+      lastLoginDate: new Date(),
+    });
+  }
+
+  // ROOTED Reflection operations
+  async createReflectionEntry(reflectionData: InsertReflectionEntry): Promise<ReflectionEntry> {
+    const [reflection] = await db
+      .insert(reflectionEntries)
+      .values(reflectionData)
+      .returning();
+    return reflection;
+  }
+
+  async getReflectionsByUser(userId: string, moduleId?: string): Promise<ReflectionEntry[]> {
+    const conditions = [eq(reflectionEntries.userId, userId)];
+    
+    if (moduleId) {
+      conditions.push(eq(reflectionEntries.moduleId, moduleId));
+    }
+    
+    return await db
+      .select()
+      .from(reflectionEntries)
+      .where(and(...conditions))
+      .orderBy(desc(reflectionEntries.createdAt));
+  }
+
+  async getReflectionsByTeam(teamId: string, moduleId?: string): Promise<(ReflectionEntry & { user: User })[]> {
+    const conditions = [eq(reflectionEntries.teamId, teamId)];
+    
+    if (moduleId) {
+      conditions.push(eq(reflectionEntries.moduleId, moduleId));
+    }
+    
+    return await db
+      .select({
+        id: reflectionEntries.id,
+        userId: reflectionEntries.userId,
+        moduleId: reflectionEntries.moduleId,
+        teamId: reflectionEntries.teamId,
+        chapterNumber: reflectionEntries.chapterNumber,
+        storyPrompt: reflectionEntries.storyPrompt,
+        seedCard: reflectionEntries.seedCard,
+        soilCard: reflectionEntries.soilCard,
+        waterCard: reflectionEntries.waterCard,
+        personalReflection: reflectionEntries.personalReflection,
+        sharedInsights: reflectionEntries.sharedInsights,
+        starPhase: reflectionEntries.starPhase,
+        emotionalResonance: reflectionEntries.emotionalResonance,
+        createdAt: reflectionEntries.createdAt,
+        updatedAt: reflectionEntries.updatedAt,
+        user: users,
+      })
+      .from(reflectionEntries)
+      .innerJoin(users, eq(reflectionEntries.userId, users.id))
+      .where(and(...conditions))
+      .orderBy(desc(reflectionEntries.createdAt));
+  }
+
+  // Team Compatibility operations
+  async analyzeTeamCompatibility(teamId: string): Promise<TeamCompatibility> {
+    // Get team member profiles
+    const teamProfiles = await this.getTeamLeadershipProfiles(teamId);
+    
+    // Calculate profile distribution
+    const profileDistribution: Record<string, number> = {};
+    teamProfiles.forEach(profile => {
+      profileDistribution[profile.profileType] = (profileDistribution[profile.profileType] || 0) + 1;
+    });
+    
+    // Calculate synergy score based on profile diversity and balance
+    const profileTypes = Object.keys(profileDistribution);
+    const synergyScore = Math.min(100, profileTypes.length * 20 + (teamProfiles.length > 4 ? 20 : 0));
+    
+    // Identify potential friction points based on profile combinations
+    const frictionPoints: string[] = [];
+    if (profileDistribution['N/E'] && profileDistribution['S/W']) {
+      frictionPoints.push('Rapid decision-making vs. cautious deliberation');
+    }
+    if (profileDistribution['W/N'] && profileDistribution['E/S']) {
+      frictionPoints.push('Structured precision vs. creative flexibility');
+    }
+    
+    // Generate recommendations
+    const recommendations: string[] = [];
+    if (profileTypes.length < 3) {
+      recommendations.push('Consider adding team members with complementary leadership styles');
+    }
+    if (!profileDistribution['S/E'] && !profileDistribution['E/S']) {
+      recommendations.push('Team would benefit from more empathetic, relationship-focused leadership');
+    }
+    
+    const compatibilityData: InsertTeamCompatibility = {
+      teamId,
+      profileDistribution,
+      synergyScore,
+      frictionPoints,
+      recommendations,
+      balanceIndex: Math.round(synergyScore * 0.8),
+      communicationStyle: profileTypes.includes('S/E') ? 'Collaborative' : 'Direct',
+      decisionMakingApproach: profileTypes.includes('N/E') ? 'Fast-paced' : 'Deliberate',
+    };
+    
+    const [compatibility] = await db
+      .insert(teamCompatibility)
+      .values(compatibilityData)
+      .onConflictDoUpdate({
+        target: teamCompatibility.teamId,
+        set: {
+          ...compatibilityData,
+          lastAnalyzed: new Date(),
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    
+    return compatibility;
+  }
+
+  async getTeamCompatibility(teamId: string): Promise<TeamCompatibility | undefined> {
+    const [compatibility] = await db
+      .select()
+      .from(teamCompatibility)
+      .where(eq(teamCompatibility.teamId, teamId));
+    return compatibility;
   }
 }
 

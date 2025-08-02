@@ -431,3 +431,157 @@ export const insertPeerRecognitionSchema = createInsertSchema(peerRecognitions).
   id: true,
   createdAt: true,
 });
+
+// Leadership Profiles table
+export const leadershipProfiles = pgTable("leadership_profiles", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull().unique(),
+  profileType: varchar("profile_type", { length: 10 }).notNull(), // N/E, E/N, S/W, etc.
+  primaryDirection: varchar("primary_direction", { length: 10 }).notNull(), // NORTH, EAST, SOUTH, WEST
+  secondaryDirection: varchar("secondary_direction", { length: 10 }).notNull(),
+  traits: jsonb("traits").notNull(), // Core traits object
+  strengths: jsonb("strengths").notNull(), // Strengths array
+  challenges: jsonb("challenges").notNull(), // Challenges array
+  decisionMakingStyle: text("decision_making_style").notNull(),
+  overallImpact: text("overall_impact").notNull(),
+  assessmentScore: integer("assessment_score").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// 360-Degree Assessments table
+export const assessments = pgTable("assessments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  subjectUserId: varchar("subject_user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  assessorUserId: varchar("assessor_user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  assessmentType: varchar("assessment_type", { length: 20 }).notNull(), // 'self', 'peer', 'supervisor'
+  moduleId: varchar("module_id").references(() => modules.id),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
+  competencyScores: jsonb("competency_scores").notNull(), // Object with competency ratings
+  narrativeFeedback: text("narrative_feedback"),
+  isAnonymous: boolean("is_anonymous").default(true),
+  status: varchar("status", { length: 20 }).default("pending"), // 'pending', 'completed', 'expired'
+  createdAt: timestamp("created_at").defaultNow(),
+  completedAt: timestamp("completed_at"),
+});
+
+// User Analytics table for enhanced tracking
+export const userAnalytics = pgTable("user_analytics", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull().unique(),
+  loginStreak: integer("login_streak").default(0),
+  longestStreak: integer("longest_streak").default(0),
+  totalModulesCompleted: integer("total_modules_completed").default(0),
+  totalTimeSpent: integer("total_time_spent").default(0), // in minutes
+  reflectionEntries: integer("reflection_entries").default(0),
+  peerInteractions: integer("peer_interactions").default(0),
+  achievementPoints: integer("achievement_points").default(0),
+  lastLoginDate: timestamp("last_login_date"),
+  learningVelocity: integer("learning_velocity").default(0), // modules per week
+  engagementScore: integer("engagement_score").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// ROOTED Reflection Entries table
+export const reflectionEntries = pgTable("reflection_entries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  moduleId: varchar("module_id").references(() => modules.id),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
+  chapterNumber: integer("chapter_number").notNull(), // ROOTED chapter 1-8
+  storyPrompt: text("story_prompt").notNull(),
+  seedCard: jsonb("seed_card"), // Seed card data and reflection
+  soilCard: jsonb("soil_card"), // Soil card data and reflection
+  waterCard: jsonb("water_card"), // Water card data and reflection
+  personalReflection: text("personal_reflection"),
+  sharedInsights: text("shared_insights"), // Insights shared with team
+  starPhase: varchar("star_phase", { length: 20 }), // 'sensing', 'tracking', 'aligning', 'restoring'
+  emotionalResonance: integer("emotional_resonance").default(0), // 1-10 scale
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Team Compatibility Analysis table
+export const teamCompatibility = pgTable("team_compatibility", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }).notNull().unique(),
+  profileDistribution: jsonb("profile_distribution").notNull(), // Count of each profile type
+  synergyScore: integer("synergy_score").default(0), // Overall team synergy rating
+  frictionPoints: jsonb("friction_points"), // Identified friction areas
+  recommendations: jsonb("recommendations"), // Team balancing recommendations
+  balanceIndex: integer("balance_index").default(0), // Team balance score
+  communicationStyle: varchar("communication_style", { length: 50 }), // Dominant communication pattern
+  decisionMakingApproach: varchar("decision_making_approach", { length: 50 }),
+  lastAnalyzed: timestamp("last_analyzed").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Relations for leadership profile tables
+export const leadershipProfilesRelations = relations(leadershipProfiles, ({ one }) => ({
+  user: one(users, { fields: [leadershipProfiles.userId], references: [users.id] }),
+}));
+
+export const assessmentsRelations = relations(assessments, ({ one }) => ({
+  subjectUser: one(users, { fields: [assessments.subjectUserId], references: [users.id] }),
+  assessorUser: one(users, { fields: [assessments.assessorUserId], references: [users.id] }),
+  module: one(modules, { fields: [assessments.moduleId], references: [modules.id] }),
+  team: one(teams, { fields: [assessments.teamId], references: [teams.id] }),
+}));
+
+export const userAnalyticsRelations = relations(userAnalytics, ({ one }) => ({
+  user: one(users, { fields: [userAnalytics.userId], references: [users.id] }),
+}));
+
+export const reflectionEntriesRelations = relations(reflectionEntries, ({ one }) => ({
+  user: one(users, { fields: [reflectionEntries.userId], references: [users.id] }),
+  module: one(modules, { fields: [reflectionEntries.moduleId], references: [modules.id] }),
+  team: one(teams, { fields: [reflectionEntries.teamId], references: [teams.id] }),
+}));
+
+export const teamCompatibilityRelations = relations(teamCompatibility, ({ one }) => ({
+  team: one(teams, { fields: [teamCompatibility.teamId], references: [teams.id] }),
+}));
+
+// Types for leadership profile tables
+export type LeadershipProfile = typeof leadershipProfiles.$inferSelect;
+export type InsertLeadershipProfile = typeof leadershipProfiles.$inferInsert;
+export type Assessment = typeof assessments.$inferSelect;
+export type InsertAssessment = typeof assessments.$inferInsert;
+export type UserAnalytics = typeof userAnalytics.$inferSelect;
+export type InsertUserAnalytics = typeof userAnalytics.$inferInsert;
+export type ReflectionEntry = typeof reflectionEntries.$inferSelect;
+export type InsertReflectionEntry = typeof reflectionEntries.$inferInsert;
+export type TeamCompatibility = typeof teamCompatibility.$inferSelect;
+export type InsertTeamCompatibility = typeof teamCompatibility.$inferInsert;
+
+// Insert schemas for leadership profile features
+export const insertLeadershipProfileSchema = createInsertSchema(leadershipProfiles).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertAssessmentSchema = createInsertSchema(assessments).omit({
+  id: true,
+  createdAt: true,
+  completedAt: true,
+});
+
+export const insertUserAnalyticsSchema = createInsertSchema(userAnalytics).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertReflectionEntrySchema = createInsertSchema(reflectionEntries).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertTeamCompatibilitySchema = createInsertSchema(teamCompatibility).omit({
+  id: true,
+  lastAnalyzed: true,
+  updatedAt: true,
+});
