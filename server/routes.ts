@@ -1242,6 +1242,170 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // AI Analytics routes
+  app.get('/api/ai/predictive-insights', isAuthenticated, async (req: any, res) => {
+    try {
+      // Mock predictive insights - replace with actual AI analysis
+      const insights = [
+        {
+          id: "1",
+          type: "risk_alert",
+          priority: "critical",
+          title: "Learner Disengagement Risk Detected",
+          description: "3 team members show declining engagement patterns. Without intervention, 67% likelihood of dropping out within 2 weeks.",
+          confidence: 89,
+          impact: "high",
+          timeframe: "2 weeks",
+          actionable: true,
+          suggestedActions: [
+            "Schedule 1-on-1 check-ins with at-risk learners",
+            "Adjust learning path difficulty",
+            "Increase peer collaboration opportunities"
+          ],
+          data: { affectedLearners: 3, riskScore: 67 }
+        },
+        {
+          id: "2",
+          type: "opportunity",
+          priority: "high",
+          title: "Accelerated Learning Potential Identified",
+          description: "Based on current progress patterns, you can complete EAST direction modules 40% faster by adjusting your learning schedule.",
+          confidence: 92,
+          impact: "medium",
+          timeframe: "3 weeks",
+          actionable: true,
+          suggestedActions: [
+            "Shift focus to EAST modules during peak learning hours",
+            "Use spaced repetition for complex concepts",
+            "Join advanced discussion groups"
+          ],
+          data: { timeReduction: 40, modulesAffected: 6 }
+        }
+      ];
+      res.json(insights);
+    } catch (error) {
+      console.error("Error fetching predictive insights:", error);
+      res.status(500).json({ message: "Failed to fetch predictive insights" });
+    }
+  });
+
+  app.get('/api/ai/learning-optimization', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      // Mock learning path optimization - replace with actual AI optimization
+      const optimization = {
+        userId,
+        currentPath: ["NORTH-1", "NORTH-2", "EAST-1", "SOUTH-1", "WEST-1"],
+        optimizedPath: ["NORTH-1", "EAST-1", "NORTH-2", "SOUTH-1", "WEST-1"],
+        reasonsForChange: [
+          "EAST-1 concepts build foundation for advanced NORTH topics",
+          "Your learning style benefits from alternating analytical and creative modules",
+          "Peer collaboration opportunities align better with suggested sequence"
+        ],
+        expectedImprovement: 35,
+        timeToCompletion: 6,
+        difficultyAdjustment: "maintain"
+      };
+      res.json(optimization);
+    } catch (error) {
+      console.error("Error fetching learning optimization:", error);
+      res.status(500).json({ message: "Failed to fetch learning optimization" });
+    }
+  });
+
+  app.get('/api/ai/risk-assessments', isAuthenticated, async (req: any, res) => {
+    try {
+      // Mock risk assessments - replace with actual AI risk analysis
+      const assessments = [
+        {
+          userId: "1",
+          userName: "David Rodriguez",
+          riskLevel: "critical",
+          riskFactors: [
+            "50% decrease in login frequency over past 2 weeks",
+            "No discussion participation in 10 days",
+            "Module completion rate 75% below team average",
+            "Missed last 3 team collaboration sessions"
+          ],
+          interventionSuggestions: [
+            "Immediate 1-on-1 coaching session",
+            "Adjust learning path to reduce cognitive load",
+            "Pair with high-performing peer mentor",
+            "Consider extended deadline accommodation"
+          ],
+          predictedOutcome: "High probability of program discontinuation without intervention",
+          confidence: 87
+        },
+        {
+          userId: "2",
+          userName: "Lisa Chen",
+          riskLevel: "medium",
+          riskFactors: [
+            "Struggling with SOUTH direction concepts (3 failed attempts)",
+            "Learning velocity 25% below optimal",
+            "Limited peer interaction in team discussions"
+          ],
+          interventionSuggestions: [
+            "Provide additional SOUTH direction resources",
+            "Connect with subject matter expert for guidance",
+            "Encourage participation in study groups"
+          ],
+          predictedOutcome: "Will likely succeed with moderate support",
+          confidence: 73
+        }
+      ];
+      res.json(assessments);
+    } catch (error) {
+      console.error("Error fetching risk assessments:", error);
+      res.status(500).json({ message: "Failed to fetch risk assessments" });
+    }
+  });
+
+  app.get('/api/ai/recommendations', isAuthenticated, async (req: any, res) => {
+    try {
+      // Mock AI recommendations - replace with actual AI recommendation engine
+      const recommendations = [
+        {
+          id: "1",
+          category: "learning_path",
+          title: "Personalized Module Sequencing",
+          description: "Reorder your remaining modules based on concept dependencies and your learning patterns",
+          reasoning: "Analysis of your completion times and comprehension scores reveals you grasp analytical concepts faster when introduced before creative modules",
+          expectedBenefit: "35% reduction in learning time, 28% improvement in retention",
+          implementation: "Auto-adjust module order in your dashboard",
+          priority: 1,
+          confidence: 92
+        },
+        {
+          id: "2",
+          category: "collaboration",
+          title: "Optimal Team Pairing",
+          description: "Join discussions with Sarah J. and Michael K. for maximum learning synergy",
+          reasoning: "Complementary learning styles and knowledge gaps create ideal collaborative learning environment",
+          expectedBenefit: "45% increase in discussion engagement, deeper concept understanding",
+          implementation: "Smart notifications when optimal team members are online",
+          priority: 2,
+          confidence: 87
+        },
+        {
+          id: "3",
+          category: "skill_gap",
+          title: "Targeted Skill Development",
+          description: "Focus on 'Emotional Intelligence' concepts to strengthen your leadership profile",
+          reasoning: "Your STAR Compass assessment indicates high analytical skills but developing emotional intelligence would create more balanced leadership approach",
+          expectedBenefit: "25% improvement in overall leadership effectiveness score",
+          implementation: "Additional EI-focused content and practice scenarios",
+          priority: 3,
+          confidence: 81
+        }
+      ];
+      res.json(recommendations);
+    } catch (error) {
+      console.error("Error fetching AI recommendations:", error);
+      res.status(500).json({ message: "Failed to fetch AI recommendations" });
+    }
+  });
+
   // Ritual Templates routes
   app.get('/api/ritual-templates', async (req, res) => {
     try {

@@ -17,7 +17,8 @@ import {
   Eye,
   Settings,
   Shield,
-  Clock
+  Clock,
+  Brain
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -241,6 +242,12 @@ const AdminAnalytics = memo(() => {
             </div>
             
             <div className="flex items-center gap-3">
+              <Link href="/ai-analytics">
+                <button className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors">
+                  <Brain className="h-4 w-4" />
+                  AI Analytics
+                </button>
+              </Link>
               <Select value={timeRange} onValueChange={setTimeRange}>
                 <SelectTrigger className="w-32 bg-gray-800 border-gray-700 text-gray-300">
                   <SelectValue />
