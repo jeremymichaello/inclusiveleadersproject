@@ -514,7 +514,7 @@ export default function Dashboard() {
       
       {/* Window Sill - Primary Actions with Progress Stats, Status & Tools */}
       <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] relative before:absolute before:top-0 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-40">
-        <div className="max-w-3xl mx-auto px-2 py-3">
+        <div className="max-w-3xl mx-auto px-2 pt-2 pb-1">
           <div className="flex items-center justify-between">
               <Link href="/units">
                 <button className="luxury-card h-8 px-3 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
