@@ -120,14 +120,12 @@ export default function Dashboard() {
 
   return (
     <div className="relative min-h-screen executive-background">
-      
       {/* Professional Navigation Header with Star Logo */}
       <DashboardHeader 
         user={user}
         teams={teams}
         onOpenModal={handleOpenModal}
       />
-
       {/* Main Leadership Journey Display */}
       <main className="relative z-10 py-1">
         <div className="max-w-3xl mx-auto px-2">
@@ -500,7 +498,7 @@ export default function Dashboard() {
                 {teams.length === 0 && (
                   <div className="luxury-card px-2 py-1 rounded inline-flex items-center gap-1 shadow-medium hover:shadow-elevated transition-all duration-200">
                     <div className="w-1 h-1 bg-gold-leaf rounded-full shadow-lg"></div>
-                    <span className="text-xs gold-leaf-text font-bold">Individual Learning Mode</span>
+                    <span className="text-xs gold-leaf-text font-bold">Individual</span>
                   </div>
                 )}
                 
@@ -550,14 +548,11 @@ export default function Dashboard() {
           </div>
         </div>
       </main>
-
-
       {/* Accessibility Menu */}
       <AccessibilityMenu 
         isOpen={isAccessibilityMenuOpen} 
         onClose={() => setIsAccessibilityMenuOpen(false)} 
       />
-      
       {/* Social Media Share */}
       <SocialMediaShare 
         moduleTitle="Module 1.3: Contextual Embedding"
@@ -566,14 +561,12 @@ export default function Dashboard() {
         isOpen={isSocialShareOpen}
         onClose={() => setIsSocialShareOpen(false)}
       />
-      
       {/* Sensory Regulation Lessons */}
       <SensoryRegulationLessons 
         isOpen={isSensoryLessonsOpen}
         onClose={() => setIsSensoryLessonsOpen(false)}
         currentStressLevel="medium"
       />
-      
       {/* Micro Learning Objectives Modal */}
       {isMicroObjectivesOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -594,7 +587,6 @@ export default function Dashboard() {
           </div>
         </div>
       )}
-      
       {/* Notifications Panel */}
       {isNotificationsOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-start justify-end p-4">
