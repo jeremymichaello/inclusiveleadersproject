@@ -58,8 +58,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
             ) : (
               <div className="hidden md:flex items-center space-x-2">
                 <div className="luxury-card px-3 py-1.5 rounded-lg">
-                  <span className="text-xs executive-text">Learning</span>
-                  <span className="text-sm gold-leaf-text font-bold ml-2">Individual</span>
+                  <span className="text-sm gold-leaf-text font-bold">Individual</span>
                 </div>
               </div>
             )}
