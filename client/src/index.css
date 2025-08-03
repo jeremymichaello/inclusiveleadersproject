@@ -243,6 +243,7 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+  border-radius: 0.5rem;
 }
 
 .executive-button::before {
@@ -272,6 +273,7 @@
     );
   opacity: 0.7;
   pointer-events: none;
+  border-radius: inherit;
 }
 
 .executive-button::after {
@@ -288,6 +290,7 @@
   );
   transition: left 0.5s ease;
   z-index: 1;
+  border-radius: inherit;
 }
 
 .executive-button:hover::after {
@@ -595,6 +598,7 @@
     0 2px 8px rgba(184, 134, 11, 0.2);
   backdrop-filter: blur(25px);
   position: relative;
+  border-radius: 0.5rem;
 }
 
 .luxury-card::before {
