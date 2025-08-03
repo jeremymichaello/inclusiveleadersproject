@@ -37,7 +37,7 @@ export default function TeamSetup() {
     onSuccess: (team) => {
       toast({
         title: "Team Created Successfully!",
-        description: `Your team code is: ${team.code}. Share this with your colleagues to invite them.`,
+        description: `Your team code is: ${(team as any)?.code || 'Generated'}. Share this with your colleagues to invite them.`,
       });
       setLocation("/dashboard");
     },
@@ -88,12 +88,14 @@ export default function TeamSetup() {
   };
 
   const handleIndividualLearning = () => {
+    console.log('Individual learning button clicked');
     toast({
       title: "Individual Learning Selected",
       description: "You can always create or join a team later from your dashboard.",
     });
     // Set individual learning flag and redirect to dashboard
     localStorage.setItem('individualLearning', 'true');
+    console.log('Navigating to dashboard...');
     setLocation("/dashboard");
   };
 
@@ -105,7 +107,7 @@ export default function TeamSetup() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h1 className="font-serif text-4xl md:text-5xl font-bold gradient-text mb-6">
-              Welcome, {user?.firstName}!
+              Welcome, {(user as any)?.firstName || user?.name || 'Leader'}!
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-8">
               How would you like to experience your leadership journey?
