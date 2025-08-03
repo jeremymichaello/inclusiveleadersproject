@@ -152,16 +152,21 @@ export default function Dashboard() {
           </div>
 
           {/* Leadership Profile Horizontal Slider */}
-          <div className="text-center mb-3 bg-gradient-to-b from-stone-200 to-stone-300 border-t-2 border-stone-100 border-b border-stone-400 shadow-[0_4px_8px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.5)] rounded-t-sm px-4 py-3 relative before:absolute before:inset-x-0 before:-bottom-1 before:h-1 before:bg-gradient-to-b before:from-stone-400 before:to-stone-500 before:shadow-sm">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Compass className="w-4 h-4 text-slate-700" />
-              <h2 className="font-display text-sm font-bold text-slate-800 drop-shadow-sm">Your Evolving Leadership Profile</h2>
+          <div className="text-center mb-2 bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200 border-t-4 border-amber-300 border-b-2 border-amber-400 shadow-[0_2px_6px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.6)] rounded-b-[50px] rounded-t-sm px-2 py-1.5 relative before:absolute before:inset-x-4 before:-bottom-1 before:h-0.5 before:bg-gradient-to-r before:from-transparent before:via-amber-600 before:to-transparent before:rounded-full after:absolute after:top-0 after:left-2 after:right-2 after:h-0.5 after:bg-gradient-to-r after:from-transparent after:via-amber-200 after:to-transparent after:rounded-full">
+            {/* Curtain tie decorations */}
+            <div className="absolute -top-1 left-6 w-2 h-2 bg-amber-600 rounded-full shadow-sm"></div>
+            <div className="absolute -top-1 right-6 w-2 h-2 bg-amber-600 rounded-full shadow-sm"></div>
+            
+            <div className="flex items-center justify-center gap-1 mb-1">
+              <Compass className="w-3 h-3 text-amber-800" />
+              <h2 className="font-display text-xs font-bold text-amber-900 drop-shadow-sm">Your Leadership Profile</h2>
             </div>
-            <p className="text-xs text-slate-700 opacity-90 leading-relaxed">
-              Leadership is contextual and adaptive. Your profile represents patterns and tendencies, not fixed traits. 
-              As you engage with training modules, <strong className="text-slate-800">every aspect evolves</strong> — your strengths deepen, 
-              new traits emerge, and your philosophy matures.
+            <p className="text-[10px] text-amber-800 opacity-80 leading-tight">
+              <strong className="text-amber-900">Evolving</strong> through training insights
             </p>
+            
+            {/* Curtain draping effect */}
+            <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-b from-transparent to-amber-300/30 rounded-b-[50px]"></div>
           </div>
           
           {/* Horizontal Slider Container */}
