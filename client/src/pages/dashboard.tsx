@@ -755,20 +755,6 @@ export default function Dashboard() {
               </div>
             </div>
             
-            {/* Slide Indicators Only */}
-            <div className="flex justify-center gap-1 mt-3">
-              {[...Array(6)].map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentSlide(index)}
-                  className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                    currentSlide === index 
-                      ? 'bg-gold-leaf shadow-lg' 
-                      : 'bg-gold-leaf/30 hover:bg-gold-leaf/50'
-                  }`}
-                />
-              ))}
-            </div>
           </div>
           
           {/* Slide Indicators */}
