@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
-import DynamicBackground from "@/components/dynamic-background";
+import VideoBackground from "@/components/video-background";
 import AuthModal from "@/components/auth-modal";
 import TeamCodeModal from "@/components/team-code-modal";
 
@@ -40,13 +40,33 @@ export default function Landing() {
       >
         Skip to main content
       </a>
-      {/* Dynamic Day/Night Background */}
+      {/* Video Background with Accessibility */}
       <div 
         role="img" 
-        aria-label="Dynamic day and night background that changes based on current time, featuring sun during day and moon with stars at night"
+        aria-label="Professional leadership development background video showing modern office environments and collaborative workspaces"
       >
-        <DynamicBackground />
+        <VideoBackground />
       </div>
+      {/* Pause Video Button for Accessibility */}
+      <button
+        onClick={() => {
+          const video = document.querySelector('video');
+          if (video) {
+            if (video.paused) {
+              video.play();
+            } else {
+              video.pause();
+            }
+          }
+        }}
+        className="fixed top-4 right-4 z-20 p-2 bg-black bg-opacity-75 text-white rounded-full hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-white transition-all"
+        aria-label="Pause or play background video"
+        title="Pause/Play Video"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+      </button>
       {/* Main Content - All the way to the right */}
       <main 
         id="main-content"
