@@ -161,7 +161,7 @@ export default function Dashboard() {
               <h2 className="font-display text-xs font-bold text-black drop-shadow-sm">Your Leadership Profile</h2>
             </div>
             <p className="text-[10px] text-black/80 opacity-90 leading-tight">
-              <strong className="text-black">Evolving</strong> through training insights
+              <strong className="text-black">Evolving through Learning.</strong> through training insights
             </p>
             
             {/* Curtain draping effect */}
