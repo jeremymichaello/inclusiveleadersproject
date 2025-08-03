@@ -157,11 +157,11 @@ export default function Dashboard() {
             <div className="absolute -top-1 right-6 w-2 h-2 bg-gold-leaf/70 rounded-full shadow-sm border border-gold-leaf"></div>
             
             <div className="flex items-center justify-center gap-1 mb-1">
-              <Compass className="w-3 h-3 text-gold-leaf" />
-              <h2 className="font-display text-xs font-bold text-leather-dark drop-shadow-sm">Your Leadership Profile</h2>
+              <Compass className="w-3 h-3 text-black" />
+              <h2 className="font-display text-xs font-bold text-black drop-shadow-sm">Your Leadership Profile</h2>
             </div>
-            <p className="text-[10px] text-leather-dark/80 opacity-90 leading-tight">
-              <strong className="text-gold-leaf">Evolving</strong> through training insights
+            <p className="text-[10px] text-black/80 opacity-90 leading-tight">
+              <strong className="text-black">Evolving</strong> through training insights
             </p>
             
             {/* Curtain draping effect */}
