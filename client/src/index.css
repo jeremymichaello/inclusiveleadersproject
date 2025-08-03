@@ -48,10 +48,10 @@
   --brand-error: hsl(0, 80%, 60%);
   --brand-info: hsl(205, 85%, 65%);
   
-  /* Modern Teal Gradient Colors - WCAG Compliant */
-  --brand-teal: hsl(174, 72%, 56%);
-  --brand-teal-light: hsl(172, 76%, 64%);
-  --brand-teal-dark: hsl(176, 68%, 48%);
+  /* Modern Teal Gradient Colors - WCAG Compliant & Video-Friendly */
+  --brand-teal: hsl(174, 45%, 58%);
+  --brand-teal-light: hsl(172, 48%, 66%);
+  --brand-teal-dark: hsl(176, 42%, 50%);
   
   /* ==========================================================================
      SURFACE & OVERLAY SYSTEM - Layer Management
@@ -162,6 +162,7 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-shadow: none;
+  opacity: 0.95;
 }
 
 .gradient-text-accent {
@@ -296,7 +297,7 @@
   border: 1px solid var(--brand-teal);
   box-shadow: 
     0 12px 48px rgba(0, 0, 0, 0.3),
-    0 6px 20px rgba(77, 182, 172, 0.1),
+    0 6px 20px rgba(77, 182, 172, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
@@ -319,7 +320,7 @@
   border-color: var(--brand-teal);
   background: var(--surface-secondary);
   box-shadow: 
-    0 0 0 3px rgba(77, 182, 172, 0.1),
+    0 0 0 3px rgba(77, 182, 172, 0.08),
     0 2px 8px rgba(0, 0, 0, 0.1);
   transform: translateY(-1px);
 }
@@ -345,7 +346,7 @@
   border-radius: 0.75rem;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 
-    0 2px 8px rgba(77, 182, 172, 0.25),
+    0 2px 8px rgba(77, 182, 172, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   letter-spacing: 0.02em;
   position: relative;
@@ -356,7 +357,7 @@
   background: linear-gradient(135deg, var(--brand-teal-light) 0%, var(--brand-teal) 100%);
   transform: translateY(-2px);
   box-shadow: 
-    0 4px 16px rgba(77, 182, 172, 0.3),
+    0 4px 16px rgba(77, 182, 172, 0.2),
     0 2px 8px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
@@ -364,7 +365,7 @@
 .themed-btn:active {
   transform: translateY(0);
   box-shadow: 
-    0 2px 8px rgba(77, 182, 172, 0.2),
+    0 2px 8px rgba(77, 182, 172, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -382,7 +383,7 @@
   background: var(--brand-teal);
   color: var(--brand-navy);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(77, 182, 172, 0.2);
+  box-shadow: 0 4px 16px rgba(77, 182, 172, 0.15);
 }
 
 .themed-btn-ghost {
