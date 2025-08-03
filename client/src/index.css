@@ -257,72 +257,192 @@
 }
 
 /* ==========================================================================
+   PROFESSIONAL SHADOW SYSTEM - Layered Depth Management
+   ========================================================================== */
+
+/* Professional Shadow Levels */
+.shadow-subtle {
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-medium {
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.shadow-elevated {
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.shadow-floating {
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.25),
+    0 8px 16px rgba(0, 0, 0, 0.15),
+    inset 0 2px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   MODERN DASHBOARD SYSTEM - Layout & Grid
+   ========================================================================== */
+
+.dashboard-container {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .dashboard-container {
+    padding: 3rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-container {
+    padding: 4rem 2rem;
+  }
+}
+
+.dashboard-main {
+  display: grid;
+  gap: 2rem;
+  grid-template-areas: 
+    "header header header"
+    "sidebar main aside"
+    "footer footer footer";
+  grid-template-columns: 280px 1fr 320px;
+  grid-template-rows: auto 1fr auto;
+  min-height: calc(100vh - 80px);
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .dashboard-grid {
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-grid {
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-main {
+    grid-template-areas: 
+      "header"
+      "main"
+      "aside"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    COMPONENT LIBRARY - Professional UI Elements
    ========================================================================== */
 
-/* Professional Card System */
+/* Modern Glass Morphism Card System */
 .content-card {
-  background: var(--surface-primary);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--border-primary);
+  background: rgba(28, 35, 47, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1rem;
-  box-shadow: 
-    0 4px 24px rgba(0, 0, 0, 0.15),
-    0 2px 8px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .content-card:hover {
-  border-color: var(--border-accent);
+  border-color: rgba(77, 182, 172, 0.3);
+  background: rgba(28, 35, 47, 0.9);
+  transform: translateY(-4px) scale(1.02);
   box-shadow: 
-    0 8px 40px rgba(0, 0, 0, 0.2),
-    0 4px 16px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transform: translateY(-2px);
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 8px 16px rgba(77, 182, 172, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .content-card-elevated {
-  background: var(--surface-secondary);
-  border: 1px solid var(--border-accent);
+  background: rgba(37, 47, 63, 0.9);
+  border: 1px solid rgba(77, 182, 172, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   box-shadow: 
-    0 8px 40px rgba(0, 0, 0, 0.25),
-    0 4px 16px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 12px 32px rgba(0, 0, 0, 0.3),
+    0 6px 12px rgba(77, 182, 172, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .content-card-feature {
-  background: linear-gradient(135deg, var(--surface-primary) 0%, var(--surface-secondary) 100%);
-  border: 1px solid var(--brand-teal);
-  box-shadow: 
-    0 12px 48px rgba(0, 0, 0, 0.3),
-    0 6px 20px rgba(77, 182, 172, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, rgba(28, 35, 47, 0.95) 0%, rgba(37, 47, 63, 0.95) 100%);
+  border: 1px solid rgba(77, 182, 172, 0.6);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  position: relative;
+  overflow: hidden;
+}
+
+.content-card-feature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(77, 182, 172, 0.8), transparent);
+}
+
+.content-card-feature::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 0%, rgba(77, 182, 172, 0.1) 0%, transparent 50%);
+  pointer-events: none;
 }
 
 /* Professional Input System */
 .themed-input {
-  background: var(--surface-tertiary);
-  border: 1.5px solid var(--border-primary);
+  background: rgba(37, 47, 63, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
   color: var(--text-primary);
-  font-family: var(--font-ui);
+  font-family: 'Inter', sans-serif;
   font-weight: 500;
   padding: 0.875rem 1rem;
   border-radius: 0.75rem;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   font-size: 0.95rem;
   line-height: 1.5;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .themed-input:focus {
   outline: none;
-  border-color: var(--brand-teal);
-  background: var(--surface-secondary);
+  border-color: rgba(77, 182, 172, 0.6);
+  background: rgba(37, 47, 63, 0.95);
   box-shadow: 
-    0 0 0 3px rgba(77, 182, 172, 0.08),
-    0 2px 8px rgba(0, 0, 0, 0.1);
-  transform: translateY(-1px);
+    0 0 0 3px rgba(77, 182, 172, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
 }
 
 .themed-input::placeholder {
@@ -334,7 +454,7 @@
    INTERACTIVE ELEMENTS - Buttons, Inputs & Controls
    ========================================================================== */
 
-/* Professional Button System */
+/* Professional Button System with Micro-interactions */
 .themed-btn {
   background: linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-teal-dark) 100%);
   color: var(--text-primary);
@@ -344,31 +464,34 @@
   padding: 0.875rem 1.5rem;
   border: none;
   border-radius: 0.75rem;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   box-shadow: 
-    0 2px 8px rgba(0, 0, 0, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 2px 4px rgba(77, 182, 172, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   letter-spacing: 0.02em;
   position: relative;
   overflow: hidden;
-  opacity: 0.9;
+  cursor: pointer;
+  opacity: 0.95;
 }
 
 .themed-btn:hover {
   background: linear-gradient(135deg, var(--brand-teal-light) 0%, var(--brand-teal) 100%);
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.02);
   box-shadow: 
-    0 4px 16px rgba(0, 0, 0, 0.25),
-    0 2px 8px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(77, 182, 172, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
   opacity: 1;
 }
 
 .themed-btn:active {
-  transform: translateY(0);
+  transform: translateY(-1px) scale(0.98);
   box-shadow: 
     0 2px 8px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition-duration: 0.1s;
 }
 
 .themed-btn-secondary {
@@ -634,9 +757,11 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 a:focus-visible {
-  outline: 3px solid #fb923c !important;
+  outline: 3px solid rgba(77, 182, 172, 0.8) !important;
   outline-offset: 2px !important;
-  box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.3) !important;
+  box-shadow: 0 0 0 2px rgba(77, 182, 172, 0.3) !important;
+  transform: translateY(-1px) !important;
+  transition: all 0.2s ease !important;
 }
 
 /* Skip to content link */

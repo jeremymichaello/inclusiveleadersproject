@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Heart, Brain, ChevronLeft, ChevronRight } from "lucide-react";
+import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Heart, Brain } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import UnitCard from "@/components/unit-card";
@@ -18,7 +18,6 @@ import ProgressOverview from "@/components/dashboard/ProgressOverview";
 import HeroStar from "@/components/dashboard/HeroStar";
 import LearningUnits from "@/components/dashboard/LearningUnits";
 import TeamCollaboration from "@/components/dashboard/TeamCollaboration";
-import useEmblaCarousel from 'embla-carousel-react';
 
 import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
@@ -41,10 +40,6 @@ export default function Dashboard() {
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
   const [isMicroObjectivesOpen, setIsMicroObjectivesOpen] = useState(false);
   
-  // Carousel setup
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' });
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const slides = ['Progress', 'Overview', 'Units'];
 
   const { data: units = [] } = useQuery<Unit[]>({
     queryKey: ["/api/units"],
@@ -122,33 +117,6 @@ export default function Dashboard() {
     }
   };
 
-  // Carousel navigation
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
-  }, [emblaApi]);
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
-  }, [emblaApi]);
-
-  const scrollTo = useCallback((index: number) => {
-    if (emblaApi) emblaApi.scrollTo(index);
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-
-    const onSelect = () => {
-      setSelectedIndex(emblaApi.selectedScrollSnap());
-    };
-
-    emblaApi.on('select', onSelect);
-    onSelect();
-
-    return () => {
-      emblaApi.off('select', onSelect);
-    };
-  }, [emblaApi]);
 
   return (
     <div className="relative min-h-screen">
@@ -161,74 +129,80 @@ export default function Dashboard() {
         onOpenModal={handleOpenModal}
       />
 
-      {/* Horizontal Slider for Main Dashboard Content */}
-      <div className="relative z-10">
-        {/* Carousel Container */}
-        <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex">
-            {/* Slide 1: Progress Overview */}
-            <div className="flex-[0_0_100%] min-w-0">
-              <ProgressOverview 
-                progressData={{
-                  overall: 23,
-                  modulesCompleted: 7,
-                  totalModules: 32,
-                  currentStreak: 5,
-                  totalTimeSpent: 240
-                }}
-                teams={teams}
-              />
-            </div>
+      {/* Modern Dashboard Layout */}
+      <main className="relative z-10">
+        <div className="dashboard-container">
+          {/* Hero Progress Section */}
+          <section className="mb-8">
+            <div className="content-card-feature p-8">
+              <div className="grid lg:grid-cols-3 gap-8 items-center">
+                <div className="space-y-6">
+                  <div>
+                    <h1 className="font-display text-heading-1 gradient-text mb-3">Your Leadership Journey</h1>
+                    <p className="text-body-large text-text-secondary">Continue your transformative leadership development</p>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-body font-medium text-text-primary">Overall Progress</span>
+                      <span className="text-heading-3 font-display gradient-text">23%</span>
+                    </div>
+                    <div className="w-full h-3 bg-surface-tertiary rounded-lg overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-brand-teal to-brand-teal-light rounded-lg transition-all duration-700" style={{ width: '23%' }}></div>
+                    </div>
+                    
+                    <div className="grid grid-cols-3 gap-4 pt-4">
+                      <div className="text-center p-4 bg-surface-secondary rounded-lg border border-border-primary">
+                        <div className="text-heading-2 font-display text-brand-gold">7</div>
+                        <div className="text-caption text-text-tertiary">Completed</div>
+                      </div>
+                      <div className="text-center p-4 bg-surface-secondary rounded-lg border border-border-primary">
+                        <div className="text-heading-2 font-display text-brand-info">5</div>
+                        <div className="text-caption text-text-tertiary">Day Streak</div>
+                      </div>
+                      <div className="text-center p-4 bg-surface-secondary rounded-lg border border-border-primary">
+                        <div className="text-heading-2 font-display text-brand-teal">4h</div>
+                        <div className="text-caption text-text-tertiary">Time Spent</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-            {/* Slide 2: Hero Star Section */}
-            <div className="flex-[0_0_100%] min-w-0">
-              <HeroStar />
-            </div>
+                <div className="flex justify-center">
+                  <HeroStar />
+                </div>
 
-            {/* Slide 3: Learning Units */}
-            <div className="flex-[0_0_100%] min-w-0">
-              <LearningUnits units={units} />
+                <div className="space-y-6">
+                  <h3 className="text-heading-3 font-display gradient-text-accent">Quick Actions</h3>
+                  <div className="space-y-3">
+                    <button className="w-full themed-btn text-left flex items-center gap-3 p-4">
+                      <BookOpen className="h-5 w-5" />
+                      <span>Continue Learning</span>
+                    </button>
+                    <button className="w-full themed-btn-secondary text-left flex items-center gap-3 p-4">
+                      <Users className="h-5 w-5" />
+                      <span>Team Collaboration</span>
+                    </button>
+                    <button className="w-full themed-btn-ghost text-left flex items-center gap-3 p-4">
+                      <BarChart3 className="h-5 w-5" />
+                      <span>View Analytics</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
+          </section>
+
+          {/* Learning Units Grid */}
+          <section className="mb-8">
+            <div className="mb-6">
+              <h2 className="font-display text-heading-2 gradient-text mb-2">Learning Paths</h2>
+              <p className="text-body text-text-secondary">Explore the four leadership dimensions through structured modules</p>
+            </div>
+            <LearningUnits units={units} />
+          </section>
         </div>
-
-        {/* Navigation Controls */}
-        <div className="flex items-center justify-center gap-4 py-6">
-          <button
-            onClick={scrollPrev}
-            className="p-2 rounded-full bg-surface-tertiary hover:bg-surface-secondary border border-border-primary transition-colors"
-            aria-label="Previous slide"
-          >
-            <ChevronLeft className="w-5 h-5 text-text-primary" />
-          </button>
-
-          {/* Slide Indicators */}
-          <div className="flex gap-2">
-            {slides.map((slide, index) => (
-              <button
-                key={index}
-                onClick={() => scrollTo(index)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                  selectedIndex === index
-                    ? 'bg-brand-gold text-brand-navy'
-                    : 'bg-surface-tertiary text-text-secondary hover:bg-surface-secondary'
-                }`}
-                aria-label={`Go to ${slide} slide`}
-              >
-                {slide}
-              </button>
-            ))}
-          </div>
-
-          <button
-            onClick={scrollNext}
-            className="p-2 rounded-full bg-surface-tertiary hover:bg-surface-secondary border border-border-primary transition-colors"
-            aria-label="Next slide"
-          >
-            <ChevronRight className="w-5 h-5 text-text-primary" />
-          </button>
-        </div>
-      </div>
+      </main>
 
       {/* Professional Team Collaboration Section */}
       <TeamCollaboration 
