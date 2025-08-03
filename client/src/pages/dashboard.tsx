@@ -148,7 +148,7 @@ export default function Dashboard() {
           
           {/* Central Journey Display */}
           {/* Leadership Profile Curtain Header - Connected to Top Banner */}
-          <div className="text-center -mt-1 mb-2 bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200 border-t-2 border-gold-leaf/40 border-b-2 border-amber-400 shadow-[0_2px_6px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.6)] rounded-b-[50px] px-2 py-1.5 relative before:absolute before:inset-x-4 before:-bottom-1 before:h-0.5 before:bg-gradient-to-r before:from-transparent before:via-amber-600 before:to-transparent before:rounded-full after:absolute after:top-0 after:left-2 after:right-2 after:h-0.5 after:bg-gradient-to-r after:from-transparent after:via-gold-leaf/30 after:to-transparent after:rounded-full">
+          <div className="text-center -mt-6 mb-2 bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200 border-t-2 border-gold-leaf/40 border-b-2 border-amber-400 shadow-[0_2px_6px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.6)] rounded-b-[50px] px-2 py-1.5 pt-8 relative before:absolute before:inset-x-4 before:-bottom-1 before:h-0.5 before:bg-gradient-to-r before:from-transparent before:via-amber-600 before:to-transparent before:rounded-full after:absolute after:top-0 after:left-2 after:right-2 after:h-0.5 after:bg-gradient-to-r after:from-transparent after:via-gold-leaf/30 after:to-transparent after:rounded-full">
             {/* Curtain rod connection to header */}
             <div className="absolute -top-2 left-0 right-0 h-2 bg-gradient-to-b from-gold-leaf/20 to-transparent"></div>
             
