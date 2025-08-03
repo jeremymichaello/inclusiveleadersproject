@@ -14,6 +14,7 @@ import EmojiReactions from "@/components/emoji-reactions";
 import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import MicroLearningObjectives from "@/components/micro-learning-objectives";
+import Starfield from "@/components/starfield";
 
 interface User {
   firstName?: string;
@@ -85,7 +86,7 @@ export default function Dashboard() {
 
   return (
     <div className="relative min-h-screen">
-      <div className="professional-background" />
+      <Starfield />
       
       {/* Navigation Header */}
       <nav 

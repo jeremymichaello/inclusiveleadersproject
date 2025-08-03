@@ -5,7 +5,7 @@ import { Link, useParams } from "wouter";
 import { ArrowLeft, PlayCircle, CheckCircle } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
-import VideoBackground from "@/components/video-background";
+import Starfield from "@/components/starfield";
 
 export default function Unit() {
   const { unitId } = useParams();
@@ -76,7 +76,7 @@ export default function Unit() {
 
   return (
     <div className="relative min-h-screen">
-      <div className="professional-background" />
+      <Starfield />
       
       {/* Header */}
       <div className="relative z-10 py-8 px-4">

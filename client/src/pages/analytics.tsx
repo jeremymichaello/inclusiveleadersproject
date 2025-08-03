@@ -2,6 +2,7 @@ import { useState, memo } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
+import Starfield from "@/components/starfield";
 import { 
   ArrowLeft, 
   BarChart3, 
@@ -175,7 +176,7 @@ const Analytics = memo(() => {
 
   return (
     <div className="relative min-h-screen">
-      <div className="professional-background" />
+      <Starfield />
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
         <div className="max-w-7xl mx-auto">

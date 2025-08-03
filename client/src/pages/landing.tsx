@@ -1,6 +1,5 @@
 import { useState } from "react";
 import VideoBackground from "@/components/video-background";
-import Starfield from "@/components/starfield";
 import AuthModal from "@/components/auth-modal";
 import TeamCodeModal from "@/components/team-code-modal";
 
@@ -10,7 +9,6 @@ export default function Landing() {
 
   return (
     <div className="relative min-h-screen">
-      <Starfield />
       <VideoBackground />
       
       {/* Hero Section */}

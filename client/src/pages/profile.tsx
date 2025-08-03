@@ -2,6 +2,7 @@ import { useState, useEffect, memo } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
+import Starfield from "@/components/starfield";
 import { ArrowLeft, User, Save, Camera, Settings, Target, Calendar, Award, Compass, Brain, BarChart3, MessageSquare } from "lucide-react";
 import StarCompassAssessment from "@/components/leadership-assessment";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -184,7 +185,7 @@ const Profile = memo(() => {
 
   return (
     <div className="relative min-h-screen">
-      <div className="professional-background" />
+      <Starfield />
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
         <div className="max-w-4xl mx-auto">
