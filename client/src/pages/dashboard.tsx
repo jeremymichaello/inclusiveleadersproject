@@ -133,7 +133,6 @@ export default function Dashboard() {
           {/* Central Journey Display */}
           {/* Main Title Section */}
           <div className="text-center mb-3">
-            <h1 className="font-display text-xl font-bold gold-leaf-text mb-1 drop-shadow-lg">Your Leadership Journey</h1>
             <p className="text-xs executive-text opacity-90">Navigate your path through the four dimensions of inclusive leadership</p>
           </div>
 
