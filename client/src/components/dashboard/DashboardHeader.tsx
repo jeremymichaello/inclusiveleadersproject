@@ -3,7 +3,9 @@
    ========================================================================== */
 
 import { Link } from 'wouter';
-import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Brain } from 'lucide-react';
+import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Brain, UserPlus, UserCheck } from 'lucide-react';
+import { useState } from 'react';
+import TeamCodeModal from '@/components/team-code-modal';
 import { User, Team } from '@/types/dashboard';
 
 interface DashboardHeaderProps {
@@ -13,6 +15,9 @@ interface DashboardHeaderProps {
 }
 
 export default function DashboardHeader({ user, teams, onOpenModal }: DashboardHeaderProps) {
+  const [showCreateTeam, setShowCreateTeam] = useState(false);
+  const [showJoinTeam, setShowJoinTeam] = useState(false);
+  
   const userInitials = user?.firstName && user?.lastName 
     ? `${user.firstName[0]}${user.lastName[0]}`
     : user?.email?.[0]?.toUpperCase() || "U";
@@ -61,6 +66,27 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
 
             {/* Navigation Actions */}
             <div className="flex items-center space-x-2">
+              {/* Team Management */}
+              <button
+                onClick={() => setShowCreateTeam(true)}
+                className="nav-action-btn flex items-center gap-1 px-2 py-1.5 text-xs"
+                title="Create Team"
+              >
+                <UserPlus className="h-4 w-4" />
+                <span className="hidden sm:inline">Create</span>
+              </button>
+              
+              <button
+                onClick={() => setShowJoinTeam(true)}
+                className="nav-action-btn flex items-center gap-1 px-2 py-1.5 text-xs"
+                title="Join Team"
+              >
+                <UserCheck className="h-4 w-4" />
+                <span className="hidden sm:inline">Join</span>
+              </button>
+              
+              <div className="w-px h-4 bg-border-primary mx-1"></div>
+              
               <Link href="/analytics">
                 <button className="nav-action-btn" title="Analytics">
                   <BarChart3 className="h-5 w-5" />
@@ -136,6 +162,17 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
           </div>
         </div>
       </div>
+      
+      {/* Team Management Modals */}
+      <TeamCodeModal 
+        isOpen={showCreateTeam} 
+        onClose={() => setShowCreateTeam(false)}
+      />
+      
+      <TeamCodeModal 
+        isOpen={showJoinTeam} 
+        onClose={() => setShowJoinTeam(false)}
+      />
     </nav>
   );
 }

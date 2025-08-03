@@ -11,13 +11,13 @@ export default function Landing() {
   const [, setLocation] = useLocation();
   const { isAuthenticated } = useAuth();
 
-  const handleBeginJourney = () => {
+  const handleLogin = () => {
     if (isAuthenticated) {
-      // If already authenticated, go to team setup to choose learning path
-      setLocation('/team-setup');
+      // If already authenticated, go directly to dashboard
+      setLocation('/dashboard');
     } else {
-      // If not authenticated, show auth modal
-      setShowAuthModal(true);
+      // Redirect to login endpoint for authentication
+      window.location.href = '/api/login';
     }
   };
 
@@ -90,16 +90,16 @@ export default function Landing() {
           {/* CTA Section with improved accessibility */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center" role="group" aria-label="Get started options">
             <button 
-              onClick={handleBeginJourney}
+              onClick={handleLogin}
               className="themed-btn text-body font-ui shadow-xl hover:shadow-2xl px-8 py-4 text-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all"
-              aria-describedby="begin-journey-desc"
+              aria-describedby="login-desc"
             >
-              {isAuthenticated ? 'Continue to Dashboard' : 'Begin Your Journey'}
+              {isAuthenticated ? 'Continue to Dashboard' : 'Log In / Create Account'}
             </button>
-            <span id="begin-journey-desc" className="sr-only">
+            <span id="login-desc" className="sr-only">
               {isAuthenticated 
-                ? 'Navigate to your personal dashboard to continue your leadership development'
-                : 'Start your inclusive leadership development journey with guided modules'
+                ? 'Navigate to your personal dashboard to access leadership training'
+                : 'Sign in with your account or create a new one to start your leadership journey'
               }
             </span>
           </div>

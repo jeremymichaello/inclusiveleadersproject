@@ -71,12 +71,8 @@ export default function Dashboard() {
     }
   });
 
-  // Redirect to team setup if user hasn't made a learning path choice
-  useEffect(() => {
-    if (teams.length === 0 && !isIndividualLearning) {
-      setLocation('/team-setup');
-    }
-  }, [teams.length, setLocation, isIndividualLearning]);
+  // Allow all authenticated users to access dashboard directly
+  // Team setup is now optional via top menu
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -93,7 +89,7 @@ export default function Dashboard() {
     }
   }, [user, isLoading, toast]);
 
-  if (isLoading || !user || (teams.length === 0 && !isIndividualLearning)) {
+  if (isLoading || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-400"></div>
