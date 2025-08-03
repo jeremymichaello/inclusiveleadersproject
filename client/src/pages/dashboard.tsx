@@ -784,10 +784,6 @@ export default function Dashboard() {
             </Link>
             
 
-            <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200 whitespace-nowrap">
-              <span className="text-sm font-bold gold-leaf-text">0</span>
-              <span className="text-xs executive-text opacity-80 ml-1">Completed</span>
-            </div>
 
             <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200 whitespace-nowrap">
               <span className="text-sm font-bold gold-leaf-text">{units.length * 8}</span>
