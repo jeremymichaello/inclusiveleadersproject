@@ -140,7 +140,7 @@ export default function Dashboard() {
             </div>
 
             {/* Leadership Profile Horizontal Slider */}
-            <div className="luxury-card rounded-lg p-3 wood-accent shadow-elevated hover:shadow-floating transition-all duration-300">
+            <div className="luxury-card rounded-lg p-3 bg-gradient-to-br from-slate-900/90 to-gray-900/90 backdrop-blur-sm border border-slate-700/50 shadow-elevated hover:shadow-floating transition-all duration-300">
               <div className="text-center mb-3">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Compass className="w-4 h-4 text-blue-400" />
