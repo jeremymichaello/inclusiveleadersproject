@@ -171,26 +171,32 @@
 
 .executive-button {
   background: 
-    /* Clean elegant button */
-    radial-gradient(ellipse at 30% 30%, rgba(184, 134, 11, 0.2) 0%, transparent 70%),
-    linear-gradient(145deg, 
-      hsl(25, 45%, 42%) 0%, 
-      hsl(30, 50%, 48%) 50%,
-      hsl(25, 45%, 40%) 100%
+    /* Wood button with gold embossing */
+    radial-gradient(ellipse at 30% 30%, rgba(184, 134, 11, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 70%, rgba(139, 69, 19, 0.2) 0%, transparent 50%),
+    linear-gradient(140deg, 
+      hsl(30, 60%, 48%) 0%, 
+      hsl(35, 65%, 52%) 25%,
+      hsl(30, 70%, 55%) 50%,
+      hsl(35, 65%, 50%) 75%,
+      hsl(30, 60%, 46%) 100%
     );
-  border: 1px solid;
+  border: 2px solid;
   border-image: linear-gradient(135deg,
-    hsl(45, 95%, 75%) 0%,
-    hsl(40, 90%, 70%) 50%,
-    hsl(45, 95%, 75%) 100%
+    hsl(45, 100%, 82%) 0%,
+    hsl(40, 95%, 77%) 50%,
+    hsl(45, 100%, 82%) 100%
   ) 1;
   color: var(--text-gold);
   box-shadow: 
-    /* Clean button depth */
-    inset 0 1px 0 rgba(184, 134, 11, 0.4),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    0 4px 12px rgba(0, 0, 0, 0.3),
-    0 2px 6px rgba(184, 134, 11, 0.2);
+    /* Deep gold embossed effect */
+    inset 0 2px 0 rgba(184, 134, 11, 0.7),
+    inset 0 -2px 0 rgba(139, 69, 19, 0.5),
+    inset 2px 0 0 rgba(184, 134, 11, 0.4),
+    inset -2px 0 0 rgba(139, 69, 19, 0.4),
+    0 6px 16px rgba(0, 0, 0, 0.4),
+    0 3px 8px rgba(0, 0, 0, 0.3),
+    0 1px 3px rgba(184, 134, 11, 0.5);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
@@ -204,26 +210,24 @@
   right: 0;
   bottom: 0;
   background: 
-    /* Wood grain pattern on button */
+    /* Fine wood grain with gold highlights */
     repeating-linear-gradient(
-      3deg,
+      2deg,
       transparent 0px,
-      rgba(69, 39, 19, 0.2) 0.5px,
+      rgba(184, 134, 11, 0.2) 0.5px,
       transparent 1px,
       transparent 4px,
-      rgba(92, 51, 23, 0.15) 4.5px,
+      rgba(139, 69, 19, 0.15) 4.5px,
       transparent 5px
     ),
     repeating-linear-gradient(
-      87deg,
+      88deg,
       transparent 0px,
-      rgba(101, 67, 33, 0.1) 1px,
+      rgba(184, 134, 11, 0.1) 1px,
       transparent 2px,
-      transparent 15px,
-      rgba(139, 69, 19, 0.08) 16px,
-      transparent 17px
+      transparent 12px
     );
-  opacity: 0.6;
+  opacity: 0.7;
   pointer-events: none;
 }
 
@@ -258,26 +262,32 @@
 
 .nav-executive {
   background: 
-    /* Clean navigation */
-    radial-gradient(ellipse at 50% 50%, rgba(184, 134, 11, 0.1) 0%, transparent 50%),
+    /* Executive leather header */
+    radial-gradient(ellipse at 20% 50%, rgba(139, 69, 19, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(101, 67, 33, 0.15) 0%, transparent 40%),
     linear-gradient(180deg, 
-      hsl(25, 25%, 22%) 0%, 
-      hsl(30, 30%, 26%) 50%,
-      hsl(25, 25%, 24%) 100%
+      hsl(25, 40%, 16%) 0%, 
+      hsl(30, 45%, 20%) 30%,
+      hsl(25, 50%, 22%) 50%,
+      hsl(30, 45%, 19%) 70%,
+      hsl(25, 40%, 17%) 100%
     );
-  border-bottom: 3px solid;
+  border-bottom: 4px solid;
   border-image: linear-gradient(90deg, 
-    hsl(45, 95%, 75%) 0%, 
-    hsl(40, 90%, 70%) 25%,
-    hsl(45, 85%, 65%) 50%,
-    hsl(40, 90%, 70%) 75%,
-    hsl(45, 95%, 75%) 100%
+    hsl(45, 100%, 78%) 0%, 
+    hsl(40, 95%, 73%) 20%,
+    hsl(45, 90%, 68%) 40%,
+    hsl(40, 95%, 73%) 60%,
+    hsl(45, 90%, 68%) 80%,
+    hsl(45, 100%, 78%) 100%
   ) 1;
   box-shadow: 
-    0 4px 20px rgba(0, 0, 0, 0.4),
-    0 2px 8px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(184, 134, 11, 0.2);
-  backdrop-filter: blur(15px);
+    /* Leather depth */
+    0 6px 24px rgba(0, 0, 0, 0.6),
+    0 3px 12px rgba(0, 0, 0, 0.4),
+    inset 0 2px 0 rgba(184, 134, 11, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
   position: relative;
 }
 
@@ -289,22 +299,23 @@
   right: 0;
   bottom: 0;
   background: 
-    /* Leather texture for nav */
+    /* Fine leather texture */
     repeating-linear-gradient(
-      1deg,
+      2deg,
       transparent 0px,
-      rgba(69, 39, 19, 0.15) 0.5px,
+      rgba(139, 69, 19, 0.12) 0.5px,
       transparent 1px,
-      transparent 6px,
-      rgba(92, 51, 23, 0.1) 6.5px,
-      transparent 7px
+      transparent 8px,
+      rgba(101, 67, 33, 0.08) 8.5px,
+      transparent 9px
     ),
-    repeating-conic-gradient(from 30deg at 50% 50%,
-      transparent 0deg,
-      rgba(101, 67, 33, 0.05) 3deg,
-      transparent 6deg
+    repeating-linear-gradient(
+      88deg,
+      transparent 0px,
+      rgba(160, 82, 45, 0.06) 1px,
+      transparent 2px,
+      transparent 20px
     );
-  background-size: 100% 100%, 20px 20px;
   pointer-events: none;
 }
 
@@ -511,30 +522,36 @@
 
 .luxury-card {
   background: 
-    /* Clean elegant surface */
-    radial-gradient(ellipse at 30% 30%, rgba(184, 134, 11, 0.12) 0%, transparent 60%),
-    linear-gradient(155deg, 
-      hsl(25, 25%, 28%) 0%, 
-      hsl(30, 30%, 32%) 30%,
-      hsl(25, 35%, 35%) 70%,
-      hsl(30, 30%, 30%) 100%
+    /* Executive leather portfolio */
+    radial-gradient(ellipse at 15% 15%, rgba(139, 69, 19, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 85%, rgba(101, 67, 33, 0.12) 0%, transparent 50%),
+    linear-gradient(145deg, 
+      hsl(25, 35%, 15%) 0%, 
+      hsl(30, 40%, 18%) 20%,
+      hsl(25, 45%, 22%) 40%,
+      hsl(30, 40%, 20%) 60%,
+      hsl(25, 35%, 17%) 80%,
+      hsl(30, 35%, 16%) 100%
     );
-  border: 2px solid;
+  border: 3px solid;
   border-image: linear-gradient(135deg, 
-    hsl(45, 90%, 70%) 0%, 
-    hsl(40, 85%, 65%) 25%,
-    hsl(45, 80%, 60%) 50%,
-    hsl(40, 85%, 65%) 75%,
-    hsl(45, 90%, 70%) 100%
+    hsl(45, 100%, 75%) 0%, 
+    hsl(40, 95%, 70%) 20%,
+    hsl(45, 90%, 65%) 40%,
+    hsl(40, 95%, 70%) 60%,
+    hsl(45, 90%, 65%) 80%,
+    hsl(45, 100%, 75%) 100%
   ) 1;
   box-shadow: 
-    /* Clean depth */
-    inset 0 2px 0 rgba(184, 134, 11, 0.3),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.4),
-    0 8px 24px rgba(0, 0, 0, 0.4),
-    0 4px 12px rgba(0, 0, 0, 0.3),
-    0 1px 4px rgba(184, 134, 11, 0.2);
-  backdrop-filter: blur(20px);
+    /* Leather portfolio depth */
+    inset 0 3px 0 rgba(184, 134, 11, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.6),
+    inset 3px 0 0 rgba(184, 134, 11, 0.2),
+    inset -3px 0 0 rgba(0, 0, 0, 0.4),
+    0 12px 32px rgba(0, 0, 0, 0.6),
+    0 6px 16px rgba(0, 0, 0, 0.4),
+    0 2px 8px rgba(184, 134, 11, 0.2);
+  backdrop-filter: blur(25px);
   position: relative;
 }
 
@@ -546,11 +563,20 @@
   right: 0;
   bottom: 0;
   background: 
-    /* Subtle texture */
+    /* Leather grain */
     repeating-linear-gradient(
-      45deg,
+      23deg,
       transparent 0px,
-      rgba(184, 134, 11, 0.03) 1px,
+      rgba(139, 69, 19, 0.08) 1px,
+      transparent 2px,
+      transparent 8px,
+      rgba(101, 67, 33, 0.06) 9px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      67deg,
+      transparent 0px,
+      rgba(160, 82, 45, 0.05) 1px,
       transparent 2px,
       transparent 12px
     );
@@ -586,15 +612,31 @@
 
 .wood-accent {
   background: 
-    /* Clean wood */
-    radial-gradient(ellipse at 30% 30%, rgba(184, 134, 11, 0.15) 0%, transparent 50%),
-    linear-gradient(90deg, 
-      hsl(25, 40%, 38%) 0%, 
-      hsl(30, 45%, 42%) 25%,
-      hsl(25, 50%, 45%) 50%,
-      hsl(30, 45%, 40%) 75%,
-      hsl(25, 40%, 36%) 100%
+    /* Rich wood with gold embossing base */
+    radial-gradient(ellipse at 25% 25%, rgba(184, 134, 11, 0.2) 0%, transparent 40%),
+    radial-gradient(ellipse at 75% 75%, rgba(139, 69, 19, 0.15) 0%, transparent 35%),
+    linear-gradient(88deg, 
+      hsl(30, 55%, 45%) 0%, 
+      hsl(35, 60%, 50%) 20%,
+      hsl(30, 65%, 52%) 40%,
+      hsl(35, 60%, 48%) 60%,
+      hsl(30, 55%, 46%) 80%,
+      hsl(35, 55%, 44%) 100%
     );
+  border: 2px solid;
+  border-image: linear-gradient(135deg,
+    hsl(45, 100%, 80%) 0%,
+    hsl(40, 95%, 75%) 50%,
+    hsl(45, 100%, 80%) 100%
+  ) 1;
+  box-shadow: 
+    /* Gold embossed effect */
+    inset 0 2px 0 rgba(184, 134, 11, 0.6),
+    inset 0 -2px 0 rgba(139, 69, 19, 0.4),
+    inset 2px 0 0 rgba(184, 134, 11, 0.3),
+    inset -2px 0 0 rgba(139, 69, 19, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 1px 4px rgba(184, 134, 11, 0.4);
   position: relative;
 }
 
@@ -606,15 +648,24 @@
   right: 0;
   bottom: 0;
   background: 
-    /* Simple wood grain */
+    /* Wood grain with gold highlights */
     repeating-linear-gradient(
-      2deg,
+      1deg,
       transparent 0px,
-      rgba(139, 69, 19, 0.1) 1px,
+      rgba(184, 134, 11, 0.15) 1px,
       transparent 2px,
+      transparent 6px,
+      rgba(139, 69, 19, 0.1) 7px,
       transparent 8px
+    ),
+    repeating-linear-gradient(
+      89deg,
+      transparent 0px,
+      rgba(184, 134, 11, 0.08) 1px,
+      transparent 2px,
+      transparent 15px
     );
-  opacity: 0.4;
+  opacity: 0.6;
   pointer-events: none;
 }
 
