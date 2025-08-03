@@ -134,8 +134,7 @@ export default function Dashboard() {
         <div className="absolute -top-1 left-6 w-2 h-2 bg-gold-leaf/70 rounded-full shadow-sm border border-gold-leaf"></div>
         <div className="absolute -top-1 right-6 w-2 h-2 bg-gold-leaf/70 rounded-full shadow-sm border border-gold-leaf"></div>
         
-        <div className="flex items-center justify-center gap-1 mb-1">
-          <Compass className="w-3 h-3 text-black" />
+        <div className="flex items-center justify-center mb-1">
           <h2 className="font-display font-bold text-black drop-shadow-sm text-[20px]">Your Leadership Profile</h2>
         </div>
         <p className="text-black/80 opacity-90 mb-2 text-[16px]">
