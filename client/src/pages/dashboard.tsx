@@ -775,34 +775,34 @@ export default function Dashboard() {
       {/* Window Sill - Primary Actions with Progress Stats, Status & Tools */}
       <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] before:absolute before:top-0 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-40 mt-[0px] mb-[0px] pt-[10px] pb-[10px]">
         <div className="max-w-3xl mx-auto px-2 pt-2 pb-1">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-evenly gap-2">
             <Link href="/units">
-              <button className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
+              <button className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap">
                 <BookOpen className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
                 <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Start Learning</span>
               </button>
             </Link>
             
 
-            <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200">
+            <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200 whitespace-nowrap">
               <span className="text-sm font-bold gold-leaf-text">0</span>
               <span className="text-xs executive-text opacity-80 ml-1">Completed</span>
             </div>
 
-            <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200">
+            <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200 whitespace-nowrap">
               <span className="text-sm font-bold gold-leaf-text">{units.length * 8}</span>
               <span className="text-xs executive-text opacity-80 ml-1">Total</span>
             </div>
 
             {(!teams || teams.length === 0) && (
-              <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200">
+              <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200 whitespace-nowrap">
                 <div className="w-1 h-1 bg-gold-leaf rounded-full shadow-lg"></div>
                 <span className="text-xs gold-leaf-text font-bold ml-1">Individual</span>
               </div>
             )}
 
             <Link href="/analytics">
-              <button className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
+              <button className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap">
                 <BarChart3 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
                 <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Analytics</span>
               </button>
@@ -810,7 +810,7 @@ export default function Dashboard() {
             
             <button 
               onClick={() => handleOpenModal('socialShare')}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap"
             >
               <Share2 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
               <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Share</span>
@@ -818,7 +818,7 @@ export default function Dashboard() {
             
             <button 
               onClick={() => handleOpenModal('sensoryLessons')}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap"
             >
               <Brain className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
               <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Mindfulness</span>
@@ -826,7 +826,7 @@ export default function Dashboard() {
             
             <button 
               onClick={() => handleOpenModal('accessibility')}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap"
             >
               <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
               <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Accessibility</span>
@@ -834,7 +834,7 @@ export default function Dashboard() {
             
             <button 
               onClick={() => handleOpenModal('notifications')}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group relative"
+              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group relative whitespace-nowrap"
               title="Notifications"
             >
               <Bell className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
