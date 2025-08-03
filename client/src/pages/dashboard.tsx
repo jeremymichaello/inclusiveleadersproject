@@ -13,6 +13,7 @@ import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import StarCompassAssessment from "@/components/leadership-assessment";
 import ErrorBoundary from "@/components/error-boundary";
 import DashboardLoadingSkeleton from "@/components/dashboard-loading-skeleton";
+import { TooltipTerm } from "@/components/tooltip-term";
 
 import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
@@ -224,7 +225,11 @@ export default function Dashboard() {
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-2">
                           <Compass className="w-4 h-4 text-blue-400" />
-                          <span className="text-sm font-semibold text-blue-200">Your Leadership Context</span>
+                          <span className="text-sm font-semibold text-blue-200">
+                            <TooltipTerm content="Your adaptive leadership approach that changes based on different situations and team dynamics">
+                              Your Leadership Context
+                            </TooltipTerm>
+                          </span>
                         </div>
                         <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
                           {leadershipProfile?.profileType || 'Discovering'}
@@ -233,21 +238,33 @@ export default function Dashboard() {
                       
                       <div className="grid grid-cols-2 gap-3 mb-3">
                         <div className="bg-blue-900/60 rounded p-2">
-                          <div className="text-xs text-blue-300 mb-1">Primary Style</div>
+                          <div className="text-xs text-blue-300 mb-1">
+                            <TooltipTerm content="Your most natural and frequently used leadership approach when leading others">
+                              Primary Style
+                            </TooltipTerm>
+                          </div>
                           <div className="text-sm font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive'}</div>
                           <div className="text-xs text-blue-200 mt-1">
                             {(leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths.length : 0} core strengths identified
                           </div>
                         </div>
                         <div className="bg-blue-900/60 rounded p-2">
-                          <div className="text-xs text-blue-300 mb-1">Contextual Range</div>
+                          <div className="text-xs text-blue-300 mb-1">
+                            <TooltipTerm content="The variety of leadership styles you can adapt to based on different situations and team needs">
+                              Contextual Range
+                            </TooltipTerm>
+                          </div>
                           <div className="flex items-center gap-1 mb-1">
                             <div className="w-1 h-1 bg-blue-400 rounded-full"></div>
                             <div className="w-1 h-1 bg-purple-400 rounded-full"></div>
                             <div className="w-1 h-1 bg-teal-400 rounded-full"></div>
                             <div className="w-1 h-1 bg-amber-400 rounded-full"></div>
                           </div>
-                          <div className="text-xs text-blue-200">Multi-directional adaptability</div>
+                          <div className="text-xs text-blue-200">
+                            <TooltipTerm content="Your ability to adjust leadership style in multiple directions - from directive to collaborative, from big-picture to detail-oriented">
+                              Multi-directional adaptability
+                            </TooltipTerm>
+                          </div>
                         </div>
                       </div>
                       
@@ -265,7 +282,11 @@ export default function Dashboard() {
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-2">
                           <TrendingUp className="w-4 h-4 text-purple-400" />
-                          <span className="text-sm font-semibold text-purple-200">Evolution Tracking</span>
+                          <span className="text-sm font-semibold text-purple-200">
+                            <TooltipTerm content="How your leadership skills and approaches develop and improve over time through learning and experience">
+                              Evolution Tracking
+                            </TooltipTerm>
+                          </span>
                         </div>
                         <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">
                           Active
@@ -274,7 +295,11 @@ export default function Dashboard() {
                       
                       <div className="grid grid-cols-2 gap-3 mb-3">
                         <div className="bg-indigo-900/60 rounded p-2">
-                          <div className="text-xs text-purple-300 mb-1">Growth Areas</div>
+                          <div className="text-xs text-purple-300 mb-1">
+                            <TooltipTerm content="Specific leadership skills and competencies you're actively developing and improving">
+                              Growth Areas
+                            </TooltipTerm>
+                          </div>
                           <div className="text-sm font-bold text-purple-100">
                             {(leadershipProfile?.growthAreas && Array.isArray(leadershipProfile.growthAreas)) ? leadershipProfile.growthAreas.length : 2}
                           </div>
@@ -319,7 +344,11 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Target className="w-4 h-4 text-orange-400" />
-                        <span className="text-sm font-semibold text-orange-200">Primary Strengths</span>
+                        <span className="text-sm font-semibold text-orange-200">
+                          <TooltipTerm content="Your most developed leadership capabilities that you consistently demonstrate and rely on">
+                            Primary Strengths
+                          </TooltipTerm>
+                        </span>
                       </div>
                       <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
                     </div>
@@ -330,7 +359,9 @@ export default function Dashboard() {
                       {((leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths : ['Team building', 'Strategic thinking', 'Conflict resolution']).slice(0, 3).map((strength, index) => (
                         <div key={index} className="bg-orange-800/30 rounded p-2">
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-xs text-orange-50 font-medium">✦ {strength}</span>
+                            <TooltipTerm content={`${strength === 'Team building' ? 'Creating collaborative environments where team members work effectively together' : strength === 'Strategic thinking' ? 'Ability to see the big picture and plan for long-term organizational success' : strength === 'Conflict resolution' ? 'Skills in mediating disagreements and finding mutually beneficial solutions' : 'A key leadership capability that enhances your effectiveness'}`}>
+                              <span className="text-xs text-orange-50 font-medium">✦ {strength}</span>
+                            </TooltipTerm>
                             <span className="text-xs text-orange-300">{85 + index * 5}%</span>
                           </div>
                           <div className="w-full bg-orange-900/50 rounded-full h-1">
@@ -361,7 +392,11 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Heart className="w-4 h-4 text-purple-400" />
-                        <span className="text-sm font-semibold text-purple-200">Communication Style</span>
+                        <span className="text-sm font-semibold text-purple-200">
+                          <TooltipTerm content="How you typically express ideas, share information, and connect with others in leadership situations">
+                            Communication Style
+                          </TooltipTerm>
+                        </span>
                       </div>
                       <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
                     </div>
@@ -384,7 +419,11 @@ export default function Dashboard() {
                             <span className="text-xs font-bold text-purple-300">75%</span>
                           </div>
                         </div>
-                        <span className="text-xs text-purple-200">Clarity</span>
+                        <span className="text-xs text-purple-200">
+                          <TooltipTerm content="How clearly and understandably you express your thoughts, instructions, and expectations to others">
+                            Clarity
+                          </TooltipTerm>
+                        </span>
                       </div>
                       <div className="text-center">
                         <div className="relative w-16 h-16 mx-auto mb-2">
@@ -396,7 +435,11 @@ export default function Dashboard() {
                             <span className="text-xs font-bold text-blue-300">80%</span>
                           </div>
                         </div>
-                        <span className="text-xs text-blue-200">Empathy</span>
+                        <span className="text-xs text-blue-200">
+                          <TooltipTerm content="Your ability to understand and share the feelings and perspectives of team members and colleagues">
+                            Empathy
+                          </TooltipTerm>
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -408,7 +451,11 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Brain className="w-4 h-4 text-blue-400" />
-                        <span className="text-sm font-semibold text-blue-200">Contextual Traits</span>
+                        <span className="text-sm font-semibold text-blue-200">
+                          <TooltipTerm content="Leadership characteristics that become more prominent in specific situations or environments">
+                            Contextual Traits
+                          </TooltipTerm>
+                        </span>
                       </div>
                       <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
                     </div>
@@ -417,7 +464,9 @@ export default function Dashboard() {
                     <div className="space-y-2">
                       {((leadershipProfile?.traits && Array.isArray(leadershipProfile.traits)) ? leadershipProfile.traits : ['People-focused', 'Organized', 'Dependable', 'Patient']).slice(0, 4).map((trait, index) => (
                         <div key={index} className="bg-blue-800/40 rounded p-2 flex items-center justify-between">
-                          <span className="text-xs text-blue-100">● {trait}</span>
+                          <TooltipTerm content={`${trait === 'People-focused' ? 'Prioritizing the needs, development, and well-being of team members' : trait === 'Organized' ? 'Maintaining structure, systems, and clear processes in your leadership approach' : trait === 'Dependable' ? 'Being reliable and consistent in your commitments and leadership decisions' : trait === 'Patient' ? 'Taking time to listen, consider different perspectives, and allow processes to unfold naturally' : 'A leadership trait that influences how you approach different situations'}`}>
+                            <span className="text-xs text-blue-100">● {trait}</span>
+                          </TooltipTerm>
                           <div className="flex items-center gap-1">
                             {[...Array(5)].map((_, i) => (
                               <div key={i} className={`w-1 h-1 rounded-full ${
@@ -444,7 +493,11 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Lightbulb className="w-4 h-4 text-amber-400" />
-                        <span className="text-sm font-semibold text-amber-200">Leadership Philosophy</span>
+                        <span className="text-sm font-semibold text-amber-200">
+                          <TooltipTerm content="Your core beliefs and principles about what effective leadership means and how it should be practiced">
+                            Leadership Philosophy
+                          </TooltipTerm>
+                        </span>
                       </div>
                       <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
                     </div>
@@ -461,19 +514,31 @@ export default function Dashboard() {
                         <div className="w-8 h-8 mx-auto mb-1 rounded-full bg-amber-400/20 border border-amber-400/50 flex items-center justify-center">
                           <BarChart className="w-4 h-4 text-amber-400" />
                         </div>
-                        <span className="text-xs text-amber-200">Vision</span>
+                        <span className="text-xs text-amber-200">
+                          <TooltipTerm content="Your ability to see and communicate future possibilities and goals for your team or organization">
+                            Vision
+                          </TooltipTerm>
+                        </span>
                       </div>
                       <div className="text-center">
                         <div className="w-8 h-8 mx-auto mb-1 rounded-full bg-amber-400/20 border border-amber-400/50 flex items-center justify-center">
                           <Heart className="w-4 h-4 text-amber-400" />
                         </div>
-                        <span className="text-xs text-amber-200">Values</span>
+                        <span className="text-xs text-amber-200">
+                          <TooltipTerm content="The fundamental principles and beliefs that guide your leadership decisions and behavior">
+                            Values
+                          </TooltipTerm>
+                        </span>
                       </div>
                       <div className="text-center">
                         <div className="w-8 h-8 mx-auto mb-1 rounded-full bg-amber-400/20 border border-amber-400/50 flex items-center justify-center">
                           <Target className="w-4 h-4 text-amber-400" />
                         </div>
-                        <span className="text-xs text-amber-200">Action</span>
+                        <span className="text-xs text-amber-200">
+                          <TooltipTerm content="How you translate your vision and values into concrete steps and measurable results">
+                            Action
+                          </TooltipTerm>
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -487,13 +552,19 @@ export default function Dashboard() {
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <TrendingUp className="w-4 h-4 text-teal-400" />
-                          <span className="text-sm font-semibold text-teal-200">Growth Areas</span>
+                          <span className="text-sm font-semibold text-teal-200">
+                            <TooltipTerm content="Specific leadership skills and competencies you're actively working to develop and improve">
+                              Growth Areas
+                            </TooltipTerm>
+                          </span>
                         </div>
                         <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
                       </div>
                       <p className="text-xs text-teal-100 mb-2">Identified through module insights</p>
                       <div className="text-xs text-teal-100">
-                        🌱 {(leadershipProfile?.growthAreas || ['Communication clarity', 'Decision confidence']).join(', ') || 'New growth opportunities identified as you progress through modules'}
+                        🌱 <TooltipTerm content="Communication clarity: Being clear, concise, and understandable when sharing information. Decision confidence: Making choices with assurance and conviction.">
+                          {(leadershipProfile?.growthAreas || ['Communication clarity', 'Decision confidence']).join(', ') || 'New growth opportunities identified as you progress through modules'}
+                        </TooltipTerm>
                       </div>
                       
                       {/* Growth Trend */}
@@ -507,13 +578,19 @@ export default function Dashboard() {
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <AlertTriangle className="w-4 h-4 text-rose-400" />
-                          <span className="text-sm font-semibold text-rose-200">Stress Responses</span>
+                          <span className="text-sm font-semibold text-rose-200">
+                            <TooltipTerm content="How you typically react and behave when facing pressure, challenges, or high-stress situations">
+                              Stress Responses
+                            </TooltipTerm>
+                          </span>
                         </div>
                         <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
                       </div>
                       <p className="text-xs text-rose-100 mb-2">How you typically respond under pressure</p>
                       <div className="text-xs text-rose-100">
-                        🔄 {(leadershipProfile?.stressResponses || ['Seek consensus', 'Analyze options']).join(', ') || 'These responses adapt as you learn better coping strategies through training'}
+                        🔄 <TooltipTerm content="Seek consensus: Looking for agreement and buy-in from team members when under pressure. Analyze options: Taking time to carefully consider different approaches before acting.">
+                          {(leadershipProfile?.stressResponses || ['Seek consensus', 'Analyze options']).join(', ') || 'These responses adapt as you learn better coping strategies through training'}
+                        </TooltipTerm>
                       </div>
                     </div>
                   </div>
