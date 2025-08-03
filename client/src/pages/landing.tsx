@@ -70,15 +70,15 @@ export default function Landing() {
         </svg>
       </button>
       
-      {/* Main Content */}
+      {/* Main Content - Moved to Top Right */}
       <main 
         id="main-content"
-        className="relative z-10 min-h-screen flex items-center justify-center px-4"
+        className="fixed top-4 right-20 z-10 max-w-md"
         role="main"
       >
-        <div className="text-center max-w-5xl mx-auto motion-safe:fade-in">
-          {/* Hero Title with proper heading hierarchy */}
-          <h1 className="font-display text-hero gradient-text mb-12 tracking-tight focus:outline-none" tabIndex={-1}>
+        <div className="text-right motion-safe:fade-in">
+          {/* Hero Title with proper heading hierarchy - Top Right Position */}
+          <h1 className="font-display text-4xl gradient-text mb-6 tracking-tight focus:outline-none" tabIndex={-1}>
             The Inclusive Leader's Project
           </h1>
           
@@ -87,11 +87,11 @@ export default function Landing() {
             Welcome to The Inclusive Leader's Project. A comprehensive platform for developing inclusive leadership skills through interactive modules and team collaboration.
           </p>
           
-          {/* CTA Section with improved accessibility */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center" role="group" aria-label="Get started options">
+          {/* CTA Section with improved accessibility - Top Right Position */}
+          <div className="flex flex-col gap-3" role="group" aria-label="Get started options">
             <button 
               onClick={handleLogin}
-              className="themed-btn text-body font-ui shadow-xl hover:shadow-2xl px-8 py-4 text-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all"
+              className="font-display text-2xl gradient-text shadow-xl hover:shadow-2xl px-6 py-3 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all bg-transparent border-2 border-white/30 hover:border-white/50 rounded-lg"
               aria-describedby="login-desc"
             >
               {isAuthenticated ? 'Continue to Dashboard' : 'Log In / Create Account'}
