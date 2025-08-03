@@ -4,7 +4,7 @@
 
 import { memo } from 'react';
 import { Link } from 'wouter';
-import { Users, Heart } from 'lucide-react';
+import { Users } from 'lucide-react';
 import { Team, User } from '@/types/dashboard';
 
 interface TeamCollaborationProps {
@@ -17,8 +17,8 @@ const TeamCollaboration = memo(function TeamCollaboration({ teams, user, userIni
   return (
     <section className="relative z-10 section-padding">
       <div className="container-max">
-        <div className="content-card-feature p-8 fade-in">
-          {teams.length > 0 ? (
+        {teams.length > 0 && (
+          <div className="content-card-feature p-8 fade-in">
             <div className="grid lg:grid-cols-2 gap-12">
               <div className="space-y-6">
                 <div>
@@ -108,47 +108,8 @@ const TeamCollaboration = memo(function TeamCollaboration({ teams, user, userIni
                 </div>
               </div>
             </div>
-          ) : (
-            <div className="text-center space-y-8 max-w-2xl mx-auto">
-              <div>
-                <div className="w-16 h-16 bg-gradient-to-br from-brand-info to-brand-accent rounded-2xl flex items-center justify-center mx-auto mb-6">
-                  <Heart className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="font-display text-heading-2 gradient-text mb-4">Individual Learning Journey</h3>
-                <p className="text-body text-text-secondary leading-relaxed">
-                  You're currently on an individual learning path. While this provides focused personal development, 
-                  consider creating or joining a team to unlock collaborative learning experiences and peer insights.
-                </p>
-              </div>
-              
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="p-6 bg-surface-secondary rounded-lg border border-border-primary text-left">
-                  <div className="text-body-small font-semibold text-brand-gold mb-2">Individual Benefits</div>
-                  <ul className="text-body-small text-text-secondary space-y-1">
-                    <li>• Self-paced learning</li>
-                    <li>• Personal reflection time</li>
-                    <li>• Focused development</li>
-                  </ul>
-                </div>
-                
-                <div className="p-6 bg-surface-secondary rounded-lg border border-border-accent text-left">
-                  <div className="text-body-small font-semibold text-brand-accent mb-2">Team Benefits</div>
-                  <ul className="text-body-small text-text-secondary space-y-1">
-                    <li>• Peer learning & insights</li>
-                    <li>• Collaborative discussions</li>
-                    <li>• Shared experiences</li>
-                  </ul>
-                </div>
-              </div>
-              
-              <Link href="/team-setup">
-                <button className="themed-btn px-8 py-4 text-body font-ui">
-                  Create or Join Team
-                </button>
-              </Link>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );
