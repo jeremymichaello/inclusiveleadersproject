@@ -462,7 +462,7 @@ export default function Dashboard() {
             </div>
 
             {/* Primary Actions with Progress Stats, Status & Tools */}
-            <div className="flex items-center justify-between gap-2 mt-2">
+            <div className="flex items-center justify-evenly gap-1 mt-2">
               {/* Left Side: Action Buttons */}
               <div className="flex items-center gap-2">
                 <Link href="/units">
