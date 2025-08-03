@@ -6,8 +6,6 @@ import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Heart, Brain } from "luc
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import UnitCard from "@/components/unit-card";
-import ProgressRing from "@/components/progress-ring";
-import RealTimeActivity from "@/components/real-time-activity";
 import AchievementBadge from "@/components/achievement-badge";
 import AccessibilityMenu from "@/components/accessibility-menu";
 import EmojiReactions from "@/components/emoji-reactions";
@@ -15,14 +13,12 @@ import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import MicroLearningObjectives from "@/components/micro-learning-objectives";
 import Starfield from "@/components/starfield";
+import ProgressOverview from "@/components/dashboard/ProgressOverview";
+import HeroStar from "@/components/dashboard/HeroStar";
+import LearningUnits from "@/components/dashboard/LearningUnits";
+import TeamCollaboration from "@/components/dashboard/TeamCollaboration";
 
-interface User {
-  firstName?: string;
-  lastName?: string;
-  email?: string;
-  id?: string;
-  profileImageUrl?: string;
-}
+import { User, Team, Unit } from '@/types/dashboard';
 
 export default function Dashboard() {
   const { user, isLoading } = useAuth() as { user: User | null; isLoading: boolean };
@@ -37,12 +33,12 @@ export default function Dashboard() {
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
   const [isMicroObjectivesOpen, setIsMicroObjectivesOpen] = useState(false);
 
-  const { data: units = [] } = useQuery<any[]>({
+  const { data: units = [] } = useQuery<Unit[]>({
     queryKey: ["/api/units"],
     retry: false,
   });
 
-  const { data: teams = [] } = useQuery<any[]>({
+  const { data: teams = [] } = useQuery<Team[]>({
     queryKey: ["/api/teams/my"],
     retry: false,
     meta: {
@@ -223,314 +219,29 @@ export default function Dashboard() {
       </nav>
 
       {/* Professional Progress Overview */}
-      <section 
-        className="relative z-10 section-padding"
-        role="region"
-        aria-labelledby="progress-heading"
-      >
-        <div className="container-max">
-          <div className="content-card-elevated p-8 mb-8 fade-in">
-            <div className="grid md:grid-cols-3 gap-8 items-center">
-              <div className="space-y-6">
-                <div>
-                  <h1 id="progress-heading" className="font-display text-heading-2 gradient-text mb-3">Your Progress</h1>
-                  <p className="text-body text-text-secondary">Continue your transformative leadership journey</p>
-                </div>
-                
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-body-small font-medium text-text-primary">Overall Completion</span>
-                    <span className="status-indicator success">
-                      <div className="w-2 h-2 bg-brand-success rounded-full"></div>
-                      23%
-                    </span>
-                  </div>
-                  <div className="progress-enhanced w-full h-3 rounded-lg overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-brand-gold to-brand-gold-light rounded-lg transition-all duration-700 ease-out" 
-                      style={{ width: "23%" }}
-                    ></div>
-                  </div>
-                  
-                  <div className="grid grid-cols-2 gap-4 pt-2">
-                    <div className="text-center">
-                      <div className="text-heading-3 font-display gradient-text">7</div>
-                      <div className="text-caption text-text-tertiary">Modules Completed</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-heading-3 font-display gradient-text">25</div>
-                      <div className="text-caption text-text-tertiary">Remaining</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex justify-center">
-                <div className="relative">
-                  <ProgressRing progress={23} total={32} />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="text-heading-3 font-display gradient-text">23%</div>
-                      <div className="text-caption text-text-tertiary">Complete</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <h3 className="text-heading-3 font-display gradient-text-accent mb-4">Recent Activity</h3>
-                <RealTimeActivity teamId={teams.length > 0 ? teams[0].id : undefined} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProgressOverview 
+        progressData={{
+          overall: 23,
+          modulesCompleted: 7,
+          totalModules: 32,
+          currentStreak: 5,
+          totalTimeSpent: 240
+        }}
+        teams={teams}
+      />
 
       {/* Professional Hero Star Section */}
-      <section 
-        className="relative z-10 section-padding-large"
-        role="region"
-        aria-labelledby="star-heading"
-      >
-        <div className="container-content">
-          {/* Enhanced radiant glow with professional colors */}
-          <div className="absolute -inset-36 bg-gradient-radial from-brand-gold/8 via-brand-gold/4 to-transparent rounded-full blur-[8rem]"></div>
-          <div className="absolute -inset-24 bg-gradient-radial from-brand-gold-light/6 via-brand-gold-light/3 to-transparent rounded-full blur-[5rem]"></div>
-          <div className="absolute -inset-12 bg-gradient-radial from-brand-accent/5 via-brand-accent/2 to-transparent rounded-full blur-[3rem]"></div>
-          
-          <div className="relative flex flex-col items-center space-y-12">
-            {/* Professional Interactive Star */}
-            <div 
-              className="relative group cursor-pointer transition-opacity duration-500 hover:opacity-95"
-              onClick={() => {
-                // Gentle feedback without motion
-                const element = document.querySelector('.star-container') as HTMLElement;
-                if (element) {
-                  element.style.filter = 'brightness(1.1)';
-                  setTimeout(() => element.style.filter = '', 1000);
-                }
-              }}
-            >
-              <div className="star-container relative">
-                <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-2xl overflow-hidden border-2 border-brand-gold/30 shadow-2xl group-hover:border-brand-gold group-hover:shadow-3xl transition-all duration-500">
-                  <img 
-                    src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
-                    alt="Leadership Star - Choose Your Path" 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 group-hover:brightness-110"
-                    loading="lazy"
-                  />
-                  
-                  {/* Gentle shimmer effect - motion safe */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-2000 ease-out"></div>
-                  
-                  {/* Subtle static light rays - no motion */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-1000">
-                    <div className="absolute top-1/2 left-1/2 w-full h-px bg-gradient-to-r from-transparent via-brand-gold-light/20 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-0"></div>
-                    <div className="absolute top-1/2 left-1/2 w-full h-px bg-gradient-to-r from-transparent via-brand-gold-light/15 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-90"></div>
-                  </div>
-                  
-                  {/* Professional overlay gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/20 via-transparent to-transparent"></div>
-                </div>
-                
-                {/* Enhanced professional glow */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-brand-gold/5 to-brand-accent/5 blur-xl group-hover:from-brand-gold/15 group-hover:to-brand-accent/10 transition-all duration-700"></div>
-              </div>
-            </div>
-            
-            {/* Professional Content Section */}
-            <div className="text-center space-y-6 max-w-4xl">
-              <div className="relative">
-                <h2 id="star-heading" className="font-display text-display gradient-text mb-4">
-                  Choose Your Path
-                </h2>
-                <p className="text-body-large text-text-secondary leading-relaxed max-w-3xl mx-auto">
-                  Each unit represents a different aspect of inclusive leadership. Navigate through comprehensive modules designed to transform your leadership approach through evidence-based methods and collaborative learning.
-                </p>
-              </div>
-              
-              {/* Professional Call-to-Action */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-                <div className="flex items-center gap-2 text-body-small text-text-tertiary">
-                  <div className="w-2 h-2 bg-brand-success rounded-full"></div>
-                  <span>Interactive Learning</span>
-                </div>
-                <div className="flex items-center gap-2 text-body-small text-text-tertiary">
-                  <div className="w-2 h-2 bg-brand-accent rounded-full"></div>
-                  <span>Team Collaboration</span>
-                </div>
-                <div className="flex items-center gap-2 text-body-small text-text-tertiary">
-                  <div className="w-2 h-2 bg-brand-warning rounded-full"></div>
-                  <span>Real-time Progress</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroStar />
 
       {/* Learning Units */}
-      <section className="relative z-10 py-12 px-4">
-        <div className="max-w-7xl mx-auto">
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {units.map((unit, index) => (
-              <div key={unit.id} className="space-y-4">
-                <UnitCard
-                  unit={unit}
-                  progress={index === 0 ? 37.5 : 0} // Mock progress for first unit
-                  className={`fade-in stagger-${index + 1}`}
-                />
-                {/* Show reactions for units with progress */}
-                {(index === 0 && unit.id === 'north') && (
-                  <EmojiReactions 
-                    moduleId={unit.id} 
-                    onReaction={(emoji) => console.log(`Reacted with ${emoji} to ${unit.name}`)} 
-                  />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <LearningUnits units={units} />
 
       {/* Professional Team Collaboration Section */}
-      <section className="relative z-10 section-padding">
-        <div className="container-max">
-          <div className="content-card-feature p-8 fade-in">
-            {teams.length > 0 ? (
-              <div className="grid lg:grid-cols-2 gap-12">
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-display text-heading-2 gradient-text mb-4">Team Workspace</h3>
-                    <p className="text-body text-text-secondary mb-6 leading-relaxed">
-                      Collaborate seamlessly with your colleagues in real-time. Access shared resources, participate in discussions, and track collective progress toward leadership excellence.
-                    </p>
-                  </div>
-                  
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-4 p-4 bg-surface-secondary rounded-lg border border-border-primary">
-                      <div className="p-2 bg-brand-accent/20 rounded-lg">
-                        <Users className="h-5 w-5 text-brand-accent" />
-                      </div>
-                      <div>
-                        <div className="text-body-small font-semibold text-text-primary">Team Code</div>
-                        <div className="text-heading-3 font-display gradient-text">{teams[0]?.code}</div>
-                      </div>
-                    </div>
-                    
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="status-indicator info">
-                        <div className="w-2 h-2 bg-brand-info rounded-full"></div>
-                        Active Sessions
-                      </div>
-                      <div className="status-indicator success">
-                        <div className="w-2 h-2 bg-brand-success rounded-full"></div>
-                        Synchronized Progress
-                      </div>
-                    </div>
-                  </div>
-
-                  <Link href="/team">
-                    <button className="themed-btn w-full sm:w-auto px-8 py-4 text-body font-ui">
-                      Enter Team Workspace
-                    </button>
-                  </Link>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h4 className="text-heading-3 font-display gradient-text-accent mb-6">Team Members</h4>
-                  </div>
-                  
-                  <div className="space-y-3">
-                    <div className="team-member">
-                      <div className="team-member-avatar">
-                        {userInitials}
-                      </div>
-                      <div className="team-member-info">
-                        <div className="team-member-name">{user?.firstName} {user?.lastName} (You)</div>
-                        <div className="team-member-status">Working on Module 1.2 - Contextual Embedding</div>
-                      </div>
-                      <div className="team-member-indicator"></div>
-                    </div>
-                    
-                    {/* Mock additional team members for demonstration */}
-                    <div className="team-member opacity-75">
-                      <div className="team-member-avatar bg-gradient-to-br from-brand-accent to-brand-info">
-                        SJ
-                      </div>
-                      <div className="team-member-info">
-                        <div className="team-member-name">Sarah Johnson</div>
-                        <div className="team-member-status">Completed Module 1.1 - Self-Assessment</div>
-                      </div>
-                      <div className="w-0.75 h-0.75 bg-brand-warning rounded-full"></div>
-                    </div>
-                    
-                    <div className="team-member opacity-75">
-                      <div className="team-member-avatar bg-gradient-to-br from-brand-warning to-brand-error">
-                        MR
-                      </div>
-                      <div className="team-member-info">
-                        <div className="team-member-name">Michael Rodriguez</div>
-                        <div className="team-member-status">Starting Module 1.3 - Communication Patterns</div>
-                      </div>
-                      <div className="w-0.75 h-0.75 bg-gray-500 rounded-full"></div>
-                    </div>
-                  </div>
-                  
-                  <div className="pt-4 border-t border-border-primary">
-                    <div className="text-center">
-                      <button className="themed-btn-ghost text-body-small">
-                        Invite More Colleagues
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="text-center space-y-8 max-w-2xl mx-auto">
-                <div>
-                  <div className="w-16 h-16 bg-gradient-to-br from-brand-info to-brand-accent rounded-2xl flex items-center justify-center mx-auto mb-6">
-                    <Heart className="h-8 w-8 text-white" />
-                  </div>
-                  <h3 className="font-display text-heading-2 gradient-text mb-4">Individual Learning Journey</h3>
-                  <p className="text-body text-text-secondary leading-relaxed">
-                    You're currently on an individual learning path. While this provides focused personal development, 
-                    consider creating or joining a team to unlock collaborative learning experiences and peer insights.
-                  </p>
-                </div>
-                
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="p-6 bg-surface-secondary rounded-lg border border-border-primary text-left">
-                    <div className="text-body-small font-semibold text-brand-gold mb-2">Individual Benefits</div>
-                    <ul className="text-body-small text-text-secondary space-y-1">
-                      <li>• Self-paced learning</li>
-                      <li>• Personal reflection time</li>
-                      <li>• Focused development</li>
-                    </ul>
-                  </div>
-                  
-                  <div className="p-6 bg-surface-secondary rounded-lg border border-border-accent text-left">
-                    <div className="text-body-small font-semibold text-brand-accent mb-2">Team Benefits</div>
-                    <ul className="text-body-small text-text-secondary space-y-1">
-                      <li>• Peer learning & insights</li>
-                      <li>• Collaborative discussions</li>
-                      <li>• Shared experiences</li>
-                    </ul>
-                  </div>
-                </div>
-                
-                <Link href="/team-setup">
-                  <button className="themed-btn px-8 py-4 text-body font-ui">
-                    Create or Join Team
-                  </button>
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      <TeamCollaboration 
+        teams={teams}
+        user={user}
+        userInitials={userInitials}
+      />
 
       {/* Accessibility Menu */}
       <AccessibilityMenu 

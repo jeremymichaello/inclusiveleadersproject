@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Team as TeamType, TeamMember } from '@shared/schema';
 import { Badge } from "@/components/ui/badge";
 import TeamDiscussions from "@/components/team-discussions";
 import TeamPolls from "@/components/team-polls";
@@ -30,7 +31,7 @@ export default function Team() {
   const [showRitualDesigner, setShowRitualDesigner] = useState(false);
   const [show360Feedback, setShow360Feedback] = useState(false);
 
-  const { data: teams = [] } = useQuery<any[]>({
+  const { data: teams = [] } = useQuery<TeamType[]>({
     queryKey: ["/api/teams/my"],
     retry: false,
     meta: {
@@ -50,7 +51,7 @@ export default function Team() {
     }
   });
 
-  const { data: teamMembers = [] } = useQuery<any[]>({
+  const { data: teamMembers = [] } = useQuery<TeamMember[]>({
     queryKey: ["/api/teams", teams[0]?.id, "members"],
     enabled: !!teams[0]?.id,
     retry: false,

@@ -1,6 +1,14 @@
+/* ==========================================================================
+   INCLUSIVE LEADERSHIP PROJECT - MAIN STYLESHEET
+   ========================================================================== */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES - Design System Variables
+   ========================================================================== */
 
 :root {
   --background: hsl(0, 0%, 100%);
@@ -24,7 +32,9 @@
   --ring: hsl(20, 14.3%, 4.1%);
   --radius: 0.5rem;
 
-  /* Professional Brand Colors - Enhanced for marketability */
+  /* ==========================================================================
+     BRAND COLOR SYSTEM - Professional Leadership Theme
+     ========================================================================== */
   --brand-navy: hsl(215, 40%, 12%);
   --brand-slate: hsl(215, 35%, 18%);
   --brand-charcoal: hsl(215, 30%, 25%);
@@ -38,14 +48,24 @@
   --brand-error: hsl(0, 80%, 60%);
   --brand-info: hsl(205, 85%, 65%);
   
-  /* Enhanced semantic colors */
+  /* ==========================================================================
+     SURFACE & OVERLAY SYSTEM - Layer Management
+     ========================================================================== */
   --surface-primary: hsla(215, 40%, 12%, 0.95);
   --surface-secondary: hsla(215, 35%, 18%, 0.90);
   --surface-tertiary: hsla(215, 30%, 25%, 0.85);
   --surface-overlay: hsla(215, 40%, 8%, 0.95);
+  
+  /* ==========================================================================
+     TEXT COLOR HIERARCHY - Readability & Accessibility
+     ========================================================================== */
   --text-primary: hsl(0, 0%, 98%);
   --text-secondary: hsl(215, 15%, 75%);
   --text-tertiary: hsl(215, 10%, 55%);
+  
+  /* ==========================================================================
+     BORDER & ACCENT SYSTEM - Visual Separation
+     ========================================================================== */
   --border-primary: hsla(215, 25%, 35%, 0.6);
   --border-accent: hsla(40, 95%, 58%, 0.3);
 }
@@ -72,6 +92,10 @@
   --ring: hsl(240, 4.9%, 83.9%);
 }
 
+/* ==========================================================================
+   BASE STYLES & GLOBAL SETUP - Foundation Layer
+   ========================================================================== */
+
 @layer base {
   * {
     @apply border-border;
@@ -95,6 +119,10 @@
     z-index: 1;
   }
 }
+
+/* ==========================================================================
+   TYPOGRAPHY SYSTEM - Professional Fonts & Text Styles
+   ========================================================================== */
 
 /* Enhanced Typography System */
 .font-serif {
@@ -222,6 +250,10 @@
   z-index: -1;
 }
 
+/* ==========================================================================
+   COMPONENT LIBRARY - Professional UI Elements
+   ========================================================================== */
+
 /* Professional Card System */
 .content-card {
   background: var(--surface-primary);
@@ -292,6 +324,10 @@
   font-weight: 400;
 }
 
+/* ==========================================================================
+   INTERACTIVE ELEMENTS - Buttons, Inputs & Controls
+   ========================================================================== */
+
 /* Professional Button System */
 .themed-btn {
   background: linear-gradient(135deg, var(--brand-gold) 0%, var(--brand-gold-dark) 100%);
@@ -359,6 +395,10 @@
   color: var(--text-primary);
   border-color: var(--border-accent);
 }
+
+/* ==========================================================================
+   NAVIGATION SYSTEM - Header & Menu Components
+   ========================================================================== */
 
 /* Professional Navigation Elements */
 .nav-action-btn {
@@ -441,6 +481,10 @@
   transition: stroke-dashoffset 0.35s;
   transform-origin: 50% 50%;
 }
+
+/* ==========================================================================
+   SPECIALIZED COMPONENTS - Team & User Interface Elements
+   ========================================================================== */
 
 /* Professional Team Member Cards */
 .team-member {
@@ -529,6 +573,10 @@
     gap: 1.5rem;
   }
 }
+
+/* ==========================================================================
+   ACCESSIBILITY SYSTEM - Inclusive Design & WCAG Compliance
+   ========================================================================== */
 
 /* Accessibility Styles */
 
@@ -632,6 +680,10 @@ a:focus-visible {
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
+
+/* ==========================================================================
+   UTILITY CLASSES - Layout, Spacing & Grid Systems
+   ========================================================================== */
 
 /* Professional Spacing System */
 .section-padding {
@@ -804,6 +856,10 @@ html[style*="font-size: 32px"] .text-xs { font-size: 1.125rem !important; }
 .bg-gradient-radial {
   background: radial-gradient(circle, var(--tw-gradient-stops));
 }
+
+/* ==========================================================================
+   ANIMATION SYSTEM - Motion Design & Interactions
+   ========================================================================== */
 
 /* Enhanced Star Animations */
 @keyframes pulse-slow {

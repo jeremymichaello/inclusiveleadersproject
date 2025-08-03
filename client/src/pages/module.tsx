@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import VideoBackground from "@/components/video-background";
 import ModuleContent from "@/components/module-content";
+import { UserProgress } from '@shared/schema';
 import NoteTaking from "@/components/note-taking";
 import ModulePreview from "@/components/module-preview";
 import AchievementBadge from "@/components/achievement-badge";
@@ -24,7 +25,7 @@ export default function Module() {
     retry: false,
   });
 
-  const { data: progress } = useQuery<any[]>({
+  const { data: progress } = useQuery<UserProgress[]>({
     queryKey: ["/api/progress/user", module?.unitId],
     enabled: !!module,
     retry: false,
@@ -46,7 +47,7 @@ export default function Module() {
   });
 
   const updateProgressMutation = useMutation({
-    mutationFn: async (data: { moduleId: string; completed: boolean; timeSpent: number; data?: any }) => {
+    mutationFn: async (data: { moduleId: string; completed: boolean; timeSpent: number; data?: Record<string, unknown> }) => {
       return await apiRequest("POST", "/api/progress", data);
     },
     onSuccess: () => {
