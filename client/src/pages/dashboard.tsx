@@ -157,25 +157,8 @@ export default function Dashboard() {
               
               {/* Horizontal Slider Container */}
               <div className="relative">
-                {/* Navigation Buttons */}
-                <button 
-                  onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
-                  disabled={currentSlide === 0}
-                  className="absolute left-0 top-1/2 -translate-y-1/2 z-10 luxury-card w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <ChevronLeft className="w-4 h-4 text-gold-leaf" />
-                </button>
-                
-                <button 
-                  onClick={() => setCurrentSlide(Math.min(5, currentSlide + 1))}
-                  disabled={currentSlide === 5}
-                  className="absolute right-0 top-1/2 -translate-y-1/2 z-10 luxury-card w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <ChevronRight className="w-4 h-4 text-gold-leaf" />
-                </button>
-                
                 {/* Slides Container */}
-                <div className="overflow-hidden mx-8">
+                <div className="overflow-hidden">
                   <div 
                     className="flex transition-transform duration-500 ease-in-out"
                     style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -430,19 +413,40 @@ export default function Dashboard() {
                   </div>
                 </div>
                 
-                {/* Slide Indicators */}
-                <div className="flex justify-center mt-3 gap-1">
-                  {[...Array(6)].map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentSlide(index)}
-                      className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                        currentSlide === index 
-                          ? 'bg-gold-leaf shadow-lg' 
-                          : 'bg-gold-leaf/30 hover:bg-gold-leaf/50'
-                      }`}
-                    />
-                  ))}
+                {/* Navigation Controls - Bottom */}
+                <div className="flex items-center justify-center mt-3 gap-4">
+                  {/* Left Navigation Button */}
+                  <button 
+                    onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
+                    disabled={currentSlide === 0}
+                    className="luxury-card w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <ChevronLeft className="w-4 h-4 text-gold-leaf" />
+                  </button>
+                  
+                  {/* Slide Indicators */}
+                  <div className="flex justify-center gap-1">
+                    {[...Array(6)].map((_, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setCurrentSlide(index)}
+                        className={`w-2 h-2 rounded-full transition-all duration-200 ${
+                          currentSlide === index 
+                            ? 'bg-gold-leaf shadow-lg' 
+                            : 'bg-gold-leaf/30 hover:bg-gold-leaf/50'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  
+                  {/* Right Navigation Button */}
+                  <button 
+                    onClick={() => setCurrentSlide(Math.min(5, currentSlide + 1))}
+                    disabled={currentSlide === 5}
+                    className="luxury-card w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <ChevronRight className="w-4 h-4 text-gold-leaf" />
+                  </button>
                 </div>
               </div>
               
