@@ -71,11 +71,43 @@ export default function Landing() {
         onClose={() => setShowTeamModal(false)} 
       />
       
-      {/* Hide toast notifications on landing page */}
+      {/* Hide unwanted UI elements on landing page */}
       <style dangerouslySetInnerHTML={{
         __html: `
           [data-radix-toast-viewport] {
             display: none !important;
+          }
+          /* Hide Replit deployment banner */
+          div[style*="background-color: rgb(0, 102, 204)"],
+          div[style*="background: rgb(0, 102, 204)"],
+          .replit-ui-banner,
+          [data-cy="deployment-banner"],
+          .banner,
+          .deployment-prompt,
+          div:contains("Ready to share with the world"),
+          div:contains("Deploy") {
+            display: none !important;
+          }
+          /* Hide video watermarks and overlays */
+          video::after,
+          video::before,
+          .video-watermark,
+          .veo-logo,
+          div:contains("Veo"),
+          span:contains("Veo") {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+          }
+          /* Hide any overlay text on video */
+          .video-bg::after,
+          .video-bg::before {
+            display: none !important;
+          }
+          /* Force hide blue overlays */
+          div[style*="position: fixed"][style*="top: 0"],
+          div[style*="position: absolute"][style*="top: 0"] {
+            background: transparent !important;
           }
         `
       }} />
