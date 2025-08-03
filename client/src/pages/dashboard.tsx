@@ -84,7 +84,8 @@ export default function Dashboard() {
     : user?.email?.[0]?.toUpperCase() || "U";
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+    <div className="relative min-h-screen">
+      <div className="professional-background" />
       
       {/* Navigation Header */}
       <nav 

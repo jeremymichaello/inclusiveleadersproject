@@ -499,6 +499,33 @@ html[style*="font-size: 32px"] .text-xs { font-size: 1.125rem !important; }
   animation: gentle-rotate 20s linear infinite;
 }
 
+/* Professional Background for Authenticated Pages */
+.professional-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -5;
+  background: linear-gradient(135deg, 
+    var(--warm-gray-900) 0%, 
+    var(--warm-gray-950) 40%, 
+    #0a0a0a 100%
+  );
+}
+
+.professional-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+}
+
 /* Enhanced Card Styles with Improved Hierarchy */
 .content-card {
   background: var(--warm-gray-800);

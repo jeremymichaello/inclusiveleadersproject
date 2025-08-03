@@ -121,8 +121,7 @@ function App() {
           id="announcements"
         ></div>
         
-        {/* Professional starfield background */}
-        <Starfield />
+        {/* Background will be managed by individual pages */}
         
         <div role="application" aria-label="The Inclusive Leaders Project">
           <main id="main-content" role="main">

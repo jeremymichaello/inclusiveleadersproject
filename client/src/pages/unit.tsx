@@ -76,7 +76,7 @@ export default function Unit() {
 
   return (
     <div className="relative min-h-screen">
-      <VideoBackground />
+      <div className="professional-background" />
       
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
