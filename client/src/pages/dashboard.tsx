@@ -126,6 +126,24 @@ export default function Dashboard() {
         teams={teams}
         onOpenModal={handleOpenModal}
       />
+
+      {/* Fixed Left Navigation Button */}
+      <button 
+        onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
+        disabled={currentSlide === 0}
+        className="fixed left-4 top-1/2 transform -translate-y-1/2 bg-slate-800/60 border border-slate-600/40 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed z-50"
+      >
+        <ChevronLeft className="w-6 h-6 text-gold-leaf" />
+      </button>
+
+      {/* Fixed Right Navigation Button */}
+      <button 
+        onClick={() => setCurrentSlide(Math.min(5, currentSlide + 1))}
+        disabled={currentSlide === 5}
+        className="fixed right-4 top-1/2 transform -translate-y-1/2 bg-slate-800/60 border border-slate-600/40 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed z-50"
+      >
+        <ChevronRight className="w-6 h-6 text-gold-leaf" />
+      </button>
       {/* Main Leadership Journey Display */}
       <main className="relative z-10 py-1">
         <div className="max-w-3xl mx-auto px-2">
@@ -136,7 +154,7 @@ export default function Dashboard() {
           </div>
 
             {/* Leadership Profile Horizontal Slider */}
-            <div className="p-3 bg-gradient-to-b from-amber-100 to-amber-200 border-t-4 border-amber-900 border-b-8 border-l-2 border-r-2 border-amber-800 shadow-[0_6px_12px_rgba(0,0,0,0.3),0_-2px_4px_rgba(139,69,19,0.2),inset_0_1px_0_rgba(255,255,255,0.4)] relative before:absolute before:-bottom-2 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_4px_8px_rgba(0,0,0,0.4)] after:absolute after:inset-x-0 after:top-0 after:h-1 after:bg-gradient-to-r after:from-amber-200 after:via-amber-50 after:to-amber-200 transition-all duration-300">
+            <div className="p-3"></div>
               <div className="text-center mb-3 bg-gradient-to-b from-stone-200 to-stone-300 border-t-2 border-stone-100 border-b border-stone-400 shadow-[0_4px_8px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.5)] rounded-t-sm px-4 py-3 relative before:absolute before:inset-x-0 before:-bottom-1 before:h-1 before:bg-gradient-to-b before:from-stone-400 before:to-stone-500 before:shadow-sm">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Compass className="w-4 h-4 text-slate-700" />
@@ -460,40 +478,19 @@ export default function Dashboard() {
                   </div>
                 </div>
                 
-                {/* Navigation Controls - Bottom */}
-                <div className="flex items-center justify-center mt-3 gap-4">
-                  {/* Left Navigation Button */}
-                  <button 
-                    onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
-                    disabled={currentSlide === 0}
-                    className="bg-slate-800/60 border border-slate-600/40 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    <ChevronLeft className="w-4 h-4 text-gold-leaf" />
-                  </button>
-                  
-                  {/* Slide Indicators */}
-                  <div className="flex justify-center gap-1">
-                    {[...Array(6)].map((_, index) => (
-                      <button
-                        key={index}
-                        onClick={() => setCurrentSlide(index)}
-                        className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                          currentSlide === index 
-                            ? 'bg-gold-leaf shadow-lg' 
-                            : 'bg-gold-leaf/30 hover:bg-gold-leaf/50'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  
-                  {/* Right Navigation Button */}
-                  <button 
-                    onClick={() => setCurrentSlide(Math.min(5, currentSlide + 1))}
-                    disabled={currentSlide === 5}
-                    className="bg-slate-800/60 border border-slate-600/40 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    <ChevronRight className="w-4 h-4 text-gold-leaf" />
-                  </button>
+                {/* Slide Indicators Only */}
+                <div className="flex justify-center gap-1 mt-3">
+                  {[...Array(6)].map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setCurrentSlide(index)}
+                      className={`w-2 h-2 rounded-full transition-all duration-200 ${
+                        currentSlide === index 
+                          ? 'bg-gold-leaf shadow-lg' 
+                          : 'bg-gold-leaf/30 hover:bg-gold-leaf/50'
+                      }`}
+                    />
+                  ))}
                 </div>
               </div>
               
