@@ -814,8 +814,9 @@ export default function Dashboard() {
             )}
 
             <Link href="/analytics">
-              <button className="luxury-card h-8 w-8 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group" title="Analytics">
+              <button className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
                 <BarChart3 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Analytics</span>
               </button>
             </Link>
             
