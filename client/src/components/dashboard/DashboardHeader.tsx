@@ -28,9 +28,11 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
         <div className="flex justify-between items-center h-20">
           {/* Brand */}
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 bg-gradient-to-br from-brand-gold to-brand-gold-dark rounded-xl flex items-center justify-center shadow-lg">
-              <span className="text-lg font-bold text-brand-navy">ILP</span>
-            </div>
+            <img 
+              src={`${import.meta.env.BASE_URL}attached_assets/targeted_element_1754217091969.png`}
+              alt="Inclusive Leadership Project Logo" 
+              className="w-10 h-10 rounded-xl shadow-lg object-contain"
+            />
             <h2 className="font-display text-heading-3 gradient-text">Inclusive Leadership</h2>
           </div>
           
