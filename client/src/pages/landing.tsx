@@ -9,15 +9,27 @@ export default function Landing() {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showTeamModal, setShowTeamModal] = useState(false);
   const [, setLocation] = useLocation();
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated } = useAuth();
 
-  // Redirect authenticated users to team setup or dashboard
-  useEffect(() => {
-    if (isAuthenticated && !isLoading) {
-      // Check if they have teams, if not go to team setup, otherwise dashboard
+  const handleBeginJourney = () => {
+    if (isAuthenticated) {
+      // If already authenticated, go directly to team setup or dashboard
       setLocation('/team-setup');
+    } else {
+      // If not authenticated, show auth modal
+      setShowAuthModal(true);
     }
-  }, [isAuthenticated, isLoading, setLocation]);
+  };
+
+  const handleJoinTeam = () => {
+    if (isAuthenticated) {
+      // If already authenticated, go directly to team setup
+      setLocation('/team-setup');
+    } else {
+      // If not authenticated, show team code modal
+      setShowTeamModal(true);
+    }
+  };
 
   return (
     <div className="relative min-h-screen">
@@ -101,16 +113,16 @@ export default function Landing() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <button 
-                onClick={() => setShowAuthModal(true)}
+                onClick={handleBeginJourney}
                 className="themed-btn text-body font-ui shadow-xl hover:shadow-2xl px-8 py-4 text-lg"
               >
-                Begin Your Journey
+                {isAuthenticated ? 'Continue to Dashboard' : 'Begin Your Journey'}
               </button>
               <button 
-                onClick={() => setShowTeamModal(true)}
+                onClick={handleJoinTeam}
                 className="themed-btn-secondary text-body font-ui px-8 py-4 text-lg"
               >
-                Join Team with Code
+                {isAuthenticated ? 'Manage Teams' : 'Join Team with Code'}
               </button>
             </div>
             
