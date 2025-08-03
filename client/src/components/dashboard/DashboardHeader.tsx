@@ -76,7 +76,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
             <div className="flex items-center space-x-2 ml-6 pl-6 border-l-2 border-gold-leaf/30">
               <button
                 onClick={() => setShowCreateTeam(true)}
-                className="luxury-card flex items-center gap-1 px-3 py-2 text-xs gold-leaf-text font-bold rounded-lg transform hover:scale-105 hover:shadow-lg transition-all duration-200 group pl-[1px] pr-[1px] pt-[0px] pb-[0px]"
+                className="luxury-card flex items-center gap-1 px-3 py-2 text-xs gold-leaf-text font-bold rounded-lg transform hover:scale-105 hover:shadow-lg transition-all duration-200 group pl-[1px] pr-[1px] pt-[0px] pb-[0px] text-left"
                 title="Create Team"
               >
                 <UserPlus className="h-3 w-3 group-hover:text-gold-leaf-light transition-colors" />
