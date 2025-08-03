@@ -15,6 +15,11 @@ import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import MicroLearningObjectives from "@/components/micro-learning-objectives";
 import Starfield from "@/components/starfield";
+import TeamCodeModal from "@/components/team-code-modal";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 interface User {
   firstName?: string;
@@ -22,6 +27,87 @@ interface User {
   email?: string;
   id?: string;
   profileImageUrl?: string;
+}
+
+// Team Creation Form Component
+function CreateTeamForm({ onSuccess, onCancel }: { onSuccess: (team: any) => void; onCancel: () => void }) {
+  const [teamName, setTeamName] = useState("");
+  const [description, setDescription] = useState("");
+  const { toast } = useToast();
+  
+  const createTeamMutation = useMutation({
+    mutationFn: async (teamData: { name: string; description: string }) => {
+      return await apiRequest("POST", "/api/teams", teamData);
+    },
+    onSuccess: (team) => {
+      onSuccess(team);
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to create team. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+  
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (teamName.trim()) {
+      createTeamMutation.mutate({
+        name: teamName.trim(),
+        description: description.trim(),
+      });
+    }
+  };
+  
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div>
+        <label className="block text-sm font-medium text-gray-300 mb-2">
+          Team Name *
+        </label>
+        <Input
+          type="text"
+          placeholder="Enter your team name"
+          value={teamName}
+          onChange={(e) => setTeamName(e.target.value)}
+          className="themed-input"
+          required
+        />
+      </div>
+      
+      <div>
+        <label className="block text-sm font-medium text-gray-300 mb-2">
+          Description (Optional)
+        </label>
+        <Input
+          type="text"
+          placeholder="Brief description of your team"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          className="themed-input"
+        />
+      </div>
+      
+      <div className="flex gap-3 pt-4">
+        <Button 
+          type="submit" 
+          className="flex-1 themed-btn"
+          disabled={createTeamMutation.isPending}
+        >
+          {createTeamMutation.isPending ? "Creating..." : "Create Team"}
+        </Button>
+        <Button 
+          type="button"
+          onClick={onCancel}
+          className="flex-1 border-2 border-gray-600 text-gray-300 bg-transparent hover:bg-gray-800"
+        >
+          Cancel
+        </Button>
+      </div>
+    </form>
+  );
 }
 
 export default function Dashboard() {
@@ -32,6 +118,8 @@ export default function Dashboard() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
   const [isMicroObjectivesOpen, setIsMicroObjectivesOpen] = useState(false);
+  const [isCreateTeamOpen, setIsCreateTeamOpen] = useState(false);
+  const [isJoinTeamOpen, setIsJoinTeamOpen] = useState(false);
 
   const { data: units = [] } = useQuery<any[]>({
     queryKey: ["/api/units"],
@@ -321,6 +409,35 @@ export default function Dashboard() {
         </div>
       </section>
 
+      {/* Team Creation Section - Show when user has no teams */}
+      {teams.length === 0 && (
+        <section className="relative z-10 py-12 px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="content-card p-8 fade-in text-center">
+              <h3 className="font-serif text-3xl font-bold gradient-text mb-4">Create or Join a Team</h3>
+              <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
+                Leadership development is better together. Create a team to collaborate with colleagues or join an existing team.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <button 
+                  onClick={() => setIsCreateTeamOpen(true)}
+                  className="px-6 py-3 themed-btn rounded-lg"
+                >
+                  Create New Team
+                </button>
+                <button 
+                  onClick={() => setIsJoinTeamOpen(true)}
+                  className="px-6 py-3 border-2 border-orange-400 text-orange-400 font-semibold rounded-lg hover:bg-orange-400 hover:text-orange-900 transition-all"
+                >
+                  Join with Team Code
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Team Collaboration Section */}
       {teams.length > 0 && (
         <section className="relative z-10 py-12 px-4">
@@ -410,6 +527,44 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+      
+      {/* Team Creation Modal */}
+      {isCreateTeamOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-gray-900 border border-gray-700 rounded-lg">
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-xl font-bold gradient-text">Create Team</h2>
+                <button 
+                  onClick={() => setIsCreateTeamOpen(false)}
+                  className="text-gray-400 hover:text-orange-400 text-xl font-bold transition-colors"
+                  aria-label="Close team creation"
+                >
+                  ✕
+                </button>
+              </div>
+              
+              <CreateTeamForm 
+                onSuccess={(team) => {
+                  setIsCreateTeamOpen(false);
+                  toast({
+                    title: "Team Created!",
+                    description: `Your team code is: ${team.code}`,
+                  });
+                  window.location.reload();
+                }}
+                onCancel={() => setIsCreateTeamOpen(false)}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {/* Join Team Modal */}
+      <TeamCodeModal 
+        isOpen={isJoinTeamOpen} 
+        onClose={() => setIsJoinTeamOpen(false)} 
+      />
       
       {/* Notifications Panel */}
       {isNotificationsOpen && (
