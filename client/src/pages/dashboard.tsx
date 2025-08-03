@@ -773,7 +773,7 @@ export default function Dashboard() {
         </div>
       </main>
       {/* Window Sill - Primary Actions with Progress Stats, Status & Tools */}
-      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] before:absolute before:top-0 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-40 mt-[0px] mb-[0px] pt-[10px] pb-[10px]">
+      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] before:absolute before:top-0 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-40 mt-[0px] mb-[0px] pt-[25px] pb-[25px]">
         <div className="max-w-3xl mx-auto px-2 pt-2 pb-1">
           <div className="flex items-center justify-evenly gap-2">
             <Link href="/units">
@@ -912,7 +912,6 @@ export default function Dashboard() {
           </div>
         </div>
       )}
-      
       {/* Leadership Assessment Modal */}
       {isAssessmentOpen && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -932,7 +931,6 @@ export default function Dashboard() {
           </div>
         </div>
       )}
-      
       {/* Retake Confirmation Dialog */}
       {showRetakeConfirmation && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
