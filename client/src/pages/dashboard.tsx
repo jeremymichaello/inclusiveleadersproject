@@ -161,43 +161,96 @@ export default function Dashboard() {
                     className="flex transition-transform duration-500 ease-in-out"
                     style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                   >
-                    {/* Slide 1: Contextual Overview */}
+                    {/* Slide 1: Enhanced Leadership Overview */}
                     <div className="w-full flex-shrink-0 px-2">
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="luxury-card rounded p-3 bg-gradient-to-br from-blue-900/20 to-purple-900/20 border border-blue-500/30">
-                          <div className="flex items-center gap-2 mb-2">
-                            <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
-                            <span className="text-xs font-semibold text-blue-200">Contextual Nature</span>
+                      <div className="space-y-3">
+                        {/* Contextual Leadership Profile */}
+                        <div className="luxury-card rounded p-4 bg-gradient-to-br from-blue-900/20 to-purple-900/20 border border-blue-500/30">
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-2">
+                              <Compass className="w-4 h-4 text-blue-400" />
+                              <span className="text-sm font-semibold text-blue-200">Your Leadership Context</span>
+                            </div>
+                            <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
+                              {leadershipProfile?.profileType || 'Discovering'}
+                            </span>
                           </div>
-                          <p className="text-xs text-blue-100 leading-relaxed mb-2">
-                            While {leadershipProfile?.profileType || 'your style'} represents your primary tendency, you naturally shift between 
-                            all compass directions based on what each situation requires.
-                          </p>
-                          {/* Mini Chart */}
-                          <div className="flex items-center justify-center mt-2">
-                            <div className="relative w-16 h-16">
-                              <div className="absolute inset-0 rounded-full border-2 border-blue-400/30"></div>
-                              <div className="absolute inset-1 rounded-full border-2 border-blue-400/50"></div>
-                              <div className="absolute inset-2 rounded-full bg-blue-400/20 flex items-center justify-center">
-                                <Compass className="w-4 h-4 text-blue-400" />
+                          
+                          <div className="grid grid-cols-2 gap-3 mb-3">
+                            <div className="bg-blue-800/30 rounded p-2">
+                              <div className="text-xs text-blue-300 mb-1">Primary Style</div>
+                              <div className="text-sm font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive'}</div>
+                              <div className="text-xs text-blue-200 mt-1">
+                                {leadershipProfile?.strengths?.length || 0} core strengths identified
                               </div>
                             </div>
+                            <div className="bg-blue-800/30 rounded p-2">
+                              <div className="text-xs text-blue-300 mb-1">Contextual Range</div>
+                              <div className="flex items-center gap-1 mb-1">
+                                <div className="w-1 h-1 bg-blue-400 rounded-full"></div>
+                                <div className="w-1 h-1 bg-purple-400 rounded-full"></div>
+                                <div className="w-1 h-1 bg-teal-400 rounded-full"></div>
+                                <div className="w-1 h-1 bg-amber-400 rounded-full"></div>
+                              </div>
+                              <div className="text-xs text-blue-200">Multi-directional adaptability</div>
+                            </div>
                           </div>
-                        </div>
-                        <div className="luxury-card rounded p-3 bg-gradient-to-br from-purple-900/20 to-green-900/20 border border-purple-500/30">
-                          <div className="flex items-center gap-2 mb-2">
-                            <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
-                            <span className="text-xs font-semibold text-purple-200">Continuous Growth</span>
-                          </div>
-                          <p className="text-xs text-purple-100 leading-relaxed mb-2">
-                            Each module updates your profile based on new insights, reflections, and learning experiences. 
-                            Your leadership identity grows with you.
+                          
+                          <p className="text-xs text-blue-100 leading-relaxed">
+                            Your <strong>{leadershipProfile?.profileType || 'leadership style'}</strong> adapts across situations. 
+                            {leadershipProfile?.traits?.length ? 
+                              ` Key traits: ${leadershipProfile.traits.slice(0, 2).join(', ')}.` : 
+                              ' Context shapes your leadership approach naturally.'
+                            }
                           </p>
-                          {/* Growth Chart */}
-                          <div className="flex items-end justify-center gap-1 mt-2">
-                            {[40, 60, 80, 90, 100].map((height, i) => (
-                              <div key={i} className={`bg-purple-400 rounded-sm w-2`} style={{height: `${height/5}px`}}></div>
-                            ))}
+                        </div>
+
+                        {/* Dynamic Growth & Evolution */}
+                        <div className="luxury-card rounded p-4 bg-gradient-to-br from-purple-900/20 to-green-900/20 border border-purple-500/30">
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-2">
+                              <TrendingUp className="w-4 h-4 text-purple-400" />
+                              <span className="text-sm font-semibold text-purple-200">Evolution Tracking</span>
+                            </div>
+                            <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">
+                              Active
+                            </span>
+                          </div>
+                          
+                          <div className="grid grid-cols-2 gap-3 mb-3">
+                            <div className="bg-purple-800/30 rounded p-2">
+                              <div className="text-xs text-purple-300 mb-1">Growth Areas</div>
+                              <div className="text-sm font-bold text-purple-100">
+                                {leadershipProfile?.growthAreas?.length || 2}
+                              </div>
+                              <div className="text-xs text-purple-200 mt-1">
+                                {leadershipProfile?.growthAreas?.[0] || 'Communication clarity'}
+                              </div>
+                            </div>
+                            <div className="bg-purple-800/30 rounded p-2">
+                              <div className="text-xs text-purple-300 mb-1">Last Updated</div>
+                              <div className="text-sm font-bold text-purple-100">
+                                {leadershipProfile?.updatedAt ? 
+                                  new Date(leadershipProfile.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) :
+                                  'Today'
+                                }
+                              </div>
+                              <div className="text-xs text-purple-200 mt-1">Profile refresh</div>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <p className="text-xs text-purple-100 leading-relaxed flex-1">
+                              {leadershipProfile?.communicationStyle ? 
+                                `Your ${leadershipProfile.communicationStyle.toLowerCase()} approach evolves through module insights and peer feedback.` :
+                                'Each assessment and reflection refines your leadership identity and capabilities.'
+                              }
+                            </p>
+                            <div className="flex items-end gap-1 ml-3">
+                              {[65, 75, 85, 90, 95].map((height, i) => (
+                                <div key={i} className={`bg-gradient-to-t from-purple-400 to-green-400 rounded-sm w-1.5`} style={{height: `${height/5}px`}}></div>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       </div>
