@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Starfield from "@/components/starfield";
 import Landing from "@/pages/landing";
+import TeamSetup from "@/pages/team-setup";
 import Dashboard from "@/pages/dashboard";
 import Unit from "@/pages/unit";
 import Module from "@/pages/module";
@@ -31,6 +32,7 @@ function Router() {
       ) : (
         <>
           <Route path="/" component={Dashboard} />
+          <Route path="/team-setup" component={TeamSetup} />
           <Route path="/unit/:unitId" component={Unit} />
           <Route path="/module/:moduleId" component={Module} />
           <Route path="/my-notes" component={MyNotes} />

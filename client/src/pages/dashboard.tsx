@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Heart, Brain } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
@@ -15,11 +15,6 @@ import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import MicroLearningObjectives from "@/components/micro-learning-objectives";
 import Starfield from "@/components/starfield";
-import TeamCodeModal from "@/components/team-code-modal";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 
 interface User {
   firstName?: string;
@@ -29,97 +24,15 @@ interface User {
   profileImageUrl?: string;
 }
 
-// Team Creation Form Component
-function CreateTeamForm({ onSuccess, onCancel }: { onSuccess: (team: any) => void; onCancel: () => void }) {
-  const [teamName, setTeamName] = useState("");
-  const [description, setDescription] = useState("");
-  const { toast } = useToast();
-  
-  const createTeamMutation = useMutation({
-    mutationFn: async (teamData: { name: string; description: string }) => {
-      return await apiRequest("POST", "/api/teams", teamData);
-    },
-    onSuccess: (team) => {
-      onSuccess(team);
-    },
-    onError: (error) => {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to create team. Please try again.",
-        variant: "destructive",
-      });
-    },
-  });
-  
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (teamName.trim()) {
-      createTeamMutation.mutate({
-        name: teamName.trim(),
-        description: description.trim(),
-      });
-    }
-  };
-  
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label className="block text-sm font-medium text-gray-300 mb-2">
-          Team Name *
-        </label>
-        <Input
-          type="text"
-          placeholder="Enter your team name"
-          value={teamName}
-          onChange={(e) => setTeamName(e.target.value)}
-          className="themed-input"
-          required
-        />
-      </div>
-      
-      <div>
-        <label className="block text-sm font-medium text-gray-300 mb-2">
-          Description (Optional)
-        </label>
-        <Input
-          type="text"
-          placeholder="Brief description of your team"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          className="themed-input"
-        />
-      </div>
-      
-      <div className="flex gap-3 pt-4">
-        <Button 
-          type="submit" 
-          className="flex-1 themed-btn"
-          disabled={createTeamMutation.isPending}
-        >
-          {createTeamMutation.isPending ? "Creating..." : "Create Team"}
-        </Button>
-        <Button 
-          type="button"
-          onClick={onCancel}
-          className="flex-1 border-2 border-gray-600 text-gray-300 bg-transparent hover:bg-gray-800"
-        >
-          Cancel
-        </Button>
-      </div>
-    </form>
-  );
-}
-
 export default function Dashboard() {
   const { user, isLoading } = useAuth() as { user: User | null; isLoading: boolean };
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
   const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
   const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
   const [isMicroObjectivesOpen, setIsMicroObjectivesOpen] = useState(false);
-  const [isCreateTeamOpen, setIsCreateTeamOpen] = useState(false);
-  const [isJoinTeamOpen, setIsJoinTeamOpen] = useState(false);
 
   const { data: units = [] } = useQuery<any[]>({
     queryKey: ["/api/units"],
@@ -145,6 +58,12 @@ export default function Dashboard() {
       }
     }
   });
+
+  // Redirect to team setup if user has no teams
+  if (teams.length === 0) {
+    setLocation("/team-setup");
+    return null;
+  }
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -211,49 +130,39 @@ export default function Dashboard() {
                 </button>
               </Link>
 
-              {/* My Notes */}
-              <Link href="/my-notes">
-                <button className="relative text-gray-300 hover:text-orange-400 transition-colors">
-                  <BookOpen className="h-5 w-5" />
-                </button>
-              </Link>
-
-              {/* Share Achievement */}
+              {/* Accessibility */}
               <button 
-                onClick={() => setIsSocialShareOpen(true)}
-                className="relative text-gray-300 hover:text-orange-400 transition-colors"
-                aria-label="Share team achievements"
+                onClick={() => setIsAccessibilityMenuOpen(true)}
+                className="text-gray-300 hover:text-orange-400 transition-colors"
+                aria-label="Open accessibility options"
               >
-                <Share2 className="h-5 w-5" />
+                <Eye className="h-5 w-5" />
               </button>
 
-              {/* Micro Learning Objectives */}
+              {/* Sensory Lessons */}
               <button 
-                onClick={() => setIsMicroObjectivesOpen(true)}
-                className="relative text-gray-300 hover:text-orange-400 transition-colors interactive-element"
-                aria-label="View micro learning objectives"
-                title="Track your detailed learning progress"
+                onClick={() => setIsSensoryLessonsOpen(true)}
+                className="text-gray-300 hover:text-orange-400 transition-colors"
+                aria-label="Open sensory regulation lessons"
               >
                 <Brain className="h-5 w-5" />
               </button>
 
-              {/* Sensory Regulation Lessons */}
+              {/* Micro Objectives */}
               <button 
-                onClick={() => setIsSensoryLessonsOpen(true)}
-                className="relative text-gray-300 hover:text-orange-400 transition-colors interactive-element"
-                aria-label="Open sensory regulation lessons"
-                title="Take a moment to regulate and focus"
+                onClick={() => setIsMicroObjectivesOpen(true)}
+                className="text-gray-300 hover:text-orange-400 transition-colors"
+                aria-label="View learning objectives"
               >
-                <Heart className="h-5 w-5" />
+                <BookOpen className="h-5 w-5" />
               </button>
 
-              {/* Accessibility Menu */}
+              {/* Share */}
               <button 
-                onClick={() => setIsAccessibilityMenuOpen(true)}
-                className="relative text-gray-300 hover:text-orange-400 transition-colors"
-                aria-label="Open accessibility settings"
+                onClick={() => setIsSocialShareOpen(true)}
+                className="text-gray-300 hover:text-orange-400 transition-colors"
               >
-                <Eye className="h-5 w-5" />
+                <Share2 className="h-5 w-5" />
               </button>
 
               {/* Notifications */}
@@ -409,81 +318,50 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* Team Creation Section - Show when user has no teams */}
-      {teams.length === 0 && (
-        <section className="relative z-10 py-12 px-4">
-          <div className="max-w-7xl mx-auto">
-            <div className="content-card p-8 fade-in text-center">
-              <h3 className="font-serif text-3xl font-bold gradient-text mb-4">Create or Join a Team</h3>
-              <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
-                Leadership development is better together. Create a team to collaborate with colleagues or join an existing team.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <button 
-                  onClick={() => setIsCreateTeamOpen(true)}
-                  className="px-6 py-3 themed-btn rounded-lg"
-                >
-                  Create New Team
-                </button>
-                <button 
-                  onClick={() => setIsJoinTeamOpen(true)}
-                  className="px-6 py-3 border-2 border-orange-400 text-orange-400 font-semibold rounded-lg hover:bg-orange-400 hover:text-orange-900 transition-all"
-                >
-                  Join with Team Code
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Team Collaboration Section */}
-      {teams.length > 0 && (
-        <section className="relative z-10 py-12 px-4">
-          <div className="max-w-7xl mx-auto">
-            <div className="content-card p-8 fade-in">
-              <div className="grid md:grid-cols-2 gap-8">
-                <div>
-                  <h3 className="font-serif text-3xl font-bold gradient-text mb-4">Team Workspace</h3>
-                  <p className="text-gray-300 mb-6">
-                    Collaborate with your colleagues in real-time, whether you're meeting in person or connecting virtually.
-                  </p>
-                  
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3">
-                      <Users className="text-orange-400" />
-                      <span>Team Code: <strong className="text-orange-400">{teams[0].code}</strong></span>
-                    </div>
+      <section className="relative z-10 py-12 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="content-card p-8 fade-in">
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 className="font-serif text-3xl font-bold gradient-text mb-4">Team Workspace</h3>
+                <p className="text-gray-300 mb-6">
+                  Collaborate with your colleagues in real-time, whether you're meeting in person or connecting virtually.
+                </p>
+                
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <Users className="text-orange-400" />
+                    <span>Team Code: <strong className="text-orange-400">{teams[0]?.code}</strong></span>
                   </div>
-
-                  <Link href="/team">
-                    <button className="mt-6 px-6 py-3 themed-btn rounded-lg">
-                      Enter Team Workspace
-                    </button>
-                  </Link>
                 </div>
 
-                <div>
-                  <h4 className="font-semibold text-orange-400 mb-4">Team Members</h4>
-                  <div className="space-y-3">
-                    <div className="team-member">
-                      <div className="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center text-gray-900 font-semibold text-sm">
-                        {userInitials}
-                      </div>
-                      <div className="flex-1">
-                        <div className="font-medium">{user?.firstName} {user?.lastName} (You)</div>
-                        <div className="text-sm text-gray-400">Working on Module 1.2</div>
-                      </div>
-                      <span className="w-3 h-3 bg-green-500 rounded-full"></span>
+                <Link href="/team">
+                  <button className="mt-6 px-6 py-3 themed-btn rounded-lg">
+                    Enter Team Workspace
+                  </button>
+                </Link>
+              </div>
+
+              <div>
+                <h4 className="font-semibold text-orange-400 mb-4">Team Members</h4>
+                <div className="space-y-3">
+                  <div className="team-member">
+                    <div className="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center text-gray-900 font-semibold text-sm">
+                      {userInitials}
                     </div>
+                    <div className="flex-1">
+                      <div className="font-medium">{user?.firstName} {user?.lastName} (You)</div>
+                      <div className="text-sm text-gray-400">Working on Module 1.2</div>
+                    </div>
+                    <span className="w-3 h-3 bg-green-500 rounded-full"></span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* Accessibility Menu */}
       <AccessibilityMenu 
@@ -527,44 +405,6 @@ export default function Dashboard() {
           </div>
         </div>
       )}
-      
-      {/* Team Creation Modal */}
-      {isCreateTeamOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-gray-900 border border-gray-700 rounded-lg">
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-bold gradient-text">Create Team</h2>
-                <button 
-                  onClick={() => setIsCreateTeamOpen(false)}
-                  className="text-gray-400 hover:text-orange-400 text-xl font-bold transition-colors"
-                  aria-label="Close team creation"
-                >
-                  ✕
-                </button>
-              </div>
-              
-              <CreateTeamForm 
-                onSuccess={(team) => {
-                  setIsCreateTeamOpen(false);
-                  toast({
-                    title: "Team Created!",
-                    description: `Your team code is: ${team.code}`,
-                  });
-                  window.location.reload();
-                }}
-                onCancel={() => setIsCreateTeamOpen(false)}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-      
-      {/* Join Team Modal */}
-      <TeamCodeModal 
-        isOpen={isJoinTeamOpen} 
-        onClose={() => setIsJoinTeamOpen(false)} 
-      />
       
       {/* Notifications Panel */}
       {isNotificationsOpen && (
