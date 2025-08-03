@@ -39,7 +39,7 @@ export default function TeamSetup() {
         title: "Team Created Successfully!",
         description: `Your team code is: ${team.code}. Share this with your colleagues to invite them.`,
       });
-      setLocation("/");
+      setLocation("/dashboard");
     },
     onError: (error) => {
       toast({
@@ -59,7 +59,7 @@ export default function TeamSetup() {
         title: "Successfully Joined Team!",
         description: "Welcome to your team. You can now collaborate with your colleagues.",
       });
-      setLocation("/");
+      setLocation("/dashboard");
     },
     onError: (error) => {
       toast({
@@ -92,7 +92,9 @@ export default function TeamSetup() {
       title: "Individual Learning Selected",
       description: "You can always create or join a team later from your dashboard.",
     });
-    setLocation("/?individual=true");
+    // Set individual learning flag and redirect to dashboard
+    localStorage.setItem('individualLearning', 'true');
+    setLocation("/dashboard");
   };
 
   return (

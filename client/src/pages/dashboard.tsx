@@ -27,9 +27,14 @@ export default function Dashboard() {
   const { user, isLoading } = useAuth() as { user: User | null; isLoading: boolean };
   const { toast } = useToast();
   const [location, setLocation] = useLocation();
+  const [isIndividualLearning, setIsIndividualLearning] = useState(false);
   
-  // Check if user chose individual learning
-  const isIndividualLearning = new URLSearchParams(window.location.search).get('individual') === 'true';
+  // Check for individual learning preference
+  useEffect(() => {
+    const individualPref = localStorage.getItem('individualLearning') === 'true';
+    setIsIndividualLearning(individualPref);
+  }, []);
+  
   const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
   const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
@@ -66,8 +71,12 @@ export default function Dashboard() {
     }
   });
 
-  // Note: Allow solo users to access dashboard directly
-  // Team setup is optional for individual learning
+  // Redirect to team setup if user hasn't made a learning path choice
+  useEffect(() => {
+    if (teams.length === 0 && !isIndividualLearning) {
+      setLocation('/team-setup');
+    }
+  }, [teams.length, setLocation, isIndividualLearning]);
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -84,7 +93,7 @@ export default function Dashboard() {
     }
   }, [user, isLoading, toast]);
 
-  if (isLoading || !user) {
+  if (isLoading || !user || (teams.length === 0 && !isIndividualLearning)) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-400"></div>
