@@ -102,20 +102,6 @@ export default function Landing() {
                 : 'Start your inclusive leadership development journey with guided modules'
               }
             </span>
-            
-            <button 
-              onClick={handleJoinTeam}
-              className="themed-btn text-body font-ui shadow-xl hover:shadow-2xl px-8 py-4 text-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all"
-              aria-describedby="join-team-desc"
-            >
-              {isAuthenticated ? 'Manage Teams' : 'Join Team with Code'}
-            </button>
-            <span id="join-team-desc" className="sr-only">
-              {isAuthenticated
-                ? 'Access team management features and collaborate with your learning groups'
-                : 'Join an existing team using an invitation code for collaborative learning'
-              }
-            </span>
           </div>
         </div>
       </main>
