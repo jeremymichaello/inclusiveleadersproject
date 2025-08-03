@@ -464,7 +464,7 @@ export default function Dashboard() {
             {/* Primary Actions with Progress Stats */}
             <div className="grid grid-cols-3 gap-2 mt-2 items-center">
               <Link href="/units">
-                <button className="luxury-card w-full px-2 py-2 rounded flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
+                <button className="luxury-card px-2 py-2 rounded flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
                   <BookOpen className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
                   <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Start Learning</span>
                 </button>
