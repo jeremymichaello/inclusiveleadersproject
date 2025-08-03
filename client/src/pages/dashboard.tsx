@@ -32,6 +32,7 @@ export default function Dashboard() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
   const [showRetakeConfirmation, setShowRetakeConfirmation] = useState(false);
+  const [isCurtainCollapsed, setIsCurtainCollapsed] = useState(false);
   
 
   const { data: units = [] } = useQuery<Unit[]>({
@@ -136,46 +137,105 @@ export default function Dashboard() {
         teams={teams}
         onOpenModal={handleOpenModal}
       />
-      {/* Leadership Profile Curtain Header - Connected to Top Banner */}
-      <div className="text-center -mt-6 mb-2 bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200 border-t-2 border-gold-leaf/40 border-b-2 border-amber-400 shadow-[0_2px_6px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.6)] rounded-b-[50px] px-2 py-1.5 pt-8 relative before:absolute before:inset-x-4 before:-bottom-1 before:h-0.5 before:bg-gradient-to-r before:from-transparent before:via-amber-600 before:to-transparent before:rounded-full after:absolute after:top-0 after:left-2 after:right-2 after:h-0.5 after:bg-gradient-to-r after:from-transparent after:via-gold-leaf/30 after:to-transparent after:rounded-full">
-        
-        
-        {/* Curtain tie decorations matching header theme */}
-        <div className="absolute -top-1 left-6 w-2 h-2 bg-gold-leaf/70 rounded-full shadow-sm border border-gold-leaf"></div>
-        <div className="absolute -top-1 right-6 w-2 h-2 bg-gold-leaf/70 rounded-full shadow-sm border border-gold-leaf"></div>
-        
-        <div className="flex items-center justify-center mb-1">
-          <h2 className="font-display font-bold text-black drop-shadow-sm text-[18px]">Your Leadership Profile</h2>
-        </div>
-        <div className="text-center mb-1">
-          <strong className="text-black text-[16px]">Evolving through Learning.</strong>
-        </div>
-        <div className="text-center mb-1">
-          <span className="text-black/80 text-[14px]">As you grow, your ILP leadership profile will also update with new insights about you with each module completed.</span>
-        </div>
-        <p className="text-black/80 opacity-90 mb-2 text-[14px]">Your leadership traits aren't static. You are constantly growing and adapting depending on the context you're experiencing.</p>
-        
-        {/* Take/Retake Assessment Button */}
-        <div className="flex justify-center mt-2">
-          <button 
-            onClick={() => {
-              if (leadershipProfile) {
-                setShowRetakeConfirmation(true);
-              } else {
-                setIsAssessmentOpen(true);
-              }
-            }}
-            className="luxury-card h-6 px-2 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-300 group hover:bg-gold-leaf/10"
-          >
-            <RefreshCw className="w-2 h-2 text-gold-leaf group-hover:text-gold-leaf-light transition-colors duration-300" />
-            <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors duration-300 ml-1">
-              {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
-            </span>
-          </button>
+      {/* White Curtain Leadership Profile Header */}
+      <div className={`relative transition-all duration-500 ease-in-out overflow-hidden ${
+        isCurtainCollapsed ? 'max-h-16' : 'max-h-96'
+      }`}>
+        {/* Curtain Rod */}
+        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-gray-400 via-gray-500 to-gray-400 shadow-md z-20">
+          <div className="absolute top-0 left-4 right-4 h-1 bg-gradient-to-r from-gray-300 via-gray-200 to-gray-300"></div>
         </div>
         
-        {/* Curtain draping effect */}
-        <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-b from-transparent to-amber-300/30 rounded-b-[50px]"></div>
+        {/* White Curtain Panel */}
+        <div className="relative bg-gradient-to-b from-white via-gray-50 to-gray-100 border-l-2 border-r-2 border-gray-200 shadow-lg pt-6 pb-4 px-4">
+          {/* Curtain Rings */}
+          <div className="absolute top-1 left-6 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
+          <div className="absolute top-1 left-12 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
+          <div className="absolute top-1 left-18 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
+          <div className="absolute top-1 right-18 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
+          <div className="absolute top-1 right-12 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
+          <div className="absolute top-1 right-6 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
+          
+          {/* Curtain Pull Chain - Right Side */}
+          <div className="absolute top-4 right-2 flex flex-col items-center z-30">
+            <button 
+              onClick={() => setIsCurtainCollapsed(!isCurtainCollapsed)}
+              className="group focus:outline-none"
+              title={isCurtainCollapsed ? 'Open curtain' : 'Close curtain'}
+            >
+              {/* Chain handle */}
+              <div className="w-4 h-6 bg-gradient-to-b from-gray-300 to-gray-500 rounded-sm shadow-md mb-1 group-hover:scale-110 transition-transform">
+                <div className="w-2 h-1 bg-gray-600 rounded-full mx-auto mt-2"></div>
+              </div>
+              
+              {/* Chain links */}
+              <div className="flex flex-col space-y-0.5">
+                {[...Array(8)].map((_, i) => (
+                  <div key={i} className="w-1.5 h-2 border border-gray-400 rounded-full bg-gray-300 shadow-sm"></div>
+                ))}
+              </div>
+            </button>
+          </div>
+          
+          {/* Curtain fabric texture */}
+          <div className="absolute inset-0 opacity-10">
+            <div className="w-full h-full" 
+                 style={{
+                   backgroundImage: `repeating-linear-gradient(
+                     90deg,
+                     transparent,
+                     transparent 2px,
+                     rgba(0,0,0,0.05) 2px,
+                     rgba(0,0,0,0.05) 4px
+                   ), repeating-linear-gradient(
+                     0deg,
+                     transparent,
+                     transparent 20px,
+                     rgba(0,0,0,0.03) 20px,
+                     rgba(0,0,0,0.03) 22px
+                   )`
+                 }}>
+            </div>
+          </div>
+          
+          {/* Content */}
+          <div className={`text-center transition-all duration-500 ${
+            isCurtainCollapsed ? 'opacity-0 transform -translate-y-4' : 'opacity-100 transform translate-y-0'
+          }`}>
+            <div className="flex items-center justify-center mb-1">
+              <h2 className="font-display font-bold text-gray-800 drop-shadow-sm text-[18px]">Your Leadership Profile</h2>
+            </div>
+            <div className="text-center mb-1">
+              <strong className="text-gray-700 text-[16px]">Evolving through Learning.</strong>
+            </div>
+            <div className="text-center mb-1">
+              <span className="text-gray-600 text-[14px]">As you grow, your ILP leadership profile will also update with new insights about you with each module completed.</span>
+            </div>
+            <p className="text-gray-600 opacity-90 mb-2 text-[14px]">Your leadership traits aren't static. You are constantly growing and adapting depending on the context you're experiencing.</p>
+            
+            {/* Take/Retake Assessment Button */}
+            <div className="flex justify-center mt-2">
+              <button 
+                onClick={() => {
+                  if (leadershipProfile) {
+                    setShowRetakeConfirmation(true);
+                  } else {
+                    setIsAssessmentOpen(true);
+                  }
+                }}
+                className="bg-white border-2 border-gray-300 h-6 px-2 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-300 group hover:border-gray-400"
+              >
+                <RefreshCw className="w-2 h-2 text-gray-600 group-hover:text-gray-800 transition-colors duration-300" />
+                <span className="font-semibold text-xs text-gray-600 group-hover:text-gray-800 transition-colors duration-300 ml-1">
+                  {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
+                </span>
+              </button>
+            </div>
+          </div>
+          
+          {/* Curtain bottom hem */}
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 border-t border-gray-300"></div>
+        </div>
       </div>
       {/* Fixed Left Navigation Button */}
       <button 
