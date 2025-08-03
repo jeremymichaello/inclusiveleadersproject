@@ -133,75 +133,6 @@ export default function Dashboard() {
         teams={teams}
         onOpenModal={handleOpenModal}
       />
-      {/* Professional Leadership Profile Header */}
-      <div className="max-w-6xl mx-auto px-4 py-6">
-        <div className="bg-slate-700/90 backdrop-blur-sm rounded-lg border border-slate-600/50 shadow-xl p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <Compass className="w-5 h-5 text-blue-300" />
-              <h2 className="text-lg font-semibold text-white">Your Leadership Context</h2>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-medium">
-                {leadershipProfile?.profileType || 'S/E'}
-              </span>
-              <button 
-                onClick={() => {
-                  if (leadershipProfile) {
-                    setShowRetakeConfirmation(true);
-                  } else {
-                    setIsAssessmentOpen(true);
-                  }
-                }}
-                className="bg-slate-600 hover:bg-slate-500 border border-slate-500 text-white px-3 py-1 rounded text-xs font-medium transition-colors duration-200 flex items-center gap-1"
-              >
-                <RefreshCw className="w-3 h-3" />
-                {leadershipProfile ? 'Retake' : 'Take Assessment'}
-              </button>
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Primary Style */}
-            <div className="bg-slate-800/60 rounded-lg p-4 border border-slate-600/30">
-              <div className="mb-3">
-                <h3 className="text-sm font-medium text-slate-300 mb-1">Primary Style</h3>
-                <div className="text-xl font-bold text-white mb-1">
-                  {leadershipProfile?.profileType || 'S/E'}
-                </div>
-                <div className="text-xs text-slate-400">
-                  {leadershipProfile?.strengths?.length || 3} core strengths identified
-                </div>
-              </div>
-              
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Your S/E adapts across situations. Key traits: People-focused, Organized.
-              </p>
-            </div>
-
-            {/* Contextual Range */}
-            <div className="bg-slate-800/60 rounded-lg p-4 border border-slate-600/30">
-              <div className="mb-3">
-                <h3 className="text-sm font-medium text-slate-300 mb-1">Contextual Range</h3>
-                <div className="flex items-center gap-1 mb-2">
-                  <div className="flex">
-                    {[1,2,3,4].map(i => (
-                      <div key={i} className="w-2 h-2 bg-blue-400 rounded-full mr-0.5"></div>
-                    ))}
-                  </div>
-                </div>
-                <div className="text-xs text-slate-400 mb-2">
-                  Multi-directional adaptability
-                </div>
-              </div>
-              
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Each assessment and reflection refines your leadership identity and capabilities.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
       {/* Fixed Left Navigation Button */}
       <button 
         onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
@@ -212,8 +143,8 @@ export default function Dashboard() {
       </button>
       {/* Fixed Right Navigation Button */}
       <button 
-        onClick={() => setCurrentSlide(Math.min(5, currentSlide + 1))}
-        disabled={currentSlide === 5}
+        onClick={() => setCurrentSlide(Math.min(6, currentSlide + 1))}
+        disabled={currentSlide === 6}
         className="fixed right-4 top-1/2 transform -translate-y-1/2 bg-slate-800/60 border border-slate-600/40 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed z-50"
       >
         <ChevronRight className="w-6 h-6 text-gold-leaf" />
@@ -231,6 +162,76 @@ export default function Dashboard() {
                 className="flex transition-all duration-700 ease-out"
                 style={{ transform: `translateX(-${currentSlide * 100}%)` }}
               >
+                {/* Slide 0: Leadership Context */}
+                <div className="w-full flex-shrink-0 px-2">
+                  <div className="bg-slate-700/90 backdrop-blur-sm rounded-lg border border-slate-600/50 shadow-xl p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-3">
+                        <Compass className="w-5 h-5 text-blue-300" />
+                        <h2 className="text-lg font-semibold text-white">Your Leadership Context</h2>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-medium">
+                          {leadershipProfile?.profileType || 'S/E'}
+                        </span>
+                        <button 
+                          onClick={() => {
+                            if (leadershipProfile) {
+                              setShowRetakeConfirmation(true);
+                            } else {
+                              setIsAssessmentOpen(true);
+                            }
+                          }}
+                          className="bg-slate-600 hover:bg-slate-500 border border-slate-500 text-white px-3 py-1 rounded text-xs font-medium transition-colors duration-200 flex items-center gap-1"
+                        >
+                          <RefreshCw className="w-3 h-3" />
+                          {leadershipProfile ? 'Retake' : 'Take Assessment'}
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Primary Style */}
+                      <div className="bg-slate-800/60 rounded-lg p-4 border border-slate-600/30">
+                        <div className="mb-3">
+                          <h3 className="text-sm font-medium text-slate-300 mb-1">Primary Style</h3>
+                          <div className="text-xl font-bold text-white mb-1">
+                            {leadershipProfile?.profileType || 'S/E'}
+                          </div>
+                          <div className="text-xs text-slate-400">
+                            {leadershipProfile?.strengths?.length || 3} core strengths identified
+                          </div>
+                        </div>
+                        
+                        <p className="text-sm text-slate-300 leading-relaxed">
+                          Your S/E adapts across situations. Key traits: People-focused, Organized.
+                        </p>
+                      </div>
+
+                      {/* Contextual Range */}
+                      <div className="bg-slate-800/60 rounded-lg p-4 border border-slate-600/30">
+                        <div className="mb-3">
+                          <h3 className="text-sm font-medium text-slate-300 mb-1">Contextual Range</h3>
+                          <div className="flex items-center gap-1 mb-2">
+                            <div className="flex">
+                              {[1,2,3,4].map(i => (
+                                <div key={i} className="w-2 h-2 bg-blue-400 rounded-full mr-0.5"></div>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="text-xs text-slate-400 mb-2">
+                            Multi-directional adaptability
+                          </div>
+                        </div>
+                        
+                        <p className="text-sm text-slate-300 leading-relaxed">
+                          Each assessment and reflection refines your leadership identity and capabilities.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
                 {/* Slide 1: Enhanced Leadership Overview */}
                 <div className="w-full flex-shrink-0 px-2">
                   <ErrorBoundary>
