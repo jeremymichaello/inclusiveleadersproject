@@ -140,9 +140,8 @@ export default function Dashboard() {
         <div className="text-center mb-1">
           <strong className="text-black text-[16px]">Evolving through Learning.</strong>
         </div>
-        <p className="text-black/80 opacity-90 mb-2 text-[16px]">
-          Your leadership traits aren't static, they are changing dynamic depending on the context you're in. Your ILP leadership profile will also update with new insights with each module completed.
-        </p>
+        <p className="text-black/80 opacity-90 mb-2 text-[16px]">Your leadership traits aren't static. You are constantly growing and adapting depending on the context you're facing. 
+        As you grow, your ILP leadership profile will also update with new insights about you with each module completed.</p>
         
         {/* Retake Assessment Button */}
         <div className="flex justify-center mt-2">
