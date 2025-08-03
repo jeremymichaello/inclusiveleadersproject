@@ -132,10 +132,49 @@ export default function Dashboard() {
       {/* Modern Dashboard Layout */}
       <main className="relative z-10">
         <div className="dashboard-container">
-          {/* Hero Title Section */}
+          {/* Leadership Journey Card */}
           <section className="mb-8">
-            <div className="text-center py-8">
-              <h1 className="font-display text-heading-1 gradient-text">Your Leadership Journey</h1>
+            <div className="content-card p-8 text-center">
+              {/* Clean Title Header */}
+              <div className="mb-8">
+                <h1 className="font-display text-heading-1 gradient-text mb-2">Your Leadership Journey</h1>
+                <p className="text-body text-text-secondary">Navigate your path through the four dimensions of inclusive leadership</p>
+              </div>
+
+              {/* Hero Star Component */}
+              <div className="mb-8">
+                <HeroStar />
+              </div>
+
+              {/* Progress Overview */}
+              <div className="mb-8">
+                <ProgressOverview />
+              </div>
+
+              {/* Quick Actions */}
+              <div className="flex flex-wrap justify-center gap-4">
+                <button 
+                  onClick={() => handleOpenModal('microObjectives')}
+                  className="themed-btn flex items-center gap-2 px-6 py-3"
+                >
+                  <BookOpen className="w-5 h-5" />
+                  Current Objectives
+                </button>
+                <button 
+                  onClick={() => handleOpenModal('socialShare')}
+                  className="themed-btn-secondary flex items-center gap-2 px-6 py-3"
+                >
+                  <Share2 className="w-5 h-5" />
+                  Share Progress
+                </button>
+                <button 
+                  onClick={() => handleOpenModal('sensoryLessons')}
+                  className="themed-btn-secondary flex items-center gap-2 px-6 py-3"
+                >
+                  <Brain className="w-5 h-5" />
+                  Mindfulness
+                </button>
+              </div>
             </div>
           </section>
 
