@@ -776,7 +776,7 @@ export default function Dashboard() {
                 className={`transition-all duration-300 rounded-full ${
                   currentSlide === slideIndex
                     ? 'w-8 h-2 bg-gold-leaf shadow-lg shadow-gold-leaf/50'
-                    : 'w-2 h-2 bg-gold-leaf/40 hover:bg-gold-leaf/70 hover:scale-125'
+                    : 'w-2 h-2 bg-slate-400/70 border border-slate-300/50 hover:bg-gold-leaf/70 hover:border-gold-leaf/50 hover:scale-125'
                 } transform hover:shadow-md`}
                 aria-label={`Go to slide ${slideIndex + 1} of 6`}
               />
