@@ -175,51 +175,48 @@ export default function Dashboard() {
               </button>
             </div>
             
-            {/* Status & Tools Section */}
-            <div className="space-y-3 mt-3">
-              {/* Individual Status Card */}
-              {teams.length === 0 && (
-                <div className="text-center">
-                  <div className="luxury-card px-4 py-3 rounded-lg inline-flex items-center gap-2 shadow-medium hover:shadow-elevated transition-all duration-200">
-                    <div className="w-2 h-2 bg-gold-leaf rounded-full shadow-lg"></div>
-                    <span className="text-sm gold-leaf-text font-bold">Individual Learning Mode</span>
-                  </div>
+            {/* Individual Status Card */}
+            {teams.length === 0 && (
+              <div className="text-center mt-3">
+                <div className="luxury-card px-4 py-2 rounded-lg inline-flex items-center gap-2 shadow-medium hover:shadow-elevated transition-all duration-200">
+                  <div className="w-2 h-2 bg-gold-leaf rounded-full shadow-lg"></div>
+                  <span className="text-sm gold-leaf-text font-bold">Individual Learning Mode</span>
                 </div>
-              )}
-              
-              {/* Tools Grid */}
-              <div className="grid grid-cols-4 gap-2">
-                <Link href="/analytics">
-                  <button className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group" title="Analytics">
-                    <BarChart3 className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
-                    <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Analytics</span>
-                  </button>
-                </Link>
-                
-                <button 
-                  onClick={() => handleOpenModal('socialShare')}
-                  className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-                >
-                  <Share2 className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
-                  <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Share</span>
-                </button>
-                
-                <button 
-                  onClick={() => handleOpenModal('sensoryLessons')}
-                  className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-                >
-                  <Brain className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
-                  <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Focus</span>
-                </button>
-                
-                <button 
-                  onClick={() => handleOpenModal('accessibility')}
-                  className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-                >
-                  <Eye className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
-                  <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Access</span>
-                </button>
               </div>
+            )}
+            
+            {/* Tools Grid */}
+            <div className="grid grid-cols-4 gap-2 mt-3">
+              <Link href="/analytics">
+                <button className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group" title="Analytics">
+                  <BarChart3 className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
+                  <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Analytics</span>
+                </button>
+              </Link>
+              
+              <button 
+                onClick={() => handleOpenModal('socialShare')}
+                className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+              >
+                <Share2 className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
+                <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Share</span>
+              </button>
+              
+              <button 
+                onClick={() => handleOpenModal('sensoryLessons')}
+                className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+              >
+                <Brain className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
+                <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Focus</span>
+              </button>
+              
+              <button 
+                onClick={() => handleOpenModal('accessibility')}
+                className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+              >
+                <Eye className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
+                <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Access</span>
+              </button>
             </div>
           </div>
         </div>
