@@ -72,10 +72,7 @@ export default function Landing() {
               </svg>
             </div>
             
-            {/* Brand Mark */}
-            <div className="w-16 h-16 mx-auto bg-gradient-to-br from-brand-gold to-brand-gold-dark rounded-2xl flex items-center justify-center mb-4 shadow-xl">
-              <span className="text-xl font-bold text-brand-navy">ILP</span>
-            </div>
+            
           </div>
           
           {/* Hero Title */}
