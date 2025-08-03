@@ -42,49 +42,51 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
           </div>
           
           <div className="flex items-center space-x-4">
-            {/* Team Status */}
-            {teams.length > 0 && (
-              <div className="hidden md:flex items-center space-x-2">
-                <div className="luxury-card px-3 py-1.5 rounded-lg">
-                  <span className="text-xs executive-text">Team</span>
-                  <span className="text-sm gold-leaf-text font-bold ml-2">{teams[0].code}</span>
+            {/* Teammate Icons Area */}
+            <div className="hidden md:flex items-center space-x-2">
+              {teams.length > 0 ? (
+                <div className="flex items-center space-x-2">
+                  <div className="luxury-card px-2 py-1 rounded">
+                    <span className="text-xs executive-text">Team {teams[0].code}</span>
+                  </div>
+                  <div className="flex -space-x-1">
+                    <div className="w-6 h-6 bg-brand-success rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
+                      <span className="text-xs font-bold text-leather-dark">{userInitials}</span>
+                    </div>
+                    <div className="w-6 h-6 bg-brand-accent rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
+                      <span className="text-xs font-bold text-leather-dark">SJ</span>
+                    </div>
+                    <div className="w-6 h-6 bg-brand-info rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
+                      <span className="text-xs font-bold text-leather-dark">MR</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex -space-x-1.5">
-                  <div className="w-7 h-7 bg-brand-success rounded-full border-2 border-surface-primary shadow-sm"></div>
-                  <div className="w-7 h-7 bg-brand-accent rounded-full border-2 border-surface-primary shadow-sm"></div>
-                  <div className="w-7 h-7 bg-brand-info rounded-full border-2 border-surface-primary shadow-sm"></div>
+              ) : (
+                <div className="flex items-center space-x-1">
+                  <div className="w-6 h-6 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
+                    <span className="text-xs font-bold text-leather-dark">{userInitials}</span>
+                  </div>
+                  <span className="text-xs executive-text">Individual</span>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
-            {/* Essential Navigation */}
-            <div className="flex items-center space-x-4">
-              {/* Team Management */}
+            {/* Compact Team Management */}
+            <div className="flex items-center space-x-2">
               <button
                 onClick={() => setShowCreateTeam(true)}
-                className="luxury-card flex items-center gap-2 px-4 py-2 text-sm gold-leaf-text font-bold rounded-lg transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card px-2 py-1 text-xs gold-leaf-text font-bold rounded transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
                 title="Create Team"
               >
-                <UserPlus className="h-4 w-4 group-hover:text-gold-leaf-light transition-colors" />
-                <span className="group-hover:text-gold-leaf-light transition-colors">Create</span>
+                <UserPlus className="h-3 w-3 group-hover:text-gold-leaf-light transition-colors" />
               </button>
               
               <button
                 onClick={() => setShowJoinTeam(true)}
-                className="luxury-card flex items-center gap-2 px-4 py-2 text-sm gold-leaf-text font-bold rounded-lg transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card px-2 py-1 text-xs gold-leaf-text font-bold rounded transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
                 title="Join Team"
               >
-                <UserCheck className="h-4 w-4 group-hover:text-gold-leaf-light transition-colors" />
-                <span className="group-hover:text-gold-leaf-light transition-colors">Join</span>
-              </button>
-              
-              <button 
-                onClick={() => onOpenModal('notifications')}
-                className="luxury-card px-4 py-2 rounded-lg relative transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-                title="Notifications"
-              >
-                <Bell className="h-4 w-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                <span className="notification-badge">2</span>
+                <UserCheck className="h-3 w-3 group-hover:text-gold-leaf-light transition-colors" />
               </button>
             </div>
 

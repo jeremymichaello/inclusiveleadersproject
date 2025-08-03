@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { BookOpen, Eye, Share2, Brain, BarChart3 } from "lucide-react";
+import { BookOpen, Eye, Share2, Brain, BarChart3, Bell } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import AccessibilityMenu from "@/components/accessibility-menu";
@@ -215,6 +215,15 @@ export default function Dashboard() {
                   title="Access"
                 >
                   <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                </button>
+                
+                <button 
+                  onClick={() => handleOpenModal('notifications')}
+                  className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group relative"
+                  title="Notifications"
+                >
+                  <Bell className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                  <span className="absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-r from-brand-error to-brand-warning text-white text-xs font-bold rounded-full flex items-center justify-center border border-surface-primary">2</span>
                 </button>
               </div>
             </div>
