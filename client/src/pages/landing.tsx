@@ -53,7 +53,7 @@ export default function Landing() {
             </button>
             <button 
               onClick={handleJoinTeam}
-              className="themed-btn-secondary text-body font-ui px-8 py-4 text-lg"
+              className="themed-btn text-body font-ui shadow-xl hover:shadow-2xl px-8 py-4 text-lg"
             >
               {isAuthenticated ? 'Manage Teams' : 'Join Team with Code'}
             </button>
