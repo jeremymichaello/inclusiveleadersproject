@@ -14,7 +14,7 @@ import StarCompassAssessment from "@/components/leadership-assessment";
 import ErrorBoundary from "@/components/error-boundary";
 import DashboardLoadingSkeleton from "@/components/dashboard-loading-skeleton";
 import { TooltipTerm } from "@/components/tooltip-term";
-import DynamicBackground from "@/components/dynamic-background";
+import PastoralBackground from "@/components/pastoral-background";
 
 import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
@@ -129,8 +129,8 @@ export default function Dashboard() {
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      {/* Dynamic Day/Night Background */}
-      <DynamicBackground />
+      {/* Pastoral Background with Field and Apple Tree */}
+      <PastoralBackground />
       {/* Professional Navigation Header with Star Logo */}
       <DashboardHeader 
         user={user}
