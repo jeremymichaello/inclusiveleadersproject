@@ -91,9 +91,9 @@ export default function DynamicBackground() {
     } else if (currentHour >= 7 && currentHour < 19) {
       // Day (7 AM to 7 PM)
       return {
-        top: "rgba(135, 206, 235, 0.8)",     // Sky blue
-        middle: "rgba(176, 224, 230, 0.7)",  // Powder blue
-        bottom: "rgba(240, 248, 255, 0.6)"   // Alice blue
+        top: "rgba(135, 206, 235, 0.95)",     // Sky blue - more opaque
+        middle: "rgba(176, 224, 230, 0.9)",  // Powder blue - more opaque
+        bottom: "rgba(240, 248, 255, 0.85)"   // Alice blue - more opaque
       };
     } else if (currentHour >= 19 && currentHour < 21) {
       // Dusk (7 PM to 9 PM)
@@ -152,15 +152,15 @@ export default function DynamicBackground() {
       
       {/* Sun */}
       <div 
-        className={`absolute w-16 h-16 rounded-full transition-all duration-1000 ease-in-out ${
+        className={`absolute w-20 h-20 rounded-full transition-all duration-1000 ease-in-out z-10 ${
           isDaytime ? 'opacity-100' : 'opacity-0'
         }`}
         style={{
           left: `${sunPosition.x}%`,
           top: `${sunPosition.y}%`,
-          background: 'radial-gradient(circle, #FFD700 0%, #FFA500 100%)',
+          background: 'radial-gradient(circle, #FFD700 20%, #FFA500 70%, #FF8C00 100%)',
           boxShadow: isDaytime 
-            ? '0 0 40px rgba(255, 215, 0, 0.8), 0 0 80px rgba(255, 165, 0, 0.4)'
+            ? '0 0 60px rgba(255, 215, 0, 1), 0 0 120px rgba(255, 165, 0, 0.7), 0 0 180px rgba(255, 140, 0, 0.4)'
             : 'none',
           transform: 'translate(-50%, -50%)'
         }}
@@ -168,15 +168,15 @@ export default function DynamicBackground() {
         {/* Sun rays */}
         {isDaytime && (
           <div className="absolute inset-0">
-            {[...Array(8)].map((_, i) => (
+            {[...Array(12)].map((_, i) => (
               <div
                 key={i}
-                className="absolute w-1 h-8 bg-gradient-to-t from-transparent to-yellow-300 opacity-60"
+                className="absolute w-1.5 h-12 bg-gradient-to-t from-transparent via-yellow-300 to-yellow-200 opacity-80"
                 style={{
                   left: '50%',
-                  top: '-16px',
-                  transform: `translateX(-50%) rotate(${i * 45}deg)`,
-                  transformOrigin: 'center 48px'
+                  top: '-24px',
+                  transform: `translateX(-50%) rotate(${i * 30}deg)`,
+                  transformOrigin: 'center 64px'
                 }}
               />
             ))}
@@ -207,30 +207,43 @@ export default function DynamicBackground() {
         </div>
       </div>
       
-      {/* Clouds (subtle, moving slowly) */}
-      <div className="absolute inset-0 opacity-30">
-        {[...Array(3)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute bg-white rounded-full opacity-40"
-            style={{
-              width: `${60 + i * 20}px`,
-              height: `${20 + i * 5}px`,
-              top: `${20 + i * 15}%`,
-              left: `${10 + i * 30}%`,
-              animation: `float ${15 + i * 5}s ease-in-out infinite`,
-              transform: 'translateX(-50%)'
-            }}
-          />
-        ))}
+      {/* Clouds (more visible during day) */}
+      <div className={`absolute inset-0 z-5 transition-opacity duration-1000 ${
+        isDaytime ? 'opacity-80' : 'opacity-20'
+      }`}>
+        {/* Large fluffy clouds */}
+        <div className="absolute top-[15%] left-[20%] transform -translate-x-1/2">
+          <div className="relative">
+            <div className="w-16 h-8 bg-white rounded-full opacity-90" />
+            <div className="absolute -top-2 -left-2 w-12 h-6 bg-white rounded-full opacity-80" />
+            <div className="absolute -top-1 left-8 w-10 h-5 bg-white rounded-full opacity-75" />
+            <div className="absolute top-1 left-12 w-8 h-4 bg-white rounded-full opacity-70" />
+          </div>
+        </div>
+        
+        <div className="absolute top-[25%] left-[60%] transform -translate-x-1/2">
+          <div className="relative">
+            <div className="w-20 h-10 bg-white rounded-full opacity-85" />
+            <div className="absolute -top-3 -left-3 w-14 h-7 bg-white rounded-full opacity-75" />
+            <div className="absolute -top-2 left-10 w-12 h-6 bg-white rounded-full opacity-70" />
+          </div>
+        </div>
+        
+        <div className="absolute top-[35%] left-[80%] transform -translate-x-1/2">
+          <div className="relative">
+            <div className="w-12 h-6 bg-white rounded-full opacity-80" />
+            <div className="absolute -top-1 -left-2 w-8 h-4 bg-white rounded-full opacity-70" />
+            <div className="absolute top-1 left-6 w-6 h-3 bg-white rounded-full opacity-65" />
+          </div>
+        </div>
       </div>
       
       {/* Overlay for content readability */}
       <div 
-        className="absolute inset-0 transition-all duration-1000 ease-in-out"
+        className="absolute inset-0 transition-all duration-1000 ease-in-out z-20"
         style={{
           background: isDaytime 
-            ? 'rgba(0, 0, 0, 0.1)' 
+            ? 'rgba(0, 0, 0, 0.05)' 
             : 'rgba(0, 0, 0, 0.3)'
         }}
       />
