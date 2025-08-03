@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Starfield from "@/components/starfield";
 import Landing from "@/pages/landing";
+import Signup from "@/pages/signup";
 import Dashboard from "@/pages/dashboard";
 import Unit from "@/pages/unit";
 import Module from "@/pages/module";
@@ -25,8 +26,9 @@ function Router() {
 
   return (
     <Switch>
-      {/* Landing page is always available for everyone */}
+      {/* Public pages available for everyone */}
       <Route path="/" component={Landing} />
+      <Route path="/signup" component={Signup} />
       
       {/* Protected routes only for authenticated users */}
       {!isLoading && isAuthenticated && (

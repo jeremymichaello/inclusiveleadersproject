@@ -11,13 +11,13 @@ export default function Landing() {
   const [, setLocation] = useLocation();
   const { isAuthenticated } = useAuth();
 
-  const handleLogin = () => {
+  const handleEnter = () => {
     if (isAuthenticated) {
       // If already authenticated, go directly to dashboard
       setLocation('/dashboard');
     } else {
-      // Redirect to login endpoint for authentication
-      window.location.href = '/api/login';
+      // Go to the signup page for account creation
+      setLocation('/signup');
     }
   };
 
@@ -87,16 +87,16 @@ Project`}</h1>
           {/* CTA Section with improved accessibility - Tight wrapped button */}
           <div className="flex justify-end" role="group" aria-label="Get started options">
             <button 
-              onClick={handleLogin}
+              onClick={handleEnter}
               className="font-display text-2xl gradient-text shadow-xl hover:shadow-2xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all bg-transparent border-2 border-white/30 hover:border-white/50 rounded-lg inline-block"
-              aria-describedby="login-desc"
+              aria-describedby="enter-desc"
             >
               {isAuthenticated ? 'Continue to Dashboard' : 'Enter'}
             </button>
-            <span id="login-desc" className="sr-only">
+            <span id="enter-desc" className="sr-only">
               {isAuthenticated 
                 ? 'Navigate to your personal dashboard to access leadership training'
-                : 'Sign in with your account or create a new one to start your leadership journey'
+                : 'Create an account or sign in to start your leadership journey'
               }
             </span>
           </div>
