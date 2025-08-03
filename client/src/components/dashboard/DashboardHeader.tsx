@@ -64,7 +64,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
               ) : (
                 <div className="flex items-center space-x-1">
                   <div className="w-6 h-6 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
-                    <span className="text-xs font-bold text-leather-dark">{userInitials}</span>
+                    <span className={`text-xs font-bold ${user ? 'text-yellow-500' : ''}`} style={{color: user ? 'gold' : '#2c1c11'}}>{userInitials}</span>
                   </div>
                   <span className="text-xs executive-text">Individual</span>
                 </div>
