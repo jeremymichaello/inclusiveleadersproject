@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
 import { BookOpen, Eye, Share2, Brain, BarChart3, Bell, Compass, Target, Heart, Lightbulb, TrendingUp, AlertTriangle, ChevronLeft, ChevronRight, TrendingUp as TrendingUpIcon, BarChart, PieChart, Activity, RefreshCw } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
@@ -10,6 +10,9 @@ import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import MicroLearningObjectives from "@/components/micro-learning-objectives";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
+import StarCompassAssessment from "@/components/leadership-assessment";
+import ErrorBoundary from "@/components/error-boundary";
+import DashboardLoadingSkeleton from "@/components/dashboard-loading-skeleton";
 
 import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
@@ -17,6 +20,7 @@ import { Unit } from '@shared/schema';
 export default function Dashboard() {
   const { user, isLoading } = useAuth() as { user: User | null; isLoading: boolean };
   const { toast } = useToast();
+  const queryClient = useQueryClient();
   
   const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
   const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
@@ -24,6 +28,8 @@ export default function Dashboard() {
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
   const [isMicroObjectivesOpen, setIsMicroObjectivesOpen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
+  const [showRetakeConfirmation, setShowRetakeConfirmation] = useState(false);
   
 
   const { data: units = [] } = useQuery<Unit[]>({
@@ -51,7 +57,7 @@ export default function Dashboard() {
     }
   });
 
-  const { data: leadershipProfile } = useQuery<{
+  const { data: leadershipProfile, isLoading: isProfileLoading, error: profileError } = useQuery<{
     id: string;
     profileType: string;
     strengths: string[];
@@ -145,11 +151,22 @@ export default function Dashboard() {
         </div>
         <p className="text-black/80 opacity-90 mb-2 text-[14px]">Your leadership traits aren't static. You are constantly growing and adapting depending on the context you're experiencing.</p>
         
-        {/* Retake Assessment Button */}
+        {/* Take/Retake Assessment Button */}
         <div className="flex justify-center mt-2">
-          <button className="luxury-card h-6 px-2 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
-            <RefreshCw className="w-2 h-2 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-            <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Retake Assessment</span>
+          <button 
+            onClick={() => {
+              if (leadershipProfile) {
+                setShowRetakeConfirmation(true);
+              } else {
+                setIsAssessmentOpen(true);
+              }
+            }}
+            className="luxury-card h-6 px-2 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-300 group hover:bg-gold-leaf/10"
+          >
+            <RefreshCw className="w-2 h-2 text-gold-leaf group-hover:text-gold-leaf-light transition-colors duration-300" />
+            <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors duration-300 ml-1">
+              {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
+            </span>
           </button>
         </div>
         
@@ -182,12 +199,26 @@ export default function Dashboard() {
             {/* Slides Container */}
             <div className="overflow-hidden">
               <div 
-                className="flex transition-transform duration-500 ease-in-out"
+                className="flex transition-all duration-700 ease-out"
                 style={{ transform: `translateX(-${currentSlide * 100}%)` }}
               >
                 {/* Slide 1: Enhanced Leadership Overview */}
                 <div className="w-full flex-shrink-0 px-2">
-                  <div className="space-y-3">
+                  <ErrorBoundary>
+                    {isProfileLoading ? (
+                      <DashboardLoadingSkeleton />
+                    ) : profileError ? (
+                      <div className="rounded p-4 bg-red-950/80 border border-red-800/60 shadow-md text-center">
+                        <div className="text-red-400 mb-2">Unable to load profile data</div>
+                        <button 
+                          onClick={() => queryClient.invalidateQueries({ queryKey: ["/api/profile/leadership"] })}
+                          className="text-sm text-red-300 hover:text-red-200 underline"
+                        >
+                          Try again
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
                     {/* Contextual Leadership Profile */}
                     <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md">
                       <div className="flex items-center justify-between mb-3">
@@ -277,7 +308,9 @@ export default function Dashboard() {
                         </div>
                       </div>
                     </div>
-                  </div>
+                      </div>
+                    )}
+                  </ErrorBoundary>
                 </div>
                 
                 {/* Slide 2: Primary Strengths */}
@@ -503,6 +536,25 @@ export default function Dashboard() {
               ))}
             </div>
           </div>
+          
+          {/* Slide Indicators */}
+          <div className="flex justify-center items-center mt-6 space-x-2">
+            {[0, 1, 2, 3, 4, 5].map((slideIndex) => (
+              <button
+                key={slideIndex}
+                onClick={() => setCurrentSlide(slideIndex)}
+                className={`transition-all duration-300 rounded-full ${
+                  currentSlide === slideIndex
+                    ? 'w-8 h-2 bg-gold-leaf shadow-lg shadow-gold-leaf/50'
+                    : 'w-2 h-2 bg-gold-leaf/40 hover:bg-gold-leaf/70 hover:scale-125'
+                } transform hover:shadow-md`}
+                aria-label={`Go to slide ${slideIndex + 1} of 6`}
+              />
+            ))}
+            <span className="ml-3 text-xs text-gold-leaf/70 font-medium">
+              {currentSlide + 1} of 6
+            </span>
+          </div>
         </div>
       </main>
       {/* Window Sill - Primary Actions with Progress Stats, Status & Tools */}
@@ -666,6 +718,55 @@ export default function Dashboard() {
                   View All Notifications
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {/* Leadership Assessment Modal */}
+      {isAssessmentOpen && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-slate-900 rounded-lg w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl border border-gold-leaf/20">
+            <StarCompassAssessment
+              onComplete={() => {
+                setIsAssessmentOpen(false);
+                toast({
+                  title: "Assessment Complete!",
+                  description: "Your leadership profile has been updated.",
+                });
+                // Refresh the leadership profile data
+                queryClient.invalidateQueries({ queryKey: ["/api/profile/leadership"] });
+              }}
+              onCancel={() => setIsAssessmentOpen(false)}
+            />
+          </div>
+        </div>
+      )}
+      
+      {/* Retake Confirmation Dialog */}
+      {showRetakeConfirmation && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-slate-900 rounded-lg p-6 w-full max-w-md shadow-2xl border border-gold-leaf/20">
+            <h3 className="text-lg font-semibold text-gold-leaf mb-3">Retake Leadership Assessment?</h3>
+            <p className="text-sm text-gray-300 mb-6">
+              Taking the assessment again will update your current leadership profile. Your previous results will be saved in your assessment history.
+            </p>
+            <div className="flex gap-3 justify-end">
+              <button
+                onClick={() => setShowRetakeConfirmation(false)}
+                className="px-4 py-2 text-sm bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 transition-colors duration-200"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => {
+                  setShowRetakeConfirmation(false);
+                  setIsAssessmentOpen(true);
+                }}
+                className="px-4 py-2 text-sm bg-gold-leaf text-slate-900 rounded-lg hover:bg-gold-leaf-light transition-colors duration-200 font-medium"
+              >
+                Retake Assessment
+              </button>
             </div>
           </div>
         </div>

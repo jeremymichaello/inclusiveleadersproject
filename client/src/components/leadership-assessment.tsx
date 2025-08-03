@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Star, ChevronRight, ChevronLeft, Check } from "lucide-react";
+import { Star, ChevronRight, ChevronLeft, Check, Compass, Target, Heart, Lightbulb, HelpCircle, Eye } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -8,6 +8,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { apiRequest } from "@/lib/queryClient";
 
 interface StarCompassAssessmentProps {
@@ -251,6 +252,32 @@ export default function StarCompassAssessment({ onComplete, onCancel }: StarComp
     currentSituation: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [savedProgress, setSavedProgress] = useState<any>(null);
+  const [showReviewMode, setShowReviewMode] = useState(false);
+  
+  // Save progress to localStorage
+  useEffect(() => {
+    const progressData = {
+      step,
+      currentQuestion,
+      answers,
+      userInfo,
+      timestamp: Date.now()
+    };
+    localStorage.setItem('leadership-assessment-progress', JSON.stringify(progressData));
+  }, [step, currentQuestion, answers, userInfo]);
+  
+  // Load saved progress on mount
+  useEffect(() => {
+    const saved = localStorage.getItem('leadership-assessment-progress');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      // Only restore if less than 24 hours old
+      if (Date.now() - parsed.timestamp < 24 * 60 * 60 * 1000) {
+        setSavedProgress(parsed);
+      }
+    }
+  }, []);
 
   const createLeadershipProfileMutation = useMutation({
     mutationFn: async (profileData: any) => {
@@ -342,9 +369,47 @@ export default function StarCompassAssessment({ onComplete, onCancel }: StarComp
         </ol>
       </div>
       
+      {savedProgress && (
+        <div className="bg-orange-900/20 border border-orange-500/30 rounded-lg p-4 mb-4">
+          <div className="flex items-start gap-3">
+            <div className="w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></div>
+            <div className="flex-1">
+              <h4 className="text-sm font-semibold text-orange-300 mb-1">Previous Assessment Found</h4>
+              <p className="text-xs text-gray-300 mb-3">
+                You have an unfinished assessment from {new Date(savedProgress.timestamp).toLocaleDateString()}. 
+                You were on question {savedProgress.currentQuestion + 1} of {assessmentQuestions.length}.
+              </p>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => {
+                    setStep(savedProgress.step);
+                    setCurrentQuestion(savedProgress.currentQuestion);
+                    setAnswers(savedProgress.answers);
+                    setUserInfo(savedProgress.userInfo);
+                    setSavedProgress(null);
+                  }}
+                  className="text-xs bg-orange-600 hover:bg-orange-700 text-white px-3 py-1 rounded transition-colors"
+                >
+                  Continue Previous
+                </button>
+                <button
+                  onClick={() => {
+                    localStorage.removeItem('leadership-assessment-progress');
+                    setSavedProgress(null);
+                  }}
+                  className="text-xs text-gray-400 hover:text-gray-300 px-3 py-1 rounded transition-colors"
+                >
+                  Start Fresh
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      
       <div className="flex justify-center">
         <Button onClick={() => setStep('userInfo')} className="themed-btn">
-          Begin Assessment
+          {savedProgress ? 'Start New Assessment' : 'Begin Assessment'}
           <ChevronRight className="h-4 w-4 ml-2" />
         </Button>
       </div>
@@ -460,9 +525,22 @@ export default function StarCompassAssessment({ onComplete, onCancel }: StarComp
                   Think about your current challenging situation as you answer these questions.
                 </p>
                 <Progress value={(currentQuestion / assessmentQuestions.length) * 100} className="h-2" />
-                <p className="text-xs text-gray-500">
-                  Question {currentQuestion + 1} of {assessmentQuestions.length}
-                </p>
+                <div className="flex items-center justify-between">
+                  <p className="text-xs text-gray-500">
+                    Question {currentQuestion + 1} of {assessmentQuestions.length} • {Math.round(((currentQuestion + 1) / assessmentQuestions.length) * 100)}% Complete
+                  </p>
+                  <div className="flex items-center gap-2">
+                    {currentQuestion > 0 && (
+                      <button
+                        onClick={() => setShowReviewMode(!showReviewMode)}
+                        className="text-xs text-orange-400 hover:text-orange-300 flex items-center gap-1 transition-colors"
+                      >
+                        <Eye className="w-3 h-3" />
+                        {showReviewMode ? 'Hide' : 'Review'} Answers
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
             )}
           </CardHeader>
@@ -484,23 +562,108 @@ export default function StarCompassAssessment({ onComplete, onCancel }: StarComp
                     onValueChange={(value) => handleAnswerChange(question.id, value)}
                     className="space-y-3"
                   >
-                    {question.options.map((option) => (
-                      <div key={option.value} className="flex items-start space-x-3">
-                        <RadioGroupItem
-                          value={option.value}
-                          id={option.value}
-                          className="mt-1 border-orange-400 text-orange-400"
-                        />
-                        <Label
-                          htmlFor={option.value}
-                          className="text-gray-300 leading-relaxed cursor-pointer flex-1"
-                        >
-                          {option.text}
-                        </Label>
-                      </div>
-                    ))}
+                    {question.options.map((option) => {
+                      const directionColors = {
+                        north: 'text-red-400 border-red-400',
+                        east: 'text-blue-400 border-blue-400', 
+                        south: 'text-green-400 border-green-400',
+                        west: 'text-yellow-400 border-yellow-400'
+                      };
+                      const directionIcons = {
+                        north: Compass,
+                        east: Target,
+                        south: Heart,
+                        west: Lightbulb
+                      };
+                      const directionTooltips = {
+                        north: 'Visionary & Goal-Driven: Focuses on long-term vision and ambitious outcomes',
+                        east: 'Analytical & Systematic: Emphasizes data, planning, and structured execution',
+                        south: 'People-Focused & Collaborative: Prioritizes relationships and team harmony',
+                        west: 'Creative & Adaptive: Values innovation, flexibility, and new possibilities'
+                      };
+                      const IconComponent = directionIcons[option.direction];
+                      
+                      return (
+                        <div key={option.value} className="flex items-start space-x-3 group">
+                          <RadioGroupItem
+                            value={option.value}
+                            id={option.value}
+                            className={`mt-1 ${directionColors[option.direction]}`}
+                          />
+                          <div className="flex items-start gap-2 flex-1">
+                            <div className="flex items-center gap-2 mt-0.5">
+                              <IconComponent className={`w-4 h-4 ${directionColors[option.direction].split(' ')[0]}`} />
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <HelpCircle className="w-3 h-3 text-gray-500 hover:text-gray-400 cursor-help" />
+                                </TooltipTrigger>
+                                <TooltipContent side="right" className="max-w-xs">
+                                  <p className="text-sm">
+                                    <strong className="capitalize">{option.direction}</strong>: {directionTooltips[option.direction]}
+                                  </p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </div>
+                            <Label
+                              htmlFor={option.value}
+                              className="text-gray-300 leading-relaxed cursor-pointer flex-1 group-hover:text-gray-200 transition-colors"
+                            >
+                              {option.text}
+                            </Label>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </RadioGroup>
                 </div>
+                
+                {/* Answer Review Panel */}
+                {showReviewMode && currentQuestion > 0 && (
+                  <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-sm font-semibold text-orange-400">Previous Answers</h4>
+                      <button
+                        onClick={() => setShowReviewMode(false)}
+                        className="text-gray-400 hover:text-gray-300 text-sm"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <div className="space-y-2 max-h-40 overflow-y-auto">
+                      {assessmentQuestions.slice(0, currentQuestion).map((q, index) => {
+                        const answer = answers[q.id];
+                        const selectedOption = answer ? q.options.find(opt => opt.value === answer) : null;
+                        return (
+                          <div key={q.id} className="text-xs p-2 bg-slate-700/30 rounded border border-slate-600">
+                            <div className="font-medium text-gray-300 mb-1">Q{index + 1}: {q.question.substring(0, 50)}...</div>
+                            {selectedOption ? (
+                              <div className="text-gray-400 flex items-center gap-1">
+                                <span className={`w-2 h-2 rounded-full ${
+                                  selectedOption.direction === 'north' ? 'bg-red-400' :
+                                  selectedOption.direction === 'east' ? 'bg-blue-400' :
+                                  selectedOption.direction === 'south' ? 'bg-green-400' :
+                                  'bg-yellow-400'
+                                }`}></span>
+                                {selectedOption.text.substring(0, 60)}...
+                                <button
+                                  onClick={() => {
+                                    setCurrentQuestion(index);
+                                    setShowReviewMode(false);
+                                  }}
+                                  className="ml-auto text-orange-400 hover:text-orange-300"
+                                >
+                                  Edit
+                                </button>
+                              </div>
+                            ) : (
+                              <div className="text-gray-500">Not answered</div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
                 
                 <div className="flex justify-between pt-4">
                   <Button
