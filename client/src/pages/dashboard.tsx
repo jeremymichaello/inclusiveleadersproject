@@ -160,7 +160,9 @@ export default function Dashboard() {
               <Compass className="w-3 h-3 text-black" />
               <h2 className="font-display text-xs font-bold text-black drop-shadow-sm">Your Leadership Profile</h2>
             </div>
-            
+            <p className="text-[10px] text-black/80 opacity-90 leading-tight">
+              <strong className="text-black">Evolving</strong> through training insights
+            </p>
             
             {/* Curtain draping effect */}
             <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-b from-transparent to-amber-300/30 rounded-b-[50px]"></div>
