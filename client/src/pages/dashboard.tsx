@@ -119,7 +119,7 @@ export default function Dashboard() {
 
 
   return (
-    <div className="relative min-h-screen executive-background">
+    <div className="relative min-h-screen executive-background flex flex-col">
       {/* Professional Navigation Header with Star Logo */}
       <DashboardHeader 
         user={user}
@@ -143,7 +143,7 @@ export default function Dashboard() {
         <ChevronRight className="w-6 h-6 text-gold-leaf" />
       </button>
       {/* Main Leadership Journey Display */}
-      <main className="relative z-10 py-1 pt-[0px] pb-[0px]">
+      <main className="relative z-10 flex-1 flex flex-col justify-center pb-24">
         <div className="max-w-3xl mx-auto px-2">
           
           {/* Central Journey Display */}
