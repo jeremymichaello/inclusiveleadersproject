@@ -10,6 +10,22 @@
    CSS CUSTOM PROPERTIES - Design System Variables
    ========================================================================== */
 
+/* ==========================================================================
+   STARFIELD ANIMATIONS - Twinkling Night Sky Effects
+   ========================================================================== */
+
+@keyframes twinkle {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+@keyframes slowTwinkle {
+  0% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+  100% { opacity: 0.6; transform: scale(1); }
+}
+
 :root {
   /* Elite Executive Color Palette */
   --gold-leaf: hsl(45, 100%, 75%);
@@ -137,7 +153,28 @@
     @apply font-sans antialiased bg-background text-foreground;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-feature-settings: 'liga' 1, 'kern' 1, 'case' 1;
-    background: linear-gradient(135deg, var(--leather-dark) 0%, var(--wood-mahogany) 25%, var(--leather-medium) 75%, var(--leather-light) 100%);
+    background: 
+      /* Twinkling stars */
+      radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(2px 2px at 160px 30px, #ffffff, transparent),
+      radial-gradient(1px 1px at 200px 90px, rgba(255,255,255,0.8), transparent),
+      radial-gradient(2px 2px at 240px 20px, #ffffff, transparent),
+      radial-gradient(1px 1px at 280px 60px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 320px 100px, #ffffff, transparent),
+      radial-gradient(2px 2px at 360px 40px, rgba(255,255,255,0.8), transparent),
+      /* Night blue gradient */
+      linear-gradient(135deg, 
+        hsl(220, 70%, 15%) 0%, 
+        hsl(230, 80%, 20%) 25%, 
+        hsl(240, 75%, 25%) 50%, 
+        hsl(235, 70%, 18%) 75%, 
+        hsl(225, 65%, 12%) 100%);
+    background-repeat: repeat;
+    background-size: 400px 300px, 400px 300px, 400px 300px, 400px 300px, 400px 300px, 400px 300px, 400px 300px, 400px 300px, 400px 300px, 400px 300px, 100% 100%;
+    animation: twinkle 3s ease-in-out infinite alternate;
     color: var(--text-primary);
     overflow-x: hidden;
     line-height: 1.65;
@@ -471,17 +508,21 @@
 
 .executive-background {
   background: 
-    /* Subtle elegance */
-    radial-gradient(circle at 20% 30%, rgba(184, 134, 11, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 80% 70%, rgba(139, 69, 19, 0.06) 0%, transparent 35%),
-    /* Clean leather base */
+    /* Starfield overlay */
+    radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 75% 25%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 60% 80%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 15% 75%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.9), transparent),
+    /* Deep night blue base */
     linear-gradient(145deg, 
-      hsl(25, 20%, 18%) 0%, 
-      hsl(30, 25%, 22%) 25%,
-      hsl(25, 30%, 25%) 50%,
-      hsl(30, 25%, 28%) 75%,
-      hsl(25, 20%, 20%) 100%
+      hsl(225, 60%, 18%) 0%, 
+      hsl(235, 70%, 22%) 25%,
+      hsl(240, 65%, 25%) 50%,
+      hsl(230, 60%, 20%) 75%,
+      hsl(220, 55%, 16%) 100%
     );
+  background-size: 300px 200px, 300px 200px, 300px 200px, 300px 200px, 300px 200px, 100% 100%;
   position: relative;
 }
 
@@ -493,13 +534,13 @@
   right: 0;
   bottom: 0;
   background: 
-    /* Minimal texture */
+    /* Subtle nebula effect */
     repeating-linear-gradient(
       45deg,
       transparent 0px,
-      rgba(184, 134, 11, 0.02) 1px,
+      rgba(135, 206, 235, 0.03) 1px,
       transparent 2px,
-      transparent 20px
+      transparent 30px
     );
   pointer-events: none;
 }
@@ -512,12 +553,13 @@
   right: 0;
   bottom: 0;
   background: 
-    /* Clean subtle dots */
-    radial-gradient(circle at 25% 25%, rgba(184, 134, 11, 0.1) 0.5px, transparent 1px),
-    radial-gradient(circle at 75% 75%, rgba(184, 134, 11, 0.08) 0.5px, transparent 1px);
-  background-size: 40px 40px, 60px 60px;
-  opacity: 0.3;
+    /* Distant stars */
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.4) 0.5px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.3) 0.5px, transparent 1px);
+  background-size: 60px 60px, 80px 80px;
+  opacity: 0.6;
   pointer-events: none;
+  animation: slowTwinkle 4s ease-in-out infinite alternate;
 }
 
 .luxury-card {

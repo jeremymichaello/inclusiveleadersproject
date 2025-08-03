@@ -43,7 +43,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
           
           <div className="flex items-center space-x-4">
             {/* Team Status */}
-            {teams.length > 0 ? (
+            {teams.length > 0 && (
               <div className="hidden md:flex items-center space-x-2">
                 <div className="luxury-card px-3 py-1.5 rounded-lg">
                   <span className="text-xs executive-text">Team</span>
@@ -53,12 +53,6 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
                   <div className="w-7 h-7 bg-brand-success rounded-full border-2 border-surface-primary shadow-sm"></div>
                   <div className="w-7 h-7 bg-brand-accent rounded-full border-2 border-surface-primary shadow-sm"></div>
                   <div className="w-7 h-7 bg-brand-info rounded-full border-2 border-surface-primary shadow-sm"></div>
-                </div>
-              </div>
-            ) : (
-              <div className="hidden md:flex items-center space-x-2">
-                <div className="luxury-card px-3 py-2 rounded-lg shadow-medium hover:shadow-elevated transition-all duration-200">
-                  <span className="text-sm gold-leaf-text font-bold">Individual</span>
                 </div>
               </div>
             )}
