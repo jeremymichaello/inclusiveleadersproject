@@ -137,7 +137,7 @@ export default function Dashboard() {
           </div>
 
             {/* Leadership Profile Horizontal Slider */}
-            <div className="rounded-lg p-3 bg-slate-900/95 backdrop-blur-sm border border-slate-600/40 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="rounded-lg p-3 bg-white/90 border-8 border-amber-900 shadow-[0_0_0_2px_#8b4513,0_0_0_4px_#a0522d,inset_0_2px_4px_rgba(139,69,19,0.3),0_8px_16px_rgba(0,0,0,0.4)] relative before:absolute before:inset-2 before:border-2 before:border-amber-800/30 before:rounded before:pointer-events-none after:absolute after:inset-0 after:bg-gradient-to-br after:from-amber-100/20 after:via-transparent after:to-amber-900/10 after:rounded-lg after:pointer-events-none transition-all duration-300">
               <div className="text-center mb-3 bg-gradient-to-b from-stone-200 to-stone-300 border-t-2 border-stone-100 border-b border-stone-400 shadow-[0_4px_8px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.5)] rounded-t-sm px-4 py-3 relative before:absolute before:inset-x-0 before:-bottom-1 before:h-1 before:bg-gradient-to-b before:from-stone-400 before:to-stone-500 before:shadow-sm">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Compass className="w-4 h-4 text-slate-700" />
