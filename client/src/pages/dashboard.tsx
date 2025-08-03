@@ -5,18 +5,13 @@ import { Link, useLocation } from "wouter";
 import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Heart, Brain } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
-import UnitCard from "@/components/unit-card";
-import AchievementBadge from "@/components/achievement-badge";
 import AccessibilityMenu from "@/components/accessibility-menu";
-import EmojiReactions from "@/components/emoji-reactions";
 import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import MicroLearningObjectives from "@/components/micro-learning-objectives";
 import Starfield from "@/components/starfield";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
-import ProgressOverview from "@/components/dashboard/ProgressOverview";
 import HeroStar from "@/components/dashboard/HeroStar";
-import LearningUnits from "@/components/dashboard/LearningUnits";
 import TeamCollaboration from "@/components/dashboard/TeamCollaboration";
 
 import { User, Team } from '@/types/dashboard';
@@ -133,68 +128,68 @@ export default function Dashboard() {
       <main className="relative z-10">
         <div className="dashboard-container">
           {/* Leadership Journey Card */}
-          <section className="mb-8">
-            <div className="content-card p-8 text-center">
+          <section>
+            <div className="content-card p-6 text-center">
               {/* Clean Title Header */}
-              <div className="mb-8">
+              <div className="mb-6">
                 <h1 className="font-display text-heading-1 gradient-text mb-2">Your Leadership Journey</h1>
                 <p className="text-body text-text-secondary">Navigate your path through the four dimensions of inclusive leadership</p>
               </div>
 
               {/* Hero Star Component */}
-              <div className="mb-8">
+              <div className="mb-6">
                 <HeroStar />
               </div>
 
-              {/* Progress Overview */}
-              <div className="mb-8">
-                <ProgressOverview 
-                  progressData={{
-                    overall: 0,
-                    modulesCompleted: 0,
-                    totalModules: units.length * 8, // Assuming 8 modules per unit
-                    currentStreak: 0,
-                    totalTimeSpent: 0
-                  }}
-                  teams={teams}
-                />
+              {/* Simplified Progress Display */}
+              <div className="mb-6">
+                <div className="bg-gray-800/50 rounded-lg p-4 border border-gray-700">
+                  <h3 className="text-lg font-semibold gradient-text mb-3">Your Progress</h3>
+                  <div className="grid grid-cols-2 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-orange-400">0</div>
+                      <div className="text-sm text-gray-400">Modules Completed</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-orange-400">{units.length * 8}</div>
+                      <div className="text-sm text-gray-400">Total Modules</div>
+                    </div>
+                  </div>
+                  <div className="mt-4">
+                    <div className="bg-gray-700 rounded-full h-2">
+                      <div className="bg-gradient-to-r from-orange-400 to-orange-300 h-2 rounded-full" style={{width: '0%'}}></div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Quick Actions */}
-              <div className="flex flex-wrap justify-center gap-4">
+              <div className="flex flex-wrap justify-center gap-3">
                 <button 
                   onClick={() => handleOpenModal('microObjectives')}
-                  className="themed-btn flex items-center gap-2 px-6 py-3"
+                  className="themed-btn flex items-center gap-2 px-4 py-2 text-sm"
                 >
-                  <BookOpen className="w-5 h-5" />
+                  <BookOpen className="w-4 h-4" />
                   Current Objectives
                 </button>
                 <button 
                   onClick={() => handleOpenModal('socialShare')}
-                  className="themed-btn-secondary flex items-center gap-2 px-6 py-3"
+                  className="themed-btn-secondary flex items-center gap-2 px-4 py-2 text-sm"
                 >
-                  <Share2 className="w-5 h-5" />
+                  <Share2 className="w-4 h-4" />
                   Share Progress
                 </button>
                 <button 
                   onClick={() => handleOpenModal('sensoryLessons')}
-                  className="themed-btn-secondary flex items-center gap-2 px-6 py-3"
+                  className="themed-btn-secondary flex items-center gap-2 px-4 py-2 text-sm"
                 >
-                  <Brain className="w-5 h-5" />
+                  <Brain className="w-4 h-4" />
                   Mindfulness
                 </button>
               </div>
             </div>
           </section>
 
-          {/* Learning Units Grid */}
-          <section className="mb-8">
-            <div className="mb-6">
-              <h2 className="font-display text-heading-2 gradient-text mb-2">Learning Paths</h2>
-              <p className="text-body text-text-secondary">Explore the four leadership dimensions through structured modules</p>
-            </div>
-            <LearningUnits units={units} />
-          </section>
         </div>
       </main>
 
