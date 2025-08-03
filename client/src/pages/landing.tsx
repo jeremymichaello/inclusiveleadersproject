@@ -71,7 +71,7 @@ export default function Landing() {
         onClose={() => setShowTeamModal(false)} 
       />
       
-      {/* Crop out unwanted UI elements */}
+      {/* Deployment-ready styling */}
       <style dangerouslySetInnerHTML={{
         __html: `
           /* Hide toast notifications */
@@ -79,48 +79,73 @@ export default function Landing() {
             display: none !important;
           }
           
-          /* Crop out blue banner from top */
+          /* Ensure clean full-screen layout for deployment */
           body {
-            margin-top: -50px !important;
-            padding-top: 50px !important;
             overflow-x: hidden !important;
+            margin: 0 !important;
+            padding: 0 !important;
           }
           
-          /* Crop video to remove watermark and adjust positioning */
+          /* Video positioning optimized for deployment */
           .video-bg {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
             object-fit: cover !important;
-            object-position: 0% 0% !important;
-            transform: scale(1.1) translateY(-25px) !important;
-            clip-path: inset(25px 80px 0px 0px) !important;
+            object-position: center center !important;
+            z-index: -1 !important;
           }
           
-          /* Create overlay to mask Veo watermark area */
+          /* Mask video watermark area (bottom-right) */
           .video-bg::after {
             content: '' !important;
             position: absolute !important;
-            bottom: 10px !important;
-            right: 10px !important;
-            width: 100px !important;
-            height: 40px !important;
-            background: rgba(0, 0, 0, 0.8) !important;
-            backdrop-filter: blur(10px) !important;
-            display: block !important;
-            z-index: 5 !important;
+            bottom: 15px !important;
+            right: 15px !important;
+            width: 80px !important;
+            height: 30px !important;
+            background: linear-gradient(135deg, transparent 30%, rgba(0, 0, 0, 0.6) 100%) !important;
+            backdrop-filter: blur(8px) !important;
+            border-radius: 4px !important;
+            z-index: 1 !important;
           }
           
-          /* Force hide any remaining UI elements */
-          div[style*="position: fixed"][style*="top: 0"],
-          div[style*="background-color: rgb(0, 102, 204)"],
+          /* Hide development-only UI elements (safe for deployment) */
           .replit-ui-banner,
-          [data-cy="deployment-banner"] {
+          [data-cy="deployment-banner"],
+          div[data-testid*="banner"] {
             display: none !important;
             visibility: hidden !important;
           }
           
-          /* Adjust main container to account for cropping */
+          /* Ensure proper container sizing */
           .relative.min-h-screen {
-            margin-top: 0 !important;
-            min-height: calc(100vh + 25px) !important;
+            position: relative !important;
+            min-height: 100vh !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+          
+          /* Responsive text sizing for deployment */
+          @media (max-width: 768px) {
+            .font-display.text-hero {
+              font-size: 3rem !important;
+              line-height: 1.1 !important;
+            }
+          }
+          
+          @media (max-width: 480px) {
+            .font-display.text-hero {
+              font-size: 2.5rem !important;
+            }
+            
+            .flex.flex-col.sm\\:flex-row {
+              flex-direction: column !important;
+              gap: 1rem !important;
+            }
           }
         `
       }} />
