@@ -75,7 +75,7 @@ export default function Landing() {
       >
         <div className="text-right motion-safe:fade-in">
           {/* Hero Title with proper heading hierarchy - Far Right Position */}
-          <h1 className="font-display gradient-text mb-6 tracking-tight focus:outline-none text-[90px] whitespace-pre-line" tabIndex={-1}>{`The Inclusive
+          <h1 className="font-display gradient-text mb-6 tracking-tight focus:outline-none text-[90px] whitespace-pre-line" tabIndex={-1}>{`Inclusive
 Leader's 
 Project`}</h1>
           
