@@ -11,6 +11,11 @@
    ========================================================================== */
 
 :root {
+  /* Leather Background Colors */
+  --leather-dark: hsl(25, 35%, 15%);
+  --leather-medium: hsl(25, 30%, 20%);
+  --leather-light: hsl(25, 25%, 25%);
+  --leather-accent: hsl(35, 45%, 30%);
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(20, 14.3%, 4.1%);
   --muted: hsl(60, 4.8%, 95.9%);
@@ -289,24 +294,94 @@
 }
 
 /* ==========================================================================
+   LEATHER EMBOSSED BACKGROUND SYSTEM
+   ========================================================================== */
+
+.leather-background {
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(160, 82, 45, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(101, 67, 33, 0.12) 0%, transparent 50%),
+    linear-gradient(135deg, var(--leather-dark) 0%, var(--leather-medium) 50%, var(--leather-light) 100%);
+  position: relative;
+}
+
+.leather-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 1px,
+      rgba(139, 69, 19, 0.03) 2px,
+      rgba(139, 69, 19, 0.03) 3px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 1px,
+      rgba(160, 82, 45, 0.02) 2px,
+      rgba(160, 82, 45, 0.02) 3px
+    );
+  pointer-events: none;
+}
+
+.leather-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(101, 67, 33, 0.15) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(139, 69, 19, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px, 35px 35px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.embossed-card {
+  background: rgba(30, 30, 30, 0.8);
+  border: 1px solid rgba(139, 69, 19, 0.3);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    0 2px 4px rgba(139, 69, 19, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.embossed-text {
+  text-shadow: 
+    0 1px 0 rgba(0, 0, 0, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
    MODERN DASHBOARD SYSTEM - Layout & Grid
    ========================================================================== */
 
 .dashboard-container {
-  max-width: 90rem;
+  max-width: 80rem;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 2rem 1rem;
 }
 
 @media (min-width: 768px) {
   .dashboard-container {
-    padding: 1.5rem;
+    padding: 2.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .dashboard-container {
-    padding: 2rem;
+    padding: 3rem;
   }
 }
 

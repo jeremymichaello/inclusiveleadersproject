@@ -114,8 +114,7 @@ export default function Dashboard() {
 
 
   return (
-    <div className="relative min-h-screen">
-      <Starfield />
+    <div className="relative min-h-screen leather-background">
       
       {/* Professional Navigation Header with Star Logo */}
       <DashboardHeader 
@@ -128,68 +127,67 @@ export default function Dashboard() {
       <main className="relative z-10">
         <div className="dashboard-container">
           {/* Leadership Journey Card */}
-          <section>
-            <div className="content-card p-6 text-center">
-              {/* Clean Title Header */}
-              <div className="mb-6">
-                <h1 className="font-display text-heading-1 gradient-text mb-2">Your Leadership Journey</h1>
-                <p className="text-body text-text-secondary">Navigate your path through the four dimensions of inclusive leadership</p>
+          <section className="flex justify-center">
+            <div className="embossed-card rounded-2xl p-8 text-center max-w-4xl mx-auto">
+              {/* Elegant Title Header */}
+              <div className="mb-8">
+                <h1 className="font-display text-5xl font-bold gradient-text mb-4 embossed-text">Your Leadership Journey</h1>
+                <p className="text-lg text-text-secondary embossed-text">Navigate your path through the four dimensions of inclusive leadership</p>
               </div>
 
               {/* Hero Star Component */}
-              <div className="mb-6">
+              <div className="mb-8">
                 <HeroStar />
               </div>
 
-              {/* Simplified Progress Display */}
-              <div className="mb-6">
-                <div className="bg-gray-800/50 rounded-lg p-4 border border-gray-700">
-                  <h3 className="text-lg font-semibold gradient-text mb-3">Your Progress</h3>
-                  <div className="grid grid-cols-2 gap-4 text-center">
-                    <div>
-                      <div className="text-2xl font-bold text-orange-400">0</div>
-                      <div className="text-sm text-gray-400">Modules Completed</div>
+              {/* Refined Progress Display */}
+              <div className="mb-8">
+                <div className="embossed-card rounded-xl p-6 border border-amber-900/30">
+                  <h3 className="text-xl font-bold gradient-text mb-4 embossed-text">Progress Overview</h3>
+                  <div className="grid grid-cols-2 gap-6 text-center">
+                    <div className="p-4 rounded-lg bg-gradient-to-b from-amber-900/20 to-amber-950/30">
+                      <div className="text-3xl font-bold text-amber-400 embossed-text mb-2">0</div>
+                      <div className="text-sm text-amber-200/80 embossed-text">Modules Completed</div>
                     </div>
-                    <div>
-                      <div className="text-2xl font-bold text-orange-400">{units.length * 8}</div>
-                      <div className="text-sm text-gray-400">Total Modules</div>
+                    <div className="p-4 rounded-lg bg-gradient-to-b from-amber-900/20 to-amber-950/30">
+                      <div className="text-3xl font-bold text-amber-400 embossed-text mb-2">{units.length * 8}</div>
+                      <div className="text-sm text-amber-200/80 embossed-text">Total Modules</div>
                     </div>
                   </div>
-                  <div className="mt-4">
-                    <div className="bg-gray-700 rounded-full h-2">
-                      <div className="bg-gradient-to-r from-orange-400 to-orange-300 h-2 rounded-full" style={{width: '0%'}}></div>
+                  <div className="mt-6">
+                    <div className="bg-amber-950/50 rounded-full h-3 border border-amber-900/40">
+                      <div className="bg-gradient-to-r from-amber-500 to-amber-400 h-3 rounded-full shadow-lg" style={{width: '0%'}}></div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Quick Actions */}
-              <div className="flex flex-wrap justify-center gap-3">
+              {/* Refined Action Buttons */}
+              <div className="flex flex-wrap justify-center gap-4">
                 <button 
                   onClick={() => handleOpenModal('microObjectives')}
-                  className="themed-btn flex items-center gap-2 px-4 py-2 text-sm"
+                  className="embossed-card px-6 py-3 rounded-lg border border-amber-900/30 bg-gradient-to-b from-amber-900/20 to-amber-950/30 text-amber-200 hover:from-amber-800/30 hover:to-amber-900/40 transition-all duration-300 flex items-center gap-2"
                 >
-                  <BookOpen className="w-4 h-4" />
-                  Current Objectives
+                  <BookOpen className="w-5 h-5" />
+                  <span className="embossed-text font-medium">Current Objectives</span>
                 </button>
                 <button 
                   onClick={() => handleOpenModal('socialShare')}
-                  className="themed-btn-secondary flex items-center gap-2 px-4 py-2 text-sm"
+                  className="embossed-card px-6 py-3 rounded-lg border border-amber-900/30 bg-gradient-to-b from-amber-900/20 to-amber-950/30 text-amber-200 hover:from-amber-800/30 hover:to-amber-900/40 transition-all duration-300 flex items-center gap-2"
                 >
-                  <Share2 className="w-4 h-4" />
-                  Share Progress
+                  <Share2 className="w-5 h-5" />
+                  <span className="embossed-text font-medium">Share Progress</span>
                 </button>
                 <button 
                   onClick={() => handleOpenModal('sensoryLessons')}
-                  className="themed-btn-secondary flex items-center gap-2 px-4 py-2 text-sm"
+                  className="embossed-card px-6 py-3 rounded-lg border border-amber-900/30 bg-gradient-to-b from-amber-900/20 to-amber-950/30 text-amber-200 hover:from-amber-800/30 hover:to-amber-900/40 transition-all duration-300 flex items-center gap-2"
                 >
-                  <Brain className="w-4 h-4" />
-                  Mindfulness
+                  <Brain className="w-5 h-5" />
+                  <span className="embossed-text font-medium">Mindfulness</span>
                 </button>
               </div>
             </div>
           </section>
-
         </div>
       </main>
 
