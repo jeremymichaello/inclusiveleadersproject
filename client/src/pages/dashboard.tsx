@@ -141,7 +141,7 @@ export default function Dashboard() {
           <strong className="text-black text-[16px]">Evolving through Learning.</strong>
         </div>
         <div className="text-center mb-1">
-          <span className="text-black/80 text-[16px]">As you grow, your ILP leadership profile will also update with new insights about you with each module completed.</span>
+          <span className="text-black/80 text-[14px]">As you grow, your ILP leadership profile will also update with new insights about you with each module completed.</span>
         </div>
         <p className="text-black/80 opacity-90 mb-2 text-[16px]">Your leadership traits aren't static. You are constantly growing and adapting depending on the context you're facing.</p>
         
