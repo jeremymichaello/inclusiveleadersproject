@@ -16,8 +16,8 @@ export default function Landing() {
       // If already authenticated, go directly to dashboard
       setLocation('/dashboard');
     } else {
-      // Go to the signup page for account creation
-      setLocation('/signup');
+      // Go directly to authentication
+      window.location.href = '/api/login';
     }
   };
 
