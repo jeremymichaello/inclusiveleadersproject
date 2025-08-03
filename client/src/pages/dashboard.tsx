@@ -138,7 +138,7 @@ export default function Dashboard() {
           </div>
 
             {/* Leadership Profile Horizontal Slider */}
-            <div className="luxury-card rounded-lg p-3 bg-gradient-to-br from-slate-900/90 to-gray-900/90 backdrop-blur-sm border border-slate-700/50 shadow-elevated hover:shadow-floating transition-all duration-300">
+            <div className="rounded-lg p-3 bg-slate-900/95 backdrop-blur-sm border border-slate-600/40 shadow-lg hover:shadow-xl transition-all duration-300">
               <div className="text-center mb-3">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Compass className="w-4 h-4 text-blue-400" />
@@ -163,7 +163,7 @@ export default function Dashboard() {
                     <div className="w-full flex-shrink-0 px-2">
                       <div className="space-y-3">
                         {/* Contextual Leadership Profile */}
-                        <div className="luxury-card rounded p-4 bg-blue-950/80 border border-blue-800/60">
+                        <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md">
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-2">
                               <Compass className="w-4 h-4 text-blue-400" />
@@ -204,7 +204,7 @@ export default function Dashboard() {
                         </div>
 
                         {/* Dynamic Growth & Evolution */}
-                        <div className="luxury-card rounded p-4 bg-indigo-950/80 border border-indigo-800/60">
+                        <div className="rounded p-4 bg-indigo-950/80 border border-indigo-800/60 shadow-md">
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-2">
                               <TrendingUp className="w-4 h-4 text-purple-400" />
@@ -256,7 +256,7 @@ export default function Dashboard() {
                     
                     {/* Slide 2: Primary Strengths */}
                     <div className="w-full flex-shrink-0 px-2">
-                      <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50 h-full">
+                      <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
                             <Target className="w-4 h-4 text-orange-400" />
@@ -298,7 +298,7 @@ export default function Dashboard() {
                     
                     {/* Slide 3: Communication Style */}
                     <div className="w-full flex-shrink-0 px-2">
-                      <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50 h-full">
+                      <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
                             <Heart className="w-4 h-4 text-purple-400" />
@@ -345,7 +345,7 @@ export default function Dashboard() {
                     
                     {/* Slide 4: Contextual Traits */}
                     <div className="w-full flex-shrink-0 px-2">
-                      <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50 h-full">
+                      <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
                             <Brain className="w-4 h-4 text-blue-400" />
@@ -381,7 +381,7 @@ export default function Dashboard() {
                     
                     {/* Slide 5: Leadership Philosophy */}
                     <div className="w-full flex-shrink-0 px-2">
-                      <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50 h-full">
+                      <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
                             <Lightbulb className="w-4 h-4 text-amber-400" />
@@ -424,7 +424,7 @@ export default function Dashboard() {
                     <div className="w-full flex-shrink-0 px-2">
                       <div className="grid grid-rows-2 gap-2 h-full">
                         {/* Growth Areas */}
-                        <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50">
+                        <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md">
                           <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center gap-2">
                               <TrendingUp className="w-4 h-4 text-teal-400" />
@@ -444,7 +444,7 @@ export default function Dashboard() {
                         </div>
                         
                         {/* Stress Responses */}
-                        <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50">
+                        <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md">
                           <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center gap-2">
                               <AlertTriangle className="w-4 h-4 text-rose-400" />
@@ -468,7 +468,7 @@ export default function Dashboard() {
                   <button 
                     onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
                     disabled={currentSlide === 0}
-                    className="luxury-card w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-slate-800/60 border border-slate-600/40 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <ChevronLeft className="w-4 h-4 text-gold-leaf" />
                   </button>
@@ -492,7 +492,7 @@ export default function Dashboard() {
                   <button 
                     onClick={() => setCurrentSlide(Math.min(5, currentSlide + 1))}
                     disabled={currentSlide === 5}
-                    className="luxury-card w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-slate-800/60 border border-slate-600/40 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <ChevronRight className="w-4 h-4 text-gold-leaf" />
                   </button>
