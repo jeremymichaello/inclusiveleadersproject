@@ -135,7 +135,7 @@ export default function Dashboard() {
         <div className="absolute -top-1 right-6 w-2 h-2 bg-gold-leaf/70 rounded-full shadow-sm border border-gold-leaf"></div>
         
         <div className="flex items-center justify-center mb-1">
-          <h2 className="font-display font-bold text-black drop-shadow-sm text-[20px]">Your Leadership Profile</h2>
+          <h2 className="font-display font-bold text-black drop-shadow-sm text-[18px]">Your Leadership Profile</h2>
         </div>
         <div className="text-center mb-1">
           <strong className="text-black text-[16px]">Evolving through Learning.</strong>
