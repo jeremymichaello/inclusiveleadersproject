@@ -133,7 +133,6 @@ export default function Dashboard() {
           {/* Central Journey Display */}
           {/* Main Title Section */}
           <div className="text-center mb-3">
-            <p className="text-xs executive-text opacity-90">Navigate your path through the four dimensions of inclusive leadership</p>
           </div>
 
             {/* Leadership Profile Horizontal Slider */}
