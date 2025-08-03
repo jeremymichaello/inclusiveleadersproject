@@ -304,7 +304,7 @@ export default function Dashboard() {
               className="relative group cursor-pointer transition-opacity duration-500 hover:opacity-95"
               onClick={() => {
                 // Gentle feedback without motion
-                const element = document.querySelector('.star-container');
+                const element = document.querySelector('.star-container') as HTMLElement;
                 if (element) {
                   element.style.filter = 'brightness(1.1)';
                   setTimeout(() => element.style.filter = '', 1000);
