@@ -497,15 +497,7 @@ export default function Dashboard() {
                 </div>
               </div>
               
-              {leadershipProfile?.updatedAt && (
-                <div className="text-center mt-3 pt-2 border-t border-gold-leaf/20">
-                  <p className="text-xs gold-leaf-text font-medium">
-                    Profile last evolved: {new Date(leadershipProfile.updatedAt).toLocaleDateString('en-US', { 
-                      weekday: 'short', month: 'short', day: 'numeric' 
-                    })}
-                  </p>
-                </div>
-              )}
+              
             </div>
 
         </div>
