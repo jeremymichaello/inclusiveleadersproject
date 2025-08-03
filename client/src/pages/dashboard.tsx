@@ -27,7 +27,10 @@ interface User {
 export default function Dashboard() {
   const { user, isLoading } = useAuth() as { user: User | null; isLoading: boolean };
   const { toast } = useToast();
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
+  
+  // Check if user chose individual learning
+  const isIndividualLearning = new URLSearchParams(window.location.search).get('individual') === 'true';
   const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
   const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
@@ -59,12 +62,12 @@ export default function Dashboard() {
     }
   });
 
-  // Redirect to team setup if user has no teams
+  // Redirect to team setup if user has no teams (unless they chose individual learning)
   useEffect(() => {
-    if (teams.length === 0) {
+    if (teams.length === 0 && !isIndividualLearning) {
       setLocation("/team-setup");
     }
-  }, [teams.length, setLocation]);
+  }, [teams.length, setLocation, isIndividualLearning]);
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -81,7 +84,7 @@ export default function Dashboard() {
     }
   }, [user, isLoading, toast]);
 
-  if (isLoading || !user || teams.length === 0) {
+  if (isLoading || !user || (teams.length === 0 && !isIndividualLearning)) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-400"></div>
@@ -112,7 +115,7 @@ export default function Dashboard() {
             
             <div className="flex items-center space-x-4">
               {/* Team Status */}
-              {teams.length > 0 && (
+              {teams.length > 0 ? (
                 <div className="hidden md:flex items-center space-x-2">
                   <span className="text-sm text-gray-300">Team:</span>
                   <span className="text-orange-400 font-medium">{teams[0].code}</span>
@@ -121,6 +124,11 @@ export default function Dashboard() {
                     <div className="w-6 h-6 bg-blue-500 rounded-full border-2 border-gray-800"></div>
                     <div className="w-6 h-6 bg-purple-500 rounded-full border-2 border-gray-800"></div>
                   </div>
+                </div>
+              ) : (
+                <div className="hidden md:flex items-center space-x-2">
+                  <span className="text-sm text-gray-300">Learning:</span>
+                  <span className="text-purple-400 font-medium">Individual</span>
                 </div>
               )}
 
@@ -319,47 +327,64 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* Team Collaboration Section */}
+      {/* Team Collaboration Section or Individual Learning Info */}
       <section className="relative z-10 py-12 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="content-card p-8 fade-in">
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <h3 className="font-serif text-3xl font-bold gradient-text mb-4">Team Workspace</h3>
+            {teams.length > 0 ? (
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h3 className="font-serif text-3xl font-bold gradient-text mb-4">Team Workspace</h3>
+                  <p className="text-gray-300 mb-6">
+                    Collaborate with your colleagues in real-time, whether you're meeting in person or connecting virtually.
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3">
+                      <Users className="text-orange-400" />
+                      <span>Team Code: <strong className="text-orange-400">{teams[0]?.code}</strong></span>
+                    </div>
+                  </div>
+
+                  <Link href="/team">
+                    <button className="mt-6 px-6 py-3 themed-btn rounded-lg">
+                      Enter Team Workspace
+                    </button>
+                  </Link>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-orange-400 mb-4">Team Members</h4>
+                  <div className="space-y-3">
+                    <div className="team-member">
+                      <div className="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center text-gray-900 font-semibold text-sm">
+                        {userInitials}
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium">{user?.firstName} {user?.lastName} (You)</div>
+                        <div className="text-sm text-gray-400">Working on Module 1.2</div>
+                      </div>
+                      <span className="w-3 h-3 bg-green-500 rounded-full"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center">
+                <h3 className="font-serif text-3xl font-bold gradient-text mb-4">Individual Learning</h3>
                 <p className="text-gray-300 mb-6">
-                  Collaborate with your colleagues in real-time, whether you're meeting in person or connecting virtually.
+                  You're learning individually. You can create or join a team anytime to collaborate with colleagues.
                 </p>
                 
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <Users className="text-orange-400" />
-                    <span>Team Code: <strong className="text-orange-400">{teams[0]?.code}</strong></span>
-                  </div>
-                </div>
-
-                <Link href="/team">
-                  <button className="mt-6 px-6 py-3 themed-btn rounded-lg">
-                    Enter Team Workspace
-                  </button>
-                </Link>
-              </div>
-
-              <div>
-                <h4 className="font-semibold text-orange-400 mb-4">Team Members</h4>
-                <div className="space-y-3">
-                  <div className="team-member">
-                    <div className="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center text-gray-900 font-semibold text-sm">
-                      {userInitials}
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-medium">{user?.firstName} {user?.lastName} (You)</div>
-                      <div className="text-sm text-gray-400">Working on Module 1.2</div>
-                    </div>
-                    <span className="w-3 h-3 bg-green-500 rounded-full"></span>
-                  </div>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Link href="/team-setup">
+                    <button className="px-6 py-3 themed-btn rounded-lg">
+                      Create or Join Team
+                    </button>
+                  </Link>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>

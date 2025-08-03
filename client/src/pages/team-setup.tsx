@@ -92,7 +92,7 @@ export default function TeamSetup() {
       title: "Individual Learning Selected",
       description: "You can always create or join a team later from your dashboard.",
     });
-    setLocation("/");
+    setLocation("/?individual=true");
   };
 
   return (
