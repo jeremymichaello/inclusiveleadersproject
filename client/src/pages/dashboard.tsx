@@ -131,13 +131,11 @@ export default function Dashboard() {
         <div className="max-w-3xl mx-auto px-2">
           
           {/* Central Journey Display */}
-          <div className="luxury-card rounded-xl p-2">
-            
-            {/* Main Title Section */}
-            <div className="text-center mb-3">
-              <h1 className="font-display text-xl font-bold gold-leaf-text mb-1 drop-shadow-lg">Your Leadership Journey</h1>
-              <p className="text-xs executive-text opacity-90">Navigate your path through the four dimensions of inclusive leadership</p>
-            </div>
+          {/* Main Title Section */}
+          <div className="text-center mb-3">
+            <h1 className="font-display text-xl font-bold gold-leaf-text mb-1 drop-shadow-lg">Your Leadership Journey</h1>
+            <p className="text-xs executive-text opacity-90">Navigate your path through the four dimensions of inclusive leadership</p>
+          </div>
 
             {/* Leadership Profile Horizontal Slider */}
             <div className="luxury-card rounded-lg p-3 bg-gradient-to-br from-slate-900/90 to-gray-900/90 backdrop-blur-sm border border-slate-700/50 shadow-elevated hover:shadow-floating transition-all duration-300">
@@ -585,7 +583,6 @@ export default function Dashboard() {
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center border border-surface-primary shadow-lg">2</span>
               </button>
             </div>
-          </div>
         </div>
       </main>
       {/* Accessibility Menu */}
