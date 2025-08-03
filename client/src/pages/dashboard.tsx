@@ -123,74 +123,182 @@ export default function Dashboard() {
         onOpenModal={handleOpenModal}
       />
 
-      {/* Compact Dashboard Layout */}
-      <main className="relative z-10 py-6">
-        <div className="max-w-6xl mx-auto px-4">
-          {/* Leadership Journey Card */}
-          <section className="flex justify-center">
-            <div className="luxury-card rounded-2xl p-6 text-center w-full">
-              {/* Executive Title Header */}
-              <div className="mb-6">
-                <h1 className="font-display text-3xl font-bold gold-leaf-text mb-3">Your Leadership Journey</h1>
-                <p className="text-lg executive-text">Navigate your path through the four dimensions of inclusive leadership</p>
+      {/* Executive Desk Layout */}
+      <main className="relative z-10 py-4">
+        <div className="max-w-7xl mx-auto px-4">
+          
+          {/* Executive Desk Surface - Main Workspace */}
+          <div className="luxury-card rounded-2xl p-6 mb-4">
+            <div className="grid lg:grid-cols-12 gap-6">
+              
+              {/* Left Desk Area - Learning Path & Next Steps */}
+              <div className="lg:col-span-3 space-y-4">
+                {/* Learning Path Preview */}
+                <div className="luxury-card rounded-xl p-4 wood-accent">
+                  <h3 className="text-lg font-bold gold-leaf-text mb-3">Learning Path</h3>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 p-2 luxury-card rounded-lg">
+                      <div className="w-3 h-3 bg-blue-400 rounded-full"></div>
+                      <span className="text-sm executive-text font-medium">NORTH (Sense)</span>
+                    </div>
+                    <div className="flex items-center gap-2 p-2 opacity-60">
+                      <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
+                      <span className="text-sm executive-text">EAST (Connect)</span>
+                    </div>
+                    <div className="flex items-center gap-2 p-2 opacity-60">
+                      <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
+                      <span className="text-sm executive-text">SOUTH (Reflect)</span>
+                    </div>
+                    <div className="flex items-center gap-2 p-2 opacity-60">
+                      <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
+                      <span className="text-sm executive-text">WEST (Act)</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Next Module Recommendation */}
+                <div className="luxury-card rounded-xl p-4">
+                  <h4 className="text-base font-bold gold-leaf-text mb-2">Next Steps</h4>
+                  <p className="text-sm executive-text mb-3">Start with Module 1.1</p>
+                  <div className="text-xs text-text-wood mb-2">Estimated: 15 minutes</div>
+                  <Link href="/units">
+                    <button className="executive-button w-full px-4 py-2 rounded-lg text-sm font-bold">
+                      BEGIN LEARNING
+                    </button>
+                  </Link>
+                </div>
+
+                {/* Learning Goals */}
+                <div className="luxury-card rounded-xl p-4">
+                  <h4 className="text-base font-bold gold-leaf-text mb-2">Weekly Goal</h4>
+                  <div className="text-sm executive-text mb-2">Complete 3 modules</div>
+                  <div className="wood-accent rounded-full h-2 border border-gold-leaf">
+                    <div className="bg-gold-leaf h-2 rounded-full" style={{width: '0%'}}></div>
+                  </div>
+                  <div className="text-xs text-text-wood mt-1">0 of 3 completed</div>
+                </div>
               </div>
 
-              {/* Compact Layout Grid */}
-              <div className="grid lg:grid-cols-3 gap-6 items-start">
+              {/* Center Desk Area - Main Journey Display */}
+              <div className="lg:col-span-6 text-center">
+                {/* Executive Title Header */}
+                <div className="mb-4">
+                  <h1 className="font-display text-2xl font-bold gold-leaf-text mb-2">Leadership Journey</h1>
+                  <p className="text-base executive-text">Navigate the four dimensions of inclusive leadership</p>
+                </div>
+
                 {/* Hero Star Component */}
-                <div className="lg:col-span-1 flex justify-center">
-                  <div className="scale-75">
+                <div className="mb-4 flex justify-center">
+                  <div className="scale-60">
                     <HeroStar />
                   </div>
                 </div>
 
-                {/* Executive Progress Display */}
-                <div className="lg:col-span-2">
-                  <div className="luxury-card rounded-xl p-4 wood-accent">
-                    <h3 className="text-xl font-bold gold-leaf-text mb-4">Progress Overview</h3>
-                    <div className="grid grid-cols-2 gap-4 text-center mb-4">
-                      <div className="luxury-card p-4 rounded-lg">
-                        <div className="text-2xl font-bold gold-leaf-text mb-1">0</div>
-                        <div className="text-sm executive-text">Modules Completed</div>
-                      </div>
-                      <div className="luxury-card p-4 rounded-lg">
-                        <div className="text-2xl font-bold gold-leaf-text mb-1">{units.length * 8}</div>
-                        <div className="text-sm executive-text">Total Modules</div>
-                      </div>
+                {/* Progress Overview */}
+                <div className="luxury-card rounded-xl p-4 wood-accent mb-4">
+                  <div className="grid grid-cols-3 gap-3 text-center mb-3">
+                    <div className="luxury-card p-3 rounded-lg">
+                      <div className="text-xl font-bold gold-leaf-text">0</div>
+                      <div className="text-xs executive-text">Completed</div>
                     </div>
-                    <div className="wood-accent rounded-full h-3 border-2 border-gold-leaf shadow-inner">
-                      <div className="bg-gradient-to-r from-gold-leaf via-gold-leaf-light to-gold-leaf h-3 rounded-full shadow-xl" style={{width: '0%'}}></div>
+                    <div className="luxury-card p-3 rounded-lg">
+                      <div className="text-xl font-bold gold-leaf-text">{units.length * 8}</div>
+                      <div className="text-xs executive-text">Total</div>
+                    </div>
+                    <div className="luxury-card p-3 rounded-lg">
+                      <div className="text-xl font-bold gold-leaf-text">0%</div>
+                      <div className="text-xs executive-text">Progress</div>
                     </div>
                   </div>
+                  <div className="wood-accent rounded-full h-2 border border-gold-leaf cursor-pointer" 
+                       onClick={() => handleOpenModal('microObjectives')}
+                       title="Click for detailed progress">
+                    <div className="bg-gradient-to-r from-gold-leaf via-gold-leaf-light to-gold-leaf h-2 rounded-full" style={{width: '0%'}}></div>
+                  </div>
+                </div>
+
+                {/* Quick Access Actions */}
+                <div className="grid grid-cols-2 gap-2">
+                  <button 
+                    onClick={() => handleOpenModal('microObjectives')}
+                    className="executive-button px-4 py-2 rounded-lg flex items-center gap-2 justify-center"
+                  >
+                    <BookOpen className="w-4 h-4" />
+                    <span className="font-semibold text-sm">Objectives</span>
+                  </button>
+                  <button 
+                    onClick={() => handleOpenModal('socialShare')}
+                    className="executive-button px-4 py-2 rounded-lg flex items-center gap-2 justify-center"
+                  >
+                    <Share2 className="w-4 h-4" />
+                    <span className="font-semibold text-sm">Share</span>
+                  </button>
                 </div>
               </div>
 
-              {/* Compact Action Buttons */}
-              <div className="flex flex-wrap justify-center gap-3 mt-6">
-                <button 
-                  onClick={() => handleOpenModal('microObjectives')}
-                  className="executive-button px-6 py-3 rounded-lg flex items-center gap-2"
-                >
-                  <BookOpen className="w-5 h-5" />
-                  <span className="font-semibold text-base">Objectives</span>
-                </button>
-                <button 
-                  onClick={() => handleOpenModal('socialShare')}
-                  className="executive-button px-6 py-3 rounded-lg flex items-center gap-2"
-                >
-                  <Share2 className="w-5 h-5" />
-                  <span className="font-semibold text-base">Share</span>
-                </button>
-                <button 
-                  onClick={() => handleOpenModal('sensoryLessons')}
-                  className="executive-button px-6 py-3 rounded-lg flex items-center gap-2"
-                >
-                  <Brain className="w-5 h-5" />
-                  <span className="font-semibold text-base">Mindfulness</span>
-                </button>
+              {/* Right Desk Area - Activity & Tools */}
+              <div className="lg:col-span-3 space-y-4">
+                {/* Achievement Milestones */}
+                <div className="luxury-card rounded-xl p-4">
+                  <h4 className="text-base font-bold gold-leaf-text mb-3">Achievements</h4>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 p-2 opacity-40">
+                      <div className="w-6 h-6 bg-gray-600 rounded-full flex items-center justify-center">
+                        <span className="text-xs">🌟</span>
+                      </div>
+                      <span className="text-xs executive-text">First Module</span>
+                    </div>
+                    <div className="flex items-center gap-2 p-2 opacity-40">
+                      <div className="w-6 h-6 bg-gray-600 rounded-full flex items-center justify-center">
+                        <span className="text-xs">🎯</span>
+                      </div>
+                      <span className="text-xs executive-text">Unit Complete</span>
+                    </div>
+                    <div className="flex items-center gap-2 p-2 opacity-40">
+                      <div className="w-6 h-6 bg-gray-600 rounded-full flex items-center justify-center">
+                        <span className="text-xs">👑</span>
+                      </div>
+                      <span className="text-xs executive-text">Leadership Pro</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Recent Activity Feed */}
+                <div className="luxury-card rounded-xl p-4">
+                  <h4 className="text-base font-bold gold-leaf-text mb-3">Recent Activity</h4>
+                  <div className="space-y-2">
+                    <div className="text-xs text-text-wood">
+                      No recent activity.
+                    </div>
+                    <div className="text-xs text-text-wood opacity-60">
+                      Start your first module to see updates here.
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick Tools */}
+                <div className="luxury-card rounded-xl p-4">
+                  <h4 className="text-base font-bold gold-leaf-text mb-3">Quick Tools</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button 
+                      onClick={() => handleOpenModal('sensoryLessons')}
+                      className="executive-button p-2 rounded-lg flex flex-col items-center gap-1"
+                    >
+                      <Brain className="w-4 h-4" />
+                      <span className="text-xs">Focus</span>
+                    </button>
+                    <button 
+                      className="executive-button p-2 rounded-lg flex flex-col items-center gap-1"
+                      title="Bookmarks (Coming Soon)"
+                    >
+                      <Heart className="w-4 h-4" />
+                      <span className="text-xs">Saved</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-          </section>
+          </div>
         </div>
       </main>
 
