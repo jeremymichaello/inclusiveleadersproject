@@ -555,6 +555,86 @@
   border-color: hsla(45, 100%, 75%, 0.3);
 }
 
+/* ==========================================================================
+   NOTIFICATION BADGE & TEAM MEMBER STYLES
+   ========================================================================== */
+
+.notification-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: linear-gradient(135deg, var(--brand-error) 0%, var(--brand-warning) 100%);
+  color: white;
+  font-size: 0.625rem;
+  font-weight: bold;
+  min-width: 1rem;
+  height: 1rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--surface-primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.team-member:hover {
+  background: var(--surface-tertiary);
+  border-color: var(--border-accent);
+}
+
+.team-member-avatar {
+  width: 2rem;
+  height: 2rem;
+  background: linear-gradient(135deg, var(--gold-leaf) 0%, var(--gold-leaf-dark) 100%);
+  color: var(--leather-dark);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.75rem;
+  border: 1px solid var(--border-accent);
+}
+
+.team-member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.team-member-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.team-member-status {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  margin-top: 0.125rem;
+}
+
+.team-member-indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--brand-success);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
+  flex-shrink: 0;
+}
+
 .shadow-inner {
   box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
 }
@@ -564,24 +644,24 @@
 }
 
 /* ==========================================================================
-   MODERN DASHBOARD SYSTEM - Layout & Grid
+   COMPACT DASHBOARD SYSTEM - Layout & Grid
    ========================================================================== */
 
 .dashboard-container {
   max-width: 80rem;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1rem 0.5rem;
 }
 
 @media (min-width: 768px) {
   .dashboard-container {
-    padding: 2.5rem;
+    padding: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .dashboard-container {
-    padding: 3rem;
+    padding: 2rem;
   }
 }
 
@@ -627,6 +707,30 @@
       "footer";
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   COMPACT LAYOUT UTILITIES
+   ========================================================================== */
+
+.section-padding {
+  padding: 1rem 0;
+}
+
+.container-max {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.fade-in {
+  opacity: 1;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ==========================================================================

@@ -15,62 +15,62 @@ interface TeamCollaborationProps {
 
 const TeamCollaboration = memo(function TeamCollaboration({ teams, user, userInitials }: TeamCollaborationProps) {
   return (
-    <section className="relative z-10 section-padding">
-      <div className="container-max">
+    <section className="relative z-10 py-4">
+      <div className="max-w-6xl mx-auto px-4">
         {teams.length > 0 && (
-          <div className="luxury-card p-10 fade-in rounded-3xl">
-            <div className="grid lg:grid-cols-2 gap-12">
-              <div className="space-y-6">
+          <div className="luxury-card p-6 fade-in rounded-2xl">
+            <div className="grid lg:grid-cols-2 gap-6">
+              <div className="space-y-4">
                 <div>
-                  <h3 className="font-display text-3xl gold-leaf-text mb-6">Team Workspace</h3>
-                  <p className="text-lg executive-text mb-8 leading-relaxed">
-                    Collaborate seamlessly with your colleagues in real-time. Access shared resources, participate in discussions, and track collective progress toward leadership excellence.
+                  <h3 className="font-display text-xl gold-leaf-text mb-3">Team Workspace</h3>
+                  <p className="text-sm executive-text mb-4 leading-relaxed">
+                    Collaborate with colleagues in real-time. Access shared resources and track collective progress.
                   </p>
                 </div>
                 
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4 p-6 luxury-card rounded-xl">
-                    <div className="p-3 wood-accent rounded-xl">
-                      <Users className="h-6 w-6 text-gold-leaf" />
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3 p-4 luxury-card rounded-lg">
+                    <div className="p-2 wood-accent rounded-lg">
+                      <Users className="h-4 w-4 text-gold-leaf" />
                     </div>
                     <div>
-                      <div className="text-base font-bold executive-text">Team Code</div>
-                      <div className="text-2xl font-display gold-leaf-text">{teams[0]?.code}</div>
+                      <div className="text-sm font-bold executive-text">Team Code</div>
+                      <div className="text-lg font-display gold-leaf-text">{teams[0]?.code}</div>
                     </div>
                   </div>
                   
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="flex items-center gap-2 luxury-card p-3 rounded-lg">
-                      <div className="w-3 h-3 bg-gold-leaf rounded-full shadow-lg"></div>
-                      <span className="executive-text font-medium">Active Sessions</span>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="flex items-center gap-2 luxury-card p-2 rounded-md">
+                      <div className="w-2 h-2 bg-gold-leaf rounded-full shadow-lg"></div>
+                      <span className="executive-text font-medium text-xs">Active Sessions</span>
                     </div>
-                    <div className="flex items-center gap-2 luxury-card p-3 rounded-lg">
-                      <div className="w-3 h-3 bg-gold-leaf rounded-full shadow-lg"></div>
-                      <span className="executive-text font-medium">Synchronized Progress</span>
+                    <div className="flex items-center gap-2 luxury-card p-2 rounded-md">
+                      <div className="w-2 h-2 bg-gold-leaf rounded-full shadow-lg"></div>
+                      <span className="executive-text font-medium text-xs">Synchronized</span>
                     </div>
                   </div>
                 </div>
 
                 <Link href="/team">
-                  <button className="executive-button w-full sm:w-auto px-10 py-4 text-lg font-semibold rounded-xl">
+                  <button className="executive-button w-full px-6 py-3 text-sm font-semibold rounded-lg">
                     Enter Team Workspace
                   </button>
                 </Link>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <div>
-                  <h4 className="text-2xl font-display gold-leaf-text mb-8">Team Members</h4>
+                  <h4 className="text-lg font-display gold-leaf-text mb-4">Team Members</h4>
                 </div>
                 
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <div className="team-member">
                     <div className="team-member-avatar">
                       {userInitials}
                     </div>
                     <div className="team-member-info">
                       <div className="team-member-name">{user?.firstName} {user?.lastName} (You)</div>
-                      <div className="team-member-status">Working on Module 1.2 - Contextual Embedding</div>
+                      <div className="team-member-status">Working on Module 1.2</div>
                     </div>
                     <div className="team-member-indicator"></div>
                   </div>
@@ -82,7 +82,7 @@ const TeamCollaboration = memo(function TeamCollaboration({ teams, user, userIni
                     </div>
                     <div className="team-member-info">
                       <div className="team-member-name">Sarah Johnson</div>
-                      <div className="team-member-status">Completed Module 1.1 - Self-Assessment</div>
+                      <div className="team-member-status">Completed Module 1.1</div>
                     </div>
                     <div className="w-0.75 h-0.75 bg-brand-warning rounded-full"></div>
                   </div>
@@ -93,16 +93,16 @@ const TeamCollaboration = memo(function TeamCollaboration({ teams, user, userIni
                     </div>
                     <div className="team-member-info">
                       <div className="team-member-name">Michael Rodriguez</div>
-                      <div className="team-member-status">Starting Module 1.3 - Communication Patterns</div>
+                      <div className="team-member-status">Starting Module 1.3</div>
                     </div>
                     <div className="w-0.75 h-0.75 bg-gray-500 rounded-full"></div>
                   </div>
                 </div>
                 
-                <div className="pt-4 border-t border-border-primary">
+                <div className="pt-3 border-t border-border-primary">
                   <div className="text-center">
-                    <button className="executive-button text-base px-6 py-3 rounded-xl">
-                      Invite More Colleagues
+                    <button className="executive-button text-sm px-4 py-2 rounded-lg">
+                      Invite Colleagues
                     </button>
                   </div>
                 </div>

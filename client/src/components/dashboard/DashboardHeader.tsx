@@ -30,24 +30,24 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
       aria-label="Main navigation"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-16">
           {/* Brand */}
           <div className="flex items-center gap-4">
             <img 
               src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
               alt="Leadership Star Logo" 
-              className="w-10 h-10 rounded-xl shadow-lg object-cover"
+              className="w-8 h-8 rounded-lg shadow-lg object-cover"
             />
-            <h2 className="font-display text-2xl gold-leaf-text">Inclusive Leadership</h2>
+            <h2 className="font-display text-xl gold-leaf-text">Inclusive Leadership</h2>
           </div>
           
           <div className="flex items-center space-x-4">
             {/* Team Status */}
             {teams.length > 0 ? (
-              <div className="hidden md:flex items-center space-x-3">
-                <div className="luxury-card px-4 py-2 rounded-lg">
-                  <span className="text-sm executive-text">Team</span>
-                  <span className="text-base gold-leaf-text font-bold ml-2">{teams[0].code}</span>
+              <div className="hidden md:flex items-center space-x-2">
+                <div className="luxury-card px-3 py-1.5 rounded-lg">
+                  <span className="text-xs executive-text">Team</span>
+                  <span className="text-sm gold-leaf-text font-bold ml-2">{teams[0].code}</span>
                 </div>
                 <div className="flex -space-x-1.5">
                   <div className="w-7 h-7 bg-brand-success rounded-full border-2 border-surface-primary shadow-sm"></div>
@@ -56,104 +56,104 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
                 </div>
               </div>
             ) : (
-              <div className="hidden md:flex items-center space-x-3">
-                <div className="luxury-card px-4 py-2 rounded-lg">
-                  <span className="text-sm executive-text">Learning</span>
-                  <span className="text-base gold-leaf-text font-bold ml-2">Individual</span>
+              <div className="hidden md:flex items-center space-x-2">
+                <div className="luxury-card px-3 py-1.5 rounded-lg">
+                  <span className="text-xs executive-text">Learning</span>
+                  <span className="text-sm gold-leaf-text font-bold ml-2">Individual</span>
                 </div>
               </div>
             )}
 
             {/* Navigation Actions */}
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-1">
               {/* Team Management */}
               <button
                 onClick={() => setShowCreateTeam(true)}
-                className="executive-button flex items-center gap-2 px-3 py-2 text-sm rounded-lg"
+                className="executive-button flex items-center gap-1 px-2 py-1.5 text-xs rounded-md"
                 title="Create Team"
               >
-                <UserPlus className="h-4 w-4" />
+                <UserPlus className="h-3 w-3" />
                 <span className="hidden sm:inline">Create</span>
               </button>
               
               <button
                 onClick={() => setShowJoinTeam(true)}
-                className="executive-button flex items-center gap-2 px-3 py-2 text-sm rounded-lg"
+                className="executive-button flex items-center gap-1 px-2 py-1.5 text-xs rounded-md"
                 title="Join Team"
               >
-                <UserCheck className="h-4 w-4" />
+                <UserCheck className="h-3 w-3" />
                 <span className="hidden sm:inline">Join</span>
               </button>
               
-              <div className="w-px h-6 wood-accent mx-2"></div>
+              <div className="w-px h-4 wood-accent mx-1"></div>
               
               <Link href="/analytics">
-                <button className="executive-button p-2 rounded-lg" title="Analytics">
-                  <BarChart3 className="h-5 w-5" />
+                <button className="executive-button p-1.5 rounded-md" title="Analytics">
+                  <BarChart3 className="h-4 w-4" />
                 </button>
               </Link>
 
               <button 
                 onClick={() => onOpenModal('accessibility')}
-                className="executive-button p-2 rounded-lg"
+                className="executive-button p-1.5 rounded-md"
                 title="Accessibility"
               >
-                <Eye className="h-5 w-5" />
+                <Eye className="h-4 w-4" />
               </button>
 
               <button 
                 onClick={() => onOpenModal('sensoryLessons')}
-                className="executive-button p-2 rounded-lg"
+                className="executive-button p-1.5 rounded-md"
                 title="Sensory Lessons"
               >
-                <Brain className="h-5 w-5" />
+                <Brain className="h-4 w-4" />
               </button>
 
               <button 
                 onClick={() => onOpenModal('microObjectives')}
-                className="executive-button p-2 rounded-lg"
+                className="executive-button p-1.5 rounded-md"
                 title="Learning Objectives"
               >
-                <BookOpen className="h-5 w-5" />
+                <BookOpen className="h-4 w-4" />
               </button>
 
               <button 
                 onClick={() => onOpenModal('socialShare')}
-                className="executive-button p-2 rounded-lg"
+                className="executive-button p-1.5 rounded-md"
                 title="Share"
               >
-                <Share2 className="h-5 w-5" />
+                <Share2 className="h-4 w-4" />
               </button>
 
               <button 
                 onClick={() => onOpenModal('notifications')}
-                className="executive-button p-2 rounded-lg relative"
+                className="executive-button p-1.5 rounded-md relative"
                 title="Notifications"
               >
-                <Bell className="h-5 w-5" />
+                <Bell className="h-4 w-4" />
                 <span className="notification-badge">2</span>
               </button>
             </div>
 
             {/* User Profile */}
-            <div className="flex items-center space-x-4 ml-6 pl-6 border-l-2 border-gold-leaf/30">
+            <div className="flex items-center space-x-2 ml-4 pl-4 border-l-2 border-gold-leaf/30">
               <Link href="/profile">
-                <button className="executive-button flex items-center space-x-3 rounded-xl p-3 group">
-                  <div className="w-10 h-10 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-xl flex items-center justify-center shadow-xl">
-                    <span className="text-leather-dark font-bold text-base">{userInitials}</span>
+                <button className="executive-button flex items-center space-x-2 rounded-lg p-2 group">
+                  <div className="w-8 h-8 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-lg flex items-center justify-center shadow-xl">
+                    <span className="text-leather-dark font-bold text-sm">{userInitials}</span>
                   </div>
                   <div className="hidden lg:block text-left">
-                    <div className="text-base font-bold executive-text">
+                    <div className="text-sm font-bold executive-text">
                       {user?.firstName} {user?.lastName}
                     </div>
-                    <div className="text-sm text-text-wood">View Profile</div>
+                    <div className="text-xs text-text-wood">View Profile</div>
                   </div>
                 </button>
               </Link>
 
               <button 
                 onClick={() => window.location.href = "/api/logout"}
-                className="executive-button text-sm px-4 py-2 rounded-lg"
+                className="executive-button text-xs px-3 py-1.5 rounded-md"
                 title="Sign Out"
               >
                 Logout

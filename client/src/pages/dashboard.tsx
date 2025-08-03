@@ -123,67 +123,70 @@ export default function Dashboard() {
         onOpenModal={handleOpenModal}
       />
 
-      {/* Modern Dashboard Layout */}
-      <main className="relative z-10">
-        <div className="dashboard-container">
+      {/* Compact Dashboard Layout */}
+      <main className="relative z-10 py-6">
+        <div className="max-w-6xl mx-auto px-4">
           {/* Leadership Journey Card */}
           <section className="flex justify-center">
-            <div className="luxury-card rounded-3xl p-12 text-center max-w-5xl mx-auto">
+            <div className="luxury-card rounded-2xl p-6 text-center w-full">
               {/* Executive Title Header */}
-              <div className="mb-12">
-                <h1 className="font-display text-6xl font-bold gold-leaf-text mb-6">Your Leadership Journey</h1>
-                <p className="text-xl executive-text">Navigate your path through the four dimensions of inclusive leadership</p>
+              <div className="mb-6">
+                <h1 className="font-display text-3xl font-bold gold-leaf-text mb-3">Your Leadership Journey</h1>
+                <p className="text-lg executive-text">Navigate your path through the four dimensions of inclusive leadership</p>
               </div>
 
-              {/* Hero Star Component */}
-              <div className="mb-12">
-                <HeroStar />
-              </div>
-
-              {/* Executive Progress Display */}
-              <div className="mb-12">
-                <div className="luxury-card rounded-2xl p-8 wood-accent">
-                  <h3 className="text-2xl font-bold gold-leaf-text mb-6">Progress Overview</h3>
-                  <div className="grid grid-cols-2 gap-8 text-center">
-                    <div className="luxury-card p-6 rounded-xl">
-                      <div className="text-4xl font-bold gold-leaf-text mb-3">0</div>
-                      <div className="text-base executive-text">Modules Completed</div>
-                    </div>
-                    <div className="luxury-card p-6 rounded-xl">
-                      <div className="text-4xl font-bold gold-leaf-text mb-3">{units.length * 8}</div>
-                      <div className="text-base executive-text">Total Modules</div>
-                    </div>
+              {/* Compact Layout Grid */}
+              <div className="grid lg:grid-cols-3 gap-6 items-start">
+                {/* Hero Star Component */}
+                <div className="lg:col-span-1 flex justify-center">
+                  <div className="scale-75">
+                    <HeroStar />
                   </div>
-                  <div className="mt-8">
-                    <div className="wood-accent rounded-full h-4 border-2 border-gold-leaf shadow-inner">
-                      <div className="bg-gradient-to-r from-gold-leaf via-gold-leaf-light to-gold-leaf h-4 rounded-full shadow-xl" style={{width: '0%'}}></div>
+                </div>
+
+                {/* Executive Progress Display */}
+                <div className="lg:col-span-2">
+                  <div className="luxury-card rounded-xl p-4 wood-accent">
+                    <h3 className="text-xl font-bold gold-leaf-text mb-4">Progress Overview</h3>
+                    <div className="grid grid-cols-2 gap-4 text-center mb-4">
+                      <div className="luxury-card p-4 rounded-lg">
+                        <div className="text-2xl font-bold gold-leaf-text mb-1">0</div>
+                        <div className="text-sm executive-text">Modules Completed</div>
+                      </div>
+                      <div className="luxury-card p-4 rounded-lg">
+                        <div className="text-2xl font-bold gold-leaf-text mb-1">{units.length * 8}</div>
+                        <div className="text-sm executive-text">Total Modules</div>
+                      </div>
+                    </div>
+                    <div className="wood-accent rounded-full h-3 border-2 border-gold-leaf shadow-inner">
+                      <div className="bg-gradient-to-r from-gold-leaf via-gold-leaf-light to-gold-leaf h-3 rounded-full shadow-xl" style={{width: '0%'}}></div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Executive Action Buttons */}
-              <div className="flex flex-wrap justify-center gap-6">
+              {/* Compact Action Buttons */}
+              <div className="flex flex-wrap justify-center gap-3 mt-6">
                 <button 
                   onClick={() => handleOpenModal('microObjectives')}
-                  className="executive-button px-8 py-4 rounded-xl flex items-center gap-3"
+                  className="executive-button px-6 py-3 rounded-lg flex items-center gap-2"
                 >
-                  <BookOpen className="w-6 h-6" />
-                  <span className="font-semibold text-lg">Current Objectives</span>
+                  <BookOpen className="w-5 h-5" />
+                  <span className="font-semibold text-base">Objectives</span>
                 </button>
                 <button 
                   onClick={() => handleOpenModal('socialShare')}
-                  className="executive-button px-8 py-4 rounded-xl flex items-center gap-3"
+                  className="executive-button px-6 py-3 rounded-lg flex items-center gap-2"
                 >
-                  <Share2 className="w-6 h-6" />
-                  <span className="font-semibold text-lg">Share Progress</span>
+                  <Share2 className="w-5 h-5" />
+                  <span className="font-semibold text-base">Share</span>
                 </button>
                 <button 
                   onClick={() => handleOpenModal('sensoryLessons')}
-                  className="executive-button px-8 py-4 rounded-xl flex items-center gap-3"
+                  className="executive-button px-6 py-3 rounded-lg flex items-center gap-2"
                 >
-                  <Brain className="w-6 h-6" />
-                  <span className="font-semibold text-lg">Mindfulness</span>
+                  <Brain className="w-5 h-5" />
+                  <span className="font-semibold text-base">Mindfulness</span>
                 </button>
               </div>
             </div>
