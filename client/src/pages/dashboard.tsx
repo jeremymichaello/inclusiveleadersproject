@@ -8,7 +8,6 @@ import { useToast } from "@/hooks/use-toast";
 import AccessibilityMenu from "@/components/accessibility-menu";
 import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
-import MicroLearningObjectives from "@/components/micro-learning-objectives";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import StarCompassAssessment from "@/components/leadership-assessment";
 import ErrorBoundary from "@/components/error-boundary";
@@ -27,7 +26,6 @@ export default function Dashboard() {
   const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
-  const [isMicroObjectivesOpen, setIsMicroObjectivesOpen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
   const [showRetakeConfirmation, setShowRetakeConfirmation] = useState(false);
@@ -111,9 +109,6 @@ export default function Dashboard() {
         break;
       case 'sensoryLessons':
         setIsSensoryLessonsOpen(true);
-        break;
-      case 'microObjectives':
-        setIsMicroObjectivesOpen(true);
         break;
       case 'socialShare':
         setIsSocialShareOpen(true);
@@ -788,13 +783,6 @@ export default function Dashboard() {
               </button>
             </Link>
             
-            <button 
-              onClick={() => handleOpenModal('microObjectives')}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-            >
-              <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-              <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">View Objectives</span>
-            </button>
 
             <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200">
               <span className="text-sm font-bold gold-leaf-text">0</span>
@@ -874,26 +862,6 @@ export default function Dashboard() {
         onClose={() => setIsSensoryLessonsOpen(false)}
         currentStressLevel="medium"
       />
-      {/* Micro Learning Objectives Modal */}
-      {isMicroObjectivesOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="w-full max-w-6xl max-h-[90vh] overflow-y-auto bg-gray-900 border border-gray-700 rounded-lg">
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold gradient-text">Current Learning Objectives</h2>
-                <button 
-                  onClick={() => setIsMicroObjectivesOpen(false)}
-                  className="text-gray-400 hover:text-orange-400 text-xl font-bold transition-colors rounded-full p-2 hover:bg-gray-800 flex-shrink-0"
-                  aria-label="Close objectives view"
-                >
-                  ✕
-                </button>
-              </div>
-              <MicroLearningObjectives moduleId="current" unitId="north" />
-            </div>
-          </div>
-        </div>
-      )}
       {/* Notifications Panel */}
       {isNotificationsOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-start justify-end p-4">

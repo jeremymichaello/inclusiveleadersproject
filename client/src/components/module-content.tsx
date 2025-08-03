@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, Save } from "lucide-react";
 import type { Module, UserProgress } from "@shared/schema";
+import MicroLearningObjectives from "@/components/micro-learning-objectives";
 
 interface ModuleContentProps {
   module: Module;
@@ -46,8 +47,106 @@ export default function ModuleContent({
     setMilestones(milestones.filter((_, i) => i !== index));
   };
 
+  // Determine unit ID based on module ID
+  const getUnitId = (moduleId: string) => {
+    const [quadrant] = moduleId.split('.');
+    switch (quadrant) {
+      case '1': return 'north';
+      case '2': return 'east';
+      case '3': return 'south';
+      case '4': return 'west';
+      default: return 'north';
+    }
+  };
+
   // Get module-specific content based on module ID
   const getModuleContent = () => {
+    // Handle all modules 1.1-4.8
+    if (module.id.match(/^[1-4]\.[1-8]$/)) {
+      const unitId = getUnitId(module.id);
+      
+      return (
+        <div className="space-y-8">
+          {/* Learning Objectives - Embedded for this module */}
+          <MicroLearningObjectives moduleId={module.id} unitId={unitId} />
+          
+          <Card className="content-card border-orange-400/20">
+            <CardHeader>
+              <CardTitle className="font-serif text-2xl gradient-text">Module Overview</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-300 mb-6">
+                {module.description}
+              </p>
+              <div className="bg-gray-800/50 p-4 rounded-lg">
+                <h4 className="font-semibold text-orange-400 mb-2">What You'll Learn</h4>
+                <ul className="space-y-2 text-gray-300">
+                  <li>• Core concepts and frameworks</li>
+                  <li>• Practical tools and techniques</li>
+                  <li>• Real-world applications</li>
+                  <li>• Team collaboration strategies</li>
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="content-card border-orange-400/20">
+            <CardHeader>
+              <CardTitle className="font-serif text-2xl gradient-text">Interactive Activity</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-gray-300">
+                Engage with the content through this interactive exercise designed to deepen your understanding.
+              </p>
+              
+              <div className="space-y-3">
+                <div className="flex gap-3">
+                  <Input
+                    value={newMilestone}
+                    onChange={(e) => setNewMilestone(e.target.value)}
+                    placeholder="Add your insight or observation..."
+                    className="themed-input flex-1"
+                    onKeyPress={(e) => e.key === 'Enter' && addMilestone()}
+                  />
+                  <Button onClick={addMilestone} className="themed-btn">
+                    Add
+                  </Button>
+                </div>
+
+                <div className="space-y-2">
+                  {milestones.map((milestone, index) => (
+                    <div key={index} className="flex items-center gap-3 p-3 bg-gray-800/50 rounded-lg">
+                      <span className="flex-1 text-gray-300">{milestone}</span>
+                      <button
+                        onClick={() => removeMilestone(index)}
+                        className="text-red-400 hover:text-red-300 text-sm"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="content-card border-orange-400/20">
+            <CardHeader>
+              <CardTitle className="font-serif text-2xl gradient-text">Reflection & Notes</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Textarea
+                value={reflections}
+                onChange={(e) => setReflections(e.target.value)}
+                placeholder="What insights or questions emerged for you during this module?"
+                className="themed-input min-h-32"
+              />
+            </CardContent>
+          </Card>
+        </div>
+      );
+    }
+    
     if (module.id === "north-2") {
       // Module 1.2: Narrative Memory content
       return (
