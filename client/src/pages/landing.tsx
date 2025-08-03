@@ -70,14 +70,14 @@ export default function Landing() {
         </svg>
       </button>
       
-      {/* Main Content - Moved to Top Right */}
+      {/* Main Content - All the way to the right */}
       <main 
         id="main-content"
-        className="fixed top-4 right-20 z-10 max-w-md"
+        className="fixed top-4 right-4 z-10"
         role="main"
       >
         <div className="text-right motion-safe:fade-in">
-          {/* Hero Title with proper heading hierarchy - Top Right Position */}
+          {/* Hero Title with proper heading hierarchy - Far Right Position */}
           <h1 className="font-display text-4xl gradient-text mb-6 tracking-tight focus:outline-none" tabIndex={-1}>
             The Inclusive Leader's Project
           </h1>
@@ -87,11 +87,11 @@ export default function Landing() {
             Welcome to The Inclusive Leader's Project. A comprehensive platform for developing inclusive leadership skills through interactive modules and team collaboration.
           </p>
           
-          {/* CTA Section with improved accessibility - Top Right Position */}
-          <div className="flex flex-col gap-3" role="group" aria-label="Get started options">
+          {/* CTA Section with improved accessibility - Tight wrapped button */}
+          <div className="flex justify-end" role="group" aria-label="Get started options">
             <button 
               onClick={handleLogin}
-              className="font-display text-2xl gradient-text shadow-xl hover:shadow-2xl px-6 py-3 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all bg-transparent border-2 border-white/30 hover:border-white/50 rounded-lg"
+              className="font-display text-2xl gradient-text shadow-xl hover:shadow-2xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all bg-transparent border-2 border-white/30 hover:border-white/50 rounded-lg inline-block"
               aria-describedby="login-desc"
             >
               {isAuthenticated ? 'Continue to Dashboard' : 'Log In / Create Account'}
