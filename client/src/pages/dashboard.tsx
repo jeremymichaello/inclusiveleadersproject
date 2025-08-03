@@ -785,10 +785,6 @@ export default function Dashboard() {
             
 
 
-            <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200 whitespace-nowrap">
-              <span className="text-sm font-bold gold-leaf-text">{units.length * 8}</span>
-              <span className="text-xs executive-text opacity-80 ml-1">Total</span>
-            </div>
 
             {(!teams || teams.length === 0) && (
               <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200 whitespace-nowrap">
