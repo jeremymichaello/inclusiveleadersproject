@@ -376,7 +376,7 @@ export default function Dashboard() {
                           </TooltipTerm>
                         </span>
                       </div>
-                      <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
+
                     </div>
                     <p className="text-xs text-orange-100 mb-3">Most prominent in {leadershipProfile?.profileType || 'leadership'} scenarios</p>
                     
@@ -454,7 +454,7 @@ export default function Dashboard() {
                           </TooltipTerm>
                         </span>
                       </div>
-                      <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
+
                     </div>
                     
                     <div className="bg-purple-800/40 rounded p-3 mt-3 mb-4">
@@ -544,7 +544,7 @@ export default function Dashboard() {
                           </TooltipTerm>
                         </span>
                       </div>
-                      <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
+
                     </div>
                     <p className="text-xs text-blue-100 mb-3">Emerge most in certain situations</p>
                     
@@ -625,7 +625,7 @@ export default function Dashboard() {
                           </TooltipTerm>
                         </span>
                       </div>
-                      <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
+
                     </div>
                     
                     <div className="bg-amber-800/40 rounded p-3 mt-3 mb-4">
@@ -715,7 +715,7 @@ export default function Dashboard() {
                             </TooltipTerm>
                           </span>
                         </div>
-                        <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
+  
                       </div>
                       <p className="text-xs text-teal-100 mb-2">Identified through module insights</p>
                       <div className="text-xs text-teal-100">
@@ -757,7 +757,7 @@ export default function Dashboard() {
                             </TooltipTerm>
                           </span>
                         </div>
-                        <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
+  
                       </div>
                       <p className="text-xs text-rose-100 mb-2">How you typically respond under pressure</p>
                       <div className="text-xs text-rose-100">

@@ -15,7 +15,14 @@ export function TooltipTerm({ children, content, className = "" }: TooltipTermPr
             {children}
           </span>
         </TooltipTrigger>
-        <TooltipContent className="max-w-xs p-3 text-sm bg-slate-800 border border-slate-600 text-slate-100">
+        <TooltipContent 
+          side="top" 
+          align="center" 
+          sideOffset={8}
+          className="max-w-xs p-3 text-sm bg-slate-800 border border-slate-600 text-slate-100 z-50 shadow-xl"
+          avoidCollisions={true}
+          collisionPadding={20}
+        >
           <p>{content}</p>
         </TooltipContent>
       </Tooltip>
