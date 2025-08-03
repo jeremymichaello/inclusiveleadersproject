@@ -49,9 +49,9 @@
   --brand-info: hsl(205, 85%, 65%);
   
   /* Modern Teal Gradient Colors - WCAG Compliant & Video-Friendly */
-  --brand-teal: hsl(174, 20%, 45%);
-  --brand-teal-light: hsl(172, 22%, 52%);
-  --brand-teal-dark: hsl(176, 18%, 38%);
+  --brand-teal: hsl(174, 25%, 55%);
+  --brand-teal-light: hsl(172, 28%, 62%);
+  --brand-teal-dark: hsl(176, 22%, 48%);
   
   /* ==========================================================================
      SURFACE & OVERLAY SYSTEM - Layer Management
@@ -162,7 +162,7 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-shadow: none;
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
 .gradient-text-accent {
