@@ -113,108 +113,108 @@ export default function Dashboard() {
       />
 
       {/* Main Leadership Journey Display */}
-      <main className="relative z-10 py-2">
-        <div className="max-w-5xl mx-auto px-4">
+      <main className="relative z-10 py-1">
+        <div className="max-w-3xl mx-auto px-2">
           
           {/* Central Journey Display */}
-          <div className="luxury-card rounded-2xl p-4">
+          <div className="luxury-card rounded-xl p-2">
             
             {/* Main Title Section */}
-            <div className="text-center mb-6">
-              <h1 className="font-display text-4xl font-bold gold-leaf-text mb-2 drop-shadow-lg">Your Leadership Journey</h1>
-              <p className="text-base executive-text opacity-90">Navigate your path through the four dimensions of inclusive leadership</p>
+            <div className="text-center mb-3">
+              <h1 className="font-display text-xl font-bold gold-leaf-text mb-1 drop-shadow-lg">Your Leadership Journey</h1>
+              <p className="text-xs executive-text opacity-90">Navigate your path through the four dimensions of inclusive leadership</p>
             </div>
 
             {/* Progress Overview Section */}
-            <div className="luxury-card rounded-xl p-4 wood-accent shadow-elevated hover:shadow-floating transition-all duration-300">
-              <h2 className="font-display text-xl font-bold gold-leaf-text text-center mb-4 drop-shadow-sm">Progress Overview</h2>
+            <div className="luxury-card rounded-lg p-2 wood-accent shadow-elevated hover:shadow-floating transition-all duration-300">
+              <h2 className="font-display text-sm font-bold gold-leaf-text text-center mb-2 drop-shadow-sm">Progress Overview</h2>
               
-              <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className="grid grid-cols-2 gap-2 mb-2">
                 {/* Modules Completed Card */}
-                <div className="luxury-card rounded-lg p-4 text-center transform hover:scale-105 transition-all duration-200 cursor-pointer group" 
+                <div className="luxury-card rounded p-2 text-center transform hover:scale-105 transition-all duration-200 cursor-pointer group" 
                      onClick={() => handleOpenModal('microObjectives')}>
-                  <div className="text-4xl font-bold gold-leaf-text mb-1 group-hover:text-gold-leaf-light transition-colors">0</div>
-                  <div className="text-sm executive-text group-hover:text-gold-leaf transition-colors">Modules Completed</div>
+                  <div className="text-lg font-bold gold-leaf-text mb-0.5 group-hover:text-gold-leaf-light transition-colors">0</div>
+                  <div className="text-xs executive-text group-hover:text-gold-leaf transition-colors">Completed</div>
                 </div>
                 
                 {/* Total Modules Card */}
-                <div className="luxury-card rounded-lg p-4 text-center transform hover:scale-105 transition-all duration-200 cursor-pointer group" 
+                <div className="luxury-card rounded p-2 text-center transform hover:scale-105 transition-all duration-200 cursor-pointer group" 
                      onClick={() => handleOpenModal('microObjectives')}>
-                  <div className="text-4xl font-bold gold-leaf-text mb-1 group-hover:text-gold-leaf-light transition-colors">{units.length * 8}</div>
-                  <div className="text-sm executive-text group-hover:text-gold-leaf transition-colors">Total Modules</div>
+                  <div className="text-lg font-bold gold-leaf-text mb-0.5 group-hover:text-gold-leaf-light transition-colors">{units.length * 8}</div>
+                  <div className="text-xs executive-text group-hover:text-gold-leaf transition-colors">Total</div>
                 </div>
               </div>
 
               {/* Enhanced Progress Bar */}
               <div className="relative">
-                <div className="wood-accent rounded-full h-3 border-2 border-gold-leaf cursor-pointer shadow-inner hover:shadow-lg transition-all duration-300" 
+                <div className="wood-accent rounded-full h-1.5 border border-gold-leaf cursor-pointer shadow-inner hover:shadow-lg transition-all duration-300" 
                      onClick={() => handleOpenModal('microObjectives')}
                      title="Click for detailed progress">
                   <div className="bg-gradient-to-r from-gold-leaf via-gold-leaf-light to-gold-leaf h-full rounded-full shadow-sm transition-all duration-700 ease-out" 
                        style={{width: '0%'}}></div>
                 </div>
-                <div className="absolute -top-1 left-0 w-2 h-2 bg-gold-leaf rounded-full shadow-lg animate-pulse"></div>
+                <div className="absolute -top-0.5 left-0 w-1 h-1 bg-gold-leaf rounded-full shadow-lg animate-pulse"></div>
               </div>
             </div>
 
             {/* Primary Actions */}
-            <div className="grid grid-cols-2 gap-3 mt-5">
+            <div className="grid grid-cols-2 gap-2 mt-2">
               <Link href="/units">
-                <button className="luxury-card w-full px-4 py-3 rounded-lg flex items-center gap-2 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
-                  <BookOpen className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                  <span className="font-semibold text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Start Learning</span>
+                <button className="luxury-card w-full px-2 py-2 rounded flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
+                  <BookOpen className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                  <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Start Learning</span>
                 </button>
               </Link>
               
               <button 
                 onClick={() => handleOpenModal('microObjectives')}
-                className="luxury-card px-4 py-3 rounded-lg flex items-center gap-2 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card px-2 py-2 rounded flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
               >
-                <Eye className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                <span className="font-semibold text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors">View Objectives</span>
+                <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">View Objectives</span>
               </button>
             </div>
             
             {/* Individual Status Card */}
             {teams.length === 0 && (
-              <div className="text-center mt-3">
-                <div className="luxury-card px-4 py-2 rounded-lg inline-flex items-center gap-2 shadow-medium hover:shadow-elevated transition-all duration-200">
-                  <div className="w-2 h-2 bg-gold-leaf rounded-full shadow-lg"></div>
-                  <span className="text-sm gold-leaf-text font-bold">Individual Learning Mode</span>
+              <div className="text-center mt-2">
+                <div className="luxury-card px-2 py-1 rounded inline-flex items-center gap-1 shadow-medium hover:shadow-elevated transition-all duration-200">
+                  <div className="w-1 h-1 bg-gold-leaf rounded-full shadow-lg"></div>
+                  <span className="text-xs gold-leaf-text font-bold">Individual Learning Mode</span>
                 </div>
               </div>
             )}
             
             {/* Tools Grid */}
-            <div className="grid grid-cols-4 gap-2 mt-3">
+            <div className="grid grid-cols-4 gap-1 mt-2">
               <Link href="/analytics">
-                <button className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group" title="Analytics">
-                  <BarChart3 className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
+                <button className="luxury-card w-full aspect-square rounded flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group" title="Analytics">
+                  <BarChart3 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-0.5" />
                   <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Analytics</span>
                 </button>
               </Link>
               
               <button 
                 onClick={() => handleOpenModal('socialShare')}
-                className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card w-full aspect-square rounded flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
               >
-                <Share2 className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
+                <Share2 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-0.5" />
                 <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Share</span>
               </button>
               
               <button 
                 onClick={() => handleOpenModal('sensoryLessons')}
-                className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card w-full aspect-square rounded flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
               >
-                <Brain className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
+                <Brain className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-0.5" />
                 <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Focus</span>
               </button>
               
               <button 
                 onClick={() => handleOpenModal('accessibility')}
-                className="luxury-card w-full aspect-square rounded-lg flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card w-full aspect-square rounded flex flex-col items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
               >
-                <Eye className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-1" />
+                <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors mb-0.5" />
                 <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Access</span>
               </button>
             </div>
