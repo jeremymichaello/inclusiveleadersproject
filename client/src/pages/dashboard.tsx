@@ -126,7 +126,6 @@ export default function Dashboard() {
         teams={teams}
         onOpenModal={handleOpenModal}
       />
-
       {/* Fixed Left Navigation Button */}
       <button 
         onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
@@ -135,7 +134,6 @@ export default function Dashboard() {
       >
         <ChevronLeft className="w-6 h-6 text-gold-leaf" />
       </button>
-
       {/* Fixed Right Navigation Button */}
       <button 
         onClick={() => setCurrentSlide(Math.min(5, currentSlide + 1))}
@@ -144,7 +142,6 @@ export default function Dashboard() {
       >
         <ChevronRight className="w-6 h-6 text-gold-leaf" />
       </button>
-
       {/* Main Leadership Journey Display */}
       <main className="relative z-10 py-1">
         <div className="max-w-3xl mx-auto px-2">
@@ -496,9 +493,8 @@ export default function Dashboard() {
           </div>
         </div>
       </main>
-
       {/* Window Sill - Primary Actions with Progress Stats, Status & Tools */}
-      <div className="bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] relative before:absolute before:top-0 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-40 mt-[0px] mb-[0px]">
+      <div className="bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] relative before:absolute before:top-0 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-40 mt-[0px] mb-[0px] pt-[10px] pb-[10px]">
         <div className="max-w-3xl mx-auto px-2 pt-2 pb-1">
           <div className="flex items-center justify-between">
             <Link href="/units">
@@ -574,13 +570,11 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-
       {/* Accessibility Menu */}
       <AccessibilityMenu 
         isOpen={isAccessibilityMenuOpen} 
         onClose={() => setIsAccessibilityMenuOpen(false)} 
       />
-
       {/* Social Media Share */}
       <SocialMediaShare 
         moduleTitle="Module 1.3: Contextual Embedding"
@@ -589,14 +583,12 @@ export default function Dashboard() {
         isOpen={isSocialShareOpen}
         onClose={() => setIsSocialShareOpen(false)}
       />
-
       {/* Sensory Regulation Lessons */}
       <SensoryRegulationLessons 
         isOpen={isSensoryLessonsOpen}
         onClose={() => setIsSensoryLessonsOpen(false)}
         currentStressLevel="medium"
       />
-
       {/* Micro Learning Objectives Modal */}
       {isMicroObjectivesOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -617,7 +609,6 @@ export default function Dashboard() {
           </div>
         </div>
       )}
-
       {/* Notifications Panel */}
       {isNotificationsOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-start justify-end p-4">
