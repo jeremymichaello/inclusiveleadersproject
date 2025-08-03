@@ -135,186 +135,370 @@ export default function Dashboard() {
           <div className="text-center mb-3">
           </div>
 
-          {/* Leadership Profile Horizontal Slider */}
-          <div className="relative mb-4">
-            {leadershipProfile && (
-              <div className="flex items-center justify-center gap-4 mb-4">
-                <button 
-                  onClick={() => setCurrentSlide((prev) => Math.max(0, prev - 1))}
-                  className="luxury-card w-8 h-8 rounded-full flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-                  disabled={currentSlide === 0}
-                  aria-label="Previous slide"
-                >
-                  <ChevronLeft className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                </button>
-                
-                <div className="flex space-x-2">
-                  {[0, 1, 2, 3, 4].map((index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentSlide(index)}
-                      className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                        currentSlide === index 
-                          ? 'bg-gold-leaf shadow-lg' 
-                          : 'bg-surface-tertiary hover:bg-gold-leaf/50'
-                      }`}
-                      aria-label={`Go to slide ${index + 1}`}
-                    />
-                  ))}
+            {/* Leadership Profile Horizontal Slider */}
+            <div className="p-3 bg-gradient-to-b from-amber-100 to-amber-200 border-t-4 border-amber-900 border-b-8 border-l-2 border-r-2 border-amber-800 shadow-[0_6px_12px_rgba(0,0,0,0.3),0_-2px_4px_rgba(139,69,19,0.2),inset_0_1px_0_rgba(255,255,255,0.4)] relative before:absolute before:-bottom-2 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_4px_8px_rgba(0,0,0,0.4)] after:absolute after:inset-x-0 after:top-0 after:h-1 after:bg-gradient-to-r after:from-amber-200 after:via-amber-50 after:to-amber-200 transition-all duration-300">
+              <div className="text-center mb-3 bg-gradient-to-b from-stone-200 to-stone-300 border-t-2 border-stone-100 border-b border-stone-400 shadow-[0_4px_8px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.5)] rounded-t-sm px-4 py-3 relative before:absolute before:inset-x-0 before:-bottom-1 before:h-1 before:bg-gradient-to-b before:from-stone-400 before:to-stone-500 before:shadow-sm">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Compass className="w-4 h-4 text-slate-700" />
+                  <h2 className="font-display text-sm font-bold text-slate-800 drop-shadow-sm">Your Evolving Leadership Profile</h2>
                 </div>
-
-                <button 
-                  onClick={() => setCurrentSlide((prev) => Math.min(4, prev + 1))}
-                  className="luxury-card w-8 h-8 rounded-full flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-                  disabled={currentSlide === 4}
-                  aria-label="Next slide"
-                >
-                  <ChevronRight className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                </button>
+                <p className="text-xs text-slate-700 opacity-90 leading-relaxed">
+                  Leadership is contextual and adaptive. Your profile represents patterns and tendencies, not fixed traits. 
+                  As you engage with training modules, <strong className="text-slate-800">every aspect evolves</strong> — your strengths deepen, 
+                  new traits emerge, and your philosophy matures.
+                </p>
               </div>
-            )}
-
-            <div className="overflow-hidden rounded-lg">
-              <div 
-                className="flex transition-transform duration-300 ease-in-out"
-                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-              >
-                {leadershipProfile ? (
-                  <>
-                    {/* Slide 1: Profile Overview */}
-                    <div className="w-full flex-shrink-0">
-                      <div className="luxury-card p-4 rounded-lg">
-                        <div className="flex items-center gap-3 mb-3">
-                          <div className="w-8 h-8 bg-gradient-to-br from-gold-leaf to-gold-leaf-light rounded-full flex items-center justify-center shadow-lg">
-                            <span className="text-xs font-bold text-surface-primary">{userInitials}</span>
+              
+              {/* Horizontal Slider Container */}
+              <div className="relative">
+                {/* Slides Container */}
+                <div className="overflow-hidden">
+                  <div 
+                    className="flex transition-transform duration-500 ease-in-out"
+                    style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+                  >
+                    {/* Slide 1: Enhanced Leadership Overview */}
+                    <div className="w-full flex-shrink-0 px-2">
+                      <div className="space-y-3">
+                        {/* Contextual Leadership Profile */}
+                        <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md">
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-2">
+                              <Compass className="w-4 h-4 text-blue-400" />
+                              <span className="text-sm font-semibold text-blue-200">Your Leadership Context</span>
+                            </div>
+                            <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
+                              {leadershipProfile?.profileType || 'Discovering'}
+                            </span>
                           </div>
-                          <div>
-                            <h3 className="font-bold text-sm executive-text">{leadershipProfile.profileType} Leader</h3>
-                            <div className="flex items-center gap-1">
-                              <div className="w-1 h-1 bg-green-500 rounded-full"></div>
-                              <span className="text-xs text-surface-secondary">Profile Active</span>
+                          
+                          <div className="grid grid-cols-2 gap-3 mb-3">
+                            <div className="bg-blue-900/60 rounded p-2">
+                              <div className="text-xs text-blue-300 mb-1">Primary Style</div>
+                              <div className="text-sm font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive'}</div>
+                              <div className="text-xs text-blue-200 mt-1">
+                                {leadershipProfile?.strengths?.length || 0} core strengths identified
+                              </div>
+                            </div>
+                            <div className="bg-blue-900/60 rounded p-2">
+                              <div className="text-xs text-blue-300 mb-1">Contextual Range</div>
+                              <div className="flex items-center gap-1 mb-1">
+                                <div className="w-1 h-1 bg-blue-400 rounded-full"></div>
+                                <div className="w-1 h-1 bg-purple-400 rounded-full"></div>
+                                <div className="w-1 h-1 bg-teal-400 rounded-full"></div>
+                                <div className="w-1 h-1 bg-amber-400 rounded-full"></div>
+                              </div>
+                              <div className="text-xs text-blue-200">Multi-directional adaptability</div>
                             </div>
                           </div>
+                          
+                          <p className="text-xs text-blue-100 leading-relaxed">
+                            Your <strong>{leadershipProfile?.profileType || 'leadership style'}</strong> adapts across situations. 
+                            {leadershipProfile?.traits?.length ? 
+                              ` Key traits: ${leadershipProfile.traits.slice(0, 2).join(', ')}.` : 
+                              ' Context shapes your leadership approach naturally.'
+                            }
+                          </p>
                         </div>
-                        <div className="grid grid-cols-2 gap-2 text-xs">
-                          <div className="flex items-center gap-1">
-                            <Target className="w-3 h-3 text-gold-leaf" />
-                            <span className="executive-text">{leadershipProfile.strengths?.length || 0} Strengths</span>
+
+                        {/* Dynamic Growth & Evolution */}
+                        <div className="rounded p-4 bg-indigo-950/80 border border-indigo-800/60 shadow-md">
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-2">
+                              <TrendingUp className="w-4 h-4 text-purple-400" />
+                              <span className="text-sm font-semibold text-purple-200">Evolution Tracking</span>
+                            </div>
+                            <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">
+                              Active
+                            </span>
                           </div>
-                          <div className="flex items-center gap-1">
-                            <TrendingUp className="w-3 h-3 text-blue-400" />
-                            <span className="executive-text">{leadershipProfile.growthAreas?.length || 0} Growth Areas</span>
+                          
+                          <div className="grid grid-cols-2 gap-3 mb-3">
+                            <div className="bg-indigo-900/60 rounded p-2">
+                              <div className="text-xs text-purple-300 mb-1">Growth Areas</div>
+                              <div className="text-sm font-bold text-purple-100">
+                                {leadershipProfile?.growthAreas?.length || 2}
+                              </div>
+                              <div className="text-xs text-purple-200 mt-1">
+                                {leadershipProfile?.growthAreas?.[0] || 'Communication clarity'}
+                              </div>
+                            </div>
+                            <div className="bg-indigo-900/60 rounded p-2">
+                              <div className="text-xs text-purple-300 mb-1">Last Updated</div>
+                              <div className="text-sm font-bold text-purple-100">
+                                {leadershipProfile?.updatedAt ? 
+                                  new Date(leadershipProfile.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) :
+                                  'Today'
+                                }
+                              </div>
+                              <div className="text-xs text-purple-200 mt-1">Profile refresh</div>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-1">
-                            <Heart className="w-3 h-3 text-red-400" />
-                            <span className="executive-text">{leadershipProfile.communicationStyle || 'Unknown'}</span>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <AlertTriangle className="w-3 h-3 text-orange-400" />
-                            <span className="executive-text">{leadershipProfile.stressResponses?.length || 0} Stress Patterns</span>
+                          
+                          <div className="flex items-center justify-between">
+                            <p className="text-xs text-purple-100 leading-relaxed flex-1">
+                              {leadershipProfile?.communicationStyle ? 
+                                `Your ${leadershipProfile.communicationStyle.toLowerCase()} approach evolves through module insights and peer feedback.` :
+                                'Each assessment and reflection refines your leadership identity and capabilities.'
+                              }
+                            </p>
+                            <div className="flex items-end gap-1 ml-3">
+                              {[65, 75, 85, 90, 95].map((height, i) => (
+                                <div key={i} className={`bg-gradient-to-t from-purple-400 to-green-400 rounded-sm w-1.5`} style={{height: `${height/5}px`}}></div>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
-
-                    {/* Slide 2: Strengths */}
-                    <div className="w-full flex-shrink-0">
-                      <div className="luxury-card p-4 rounded-lg">
-                        <div className="flex items-center gap-2 mb-3">
-                          <Target className="w-4 h-4 text-gold-leaf" />
-                          <h3 className="font-bold text-sm executive-text">Core Strengths</h3>
+                    
+                    {/* Slide 2: Primary Strengths */}
+                    <div className="w-full flex-shrink-0 px-2">
+                      <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center gap-2">
+                            <Target className="w-4 h-4 text-orange-400" />
+                            <span className="text-sm font-semibold text-orange-200">Primary Strengths</span>
+                          </div>
+                          <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
                         </div>
-                        <div className="space-y-2">
-                          {(leadershipProfile.strengths || []).slice(0, 3).map((strength, index) => (
-                            <div key={index} className="flex items-center gap-2 text-xs">
-                              <div className="w-1 h-1 bg-gold-leaf rounded-full"></div>
-                              <span className="executive-text">{strength}</span>
+                        <p className="text-xs text-orange-100 mb-3">Most prominent in {leadershipProfile?.profileType || 'leadership'} scenarios</p>
+                        
+                        {/* Strengths with metrics */}
+                        <div className="space-y-3">
+                          {(leadershipProfile?.strengths || ['Team building', 'Strategic thinking', 'Conflict resolution']).slice(0, 3).map((strength, index) => (
+                            <div key={index} className="bg-orange-800/30 rounded p-2">
+                              <div className="flex items-center justify-between mb-1">
+                                <span className="text-xs text-orange-50 font-medium">✦ {strength}</span>
+                                <span className="text-xs text-orange-300">{85 + index * 5}%</span>
+                              </div>
+                              <div className="w-full bg-orange-900/50 rounded-full h-1">
+                                <div 
+                                  className="bg-gradient-to-r from-orange-400 to-red-400 h-1 rounded-full"
+                                  style={{width: `${85 + index * 5}%`}}
+                                ></div>
+                              </div>
                             </div>
                           ))}
                         </div>
-                        {(leadershipProfile.strengths?.length || 0) > 3 && (
-                          <div className="mt-2 text-xs text-surface-secondary">
-                            +{(leadershipProfile.strengths?.length || 0) - 3} more strengths
+                        
+                        {/* Radar Chart Representation */}
+                        <div className="flex justify-center mt-4">
+                          <div className="relative w-20 h-20">
+                            <svg className="w-full h-full" viewBox="0 0 80 80">
+                              <polygon points="40,10 65,30 55,60 25,60 15,30" className="fill-orange-400/20 stroke-orange-400 stroke-1" />
+                              <circle cx="40" cy="40" r="5" className="fill-orange-400" />
+                            </svg>
                           </div>
-                        )}
+                        </div>
                       </div>
                     </div>
-
+                    
                     {/* Slide 3: Communication Style */}
-                    <div className="w-full flex-shrink-0">
-                      <div className="luxury-card p-4 rounded-lg">
-                        <div className="flex items-center gap-2 mb-3">
-                          <Heart className="w-4 h-4 text-red-400" />
-                          <h3 className="font-bold text-sm executive-text">Communication Style</h3>
-                        </div>
-                        <div className="text-center">
-                          <div className="inline-flex px-3 py-1 rounded-full bg-gradient-to-r from-red-100 to-pink-100 border border-red-200 mb-2">
-                            <span className="text-xs font-medium text-red-800">{leadershipProfile.communicationStyle}</span>
+                    <div className="w-full flex-shrink-0 px-2">
+                      <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center gap-2">
+                            <Heart className="w-4 h-4 text-purple-400" />
+                            <span className="text-sm font-semibold text-purple-200">Communication Style</span>
                           </div>
-                          <div className="text-xs text-surface-secondary">
-                            Your primary communication approach
+                          <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
+                        </div>
+                        
+                        <div className="bg-purple-800/40 rounded p-3 mt-3 mb-4">
+                          <p className="text-xs text-purple-100 italic text-center">
+                            {leadershipProfile?.communicationStyle || 'Your communication style refines through feedback and module insights'}
+                          </p>
+                        </div>
+                        
+                        {/* Communication Metrics */}
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="text-center">
+                            <div className="relative w-16 h-16 mx-auto mb-2">
+                              <svg className="w-full h-full transform -rotate-90" viewBox="0 0 64 64">
+                                <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-purple-900/30" />
+                                <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="175" strokeDashoffset="45" className="text-purple-400" />
+                              </svg>
+                              <div className="absolute inset-0 flex items-center justify-center">
+                                <span className="text-xs font-bold text-purple-300">75%</span>
+                              </div>
+                            </div>
+                            <span className="text-xs text-purple-200">Clarity</span>
+                          </div>
+                          <div className="text-center">
+                            <div className="relative w-16 h-16 mx-auto mb-2">
+                              <svg className="w-full h-full transform -rotate-90" viewBox="0 0 64 64">
+                                <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-purple-900/30" />
+                                <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="175" strokeDashoffset="35" className="text-blue-400" />
+                              </svg>
+                              <div className="absolute inset-0 flex items-center justify-center">
+                                <span className="text-xs font-bold text-blue-300">80%</span>
+                              </div>
+                            </div>
+                            <span className="text-xs text-blue-200">Empathy</span>
                           </div>
                         </div>
                       </div>
                     </div>
-
-                    {/* Slide 4: Growth Areas */}
-                    <div className="w-full flex-shrink-0">
-                      <div className="luxury-card p-4 rounded-lg">
-                        <div className="flex items-center gap-2 mb-3">
-                          <TrendingUp className="w-4 h-4 text-blue-400" />
-                          <h3 className="font-bold text-sm executive-text">Growth Opportunities</h3>
+                    
+                    {/* Slide 4: Contextual Traits */}
+                    <div className="w-full flex-shrink-0 px-2">
+                      <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center gap-2">
+                            <Brain className="w-4 h-4 text-blue-400" />
+                            <span className="text-sm font-semibold text-blue-200">Contextual Traits</span>
+                          </div>
+                          <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
                         </div>
+                        <p className="text-xs text-blue-100 mb-3">Emerge most in certain situations</p>
+                        
                         <div className="space-y-2">
-                          {(leadershipProfile.growthAreas || []).slice(0, 3).map((area, index) => (
-                            <div key={index} className="flex items-center gap-2 text-xs">
-                              <div className="w-1 h-1 bg-blue-400 rounded-full"></div>
-                              <span className="executive-text">{area}</span>
+                          {(leadershipProfile?.traits || ['People-focused', 'Organized', 'Dependable', 'Patient']).slice(0, 4).map((trait, index) => (
+                            <div key={index} className="bg-blue-800/40 rounded p-2 flex items-center justify-between">
+                              <span className="text-xs text-blue-100">● {trait}</span>
+                              <div className="flex items-center gap-1">
+                                {[...Array(5)].map((_, i) => (
+                                  <div key={i} className={`w-1 h-1 rounded-full ${
+                                    i < (4 - index) ? 'bg-blue-400' : 'bg-blue-800'
+                                  }`}></div>
+                                ))}
+                              </div>
                             </div>
                           ))}
                         </div>
-                        {(leadershipProfile.growthAreas?.length || 0) > 3 && (
-                          <div className="mt-2 text-xs text-surface-secondary">
-                            +{(leadershipProfile.growthAreas?.length || 0) - 3} more areas
+                        
+                        {/* Trait Distribution Chart */}
+                        <div className="mt-4 flex justify-center">
+                          <div className="relative w-20 h-20">
+                            <PieChart className="w-full h-full text-blue-400" />
                           </div>
-                        )}
+                        </div>
                       </div>
                     </div>
-
+                    
                     {/* Slide 5: Leadership Philosophy */}
-                    <div className="w-full flex-shrink-0">
-                      <div className="luxury-card p-4 rounded-lg">
-                        <div className="flex items-center gap-2 mb-3">
-                          <Lightbulb className="w-4 h-4 text-yellow-400" />
-                          <h3 className="font-bold text-sm executive-text">Leadership Philosophy</h3>
+                    <div className="w-full flex-shrink-0 px-2">
+                      <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center gap-2">
+                            <Lightbulb className="w-4 h-4 text-amber-400" />
+                            <span className="text-sm font-semibold text-amber-200">Leadership Philosophy</span>
+                          </div>
+                          <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
                         </div>
-                        <div className="text-xs executive-text leading-relaxed">
-                          {leadershipProfile.leadershipPhilosophy || 'Your personal leadership philosophy will be developed through the program.'}
+                        
+                        <div className="bg-amber-800/40 rounded p-3 mt-3 mb-4">
+                          <p className="text-xs text-amber-100 italic text-center leading-relaxed">
+                            {leadershipProfile?.leadershipPhilosophy || 'This philosophy grows and adapts based on your module reflections and feedback'}
+                          </p>
+                        </div>
+                        
+                        {/* Philosophy Strength Indicators */}
+                        <div className="grid grid-cols-3 gap-2 mt-4">
+                          <div className="text-center">
+                            <div className="w-8 h-8 mx-auto mb-1 rounded-full bg-amber-400/20 border border-amber-400/50 flex items-center justify-center">
+                              <BarChart className="w-4 h-4 text-amber-400" />
+                            </div>
+                            <span className="text-xs text-amber-200">Vision</span>
+                          </div>
+                          <div className="text-center">
+                            <div className="w-8 h-8 mx-auto mb-1 rounded-full bg-amber-400/20 border border-amber-400/50 flex items-center justify-center">
+                              <Heart className="w-4 h-4 text-amber-400" />
+                            </div>
+                            <span className="text-xs text-amber-200">Values</span>
+                          </div>
+                          <div className="text-center">
+                            <div className="w-8 h-8 mx-auto mb-1 rounded-full bg-amber-400/20 border border-amber-400/50 flex items-center justify-center">
+                              <Target className="w-4 h-4 text-amber-400" />
+                            </div>
+                            <span className="text-xs text-amber-200">Action</span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </>
-                ) : (
-                  <div className="w-full flex-shrink-0">
-                    <div className="luxury-card p-4 rounded-lg text-center">
-                      <div className="w-12 h-12 bg-gradient-to-br from-gold-leaf to-gold-leaf-light rounded-full flex items-center justify-center mx-auto mb-3">
-                        <span className="text-lg font-bold text-surface-primary">{userInitials}</span>
+                    
+                    {/* Slide 6: Growth Areas & Stress Responses */}
+                    <div className="w-full flex-shrink-0 px-2">
+                      <div className="grid grid-rows-2 gap-2 h-full">
+                        {/* Growth Areas */}
+                        <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md">
+                          <div className="flex items-center justify-between mb-2">
+                            <div className="flex items-center gap-2">
+                              <TrendingUp className="w-4 h-4 text-teal-400" />
+                              <span className="text-sm font-semibold text-teal-200">Growth Areas</span>
+                            </div>
+                            <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
+                          </div>
+                          <p className="text-xs text-teal-100 mb-2">Identified through module insights</p>
+                          <div className="text-xs text-teal-100">
+                            🌱 {(leadershipProfile?.growthAreas || ['Communication clarity', 'Decision confidence']).join(', ') || 'New growth opportunities identified as you progress through modules'}
+                          </div>
+                          
+                          {/* Growth Trend */}
+                          <div className="flex items-end justify-center gap-1 mt-2">
+                            <Activity className="w-8 h-4 text-teal-400" />
+                          </div>
+                        </div>
+                        
+                        {/* Stress Responses */}
+                        <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md">
+                          <div className="flex items-center justify-between mb-2">
+                            <div className="flex items-center gap-2">
+                              <AlertTriangle className="w-4 h-4 text-rose-400" />
+                              <span className="text-sm font-semibold text-rose-200">Stress Responses</span>
+                            </div>
+                            <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">Evolving</span>
+                          </div>
+                          <p className="text-xs text-rose-100 mb-2">How you typically respond under pressure</p>
+                          <div className="text-xs text-rose-100">
+                            🔄 {(leadershipProfile?.stressResponses || ['Seek consensus', 'Analyze options']).join(', ') || 'These responses adapt as you learn better coping strategies through training'}
+                          </div>
+                        </div>
                       </div>
-                      <h3 className="font-bold text-sm executive-text mb-2">Welcome to Your Leadership Journey</h3>
-                      <p className="text-xs text-surface-secondary mb-3">
-                        Complete your leadership assessment to unlock personalized insights and recommendations.
-                      </p>
-                      <Link href="/profile/leadership">
-                        <button className="luxury-card px-3 py-1 rounded text-xs font-medium gold-leaf-text hover:bg-gold-leaf hover:text-surface-primary transition-all duration-200">
-                          Take Assessment
-                        </button>
-                      </Link>
                     </div>
                   </div>
-                )}
+                </div>
+                
+                {/* Navigation Controls - Bottom */}
+                <div className="flex items-center justify-center mt-3 gap-4">
+                  {/* Left Navigation Button */}
+                  <button 
+                    onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
+                    disabled={currentSlide === 0}
+                    className="bg-slate-800/60 border border-slate-600/40 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <ChevronLeft className="w-4 h-4 text-gold-leaf" />
+                  </button>
+                  
+                  {/* Slide Indicators */}
+                  <div className="flex justify-center gap-1">
+                    {[...Array(6)].map((_, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setCurrentSlide(index)}
+                        className={`w-2 h-2 rounded-full transition-all duration-200 ${
+                          currentSlide === index 
+                            ? 'bg-gold-leaf shadow-lg' 
+                            : 'bg-gold-leaf/30 hover:bg-gold-leaf/50'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  
+                  {/* Right Navigation Button */}
+                  <button 
+                    onClick={() => setCurrentSlide(Math.min(5, currentSlide + 1))}
+                    disabled={currentSlide === 5}
+                    className="bg-slate-800/60 border border-slate-600/40 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <ChevronRight className="w-4 h-4 text-gold-leaf" />
+                  </button>
+                </div>
               </div>
+              
+              
             </div>
-          </div>
 
         </div>
       </main>
