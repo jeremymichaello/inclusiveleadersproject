@@ -132,64 +132,10 @@ export default function Dashboard() {
       {/* Modern Dashboard Layout */}
       <main className="relative z-10">
         <div className="dashboard-container">
-          {/* Hero Progress Section */}
+          {/* Hero Title Section */}
           <section className="mb-8">
-            <div className="content-card-feature p-8">
-              <div className="grid lg:grid-cols-3 gap-8 items-center">
-                <div className="space-y-6">
-                  <div>
-                    <h1 className="font-display text-heading-1 gradient-text mb-3">Your Leadership Journey</h1>
-                    <p className="text-body-large text-text-secondary">Continue your transformative leadership development</p>
-                  </div>
-                  
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-center">
-                      <span className="text-body font-medium text-text-primary">Overall Progress</span>
-                      <span className="text-heading-3 font-display gradient-text">23%</span>
-                    </div>
-                    <div className="w-full h-3 bg-surface-tertiary rounded-lg overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-brand-teal to-brand-teal-light rounded-lg transition-all duration-700" style={{ width: '23%' }}></div>
-                    </div>
-                    
-                    <div className="grid grid-cols-3 gap-4 pt-4">
-                      <div className="text-center p-4 bg-surface-secondary rounded-lg border border-border-primary">
-                        <div className="text-heading-2 font-display text-brand-gold">7</div>
-                        <div className="text-caption text-text-tertiary">Completed</div>
-                      </div>
-                      <div className="text-center p-4 bg-surface-secondary rounded-lg border border-border-primary">
-                        <div className="text-heading-2 font-display text-brand-info">5</div>
-                        <div className="text-caption text-text-tertiary">Day Streak</div>
-                      </div>
-                      <div className="text-center p-4 bg-surface-secondary rounded-lg border border-border-primary">
-                        <div className="text-heading-2 font-display text-brand-teal">4h</div>
-                        <div className="text-caption text-text-tertiary">Time Spent</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex justify-center">
-                  <HeroStar />
-                </div>
-
-                <div className="space-y-6">
-                  <h3 className="text-heading-3 font-display gradient-text-accent">Quick Actions</h3>
-                  <div className="space-y-3">
-                    <button className="w-full themed-btn text-left flex items-center gap-3 p-4">
-                      <BookOpen className="h-5 w-5" />
-                      <span>Continue Learning</span>
-                    </button>
-                    <button className="w-full themed-btn-secondary text-left flex items-center gap-3 p-4">
-                      <Users className="h-5 w-5" />
-                      <span>Team Collaboration</span>
-                    </button>
-                    <button className="w-full themed-btn-ghost text-left flex items-center gap-3 p-4">
-                      <BarChart3 className="h-5 w-5" />
-                      <span>View Analytics</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
+            <div className="text-center py-8">
+              <h1 className="font-display text-heading-1 gradient-text">Your Leadership Journey</h1>
             </div>
           </section>
 
