@@ -60,10 +60,11 @@ export default function Dashboard() {
   });
 
   // Redirect to team setup if user has no teams
-  if (teams.length === 0) {
-    setLocation("/team-setup");
-    return null;
-  }
+  useEffect(() => {
+    if (teams.length === 0) {
+      setLocation("/team-setup");
+    }
+  }, [teams.length, setLocation]);
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -80,7 +81,7 @@ export default function Dashboard() {
     }
   }, [user, isLoading, toast]);
 
-  if (isLoading || !user) {
+  if (isLoading || !user || teams.length === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-400"></div>
