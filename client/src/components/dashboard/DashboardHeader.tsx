@@ -50,13 +50,13 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
                     <span className="text-xs executive-text">Team {teams[0].code}</span>
                   </div>
                   <div className="flex -space-x-1">
-                    <div className="w-6 h-6 bg-brand-success rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
+                    <div className="w-6 h-6 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
                       <span className="text-xs font-bold text-leather-dark">{userInitials}</span>
                     </div>
-                    <div className="w-6 h-6 bg-brand-accent rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
+                    <div className="w-6 h-6 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
                       <span className="text-xs font-bold text-leather-dark">SJ</span>
                     </div>
-                    <div className="w-6 h-6 bg-brand-info rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
+                    <div className="w-6 h-6 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
                       <span className="text-xs font-bold text-leather-dark">MR</span>
                     </div>
                   </div>
@@ -71,27 +71,27 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
               )}
             </div>
 
-            {/* Compact Team Management */}
-            <div className="flex items-center space-x-2">
+
+            {/* User Profile & Team Management */}
+            <div className="flex items-center space-x-2 ml-6 pl-6 border-l-2 border-gold-leaf/30">
               <button
                 onClick={() => setShowCreateTeam(true)}
-                className="luxury-card px-2 py-1 text-xs gold-leaf-text font-bold rounded transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card flex items-center gap-1 px-2 py-1 text-xs gold-leaf-text font-bold rounded transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
                 title="Create Team"
               >
                 <UserPlus className="h-3 w-3 group-hover:text-gold-leaf-light transition-colors" />
+                <span className="group-hover:text-gold-leaf-light transition-colors">Create</span>
               </button>
               
               <button
                 onClick={() => setShowJoinTeam(true)}
-                className="luxury-card px-2 py-1 text-xs gold-leaf-text font-bold rounded transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card flex items-center gap-1 px-2 py-1 text-xs gold-leaf-text font-bold rounded transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
                 title="Join Team"
               >
                 <UserCheck className="h-3 w-3 group-hover:text-gold-leaf-light transition-colors" />
+                <span className="group-hover:text-gold-leaf-light transition-colors">Join</span>
               </button>
-            </div>
-
-            {/* User Profile */}
-            <div className="flex items-center space-x-3 ml-6 pl-6 border-l-2 border-gold-leaf/30">
+              
               <Link href="/profile">
                 <button className="luxury-card flex items-center space-x-1 rounded-lg px-3 py-2 transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
                   <div className="w-4 h-4 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-lg flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-all duration-200">

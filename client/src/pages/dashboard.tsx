@@ -223,7 +223,7 @@ export default function Dashboard() {
                   title="Notifications"
                 >
                   <Bell className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                  <span className="absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-r from-brand-error to-brand-warning text-white text-xs font-bold rounded-full flex items-center justify-center border border-surface-primary">2</span>
+                  <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center border border-surface-primary shadow-lg">2</span>
                 </button>
               </div>
             </div>
