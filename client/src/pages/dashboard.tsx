@@ -480,14 +480,14 @@ export default function Dashboard() {
               
               {/* Progress Stats */}
               <div className="flex items-center justify-center gap-2">
-                <div className="luxury-card text-center px-2 py-1 rounded shadow-medium hover:shadow-elevated transition-all duration-200">
-                  <div className="text-sm font-bold gold-leaf-text">0</div>
-                  <div className="text-xs executive-text opacity-80">Completed</div>
+                <div className="luxury-card flex items-center gap-1 px-2 py-1 rounded shadow-medium hover:shadow-elevated transition-all duration-200">
+                  <span className="text-sm font-bold gold-leaf-text">0</span>
+                  <span className="text-xs executive-text opacity-80">Completed</span>
                 </div>
                 <div className="w-8 h-0.5 bg-gradient-to-r from-gold-leaf via-gold-leaf-light to-gold-leaf rounded-full opacity-60"></div>
-                <div className="luxury-card text-center px-2 py-1 rounded shadow-medium hover:shadow-elevated transition-all duration-200">
-                  <div className="text-sm font-bold gold-leaf-text">{units.length * 8}</div>
-                  <div className="text-xs executive-text opacity-80">Total</div>
+                <div className="luxury-card flex items-center gap-1 px-2 py-1 rounded shadow-medium hover:shadow-elevated transition-all duration-200">
+                  <span className="text-sm font-bold gold-leaf-text">{units.length * 8}</span>
+                  <span className="text-xs executive-text opacity-80">Total</span>
                 </div>
               </div>
             </div>
