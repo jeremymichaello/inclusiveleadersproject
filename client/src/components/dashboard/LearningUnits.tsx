@@ -15,8 +15,7 @@ const LearningUnits = memo(function LearningUnits({ units }: LearningUnitsProps)
   return (
     <>
       {units.map((unit, index) => (
-        <div key={unit.id} className="content-card p-6 group hover:shadow-elevated transition-all duration-300">
-          <div className="space-y-4">
+        <div key={unit.id} className="space-y-4"></div>
             {/* Unit Header */}
             <div className="flex items-center gap-4">
               <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-medium ${
@@ -74,7 +73,6 @@ const LearningUnits = memo(function LearningUnits({ units }: LearningUnitsProps)
               </div>
             )}
           </div>
-        </div>
       ))}
     </>
   );
