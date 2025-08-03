@@ -14,7 +14,6 @@ import StarCompassAssessment from "@/components/leadership-assessment";
 import ErrorBoundary from "@/components/error-boundary";
 import DashboardLoadingSkeleton from "@/components/dashboard-loading-skeleton";
 import { TooltipTerm } from "@/components/tooltip-term";
-import EnhancedDynamicBackground from "@/components/enhanced-dynamic-background";
 
 import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
@@ -32,7 +31,6 @@ export default function Dashboard() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
   const [showRetakeConfirmation, setShowRetakeConfirmation] = useState(false);
-  const [isCurtainCollapsed, setIsCurtainCollapsed] = useState(false);
   
 
   const { data: units = [] } = useQuery<Unit[]>({
@@ -128,272 +126,25 @@ export default function Dashboard() {
 
 
   return (
-    <div className="relative min-h-screen flex flex-col">
-      {/* Enhanced Dynamic Background with Day/Night Scenes */}
-      <EnhancedDynamicBackground />
+    <div className="min-h-screen bg-gradient-to-br from-slate-800 via-slate-900 to-slate-800 flex flex-col">
       {/* Professional Navigation Header with Star Logo */}
       <DashboardHeader 
         user={user}
         teams={teams}
         onOpenModal={handleOpenModal}
       />
-      {/* Realistic White Curtain Leadership Profile Header */}
-      <div className={`relative transition-all duration-500 ease-in-out overflow-hidden ${
-        isCurtainCollapsed ? 'max-h-20' : 'max-h-96'
-      }`}>
-        {/* Enhanced Heavy Curtain Rod with Detailed Mounting Hardware */}
-        <div className="absolute top-0 left-0 right-0 h-6 z-20">
-          {/* Advanced Left Bracket */}
-          <div className="absolute left-1 top-0 w-8 h-6 bg-gradient-to-b from-gray-700 to-gray-900 rounded-md shadow-2xl">
-            {/* Bracket base plate */}
-            <div className="absolute inset-0.5 bg-gradient-to-b from-gray-600 to-gray-800 rounded-md">
-              <div className="absolute top-1 left-1 right-1 h-1 bg-gradient-to-r from-gray-400 via-gray-300 to-gray-400 rounded"></div>
-              <div className="absolute bottom-1 left-1 right-1 h-0.5 bg-gradient-to-r from-gray-800 to-gray-900 rounded"></div>
+      {/* Professional Leadership Profile Header */}
+      <div className="max-w-6xl mx-auto px-4 py-6">
+        <div className="bg-slate-700/90 backdrop-blur-sm rounded-lg border border-slate-600/50 shadow-xl p-6">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <Compass className="w-5 h-5 text-blue-300" />
+              <h2 className="text-lg font-semibold text-white">Your Leadership Context</h2>
             </div>
-            {/* Bracket mounting screws */}
-            <div className="absolute top-1 left-1.5 w-1 h-1 bg-gradient-to-br from-gray-400 to-gray-600 rounded-full shadow-sm"></div>
-            <div className="absolute top-1 right-1.5 w-1 h-1 bg-gradient-to-br from-gray-400 to-gray-600 rounded-full shadow-sm"></div>
-            <div className="absolute bottom-1 left-1.5 w-1 h-1 bg-gradient-to-br from-gray-400 to-gray-600 rounded-full shadow-sm"></div>
-            <div className="absolute bottom-1 right-1.5 w-1 h-1 bg-gradient-to-br from-gray-400 to-gray-600 rounded-full shadow-sm"></div>
-            {/* Bracket decorative ridges */}
-            <div className="absolute top-2 left-0.5 right-0.5 h-0.5 bg-gradient-to-r from-gray-500 to-gray-400 rounded opacity-60"></div>
-            <div className="absolute top-3 left-0.5 right-0.5 h-0.5 bg-gradient-to-r from-gray-500 to-gray-400 rounded opacity-60"></div>
-          </div>
-          
-          {/* Advanced Right Bracket */}
-          <div className="absolute right-1 top-0 w-8 h-6 bg-gradient-to-b from-gray-700 to-gray-900 rounded-md shadow-2xl">
-            {/* Bracket base plate */}
-            <div className="absolute inset-0.5 bg-gradient-to-b from-gray-600 to-gray-800 rounded-md">
-              <div className="absolute top-1 left-1 right-1 h-1 bg-gradient-to-r from-gray-400 via-gray-300 to-gray-400 rounded"></div>
-              <div className="absolute bottom-1 left-1 right-1 h-0.5 bg-gradient-to-r from-gray-800 to-gray-900 rounded"></div>
-            </div>
-            {/* Bracket mounting screws */}
-            <div className="absolute top-1 left-1.5 w-1 h-1 bg-gradient-to-br from-gray-400 to-gray-600 rounded-full shadow-sm"></div>
-            <div className="absolute top-1 right-1.5 w-1 h-1 bg-gradient-to-br from-gray-400 to-gray-600 rounded-full shadow-sm"></div>
-            <div className="absolute bottom-1 left-1.5 w-1 h-1 bg-gradient-to-br from-gray-400 to-gray-600 rounded-full shadow-sm"></div>
-            <div className="absolute bottom-1 right-1.5 w-1 h-1 bg-gradient-to-br from-gray-400 to-gray-600 rounded-full shadow-sm"></div>
-            {/* Bracket decorative ridges */}
-            <div className="absolute top-2 left-0.5 right-0.5 h-0.5 bg-gradient-to-r from-gray-400 to-gray-500 rounded opacity-60"></div>
-            <div className="absolute top-3 left-0.5 right-0.5 h-0.5 bg-gradient-to-r from-gray-400 to-gray-500 rounded opacity-60"></div>
-          </div>
-          
-          {/* Premium Heavy Metal Rod with Detailed Finish */}
-          <div className="absolute top-2 left-7 right-7 h-2.5 bg-gradient-to-b from-gray-200 via-gray-300 via-gray-400 to-gray-700 rounded-full shadow-2xl">
-            {/* Rod highlight stripe */}
-            <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-gray-100 via-white via-gray-200 to-gray-100 rounded-full opacity-90"></div>
-            {/* Rod center reflection */}
-            <div className="absolute top-0.5 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent rounded-full opacity-70"></div>
-            {/* Rod shadow stripe */}
-            <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-gray-600 via-gray-800 via-gray-700 to-gray-600 rounded-full"></div>
-            {/* Rod texture lines */}
-            <div className="absolute top-1 left-0 right-0 h-0.25 bg-gradient-to-r from-gray-400 via-gray-300 to-gray-400 rounded-full opacity-50"></div>
-            <div className="absolute bottom-1 left-0 right-0 h-0.25 bg-gradient-to-r from-gray-500 via-gray-600 to-gray-500 rounded-full opacity-70"></div>
-          </div>
-          
-          {/* Enhanced Rod End Caps with Decorative Details */}
-          <div className="absolute top-1.5 left-6 w-4 h-4 bg-gradient-to-br from-gray-200 via-gray-400 to-gray-700 rounded-full shadow-xl">
-            <div className="absolute inset-0.5 bg-gradient-to-br from-gray-300 to-gray-600 rounded-full">
-              <div className="absolute top-0.5 left-0.5 w-1.5 h-1.5 bg-gradient-to-br from-white to-gray-200 rounded-full opacity-80"></div>
-              <div className="absolute inset-1 border border-gray-400 rounded-full opacity-40"></div>
-            </div>
-          </div>
-          <div className="absolute top-1.5 right-6 w-4 h-4 bg-gradient-to-br from-gray-200 via-gray-400 to-gray-700 rounded-full shadow-xl">
-            <div className="absolute inset-0.5 bg-gradient-to-br from-gray-300 to-gray-600 rounded-full">
-              <div className="absolute top-0.5 left-0.5 w-1.5 h-1.5 bg-gradient-to-br from-white to-gray-200 rounded-full opacity-80"></div>
-              <div className="absolute inset-1 border border-gray-400 rounded-full opacity-40"></div>
-            </div>
-          </div>
-        </div>
-        
-        {/* Premium White Curtain Panel with Advanced Draping Physics */}
-        <div className="relative bg-gradient-to-b from-white via-gray-50 via-gray-75 to-gray-100 border-l-4 border-r-4 border-gray-300 shadow-2xl pt-8 pb-4 px-4">
-          {/* Professional Curtain Rings with Premium Hardware */}
-          {[...Array(16)].map((_, i) => {
-            const position = 6 + (i * 88 / 15); // More rings, better distribution
-            const ringVariation = i % 3; // Add slight variations
-            return (
-              <div key={i} className={`absolute top-2.5 w-5 h-5 z-10`} style={{ left: `${position}%` }}>
-                {/* Ring drop shadow */}
-                <div className="absolute inset-0 bg-gray-500 rounded-full opacity-40 transform translate-x-1 translate-y-1 blur-sm"></div>
-                {/* Ring outer rim */}
-                <div className="absolute inset-0 border-2 border-gray-600 rounded-full bg-gradient-to-br from-gray-100 via-gray-300 to-gray-500 shadow-lg">
-                  {/* Ring inner rim */}
-                  <div className="absolute inset-0.5 border border-gray-400 rounded-full bg-gradient-to-br from-white via-gray-200 to-gray-300">
-                    {/* Ring center hole */}
-                    <div className="absolute inset-1.5 border border-gray-500 rounded-full bg-gradient-to-br from-gray-300 to-gray-400"></div>
-                  </div>
-                </div>
-                {/* Ring highlight */}
-                <div className="absolute top-0.5 left-0.5 w-2 h-2 bg-gradient-to-br from-white to-gray-100 rounded-full opacity-70"></div>
-                {/* Ring metal texture */}
-                <div className="absolute top-1.5 left-1.5 w-2 h-2 border border-gray-400 rounded-full opacity-30"></div>
-                {/* Slight ring variations for realism */}
-                {ringVariation === 1 && <div className="absolute top-1 right-1 w-0.5 h-0.5 bg-gray-600 rounded-full opacity-50"></div>}
-                {ringVariation === 2 && <div className="absolute bottom-1 left-1 w-0.5 h-0.5 bg-gray-700 rounded-full opacity-40"></div>}
-              </div>
-            );
-          })}
-          
-          {/* Realistic Pull Chain - Right Side */}
-          <div className="absolute top-6 right-3 flex flex-col items-center z-30">
-            <button 
-              onClick={() => setIsCurtainCollapsed(!isCurtainCollapsed)}
-              className="group focus:outline-none"
-              title={isCurtainCollapsed ? 'Open curtain' : 'Close curtain'}
-            >
-              {/* Decorative Chain Handle */}
-              <div className="w-5 h-8 bg-gradient-to-b from-gray-200 via-gray-300 to-gray-500 rounded-md shadow-lg mb-2 group-hover:scale-110 transition-transform border border-gray-400">
-                {/* Handle grip texture */}
-                <div className="absolute inset-1 bg-gradient-to-b from-gray-100 to-gray-400 rounded-sm">
-                  <div className="w-full h-0.5 bg-gray-500 mt-1 opacity-50"></div>
-                  <div className="w-full h-0.5 bg-gray-500 mt-1 opacity-50"></div>
-                  <div className="w-full h-0.5 bg-gray-500 mt-1 opacity-50"></div>
-                </div>
-                {/* Handle highlight */}
-                <div className="absolute top-1 left-1 w-1 h-2 bg-white rounded-full opacity-40"></div>
-              </div>
-              
-              {/* Realistic Chain Links */}
-              <div className="flex flex-col items-center">
-                {[...Array(12)].map((_, i) => (
-                  <div key={i} className="relative mb-0.5">
-                    {/* Chain link shadow */}
-                    <div className="absolute w-2 h-3 bg-gray-400 rounded-full opacity-30 transform translate-x-0.5 translate-y-0.5"></div>
-                    {/* Main chain link */}
-                    <div className="w-2 h-3 border-2 border-gray-500 rounded-full bg-gradient-to-r from-gray-200 to-gray-400 shadow-sm">
-                      <div className="absolute inset-0.5 border border-gray-300 rounded-full bg-gradient-to-r from-white to-gray-200"></div>
-                    </div>
-                    {/* Chain link highlight */}
-                    <div className="absolute top-0.5 left-0.5 w-0.5 h-1 bg-white rounded-full opacity-60"></div>
-                  </div>
-                ))}
-              </div>
-            </button>
-          </div>
-          
-          {/* Advanced Curtain Fabric with Complex Weave and Draping Physics */}
-          <div className="absolute inset-0 overflow-hidden">
-            {/* Multi-layer fabric weave texture */}
-            <div className="absolute inset-0 opacity-20" 
-                 style={{
-                   backgroundImage: `
-                     repeating-linear-gradient(
-                       45deg,
-                       transparent 0px,
-                       rgba(0,0,0,0.02) 0.5px,
-                       transparent 1px,
-                       transparent 2px,
-                       rgba(0,0,0,0.03) 2.5px,
-                       transparent 3px
-                     ),
-                     repeating-linear-gradient(
-                       -45deg,
-                       transparent 0px,
-                       rgba(0,0,0,0.015) 0.5px,
-                       transparent 1px,
-                       transparent 2px,
-                       rgba(0,0,0,0.025) 2.5px,
-                       transparent 3px
-                     ),
-                     repeating-linear-gradient(
-                       90deg,
-                       transparent 0px,
-                       rgba(0,0,0,0.04) 8px,
-                       rgba(0,0,0,0.06) 10px,
-                       transparent 12px,
-                       transparent 20px
-                     ),
-                     repeating-linear-gradient(
-                       0deg,
-                       transparent 0px,
-                       rgba(0,0,0,0.01) 1px,
-                       transparent 2px,
-                       transparent 4px
-                     )
-                   `
-                 }}>
-            </div>
-            
-            {/* Realistic Curtain Pleats with Physics-Based Folding */}
-            {[...Array(14)].map((_, i) => {
-              const position = 6 + (i * 88 / 13);
-              const foldDepth = Math.sin(i * 0.7) * 0.3 + 0.7; // Natural fold variation
-              const foldWidth = 0.8 + Math.cos(i * 0.5) * 0.4; // Varying fold widths
-              return (
-                <div key={i} className={`absolute top-0 bottom-0 opacity-25`} 
-                     style={{ 
-                       left: `${position}%`, 
-                       width: `${foldWidth}px`,
-                       background: `linear-gradient(90deg, 
-                         transparent 0%, 
-                         rgba(0,0,0,${0.05 * foldDepth}) 30%, 
-                         rgba(0,0,0,${0.15 * foldDepth}) 50%, 
-                         rgba(0,0,0,${0.08 * foldDepth}) 70%, 
-                         transparent 100%)`
-                     }}>
-                </div>
-              );
-            })}
-            
-            {/* Secondary fold highlights */}
-            {[...Array(14)].map((_, i) => {
-              const position = 6.5 + (i * 88 / 13);
-              const highlightIntensity = Math.cos(i * 0.4) * 0.3 + 0.5;
-              return (
-                <div key={`highlight-${i}`} className={`absolute top-0 bottom-0 w-0.5 opacity-15`} 
-                     style={{ 
-                       left: `${position}%`,
-                       background: `linear-gradient(180deg, 
-                         rgba(255,255,255,${0.4 * highlightIntensity}) 0%, 
-                         rgba(255,255,255,${0.2 * highlightIntensity}) 50%, 
-                         rgba(255,255,255,${0.1 * highlightIntensity}) 100%)`
-                     }}>
-                </div>
-              );
-            })}
-            
-            {/* Advanced Curtain Draping with Multiple Shadow Layers */}
-            <div className="absolute inset-0 opacity-8">
-              <div className="w-full h-full bg-gradient-to-b from-transparent via-gray-200 to-gray-300"></div>
-            </div>
-            <div className="absolute inset-0 opacity-6">
-              <div className="w-full h-full bg-gradient-to-r from-gray-200 via-transparent via-gray-100 to-gray-200"></div>
-            </div>
-            <div className="absolute inset-0 opacity-4">
-              <div className="w-full h-full bg-gradient-to-br from-transparent via-gray-100 to-gray-200"></div>
-            </div>
-            
-            {/* Fabric micro-texture overlay */}
-            <div className="absolute inset-0 opacity-8"
-                 style={{
-                   backgroundImage: `
-                     radial-gradient(circle at 20% 20%, rgba(255,255,255,0.3) 1px, transparent 2px),
-                     radial-gradient(circle at 60% 40%, rgba(0,0,0,0.1) 0.5px, transparent 1px),
-                     radial-gradient(circle at 80% 70%, rgba(255,255,255,0.2) 1px, transparent 2px),
-                     radial-gradient(circle at 30% 80%, rgba(0,0,0,0.05) 0.5px, transparent 1px)
-                   `,
-                   backgroundSize: '40px 40px, 30px 30px, 50px 50px, 35px 35px'
-                 }}>
-            </div>
-          </div>
-          
-          {/* Content */}
-          <div className={`text-center transition-all duration-500 ${
-            isCurtainCollapsed ? 'opacity-0 transform -translate-y-4' : 'opacity-100 transform translate-y-0'
-          }`}>
-            <div className="flex items-center justify-center mb-1">
-              <h2 className="font-display font-bold text-gray-800 drop-shadow-sm text-[18px]">Your Leadership Profile</h2>
-            </div>
-            <div className="text-center mb-1">
-              <strong className="text-gray-700 text-[16px]">Evolving through Learning.</strong>
-            </div>
-            <div className="text-center mb-1">
-              <span className="text-gray-600 text-[14px]">As you grow, your ILP leadership profile will also update with new insights about you with each module completed.</span>
-            </div>
-            <p className="text-gray-600 opacity-90 mb-2 text-[14px]">Your leadership traits aren't static. You are constantly growing and adapting depending on the context you're experiencing.</p>
-            
-            {/* Take/Retake Assessment Button */}
-            <div className="flex justify-center mt-2">
+            <div className="flex items-center gap-2">
+              <span className="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-medium">
+                {leadershipProfile?.profileType || 'S/E'}
+              </span>
               <button 
                 onClick={() => {
                   if (leadershipProfile) {
@@ -402,41 +153,52 @@ export default function Dashboard() {
                     setIsAssessmentOpen(true);
                   }
                 }}
-                className="bg-white border-2 border-gray-300 h-6 px-2 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-300 group hover:border-gray-400"
+                className="bg-slate-600 hover:bg-slate-500 border border-slate-500 text-white px-3 py-1 rounded text-xs font-medium transition-colors duration-200 flex items-center gap-1"
               >
-                <RefreshCw className="w-2 h-2 text-gray-600 group-hover:text-gray-800 transition-colors duration-300" />
-                <span className="font-semibold text-xs text-gray-600 group-hover:text-gray-800 transition-colors duration-300 ml-1">
-                  {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
-                </span>
+                <RefreshCw className="w-3 h-3" />
+                {leadershipProfile ? 'Retake' : 'Take Assessment'}
               </button>
             </div>
           </div>
           
-          {/* Professional Curtain Bottom Hem with Weighted Details */}
-          <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-b from-gray-100 via-gray-150 to-gray-300 border-t-3 border-gray-300 shadow-xl">
-            {/* Hem top stitching line */}
-            <div className="absolute top-0.5 left-0 right-0 h-0.5 bg-gradient-to-r from-gray-200 via-white via-gray-100 to-gray-200"></div>
-            {/* Secondary stitching line */}
-            <div className="absolute top-1.5 left-2 right-2 h-0.25 bg-gradient-to-r from-gray-300 via-gray-250 to-gray-300 opacity-60"></div>
-            {/* Hem weight channel */}
-            <div className="absolute bottom-1 left-0 right-0 h-1.5 bg-gradient-to-r from-gray-350 via-gray-400 via-gray-450 to-gray-350 rounded-b-md shadow-inner">
-              {/* Weight channel highlight */}
-              <div className="absolute top-0 left-0 right-0 h-0.25 bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 opacity-50"></div>
-              {/* Weight channel shadow */}
-              <div className="absolute bottom-0 left-0 right-0 h-0.25 bg-gradient-to-r from-gray-500 via-gray-600 to-gray-500"></div>
-            </div>
-            {/* Individual hem weights */}
-            {[...Array(8)].map((_, i) => {
-              const position = 12 + (i * 76 / 7);
-              return (
-                <div key={i} className="absolute bottom-1.25 w-3 h-1 bg-gradient-to-b from-gray-400 to-gray-600 rounded-full shadow-sm opacity-80"
-                     style={{ left: `${position}%` }}>
-                  <div className="absolute top-0 left-0 right-0 h-0.25 bg-gradient-to-r from-gray-300 to-gray-200 rounded-t-full opacity-60"></div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Primary Style */}
+            <div className="bg-slate-800/60 rounded-lg p-4 border border-slate-600/30">
+              <div className="mb-3">
+                <h3 className="text-sm font-medium text-slate-300 mb-1">Primary Style</h3>
+                <div className="text-xl font-bold text-white mb-1">
+                  {leadershipProfile?.profileType || 'S/E'}
                 </div>
-              );
-            })}
-            {/* Hem decorative stitching pattern */}
-            <div className="absolute top-2.5 left-4 right-4 h-0.25 bg-gradient-to-r from-transparent via-gray-400 to-transparent opacity-40"></div>
+                <div className="text-xs text-slate-400">
+                  {leadershipProfile?.strengths?.length || 3} core strengths identified
+                </div>
+              </div>
+              
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Your S/E adapts across situations. Key traits: People-focused, Organized.
+              </p>
+            </div>
+
+            {/* Contextual Range */}
+            <div className="bg-slate-800/60 rounded-lg p-4 border border-slate-600/30">
+              <div className="mb-3">
+                <h3 className="text-sm font-medium text-slate-300 mb-1">Contextual Range</h3>
+                <div className="flex items-center gap-1 mb-2">
+                  <div className="flex">
+                    {[1,2,3,4].map(i => (
+                      <div key={i} className="w-2 h-2 bg-blue-400 rounded-full mr-0.5"></div>
+                    ))}
+                  </div>
+                </div>
+                <div className="text-xs text-slate-400 mb-2">
+                  Multi-directional adaptability
+                </div>
+              </div>
+              
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Each assessment and reflection refines your leadership identity and capabilities.
+              </p>
+            </div>
           </div>
         </div>
       </div>
