@@ -163,7 +163,7 @@ export default function Dashboard() {
                     <div className="w-full flex-shrink-0 px-2">
                       <div className="space-y-3">
                         {/* Contextual Leadership Profile */}
-                        <div className="luxury-card rounded p-4 bg-gradient-to-br from-blue-900/20 to-purple-900/20 border border-blue-500/30">
+                        <div className="luxury-card rounded p-4 bg-slate-800/40 border border-slate-600/50">
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-2">
                               <Compass className="w-4 h-4 text-blue-400" />
@@ -204,7 +204,7 @@ export default function Dashboard() {
                         </div>
 
                         {/* Dynamic Growth & Evolution */}
-                        <div className="luxury-card rounded p-4 bg-gradient-to-br from-purple-900/20 to-green-900/20 border border-purple-500/30">
+                        <div className="luxury-card rounded p-4 bg-slate-800/40 border border-slate-600/50">
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-2">
                               <TrendingUp className="w-4 h-4 text-purple-400" />
@@ -256,7 +256,7 @@ export default function Dashboard() {
                     
                     {/* Slide 2: Primary Strengths */}
                     <div className="w-full flex-shrink-0 px-2">
-                      <div className="luxury-card rounded p-3 bg-gradient-to-br from-orange-900/20 to-red-900/20 border border-orange-500/30 h-full">
+                      <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50 h-full">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
                             <Target className="w-4 h-4 text-orange-400" />
@@ -298,7 +298,7 @@ export default function Dashboard() {
                     
                     {/* Slide 3: Communication Style */}
                     <div className="w-full flex-shrink-0 px-2">
-                      <div className="luxury-card rounded p-3 bg-gradient-to-br from-purple-900/20 to-blue-900/20 border border-purple-500/30 h-full">
+                      <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50 h-full">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
                             <Heart className="w-4 h-4 text-purple-400" />
@@ -345,7 +345,7 @@ export default function Dashboard() {
                     
                     {/* Slide 4: Contextual Traits */}
                     <div className="w-full flex-shrink-0 px-2">
-                      <div className="luxury-card rounded p-3 bg-gradient-to-br from-blue-900/20 to-teal-900/20 border border-blue-500/30 h-full">
+                      <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50 h-full">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
                             <Brain className="w-4 h-4 text-blue-400" />
@@ -381,7 +381,7 @@ export default function Dashboard() {
                     
                     {/* Slide 5: Leadership Philosophy */}
                     <div className="w-full flex-shrink-0 px-2">
-                      <div className="luxury-card rounded p-3 bg-gradient-to-br from-amber-900/20 to-yellow-900/20 border border-amber-500/30 h-full">
+                      <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50 h-full">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
                             <Lightbulb className="w-4 h-4 text-amber-400" />
@@ -424,7 +424,7 @@ export default function Dashboard() {
                     <div className="w-full flex-shrink-0 px-2">
                       <div className="grid grid-rows-2 gap-2 h-full">
                         {/* Growth Areas */}
-                        <div className="luxury-card rounded p-3 bg-gradient-to-br from-teal-900/20 to-green-900/20 border border-teal-500/30">
+                        <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50">
                           <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center gap-2">
                               <TrendingUp className="w-4 h-4 text-teal-400" />
@@ -444,7 +444,7 @@ export default function Dashboard() {
                         </div>
                         
                         {/* Stress Responses */}
-                        <div className="luxury-card rounded p-3 bg-gradient-to-br from-rose-900/20 to-red-900/20 border border-rose-500/30">
+                        <div className="luxury-card rounded p-3 bg-slate-800/40 border border-slate-600/50">
                           <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center gap-2">
                               <AlertTriangle className="w-4 h-4 text-rose-400" />
