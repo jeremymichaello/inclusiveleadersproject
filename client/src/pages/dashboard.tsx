@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { BookOpen, Eye, Share2, Brain, BarChart3, Bell, Compass, Target, Heart, Lightbulb, TrendingUp, AlertTriangle, ChevronLeft, ChevronRight, TrendingUp as TrendingUpIcon, BarChart, PieChart, Activity, RefreshCw } from "lucide-react";
+import { BookOpen, Eye, Share2, Brain, BarChart3, Bell, Compass, Target, Heart, Lightbulb, TrendingUp, AlertTriangle, ChevronLeft, ChevronRight, TrendingUp as TrendingUpIcon, BarChart, PieChart, Activity, RefreshCw, Star, Users, Zap, Award, Shield, Gauge, CircleDot, ArrowUp, ArrowDown, Clock, CheckCircle } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import AccessibilityMenu from "@/components/accessibility-menu";
@@ -332,6 +332,32 @@ export default function Dashboard() {
                           ))}
                         </div>
                       </div>
+                      
+                      {/* Leadership Compass Chart */}
+                      <div className="mt-4 bg-blue-900/40 rounded p-3">
+                        <div className="flex items-center gap-2 mb-3">
+                          <Compass className="w-3 h-3 text-blue-400" />
+                          <span className="text-xs font-medium text-blue-200">Leadership Compass</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-xs">
+                          <div className="flex items-center gap-2">
+                            <Star className="w-3 h-3 text-amber-400" />
+                            <span className="text-blue-100">Vision-Driven: 85%</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Users className="w-3 h-3 text-green-400" />
+                            <span className="text-blue-100">People-Focused: 78%</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Zap className="w-3 h-3 text-orange-400" />
+                            <span className="text-blue-100">Action-Oriented: 82%</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Brain className="w-3 h-3 text-purple-400" />
+                            <span className="text-blue-100">Analytical: 73%</span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                       </div>
                     )}
@@ -374,13 +400,43 @@ export default function Dashboard() {
                       ))}
                     </div>
                     
-                    {/* Radar Chart Representation */}
-                    <div className="flex justify-center mt-4">
-                      <div className="relative w-20 h-20">
-                        <svg className="w-full h-full" viewBox="0 0 80 80">
-                          <polygon points="40,10 65,30 55,60 25,60 15,30" className="fill-orange-400/20 stroke-orange-400 stroke-1" />
-                          <circle cx="40" cy="40" r="5" className="fill-orange-400" />
-                        </svg>
+                    {/* Strengths Impact Table */}
+                    <div className="mt-4 bg-orange-900/40 rounded p-3">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Award className="w-3 h-3 text-orange-400" />
+                        <span className="text-xs font-medium text-orange-200">Impact Assessment</span>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <Shield className="w-3 h-3 text-blue-400" />
+                            <span className="text-orange-100">Team Confidence</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <ArrowUp className="w-3 h-3 text-green-400" />
+                            <span className="text-green-300">+15%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <Target className="w-3 h-3 text-purple-400" />
+                            <span className="text-orange-100">Goal Achievement</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <ArrowUp className="w-3 h-3 text-green-400" />
+                            <span className="text-green-300">+22%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <Users className="w-3 h-3 text-teal-400" />
+                            <span className="text-orange-100">Team Engagement</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <ArrowUp className="w-3 h-3 text-green-400" />
+                            <span className="text-green-300">+18%</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -442,6 +498,37 @@ export default function Dashboard() {
                         </span>
                       </div>
                     </div>
+                    
+                    {/* Communication Effectiveness Table */}
+                    <div className="mt-4 bg-purple-900/40 rounded p-3">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Gauge className="w-3 h-3 text-purple-400" />
+                        <span className="text-xs font-medium text-purple-200">Communication Effectiveness</span>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="w-3 h-3 text-green-400" />
+                            <span className="text-purple-100">One-on-One</span>
+                          </div>
+                          <span className="text-green-300">Excellent</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <CircleDot className="w-3 h-3 text-blue-400" />
+                            <span className="text-purple-100">Team Meetings</span>
+                          </div>
+                          <span className="text-blue-300">Strong</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <Clock className="w-3 h-3 text-amber-400" />
+                            <span className="text-purple-100">Presentations</span>
+                          </div>
+                          <span className="text-amber-300">Developing</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
                 
@@ -478,10 +565,49 @@ export default function Dashboard() {
                       ))}
                     </div>
                     
-                    {/* Trait Distribution Chart */}
-                    <div className="mt-4 flex justify-center">
-                      <div className="relative w-20 h-20">
-                        <PieChart className="w-full h-full text-blue-400" />
+                    {/* Contextual Traits Effectiveness Chart */}
+                    <div className="mt-4 bg-blue-900/40 rounded p-3">
+                      <div className="flex items-center gap-2 mb-3">
+                        <BarChart className="w-3 h-3 text-blue-400" />
+                        <span className="text-xs font-medium text-blue-200">Situational Effectiveness</span>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-blue-100">Crisis Management</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-12 h-1 bg-blue-800 rounded">
+                              <div className="w-9 h-1 bg-blue-400 rounded"></div>
+                            </div>
+                            <span className="text-blue-300">75%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-blue-100">Team Building</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-12 h-1 bg-blue-800 rounded">
+                              <div className="w-10 h-1 bg-green-400 rounded"></div>
+                            </div>
+                            <span className="text-green-300">85%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-blue-100">Innovation Projects</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-12 h-1 bg-blue-800 rounded">
+                              <div className="w-8 h-1 bg-purple-400 rounded"></div>
+                            </div>
+                            <span className="text-purple-300">68%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-blue-100">Daily Operations</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-12 h-1 bg-blue-800 rounded">
+                              <div className="w-11 h-1 bg-amber-400 rounded"></div>
+                            </div>
+                            <span className="text-amber-300">92%</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -541,6 +667,37 @@ export default function Dashboard() {
                         </span>
                       </div>
                     </div>
+                    
+                    {/* Philosophy Alignment Table */}
+                    <div className="mt-4 bg-amber-900/40 rounded p-3">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Lightbulb className="w-3 h-3 text-amber-400" />
+                        <span className="text-xs font-medium text-amber-200">Philosophy in Action</span>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <Star className="w-3 h-3 text-amber-400" />
+                            <span className="text-amber-100">Decision Making</span>
+                          </div>
+                          <span className="text-amber-300">Values-Driven</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <Users className="w-3 h-3 text-blue-400" />
+                            <span className="text-amber-100">Team Engagement</span>
+                          </div>
+                          <span className="text-blue-300">Collaborative</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <Target className="w-3 h-3 text-green-400" />
+                            <span className="text-amber-100">Goal Setting</span>
+                          </div>
+                          <span className="text-green-300">Vision-Aligned</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
                 
@@ -567,9 +724,25 @@ export default function Dashboard() {
                         </TooltipTerm>
                       </div>
                       
-                      {/* Growth Trend */}
-                      <div className="flex items-end justify-center gap-1 mt-2">
-                        <Activity className="w-8 h-4 text-teal-400" />
+                      {/* Growth Progress Chart */}
+                      <div className="mt-3 bg-teal-900/40 rounded p-2">
+                        <div className="flex items-center gap-2 mb-2">
+                          <TrendingUp className="w-3 h-3 text-teal-400" />
+                          <span className="text-xs font-medium text-teal-200">Growth Progress</span>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-teal-100">This Month</span>
+                            <div className="flex items-center gap-1">
+                              <ArrowUp className="w-3 h-3 text-green-400" />
+                              <span className="text-green-300">+12%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-teal-100">Next Target</span>
+                            <span className="text-teal-300">Advanced</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                     
@@ -591,6 +764,27 @@ export default function Dashboard() {
                         🔄 <TooltipTerm content="Seek consensus: Looking for agreement and buy-in from team members when under pressure. Analyze options: Taking time to carefully consider different approaches before acting.">
                           {(leadershipProfile?.stressResponses || ['Seek consensus', 'Analyze options']).join(', ') || 'These responses adapt as you learn better coping strategies through training'}
                         </TooltipTerm>
+                      </div>
+                      
+                      {/* Stress Response Effectiveness Chart */}
+                      <div className="mt-3 bg-rose-900/40 rounded p-2">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Gauge className="w-3 h-3 text-rose-400" />
+                          <span className="text-xs font-medium text-rose-200">Response Effectiveness</span>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-rose-100">High Pressure</span>
+                            <div className="flex items-center gap-1">
+                              <Shield className="w-3 h-3 text-blue-400" />
+                              <span className="text-blue-300">Adaptive</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-rose-100">Recovery Time</span>
+                            <span className="text-green-300">Fast</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
