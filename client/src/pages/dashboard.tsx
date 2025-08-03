@@ -113,38 +113,38 @@ export default function Dashboard() {
       />
 
       {/* Main Leadership Journey Display */}
-      <main className="relative z-10 py-3">
-        <div className="max-w-4xl mx-auto px-4">
+      <main className="relative z-10 py-2">
+        <div className="max-w-5xl mx-auto px-4">
           
           {/* Central Journey Display */}
-          <div className="luxury-card rounded-2xl p-6">
+          <div className="luxury-card rounded-2xl p-4">
             
             {/* Main Title Section */}
-            <div className="text-center mb-5">
-              <h1 className="font-display text-3xl font-bold gold-leaf-text mb-2">Your Leadership Journey</h1>
-              <p className="text-base executive-text">Navigate your path through the four dimensions of inclusive leadership</p>
+            <div className="text-center mb-4">
+              <h1 className="font-display text-3xl font-bold gold-leaf-text mb-1">Your Leadership Journey</h1>
+              <p className="text-sm executive-text">Navigate your path through the four dimensions of inclusive leadership</p>
             </div>
 
             {/* Progress Overview Section */}
-            <div className="luxury-card rounded-xl p-4 wood-accent">
-              <h2 className="font-display text-xl font-bold gold-leaf-text text-center mb-4">Progress Overview</h2>
+            <div className="luxury-card rounded-xl p-3 wood-accent">
+              <h2 className="font-display text-lg font-bold gold-leaf-text text-center mb-3">Progress Overview</h2>
               
-              <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className="grid grid-cols-2 gap-3 mb-3">
                 {/* Modules Completed Card */}
-                <div className="luxury-card rounded-lg p-4 text-center">
-                  <div className="text-4xl font-bold gold-leaf-text mb-1">0</div>
-                  <div className="text-base executive-text">Modules Completed</div>
+                <div className="luxury-card rounded-lg p-3 text-center">
+                  <div className="text-3xl font-bold gold-leaf-text mb-0">0</div>
+                  <div className="text-sm executive-text">Modules Completed</div>
                 </div>
                 
                 {/* Total Modules Card */}
-                <div className="luxury-card rounded-lg p-4 text-center">
-                  <div className="text-4xl font-bold gold-leaf-text mb-1">{units.length * 8}</div>
-                  <div className="text-base executive-text">Total Modules</div>
+                <div className="luxury-card rounded-lg p-3 text-center">
+                  <div className="text-3xl font-bold gold-leaf-text mb-0">{units.length * 8}</div>
+                  <div className="text-sm executive-text">Total Modules</div>
                 </div>
               </div>
 
               {/* Progress Bar */}
-              <div className="wood-accent rounded-full h-3 border-2 border-gold-leaf cursor-pointer" 
+              <div className="wood-accent rounded-full h-2 border border-gold-leaf cursor-pointer" 
                    onClick={() => handleOpenModal('microObjectives')}
                    title="Click for detailed progress">
                 <div className="bg-gradient-to-r from-gold-leaf via-gold-leaf-light to-gold-leaf h-full rounded-full" 
@@ -153,36 +153,36 @@ export default function Dashboard() {
             </div>
 
             {/* Quick Actions */}
-            <div className="grid grid-cols-4 gap-3 mt-4">
+            <div className="grid grid-cols-4 gap-2 mt-3">
               <Link href="/units">
-                <button className="executive-button w-full px-3 py-2 rounded-lg flex items-center gap-1 justify-center">
+                <button className="executive-button w-full px-2 py-2 rounded-lg flex items-center gap-1 justify-center">
                   <BookOpen className="w-3 h-3" />
-                  <span className="font-semibold text-xs">Start Learning</span>
+                  <span className="font-medium text-xs">Start Learning</span>
                 </button>
               </Link>
               
               <button 
                 onClick={() => handleOpenModal('microObjectives')}
-                className="executive-button px-3 py-2 rounded-lg flex items-center gap-1 justify-center"
+                className="executive-button px-2 py-2 rounded-lg flex items-center gap-1 justify-center"
               >
                 <Eye className="w-3 h-3" />
-                <span className="font-semibold text-xs">Objectives</span>
+                <span className="font-medium text-xs">Objectives</span>
               </button>
               
               <button 
                 onClick={() => handleOpenModal('socialShare')}
-                className="executive-button px-3 py-2 rounded-lg flex items-center gap-1 justify-center"
+                className="executive-button px-2 py-2 rounded-lg flex items-center gap-1 justify-center"
               >
                 <Share2 className="w-3 h-3" />
-                <span className="font-semibold text-xs">Share</span>
+                <span className="font-medium text-xs">Share</span>
               </button>
               
               <button 
                 onClick={() => handleOpenModal('sensoryLessons')}
-                className="executive-button px-3 py-2 rounded-lg flex items-center gap-1 justify-center"
+                className="executive-button px-2 py-2 rounded-lg flex items-center gap-1 justify-center"
               >
                 <Brain className="w-3 h-3" />
-                <span className="font-semibold text-xs">Focus</span>
+                <span className="font-medium text-xs">Focus</span>
               </button>
             </div>
           </div>
