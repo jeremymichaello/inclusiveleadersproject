@@ -49,9 +49,9 @@
   --brand-info: hsl(205, 85%, 65%);
   
   /* Modern Teal Gradient Colors - WCAG Compliant & Video-Friendly */
-  --brand-teal: hsl(174, 45%, 58%);
-  --brand-teal-light: hsl(172, 48%, 66%);
-  --brand-teal-dark: hsl(176, 42%, 50%);
+  --brand-teal: hsl(174, 20%, 45%);
+  --brand-teal-light: hsl(172, 22%, 52%);
+  --brand-teal-dark: hsl(176, 18%, 38%);
   
   /* ==========================================================================
      SURFACE & OVERLAY SYSTEM - Layer Management
@@ -162,7 +162,7 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-shadow: none;
-  opacity: 0.95;
+  opacity: 0.85;
 }
 
 .gradient-text-accent {
@@ -337,7 +337,7 @@
 /* Professional Button System */
 .themed-btn {
   background: linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-teal-dark) 100%);
-  color: var(--brand-navy);
+  color: var(--text-primary);
   font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 0.95rem;
@@ -346,27 +346,29 @@
   border-radius: 0.75rem;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 
-    0 2px 8px rgba(77, 182, 172, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   letter-spacing: 0.02em;
   position: relative;
   overflow: hidden;
+  opacity: 0.9;
 }
 
 .themed-btn:hover {
   background: linear-gradient(135deg, var(--brand-teal-light) 0%, var(--brand-teal) 100%);
   transform: translateY(-2px);
   box-shadow: 
-    0 4px 16px rgba(77, 182, 172, 0.2),
-    0 2px 8px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    0 4px 16px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  opacity: 1;
 }
 
 .themed-btn:active {
   transform: translateY(0);
   box-shadow: 
-    0 2px 8px rgba(77, 182, 172, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .themed-btn-secondary {
