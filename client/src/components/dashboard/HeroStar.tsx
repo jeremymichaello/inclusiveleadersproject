@@ -7,7 +7,7 @@ import { memo, useCallback } from 'react';
 const HeroStar = memo(function HeroStar() {
   return (
     <section 
-      className="relative z-10 section-padding-large"
+      className="relative z-10 py-4"
       role="region"
       aria-labelledby="star-heading"
     >
