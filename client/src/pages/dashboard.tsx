@@ -609,7 +609,7 @@ export default function Dashboard() {
                 <h2 className="text-2xl font-bold gradient-text">Current Learning Objectives</h2>
                 <button 
                   onClick={() => setIsMicroObjectivesOpen(false)}
-                  className="text-gray-400 hover:text-orange-400 text-xl font-bold transition-colors"
+                  className="text-gray-400 hover:text-orange-400 text-xl font-bold transition-colors rounded-full p-2 hover:bg-gray-800 flex-shrink-0"
                   aria-label="Close objectives view"
                 >
                   ✕
@@ -629,7 +629,7 @@ export default function Dashboard() {
                 <h2 className="text-xl font-bold gradient-text">Notifications</h2>
                 <button 
                   onClick={() => setIsNotificationsOpen(false)}
-                  className="text-gray-400 hover:text-orange-400 text-xl font-bold transition-colors"
+                  className="text-gray-400 hover:text-orange-400 text-xl font-bold transition-colors rounded-full p-2 hover:bg-gray-800 flex-shrink-0"
                   aria-label="Close notifications"
                 >
                   ✕
@@ -661,7 +661,7 @@ export default function Dashboard() {
               </div>
               
               <div className="mt-6 pt-4 border-t border-gray-700">
-                <button className="w-full text-center text-sm text-orange-400 hover:text-orange-300 transition-colors">
+                <button className="w-full text-center text-sm text-orange-400 hover:text-orange-300 transition-colors rounded-lg px-4 py-2 hover:bg-gray-800 whitespace-nowrap">
                   View All Notifications
                 </button>
               </div>
