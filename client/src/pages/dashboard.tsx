@@ -137,7 +137,7 @@ export default function Dashboard() {
 
           {/* Leadership Profile Horizontal Slider */}
           <div className="relative mb-4">
-            {leadershipProfile ? (
+            {leadershipProfile && (
               <div className="flex items-center justify-center gap-4 mb-4">
                 <button 
                   onClick={() => setCurrentSlide((prev) => Math.max(0, prev - 1))}
@@ -172,7 +172,7 @@ export default function Dashboard() {
                   <ChevronRight className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
                 </button>
               </div>
-            ) : null}
+            )}
 
             <div className="overflow-hidden rounded-lg">
               <div 
@@ -199,19 +199,19 @@ export default function Dashboard() {
                         <div className="grid grid-cols-2 gap-2 text-xs">
                           <div className="flex items-center gap-1">
                             <Target className="w-3 h-3 text-gold-leaf" />
-                            <span className="executive-text">{leadershipProfile.strengths.length} Strengths</span>
+                            <span className="executive-text">{leadershipProfile.strengths?.length || 0} Strengths</span>
                           </div>
                           <div className="flex items-center gap-1">
                             <TrendingUp className="w-3 h-3 text-blue-400" />
-                            <span className="executive-text">{leadershipProfile.growthAreas.length} Growth Areas</span>
+                            <span className="executive-text">{leadershipProfile.growthAreas?.length || 0} Growth Areas</span>
                           </div>
                           <div className="flex items-center gap-1">
                             <Heart className="w-3 h-3 text-red-400" />
-                            <span className="executive-text">{leadershipProfile.communicationStyle}</span>
+                            <span className="executive-text">{leadershipProfile.communicationStyle || 'Unknown'}</span>
                           </div>
                           <div className="flex items-center gap-1">
                             <AlertTriangle className="w-3 h-3 text-orange-400" />
-                            <span className="executive-text">{leadershipProfile.stressResponses.length} Stress Patterns</span>
+                            <span className="executive-text">{leadershipProfile.stressResponses?.length || 0} Stress Patterns</span>
                           </div>
                         </div>
                       </div>
@@ -225,16 +225,16 @@ export default function Dashboard() {
                           <h3 className="font-bold text-sm executive-text">Core Strengths</h3>
                         </div>
                         <div className="space-y-2">
-                          {leadershipProfile.strengths.slice(0, 3).map((strength, index) => (
+                          {(leadershipProfile.strengths || []).slice(0, 3).map((strength, index) => (
                             <div key={index} className="flex items-center gap-2 text-xs">
                               <div className="w-1 h-1 bg-gold-leaf rounded-full"></div>
                               <span className="executive-text">{strength}</span>
                             </div>
                           ))}
                         </div>
-                        {leadershipProfile.strengths.length > 3 && (
+                        {(leadershipProfile.strengths?.length || 0) > 3 && (
                           <div className="mt-2 text-xs text-surface-secondary">
-                            +{leadershipProfile.strengths.length - 3} more strengths
+                            +{(leadershipProfile.strengths?.length || 0) - 3} more strengths
                           </div>
                         )}
                       </div>
@@ -266,16 +266,16 @@ export default function Dashboard() {
                           <h3 className="font-bold text-sm executive-text">Growth Opportunities</h3>
                         </div>
                         <div className="space-y-2">
-                          {leadershipProfile.growthAreas.slice(0, 3).map((area, index) => (
+                          {(leadershipProfile.growthAreas || []).slice(0, 3).map((area, index) => (
                             <div key={index} className="flex items-center gap-2 text-xs">
                               <div className="w-1 h-1 bg-blue-400 rounded-full"></div>
                               <span className="executive-text">{area}</span>
                             </div>
                           ))}
                         </div>
-                        {leadershipProfile.growthAreas.length > 3 && (
+                        {(leadershipProfile.growthAreas?.length || 0) > 3 && (
                           <div className="mt-2 text-xs text-surface-secondary">
-                            +{leadershipProfile.growthAreas.length - 3} more areas
+                            +{(leadershipProfile.growthAreas?.length || 0) - 3} more areas
                           </div>
                         )}
                       </div>
