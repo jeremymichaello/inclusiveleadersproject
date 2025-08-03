@@ -196,6 +196,8 @@
   justify-content: center;
   font-size: 12px;
   font-weight: 600;
+  z-index: 10;
+  border: 2px solid var(--warm-gray-800);
 }
 
 .fade-in {
