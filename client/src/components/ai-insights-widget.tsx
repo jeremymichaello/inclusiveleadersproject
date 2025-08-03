@@ -104,7 +104,7 @@ const AIInsightsWidget = memo(({
           >
             <button
               onClick={() => handleDismiss(insight.id)}
-              className="absolute top-2 right-2 text-gray-500 hover:text-gray-300 transition-colors"
+              className="absolute top-2 right-2 text-gray-500 hover:text-gray-300 transition-colors rounded-full p-1 hover:bg-gray-700"
             >
               <X className="h-4 w-4" />
             </button>

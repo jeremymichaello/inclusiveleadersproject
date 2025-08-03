@@ -87,7 +87,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
           <div className="text-center">
             <button
               onClick={() => setIsSignUp(!isSignUp)}
-              className="text-sm text-orange-400 hover:text-orange-300 transition-colors"
+              className="text-sm text-orange-400 hover:text-orange-300 transition-colors rounded-lg px-3 py-2 hover:bg-orange-400/10"
             >
               {isSignUp ? "Already have an account? Sign in" : "Need an account? Sign up"}
             </button>

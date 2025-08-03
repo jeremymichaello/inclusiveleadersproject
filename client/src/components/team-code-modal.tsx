@@ -85,7 +85,7 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
           <div className="text-center">
             <button
               onClick={handleIndividualStart}
-              className="text-sm text-orange-400 hover:text-orange-300 transition-colors"
+              className="text-sm text-orange-400 hover:text-orange-300 transition-colors rounded-lg px-3 py-2 hover:bg-orange-400/10"
             >
               Don't have a team code? Start as individual
             </button>

@@ -472,7 +472,7 @@ export default function TeamDiscussions({ moduleId, teamId }: TeamDiscussionsPro
                     <div className="flex items-center gap-4">
                       <button
                         onClick={() => voteOnDiscussionMutation.mutate({ discussionId: discussion.id, voteType: "up" })}
-                        className="flex items-center gap-1 text-gray-400 hover:text-orange-400 transition-colors"
+                        className="flex items-center gap-1 text-gray-400 hover:text-orange-400 transition-colors rounded-lg px-2 py-1 hover:bg-orange-400/10"
                       >
                         <ThumbsUp className="h-4 w-4" />
                         <span className="text-sm">{discussion.upvotes}</span>
@@ -480,7 +480,7 @@ export default function TeamDiscussions({ moduleId, teamId }: TeamDiscussionsPro
                       
                       <button
                         onClick={() => setSelectedDiscussion(selectedDiscussion === discussion.id ? null : discussion.id)}
-                        className="flex items-center gap-1 text-gray-400 hover:text-blue-400 transition-colors"
+                        className="flex items-center gap-1 text-gray-400 hover:text-blue-400 transition-colors rounded-lg px-2 py-1 hover:bg-blue-400/10"
                       >
                         <Reply className="h-4 w-4" />
                         <span className="text-sm">{discussion.repliesCount} replies</span>
