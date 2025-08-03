@@ -27,11 +27,13 @@ function Router() {
 
   return (
     <Switch>
-      {isLoading || !isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
+      {/* Landing page is always available for everyone */}
+      <Route path="/" component={Landing} />
+      
+      {/* Protected routes only for authenticated users */}
+      {!isLoading && isAuthenticated && (
         <>
-          <Route path="/" component={Dashboard} />
+          <Route path="/dashboard" component={Dashboard} />
           <Route path="/team-setup" component={TeamSetup} />
           <Route path="/unit/:unitId" component={Unit} />
           <Route path="/module/:moduleId" component={Module} />
