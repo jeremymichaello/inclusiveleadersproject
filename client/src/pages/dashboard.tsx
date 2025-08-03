@@ -137,64 +137,138 @@ export default function Dashboard() {
         teams={teams}
         onOpenModal={handleOpenModal}
       />
-      {/* White Curtain Leadership Profile Header */}
+      {/* Realistic White Curtain Leadership Profile Header */}
       <div className={`relative transition-all duration-500 ease-in-out overflow-hidden ${
-        isCurtainCollapsed ? 'max-h-16' : 'max-h-96'
+        isCurtainCollapsed ? 'max-h-20' : 'max-h-96'
       }`}>
-        {/* Curtain Rod */}
-        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-gray-400 via-gray-500 to-gray-400 shadow-md z-20">
-          <div className="absolute top-0 left-4 right-4 h-1 bg-gradient-to-r from-gray-300 via-gray-200 to-gray-300"></div>
+        {/* Heavy Curtain Rod with Mounting Brackets */}
+        <div className="absolute top-0 left-0 right-0 h-5 z-20">
+          {/* Left Bracket */}
+          <div className="absolute left-2 top-0 w-6 h-5 bg-gradient-to-b from-gray-600 to-gray-800 rounded-sm shadow-lg">
+            <div className="absolute inset-1 bg-gradient-to-b from-gray-500 to-gray-700 rounded-sm">
+              <div className="absolute top-1 left-1 right-1 h-1 bg-gradient-to-r from-gray-400 to-gray-500 rounded"></div>
+            </div>
+          </div>
+          
+          {/* Right Bracket */}
+          <div className="absolute right-2 top-0 w-6 h-5 bg-gradient-to-b from-gray-600 to-gray-800 rounded-sm shadow-lg">
+            <div className="absolute inset-1 bg-gradient-to-b from-gray-500 to-gray-700 rounded-sm">
+              <div className="absolute top-1 left-1 right-1 h-1 bg-gradient-to-r from-gray-400 to-gray-500 rounded"></div>
+            </div>
+          </div>
+          
+          {/* Heavy Metal Rod */}
+          <div className="absolute top-1.5 left-6 right-6 h-2 bg-gradient-to-b from-gray-300 via-gray-400 to-gray-600 rounded-full shadow-lg">
+            <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-gray-200 via-white to-gray-200 rounded-full opacity-80"></div>
+            <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-gray-500 via-gray-700 to-gray-500 rounded-full"></div>
+          </div>
+          
+          {/* Rod End Caps */}
+          <div className="absolute top-1 left-5 w-3 h-3 bg-gradient-to-br from-gray-300 to-gray-600 rounded-full shadow-md"></div>
+          <div className="absolute top-1 right-5 w-3 h-3 bg-gradient-to-br from-gray-300 to-gray-600 rounded-full shadow-md"></div>
         </div>
         
-        {/* White Curtain Panel */}
-        <div className="relative bg-gradient-to-b from-white via-gray-50 to-gray-100 border-l-2 border-r-2 border-gray-200 shadow-lg pt-6 pb-4 px-4">
-          {/* Curtain Rings */}
-          <div className="absolute top-1 left-6 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
-          <div className="absolute top-1 left-12 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
-          <div className="absolute top-1 left-18 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
-          <div className="absolute top-1 right-18 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
-          <div className="absolute top-1 right-12 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
-          <div className="absolute top-1 right-6 w-3 h-3 border-2 border-gray-400 rounded-full bg-gray-200"></div>
+        {/* White Curtain Panel with Realistic Draping */}
+        <div className="relative bg-gradient-to-b from-white via-gray-50 to-gray-100 border-l-2 border-r-2 border-gray-200 shadow-xl pt-8 pb-4 px-4">
+          {/* Multiple Curtain Rings - Distributed Across Rod */}
+          {[...Array(12)].map((_, i) => {
+            const position = 8 + (i * 85 / 11); // Distribute evenly across rod width
+            return (
+              <div key={i} className={`absolute top-2 w-4 h-4 z-10`} style={{ left: `${position}%` }}>
+                {/* Ring shadow */}
+                <div className="absolute inset-0 bg-gray-400 rounded-full opacity-30 transform translate-x-0.5 translate-y-0.5"></div>
+                {/* Main ring */}
+                <div className="absolute inset-0 border-2 border-gray-500 rounded-full bg-gradient-to-br from-gray-200 to-gray-400 shadow-md">
+                  <div className="absolute inset-1 border border-gray-300 rounded-full bg-gradient-to-br from-white to-gray-200"></div>
+                </div>
+                {/* Ring highlight */}
+                <div className="absolute top-1 left-1 w-1.5 h-1.5 bg-white rounded-full opacity-60"></div>
+              </div>
+            );
+          })}
           
-          {/* Curtain Pull Chain - Right Side */}
-          <div className="absolute top-4 right-2 flex flex-col items-center z-30">
+          {/* Realistic Pull Chain - Right Side */}
+          <div className="absolute top-6 right-3 flex flex-col items-center z-30">
             <button 
               onClick={() => setIsCurtainCollapsed(!isCurtainCollapsed)}
               className="group focus:outline-none"
               title={isCurtainCollapsed ? 'Open curtain' : 'Close curtain'}
             >
-              {/* Chain handle */}
-              <div className="w-4 h-6 bg-gradient-to-b from-gray-300 to-gray-500 rounded-sm shadow-md mb-1 group-hover:scale-110 transition-transform">
-                <div className="w-2 h-1 bg-gray-600 rounded-full mx-auto mt-2"></div>
+              {/* Decorative Chain Handle */}
+              <div className="w-5 h-8 bg-gradient-to-b from-gray-200 via-gray-300 to-gray-500 rounded-md shadow-lg mb-2 group-hover:scale-110 transition-transform border border-gray-400">
+                {/* Handle grip texture */}
+                <div className="absolute inset-1 bg-gradient-to-b from-gray-100 to-gray-400 rounded-sm">
+                  <div className="w-full h-0.5 bg-gray-500 mt-1 opacity-50"></div>
+                  <div className="w-full h-0.5 bg-gray-500 mt-1 opacity-50"></div>
+                  <div className="w-full h-0.5 bg-gray-500 mt-1 opacity-50"></div>
+                </div>
+                {/* Handle highlight */}
+                <div className="absolute top-1 left-1 w-1 h-2 bg-white rounded-full opacity-40"></div>
               </div>
               
-              {/* Chain links */}
-              <div className="flex flex-col space-y-0.5">
-                {[...Array(8)].map((_, i) => (
-                  <div key={i} className="w-1.5 h-2 border border-gray-400 rounded-full bg-gray-300 shadow-sm"></div>
+              {/* Realistic Chain Links */}
+              <div className="flex flex-col items-center">
+                {[...Array(12)].map((_, i) => (
+                  <div key={i} className="relative mb-0.5">
+                    {/* Chain link shadow */}
+                    <div className="absolute w-2 h-3 bg-gray-400 rounded-full opacity-30 transform translate-x-0.5 translate-y-0.5"></div>
+                    {/* Main chain link */}
+                    <div className="w-2 h-3 border-2 border-gray-500 rounded-full bg-gradient-to-r from-gray-200 to-gray-400 shadow-sm">
+                      <div className="absolute inset-0.5 border border-gray-300 rounded-full bg-gradient-to-r from-white to-gray-200"></div>
+                    </div>
+                    {/* Chain link highlight */}
+                    <div className="absolute top-0.5 left-0.5 w-0.5 h-1 bg-white rounded-full opacity-60"></div>
+                  </div>
                 ))}
               </div>
             </button>
           </div>
           
-          {/* Curtain fabric texture */}
-          <div className="absolute inset-0 opacity-10">
-            <div className="w-full h-full" 
+          {/* Realistic Curtain Fabric Texture and Draping */}
+          <div className="absolute inset-0 overflow-hidden">
+            {/* Fabric weave texture */}
+            <div className="absolute inset-0 opacity-15" 
                  style={{
-                   backgroundImage: `repeating-linear-gradient(
-                     90deg,
-                     transparent,
-                     transparent 2px,
-                     rgba(0,0,0,0.05) 2px,
-                     rgba(0,0,0,0.05) 4px
-                   ), repeating-linear-gradient(
-                     0deg,
-                     transparent,
-                     transparent 20px,
-                     rgba(0,0,0,0.03) 20px,
-                     rgba(0,0,0,0.03) 22px
-                   )`
+                   backgroundImage: `
+                     repeating-linear-gradient(
+                       45deg,
+                       transparent,
+                       transparent 1px,
+                       rgba(0,0,0,0.03) 1px,
+                       rgba(0,0,0,0.03) 2px
+                     ),
+                     repeating-linear-gradient(
+                       -45deg,
+                       transparent,
+                       transparent 1px,
+                       rgba(0,0,0,0.02) 1px,
+                       rgba(0,0,0,0.02) 2px
+                     ),
+                     repeating-linear-gradient(
+                       90deg,
+                       transparent,
+                       transparent 12px,
+                       rgba(0,0,0,0.04) 12px,
+                       rgba(0,0,0,0.04) 14px
+                     )
+                   `
                  }}>
+            </div>
+            
+            {/* Curtain Pleats and Folds */}
+            {[...Array(8)].map((_, i) => {
+              const position = 10 + (i * 80 / 7);
+              return (
+                <div key={i} className={`absolute top-0 bottom-0 w-0.5 opacity-20`} 
+                     style={{ left: `${position}%` }}>
+                  <div className="w-full h-full bg-gradient-to-r from-transparent via-gray-400 to-transparent"></div>
+                </div>
+              );
+            })}
+            
+            {/* Subtle Curtain Draping Shadows */}
+            <div className="absolute inset-0 opacity-10">
+              <div className="w-full h-full bg-gradient-to-b from-transparent via-gray-300 to-gray-400"></div>
             </div>
           </div>
           
@@ -233,8 +307,13 @@ export default function Dashboard() {
             </div>
           </div>
           
-          {/* Curtain bottom hem */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 border-t border-gray-300"></div>
+          {/* Realistic Curtain Bottom Hem with Weight */}
+          <div className="absolute bottom-0 left-0 right-0 h-3 bg-gradient-to-b from-gray-100 to-gray-300 border-t-2 border-gray-300 shadow-md">
+            <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-gray-200 via-white to-gray-200"></div>
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-gray-300 via-gray-400 to-gray-300 rounded-b-sm"></div>
+            {/* Hem weight simulation */}
+            <div className="absolute bottom-1 left-4 right-4 h-0.5 bg-gray-400 rounded-full opacity-60"></div>
+          </div>
         </div>
       </div>
       {/* Fixed Left Navigation Button */}
