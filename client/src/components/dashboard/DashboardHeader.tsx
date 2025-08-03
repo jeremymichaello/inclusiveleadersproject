@@ -29,9 +29,9 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
           {/* Brand */}
           <div className="flex items-center gap-4">
             <img 
-              src={`${import.meta.env.BASE_URL}attached_assets/targeted_element_1754217091969.png`}
-              alt="Inclusive Leadership Project Logo" 
-              className="w-10 h-10 rounded-xl shadow-lg object-contain"
+              src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
+              alt="Leadership Star Logo" 
+              className="w-10 h-10 rounded-xl shadow-lg object-cover"
             />
             <h2 className="font-display text-heading-3 gradient-text">Inclusive Leadership</h2>
           </div>
