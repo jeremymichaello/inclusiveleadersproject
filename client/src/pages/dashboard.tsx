@@ -138,14 +138,14 @@ export default function Dashboard() {
 
             {/* Leadership Profile Horizontal Slider */}
             <div className="rounded-lg p-3 bg-slate-900/95 backdrop-blur-sm border border-slate-600/40 shadow-lg hover:shadow-xl transition-all duration-300">
-              <div className="text-center mb-3">
+              <div className="text-center mb-3 bg-gradient-to-b from-stone-200 to-stone-300 border-t-2 border-stone-100 border-b border-stone-400 shadow-[0_4px_8px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.5)] rounded-t-sm px-4 py-3 relative before:absolute before:inset-x-0 before:-bottom-1 before:h-1 before:bg-gradient-to-b before:from-stone-400 before:to-stone-500 before:shadow-sm">
                 <div className="flex items-center justify-center gap-2 mb-2">
-                  <Compass className="w-4 h-4 text-blue-400" />
-                  <h2 className="font-display text-sm font-bold gold-leaf-text drop-shadow-sm">Your Evolving Leadership Profile</h2>
+                  <Compass className="w-4 h-4 text-slate-700" />
+                  <h2 className="font-display text-sm font-bold text-slate-800 drop-shadow-sm">Your Evolving Leadership Profile</h2>
                 </div>
-                <p className="text-xs executive-text opacity-80 leading-relaxed">
+                <p className="text-xs text-slate-700 opacity-90 leading-relaxed">
                   Leadership is contextual and adaptive. Your profile represents patterns and tendencies, not fixed traits. 
-                  As you engage with training modules, <strong className="text-gold-leaf">every aspect evolves</strong> — your strengths deepen, 
+                  As you engage with training modules, <strong className="text-slate-800">every aspect evolves</strong> — your strengths deepen, 
                   new traits emerge, and your philosophy matures.
                 </p>
               </div>
