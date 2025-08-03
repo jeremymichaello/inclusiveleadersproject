@@ -91,7 +91,7 @@ Project`}</h1>
               className="font-display text-2xl gradient-text shadow-xl hover:shadow-2xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all bg-transparent border-2 border-white/30 hover:border-white/50 rounded-lg inline-block"
               aria-describedby="login-desc"
             >
-              {isAuthenticated ? 'Continue to Dashboard' : 'Log In / Create Account'}
+              {isAuthenticated ? 'Continue to Dashboard' : 'Enter'}
             </button>
             <span id="login-desc" className="sr-only">
               {isAuthenticated 
