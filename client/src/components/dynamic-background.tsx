@@ -25,13 +25,13 @@ export default function DynamicBackground() {
     const timeProgress = totalMinutes / (24 * 60);
     
     // Define day/night periods
-    const isDaytime = hours >= 6 && hours < 18; // 6 AM to 6 PM is daytime
+    const isDaytime = hours >= 6 && hours < 20; // 6 AM to 8 PM is daytime
     
     // Calculate sun position (arc across sky during day)
     let sunX, sunY;
-    if (hours >= 6 && hours <= 18) {
+    if (hours >= 6 && hours <= 19) {
       // Sun moves from east (left) to west (right) during day
-      const dayProgress = (hours - 6 + minutes / 60) / 12; // 0-1 during day
+      const dayProgress = (hours - 6 + minutes / 60) / 13; // 0-1 during day (6 AM to 7 PM)
       sunX = 10 + (dayProgress * 80); // 10% to 90% across screen
       sunY = 20 + Math.sin(dayProgress * Math.PI) * -10; // Arc shape, highest at noon
     } else {
@@ -42,10 +42,10 @@ export default function DynamicBackground() {
     
     // Calculate moon position (arc across sky during night)
     let moonX, moonY;
-    if (hours >= 18 || hours <= 6) {
-      // Moon moves across sky during night (6 PM to 6 AM)
-      const nightHours = hours >= 18 ? hours - 18 : hours + 6; // 0-12 night scale
-      const nightProgress = (nightHours + minutes / 60) / 12; // 0-1 during night
+    if (hours >= 20 || hours <= 6) {
+      // Moon moves across sky during night (8 PM to 6 AM)
+      const nightHours = hours >= 20 ? hours - 20 : hours + 4; // 0-10 night scale
+      const nightProgress = (nightHours + minutes / 60) / 10; // 0-1 during night
       moonX = 10 + (nightProgress * 80); // 10% to 90% across screen
       moonY = 15 + Math.sin(nightProgress * Math.PI) * -5; // Arc shape
     } else {
@@ -88,15 +88,15 @@ export default function DynamicBackground() {
         middle: "rgba(255, 154, 108, 0.7)",  // Light orange
         bottom: "rgba(135, 206, 235, 0.6)"   // Light blue
       };
-    } else if (currentHour >= 7 && currentHour < 17) {
-      // Day
+    } else if (currentHour >= 7 && currentHour < 19) {
+      // Day (7 AM to 7 PM)
       return {
         top: "rgba(135, 206, 235, 0.8)",     // Sky blue
         middle: "rgba(176, 224, 230, 0.7)",  // Powder blue
         bottom: "rgba(240, 248, 255, 0.6)"   // Alice blue
       };
-    } else if (currentHour >= 17 && currentHour < 19) {
-      // Dusk
+    } else if (currentHour >= 19 && currentHour < 21) {
+      // Dusk (7 PM to 9 PM)
       return {
         top: "rgba(147, 112, 219, 0.8)",     // Medium slate blue
         middle: "rgba(255, 140, 0, 0.7)",    // Dark orange
