@@ -245,9 +245,7 @@ export default function Dashboard() {
                             </TooltipTerm>
                           </span>
                         </div>
-                        <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">
-                          Active
-                        </span>
+                        
                       </div>
                       
                       <div className="grid grid-cols-2 gap-3 mb-3">
