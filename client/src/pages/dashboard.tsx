@@ -461,25 +461,28 @@ export default function Dashboard() {
               )}
             </div>
 
-            {/* Primary Actions with Progress Stats */}
-            <div className="grid grid-cols-3 gap-2 mt-2 items-center">
-              <Link href="/units">
-                <button className="luxury-card px-2 py-2 rounded flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
-                  <BookOpen className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                  <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Start Learning</span>
+            {/* Primary Actions with Progress Stats, Status & Tools */}
+            <div className="flex items-center justify-between gap-2 mt-2">
+              {/* Left Side: Action Buttons */}
+              <div className="flex items-center gap-2">
+                <Link href="/units">
+                  <button className="luxury-card px-2 py-2 rounded flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
+                    <BookOpen className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                    <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Start Learning</span>
+                  </button>
+                </Link>
+                
+                <button 
+                  onClick={() => handleOpenModal('microObjectives')}
+                  className="luxury-card px-2 py-2 rounded flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                >
+                  <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                  <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">View Objectives</span>
                 </button>
-              </Link>
-              
-              <button 
-                onClick={() => handleOpenModal('microObjectives')}
-                className="luxury-card px-2 py-2 rounded flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-              >
-                <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">View Objectives</span>
-              </button>
-              
-              {/* Progress Stats */}
-              <div className="flex items-center justify-center gap-2">
+              </div>
+
+              {/* Center: Progress Stats */}
+              <div className="flex items-center gap-2">
                 <div className="luxury-card flex items-center gap-1 px-2 py-1 rounded shadow-medium hover:shadow-elevated transition-all duration-200">
                   <span className="text-sm font-bold gold-leaf-text">0</span>
                   <span className="text-xs executive-text opacity-80">Completed</span>
@@ -490,58 +493,58 @@ export default function Dashboard() {
                   <span className="text-xs executive-text opacity-80">Total</span>
                 </div>
               </div>
-            </div>
-            
-            {/* Status & Tools Row */}
-            <div className="flex items-center justify-between mt-2">
-              {/* Individual Status Card */}
-              {teams.length === 0 && (
-                <div className="luxury-card px-2 py-1 rounded inline-flex items-center gap-1 shadow-medium hover:shadow-elevated transition-all duration-200">
-                  <div className="w-1 h-1 bg-gold-leaf rounded-full shadow-lg"></div>
-                  <span className="text-xs gold-leaf-text font-bold">Individual Learning Mode</span>
-                </div>
-              )}
-              
-              {/* Tools Icons */}
-              <div className="flex items-center gap-1">
-                <Link href="/analytics">
-                  <button className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group" title="Analytics">
-                    <BarChart3 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+
+              {/* Right Side: Status & Tools */}
+              <div className="flex items-center gap-2">
+                {/* Individual Status Card */}
+                {teams.length === 0 && (
+                  <div className="luxury-card px-2 py-1 rounded inline-flex items-center gap-1 shadow-medium hover:shadow-elevated transition-all duration-200">
+                    <div className="w-1 h-1 bg-gold-leaf rounded-full shadow-lg"></div>
+                    <span className="text-xs gold-leaf-text font-bold">Individual Learning Mode</span>
+                  </div>
+                )}
+                
+                {/* Tools Icons */}
+                <div className="flex items-center gap-1">
+                  <Link href="/analytics">
+                    <button className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group" title="Analytics">
+                      <BarChart3 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                    </button>
+                  </Link>
+                  
+                  <button 
+                    onClick={() => handleOpenModal('socialShare')}
+                    className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                    title="Share"
+                  >
+                    <Share2 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
                   </button>
-                </Link>
-                
-                <button 
-                  onClick={() => handleOpenModal('socialShare')}
-                  className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-                  title="Share"
-                >
-                  <Share2 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                </button>
-                
-                <button 
-                  onClick={() => handleOpenModal('sensoryLessons')}
-                  className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-                  title="Focus"
-                >
-                  <Brain className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                </button>
-                
-                <button 
-                  onClick={() => handleOpenModal('accessibility')}
-                  className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
-                  title="Access"
-                >
-                  <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                </button>
-                
-                <button 
-                  onClick={() => handleOpenModal('notifications')}
-                  className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group relative"
-                  title="Notifications"
-                >
-                  <Bell className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                  <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center border border-surface-primary shadow-lg">2</span>
-                </button>
+                  
+                  <button 
+                    onClick={() => handleOpenModal('sensoryLessons')}
+                    className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                    title="Focus"
+                  >
+                    <Brain className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                  </button>
+                  
+                  <button 
+                    onClick={() => handleOpenModal('accessibility')}
+                    className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                    title="Access"
+                  >
+                    <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                  </button>
+                  
+                  <button 
+                    onClick={() => handleOpenModal('notifications')}
+                    className="luxury-card w-6 h-6 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group relative"
+                    title="Notifications"
+                  >
+                    <Bell className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                    <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center border border-surface-primary shadow-lg">2</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
