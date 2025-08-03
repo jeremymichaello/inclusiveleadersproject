@@ -461,12 +461,12 @@ export default function Dashboard() {
                 </div>
                 
                 {/* Navigation Controls - Bottom */}
-                <div className="flex items-center justify-center mt-3 gap-4">
+                <div className="flex items-center justify-center mt-3">
                   {/* Left Navigation Button */}
                   <button 
                     onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
                     disabled={currentSlide === 0}
-                    className="bg-slate-800/60 border border-slate-600/40 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-slate-800/60 border border-slate-600/40 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed mr-2"
                   >
                     <ChevronLeft className="w-4 h-4 text-gold-leaf" />
                   </button>
@@ -490,7 +490,7 @@ export default function Dashboard() {
                   <button 
                     onClick={() => setCurrentSlide(Math.min(5, currentSlide + 1))}
                     disabled={currentSlide === 5}
-                    className="bg-slate-800/60 border border-slate-600/40 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-slate-800/60 border border-slate-600/40 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed ml-2"
                   >
                     <ChevronRight className="w-4 h-4 text-gold-leaf" />
                   </button>
