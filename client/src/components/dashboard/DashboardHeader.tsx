@@ -84,18 +84,6 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
                 <UserCheck className="h-3 w-3 group-hover:text-gold-leaf-light transition-colors" />
                 <span className="group-hover:text-gold-leaf-light transition-colors">Join</span>
               </button>
-              
-              <Link href="/profile">
-                <button className="luxury-card flex items-center space-x-1 rounded-lg px-3 py-2 text-xs transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
-                  <div className="w-4 h-4 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-lg flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-all duration-200">
-                  </div>
-                  <div className="hidden lg:block text-left">
-                    <div className="text-xs font-bold gold-leaf-text group-hover:text-gold-leaf-light transition-colors">
-                      {user?.firstName}
-                    </div>
-                  </div>
-                </button>
-              </Link>
 
               <button 
                 onClick={() => window.location.href = "/api/logout"}
