@@ -170,24 +170,71 @@
 }
 
 .executive-button {
-  background: linear-gradient(145deg, 
-    var(--wood-cherry) 0%, 
-    var(--wood-mahogany) 50%, 
-    var(--wood-walnut) 100%
-  );
-  border: 1px solid var(--border-accent);
+  background: 
+    /* Wood button with rich grain */
+    radial-gradient(ellipse at 30% 30%, rgba(101, 67, 33, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(139, 69, 19, 0.3) 0%, transparent 40%),
+    linear-gradient(148deg, 
+      hsl(20, 70%, 28%) 0%, 
+      hsl(15, 65%, 32%) 25%,
+      hsl(25, 60%, 30%) 50%,
+      hsl(20, 75%, 26%) 75%,
+      hsl(15, 70%, 24%) 100%
+    );
+  border: 2px solid;
+  border-image: linear-gradient(135deg,
+    hsl(45, 85%, 70%) 0%,
+    hsl(40, 80%, 60%) 50%,
+    hsl(45, 85%, 70%) 100%
+  ) 1;
   color: var(--text-gold);
   box-shadow: 
-    inset 0 1px 0 rgba(184, 134, 11, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
-    0 4px 12px rgba(0, 0, 0, 0.4),
-    0 2px 6px rgba(184, 134, 11, 0.2);
+    /* Deep carved effect */
+    inset 0 2px 0 rgba(184, 134, 11, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.7),
+    inset 2px 0 0 rgba(184, 134, 11, 0.2),
+    inset -2px 0 0 rgba(0, 0, 0, 0.4),
+    /* External shadows */
+    0 6px 16px rgba(0, 0, 0, 0.6),
+    0 3px 8px rgba(0, 0, 0, 0.4),
+    0 1px 3px rgba(184, 134, 11, 0.3);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
 }
 
 .executive-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    /* Wood grain pattern on button */
+    repeating-linear-gradient(
+      3deg,
+      transparent 0px,
+      rgba(69, 39, 19, 0.2) 0.5px,
+      transparent 1px,
+      transparent 4px,
+      rgba(92, 51, 23, 0.15) 4.5px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      87deg,
+      transparent 0px,
+      rgba(101, 67, 33, 0.1) 1px,
+      transparent 2px,
+      transparent 15px,
+      rgba(139, 69, 19, 0.08) 16px,
+      transparent 17px
+    );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.executive-button::after {
   content: '';
   position: absolute;
   top: 0;
@@ -200,9 +247,10 @@
     transparent
   );
   transition: left 0.5s ease;
+  z-index: 1;
 }
 
-.executive-button:hover::before {
+.executive-button:hover::after {
   left: 100%;
 }
 
@@ -217,23 +265,62 @@
 
 .nav-executive {
   background: 
-    linear-gradient(180deg, 
-      rgba(25, 18, 12, 0.98) 0%, 
-      rgba(40, 28, 18, 0.95) 50%, 
-      rgba(30, 22, 15, 0.98) 100%
+    /* Rich leather nav bar with aging */
+    radial-gradient(ellipse at 10% 50%, rgba(101, 67, 33, 0.5) 0%, transparent 30%),
+    radial-gradient(ellipse at 90% 50%, rgba(139, 69, 19, 0.4) 0%, transparent 35%),
+    radial-gradient(ellipse at 50% 20%, rgba(92, 51, 23, 0.3) 0%, transparent 40%),
+    linear-gradient(185deg, 
+      hsl(25, 60%, 10%) 0%, 
+      hsl(20, 55%, 14%) 25%,
+      hsl(25, 50%, 12%) 50%,
+      hsl(20, 65%, 16%) 75%,
+      hsl(25, 55%, 11%) 100%
     );
-  border-bottom: 3px solid;
+  border-bottom: 4px solid;
   border-image: linear-gradient(90deg, 
-    var(--gold-leaf) 0%, 
-    var(--wood-cherry) 25%, 
-    var(--gold-metallic) 50%, 
-    var(--wood-cherry) 75%, 
-    var(--gold-leaf) 100%
+    hsl(45, 85%, 65%) 0%, 
+    hsl(25, 70%, 35%) 15%,
+    hsl(40, 80%, 60%) 30%,
+    hsl(25, 65%, 30%) 50%,
+    hsl(40, 75%, 55%) 70%,
+    hsl(25, 70%, 35%) 85%,
+    hsl(45, 85%, 65%) 100%
   ) 1;
   box-shadow: 
-    0 4px 20px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(184, 134, 11, 0.2);
-  backdrop-filter: blur(15px);
+    /* Deep leather shadow */
+    0 6px 25px rgba(0, 0, 0, 0.8),
+    0 2px 10px rgba(0, 0, 0, 0.6),
+    inset 0 2px 0 rgba(184, 134, 11, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  position: relative;
+}
+
+.nav-executive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    /* Leather texture for nav */
+    repeating-linear-gradient(
+      1deg,
+      transparent 0px,
+      rgba(69, 39, 19, 0.15) 0.5px,
+      transparent 1px,
+      transparent 6px,
+      rgba(92, 51, 23, 0.1) 6.5px,
+      transparent 7px
+    ),
+    repeating-conic-gradient(from 30deg at 50% 50%,
+      transparent 0deg,
+      rgba(101, 67, 33, 0.05) 3deg,
+      transparent 6deg
+    );
+  background-size: 100% 100%, 20px 20px;
+  pointer-events: none;
 }
 
 .font-body {
@@ -388,10 +475,21 @@
 
 .executive-background {
   background: 
-    radial-gradient(circle at 20% 50%, rgba(184, 134, 11, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(217, 119, 6, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 40% 80%, rgba(146, 64, 14, 0.1) 0%, transparent 50%),
-    linear-gradient(135deg, var(--leather-dark) 0%, var(--wood-mahogany) 30%, var(--leather-medium) 70%, var(--leather-light) 100%);
+    /* Leather aging spots */
+    radial-gradient(circle at 15% 25%, rgba(92, 51, 23, 0.4) 0%, transparent 8%),
+    radial-gradient(circle at 85% 75%, rgba(139, 69, 19, 0.3) 0%, transparent 12%),
+    radial-gradient(circle at 45% 10%, rgba(160, 82, 45, 0.2) 0%, transparent 6%),
+    radial-gradient(circle at 70% 40%, rgba(101, 67, 33, 0.35) 0%, transparent 10%),
+    /* Leather base */
+    linear-gradient(147deg, 
+      hsl(25, 45%, 8%) 0%, 
+      hsl(20, 40%, 12%) 15%,
+      hsl(25, 35%, 10%) 35%,
+      hsl(30, 45%, 14%) 50%,
+      hsl(25, 40%, 11%) 65%,
+      hsl(20, 35%, 9%) 85%,
+      hsl(25, 45%, 13%) 100%
+    );
   position: relative;
 }
 
@@ -403,20 +501,32 @@
   right: 0;
   bottom: 0;
   background: 
+    /* Leather grain pattern */
+    repeating-conic-gradient(from 0deg at 50% 50%, 
+      transparent 0deg, 
+      rgba(139, 69, 19, 0.03) 2deg,
+      transparent 4deg,
+      rgba(160, 82, 45, 0.02) 6deg,
+      transparent 8deg
+    ),
+    /* Fine leather texture */
     repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 1px,
-      rgba(184, 134, 11, 0.02) 2px,
-      rgba(184, 134, 11, 0.02) 3px
+      23deg,
+      transparent 0px,
+      rgba(101, 67, 33, 0.04) 1px,
+      transparent 2px,
+      rgba(139, 69, 19, 0.02) 3px,
+      transparent 4px
     ),
     repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 1px,
-      rgba(217, 119, 6, 0.015) 2px,
-      rgba(217, 119, 6, 0.015) 3px
+      67deg,
+      transparent 0px,
+      rgba(92, 51, 23, 0.03) 1px,
+      transparent 2px,
+      rgba(160, 82, 45, 0.02) 3px,
+      transparent 4px
     );
+  background-size: 40px 40px, 8px 8px, 12px 12px;
   pointer-events: none;
 }
 
@@ -428,33 +538,54 @@
   right: 0;
   bottom: 0;
   background: 
-    radial-gradient(circle at 25% 25%, rgba(184, 134, 11, 0.08) 1px, transparent 1px),
-    radial-gradient(circle at 75% 75%, rgba(217, 119, 6, 0.06) 1px, transparent 1px);
-  background-size: 30px 30px, 50px 50px;
-  opacity: 0.4;
+    /* Leather pores and natural texture */
+    radial-gradient(circle at 20% 30%, rgba(69, 39, 19, 0.6) 0.5px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgba(92, 51, 23, 0.4) 0.5px, transparent 1px),
+    radial-gradient(circle at 40% 60%, rgba(101, 67, 33, 0.5) 0.5px, transparent 1px),
+    radial-gradient(circle at 65% 20%, rgba(139, 69, 19, 0.3) 0.5px, transparent 1px),
+    radial-gradient(circle at 15% 80%, rgba(160, 82, 45, 0.4) 0.5px, transparent 1px);
+  background-size: 18px 24px, 25px 31px, 33px 28px, 22px 35px, 29px 26px;
+  opacity: 0.7;
   pointer-events: none;
 }
 
 .luxury-card {
   background: 
-    linear-gradient(145deg, rgba(25, 18, 12, 0.95) 0%, rgba(40, 28, 18, 0.9) 50%, rgba(30, 22, 15, 0.95) 100%),
-    radial-gradient(circle at 30% 30%, rgba(184, 134, 11, 0.08) 0%, transparent 70%);
-  border: 2px solid;
+    /* Aged leather surface with natural variation */
+    radial-gradient(ellipse at 20% 20%, rgba(101, 67, 33, 0.4) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 69, 19, 0.3) 0%, transparent 35%),
+    radial-gradient(ellipse at 60% 30%, rgba(92, 51, 23, 0.25) 0%, transparent 45%),
+    linear-gradient(158deg, 
+      hsl(25, 55%, 12%) 0%, 
+      hsl(20, 50%, 16%) 20%,
+      hsl(30, 45%, 14%) 40%,
+      hsl(25, 60%, 18%) 60%,
+      hsl(20, 45%, 15%) 80%,
+      hsl(25, 55%, 13%) 100%
+    );
+  border: 3px solid;
   border-image: linear-gradient(135deg, 
-    var(--gold-leaf) 0%, 
-    var(--gold-metallic) 25%, 
-    var(--wood-cherry) 50%, 
-    var(--gold-metallic) 75%, 
-    var(--gold-leaf) 100%
+    hsl(45, 80%, 65%) 0%, 
+    hsl(40, 70%, 55%) 15%,
+    hsl(25, 60%, 35%) 30%,
+    hsl(40, 75%, 60%) 50%,
+    hsl(25, 65%, 40%) 70%,
+    hsl(40, 70%, 55%) 85%,
+    hsl(45, 80%, 65%) 100%
   ) 1;
   box-shadow: 
-    inset 0 2px 0 rgba(184, 134, 11, 0.3),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.6),
-    inset 2px 0 0 rgba(184, 134, 11, 0.1),
-    inset -2px 0 0 rgba(0, 0, 0, 0.3),
-    0 8px 32px rgba(0, 0, 0, 0.6),
-    0 4px 16px rgba(184, 134, 11, 0.15);
-  backdrop-filter: blur(20px);
+    /* Embossed leather effect */
+    inset 0 3px 0 rgba(184, 134, 11, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.8),
+    inset 3px 0 0 rgba(184, 134, 11, 0.2),
+    inset -3px 0 0 rgba(0, 0, 0, 0.5),
+    /* Depth shadows */
+    0 12px 40px rgba(0, 0, 0, 0.8),
+    0 6px 20px rgba(0, 0, 0, 0.6),
+    0 2px 8px rgba(184, 134, 11, 0.2),
+    /* Subtle glow */
+    0 0 20px rgba(139, 69, 19, 0.1);
+  backdrop-filter: blur(25px);
   position: relative;
 }
 
@@ -466,13 +597,32 @@
   right: 0;
   bottom: 0;
   background: 
+    /* Leather stitching pattern */
     repeating-linear-gradient(
-      60deg,
-      transparent,
+      0deg,
+      transparent 0px,
+      rgba(69, 39, 19, 0.2) 1px,
       transparent 2px,
-      rgba(184, 134, 11, 0.03) 3px,
-      rgba(184, 134, 11, 0.03) 4px
+      transparent 8px,
+      rgba(92, 51, 23, 0.15) 9px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(101, 67, 33, 0.1) 1px,
+      transparent 2px,
+      transparent 12px,
+      rgba(139, 69, 19, 0.08) 13px,
+      transparent 14px
+    ),
+    /* Fine grain texture */
+    repeating-conic-gradient(from 45deg at 50% 50%,
+      transparent 0deg,
+      rgba(160, 82, 45, 0.04) 5deg,
+      transparent 10deg
     );
+  background-size: 100% 100%, 100% 100%, 16px 16px;
   border-radius: inherit;
   pointer-events: none;
 }
@@ -504,11 +654,22 @@
 }
 
 .wood-accent {
-  background: linear-gradient(90deg, 
-    var(--wood-mahogany) 0%, 
-    var(--wood-cherry) 50%, 
-    var(--wood-walnut) 100%
-  );
+  background: 
+    /* Wood knots and variations */
+    radial-gradient(ellipse at 25% 40%, rgba(69, 39, 19, 0.6) 0%, transparent 15%),
+    radial-gradient(ellipse at 75% 20%, rgba(92, 51, 23, 0.4) 0%, transparent 12%),
+    radial-gradient(ellipse at 15% 80%, rgba(101, 67, 33, 0.5) 0%, transparent 18%),
+    /* Wood grain base */
+    linear-gradient(92deg, 
+      hsl(15, 65%, 20%) 0%, 
+      hsl(20, 60%, 25%) 15%,
+      hsl(25, 55%, 22%) 30%,
+      hsl(20, 70%, 28%) 45%,
+      hsl(15, 60%, 24%) 60%,
+      hsl(25, 65%, 26%) 75%,
+      hsl(20, 55%, 23%) 90%,
+      hsl(15, 60%, 21%) 100%
+    );
   position: relative;
 }
 
@@ -520,14 +681,40 @@
   right: 0;
   bottom: 0;
   background: 
+    /* Detailed wood grain lines */
     repeating-linear-gradient(
-      0deg,
-      transparent,
+      2deg,
+      transparent 0px,
+      rgba(69, 39, 19, 0.3) 0.5px,
       transparent 1px,
-      rgba(139, 69, 19, 0.1) 2px,
-      rgba(139, 69, 19, 0.1) 3px
+      transparent 3px,
+      rgba(92, 51, 23, 0.2) 3.5px,
+      transparent 4px,
+      transparent 8px,
+      rgba(101, 67, 33, 0.25) 8.5px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      1deg,
+      transparent 0px,
+      rgba(139, 69, 19, 0.15) 0.5px,
+      transparent 1px,
+      transparent 6px,
+      rgba(160, 82, 45, 0.1) 6.5px,
+      transparent 7px
+    ),
+    /* Wood annual rings */
+    repeating-linear-gradient(
+      89deg,
+      transparent 0px,
+      rgba(69, 39, 19, 0.1) 1px,
+      transparent 2px,
+      transparent 20px,
+      rgba(92, 51, 23, 0.08) 21px,
+      transparent 22px
     );
-  opacity: 0.6;
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 /* Additional utility classes */
