@@ -13,8 +13,8 @@ export default function Landing() {
 
   const handleBeginJourney = () => {
     if (isAuthenticated) {
-      // If already authenticated, go directly to team setup or dashboard
-      setLocation('/team-setup');
+      // If already authenticated, go directly to dashboard
+      setLocation('/dashboard');
     } else {
       // If not authenticated, show auth modal
       setShowAuthModal(true);
