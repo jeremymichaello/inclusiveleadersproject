@@ -1,4 +1,4 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
@@ -57,12 +57,12 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
           <DialogTitle className="font-serif text-2xl font-bold gradient-text text-center">
             Join Your Team
           </DialogTitle>
+          <DialogDescription className="text-center text-gray-300">
+            Enter your team code to collaborate with your colleagues.
+          </DialogDescription>
         </DialogHeader>
         
         <div className="space-y-6">
-          <p className="text-center text-gray-300">
-            Enter your team code to collaborate with your colleagues.
-          </p>
           
           <form onSubmit={handleSubmit} className="space-y-4">
             <Input

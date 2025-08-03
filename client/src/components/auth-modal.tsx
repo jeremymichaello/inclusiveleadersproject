@@ -1,4 +1,4 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
@@ -23,12 +23,12 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
           <DialogTitle className="font-serif text-3xl font-bold gradient-text text-center">
             Welcome to Your Journey
           </DialogTitle>
+          <DialogDescription className="text-center text-gray-300">
+            Sign in to access your professional development modules and collaborate with your team.
+          </DialogDescription>
         </DialogHeader>
         
         <div className="space-y-6">
-          <p className="text-center text-gray-300">
-            Sign in to access your professional development modules and collaborate with your team.
-          </p>
           
           {/* Social Login Buttons */}
           <div className="space-y-4">
