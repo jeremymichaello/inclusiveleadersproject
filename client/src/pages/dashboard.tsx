@@ -148,7 +148,14 @@ export default function Dashboard() {
 
               {/* Progress Overview */}
               <div className="mb-8">
-                <ProgressOverview />
+                <ProgressOverview 
+                  progressData={{
+                    overall: 0,
+                    modulesCompleted: 0,
+                    totalModules: units.reduce((total, unit) => total + (unit.modules?.length || 8), 0)
+                  }}
+                  teams={teams}
+                />
               </div>
 
               {/* Quick Actions */}
