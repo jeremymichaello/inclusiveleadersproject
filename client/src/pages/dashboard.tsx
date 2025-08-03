@@ -126,7 +126,6 @@ export default function Dashboard() {
         teams={teams}
         onOpenModal={handleOpenModal}
       />
-      
       {/* Leadership Profile Curtain Header - Connected to Top Banner */}
       <div className="text-center -mt-6 mb-2 bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200 border-t-2 border-gold-leaf/40 border-b-2 border-amber-400 shadow-[0_2px_6px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.6)] rounded-b-[50px] px-2 py-1.5 pt-8 relative before:absolute before:inset-x-4 before:-bottom-1 before:h-0.5 before:bg-gradient-to-r before:from-transparent before:via-amber-600 before:to-transparent before:rounded-full after:absolute after:top-0 after:left-2 after:right-2 after:h-0.5 after:bg-gradient-to-r after:from-transparent after:via-gold-leaf/30 after:to-transparent after:rounded-full">
         
@@ -139,7 +138,7 @@ export default function Dashboard() {
           <Compass className="w-3 h-3 text-black" />
           <h2 className="font-display text-xs font-bold text-black drop-shadow-sm">Your Leadership Profile</h2>
         </div>
-        <p className="text-[10px] text-black/80 opacity-90 leading-tight mb-2">
+        <p className="text-black/80 opacity-90 mb-2 text-[16px]">
           <strong className="text-black">Evolving through Learning.</strong> Your leadership traits aren't static, they are changing dynamic depending on the context you're in. Your ILP leadership profile will also update with new insights with each module completed.
         </p>
         
@@ -154,7 +153,6 @@ export default function Dashboard() {
         {/* Curtain draping effect */}
         <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-b from-transparent to-amber-300/30 rounded-b-[50px]"></div>
       </div>
-      
       {/* Fixed Left Navigation Button */}
       <button 
         onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
