@@ -163,7 +163,7 @@ export default function Dashboard() {
                     <div className="w-full flex-shrink-0 px-2">
                       <div className="space-y-3">
                         {/* Contextual Leadership Profile */}
-                        <div className="luxury-card rounded p-4 bg-slate-800/40 border border-slate-600/50">
+                        <div className="luxury-card rounded p-4 bg-blue-950/80 border border-blue-800/60">
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-2">
                               <Compass className="w-4 h-4 text-blue-400" />
@@ -175,14 +175,14 @@ export default function Dashboard() {
                           </div>
                           
                           <div className="grid grid-cols-2 gap-3 mb-3">
-                            <div className="bg-blue-800/30 rounded p-2">
+                            <div className="bg-blue-900/60 rounded p-2">
                               <div className="text-xs text-blue-300 mb-1">Primary Style</div>
                               <div className="text-sm font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive'}</div>
                               <div className="text-xs text-blue-200 mt-1">
                                 {leadershipProfile?.strengths?.length || 0} core strengths identified
                               </div>
                             </div>
-                            <div className="bg-blue-800/30 rounded p-2">
+                            <div className="bg-blue-900/60 rounded p-2">
                               <div className="text-xs text-blue-300 mb-1">Contextual Range</div>
                               <div className="flex items-center gap-1 mb-1">
                                 <div className="w-1 h-1 bg-blue-400 rounded-full"></div>
@@ -204,7 +204,7 @@ export default function Dashboard() {
                         </div>
 
                         {/* Dynamic Growth & Evolution */}
-                        <div className="luxury-card rounded p-4 bg-slate-800/40 border border-slate-600/50">
+                        <div className="luxury-card rounded p-4 bg-indigo-950/80 border border-indigo-800/60">
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-2">
                               <TrendingUp className="w-4 h-4 text-purple-400" />
@@ -216,7 +216,7 @@ export default function Dashboard() {
                           </div>
                           
                           <div className="grid grid-cols-2 gap-3 mb-3">
-                            <div className="bg-purple-800/30 rounded p-2">
+                            <div className="bg-indigo-900/60 rounded p-2">
                               <div className="text-xs text-purple-300 mb-1">Growth Areas</div>
                               <div className="text-sm font-bold text-purple-100">
                                 {leadershipProfile?.growthAreas?.length || 2}
@@ -225,7 +225,7 @@ export default function Dashboard() {
                                 {leadershipProfile?.growthAreas?.[0] || 'Communication clarity'}
                               </div>
                             </div>
-                            <div className="bg-purple-800/30 rounded p-2">
+                            <div className="bg-indigo-900/60 rounded p-2">
                               <div className="text-xs text-purple-300 mb-1">Last Updated</div>
                               <div className="text-sm font-bold text-purple-100">
                                 {leadershipProfile?.updatedAt ? 
