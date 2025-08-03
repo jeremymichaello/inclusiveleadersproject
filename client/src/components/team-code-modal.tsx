@@ -37,6 +37,28 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
     },
   });
 
+  const createTeamMutation = useMutation({
+    mutationFn: async () => {
+      return await apiRequest("POST", "/api/teams/create", {});
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success!",
+        description: "You've successfully created a new team.",
+      });
+      onClose();
+      // Redirect to login to complete authentication
+      window.location.href = "/api/login";
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to create team. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (teamCode.trim()) {
@@ -48,6 +70,10 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
     onClose();
     // Redirect to login for individual access
     window.location.href = "/api/login";
+  };
+
+  const handleCreateTeam = () => {
+    createTeamMutation.mutate();
   };
 
   return (
@@ -83,12 +109,13 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
           </form>
 
           <div className="text-center">
-            <button
-              onClick={handleIndividualStart}
-              className="text-sm text-orange-400 hover:text-orange-300 transition-colors rounded-lg px-3 py-2 hover:bg-orange-400/10"
+            <Button
+              onClick={handleCreateTeam}
+              className="w-full themed-btn"
+              disabled={createTeamMutation.isPending}
             >
-              Don't have a team code? Start as individual
-            </button>
+              {createTeamMutation.isPending ? "Creating..." : "Create New Team"}
+            </Button>
           </div>
         </div>
       </DialogContent>
