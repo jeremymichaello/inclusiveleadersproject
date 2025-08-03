@@ -40,7 +40,6 @@ export default function Landing() {
       >
         Skip to main content
       </a>
-      
       {/* Video Background with Accessibility */}
       <div 
         role="img" 
@@ -48,7 +47,6 @@ export default function Landing() {
       >
         <VideoBackground />
       </div>
-      
       {/* Pause Video Button for Accessibility */}
       <button
         onClick={() => {
@@ -69,7 +67,6 @@ export default function Landing() {
           <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
         </svg>
       </button>
-      
       {/* Main Content - All the way to the right */}
       <main 
         id="main-content"
@@ -78,9 +75,9 @@ export default function Landing() {
       >
         <div className="text-right motion-safe:fade-in">
           {/* Hero Title with proper heading hierarchy - Far Right Position */}
-          <h1 className="font-display text-4xl gradient-text mb-6 tracking-tight focus:outline-none" tabIndex={-1}>
-            The Inclusive Leader's Project
-          </h1>
+          <h1 className="font-display text-4xl gradient-text mb-6 tracking-tight focus:outline-none" tabIndex={-1}>Inclusive 
+          Leader's 
+          Project</h1>
           
           {/* Descriptive text for screen readers */}
           <p className="sr-only">
@@ -105,7 +102,6 @@ export default function Landing() {
           </div>
         </div>
       </main>
-
       {/* Modals */}
       <AuthModal 
         isOpen={showAuthModal} 
@@ -115,7 +111,6 @@ export default function Landing() {
         isOpen={showTeamModal} 
         onClose={() => setShowTeamModal(false)} 
       />
-      
       {/* WCAG Compliant Styling */}
       <style dangerouslySetInnerHTML={{
         __html: `
