@@ -41,11 +41,11 @@ export default function PastoralBackground() {
         </div>
       </div>
       
-      {/* Rolling hills/fields background */}
-      <div className="absolute bottom-0 left-0 right-0 h-2/3">
+      {/* Rolling hills/fields background - reduced to 1/3 */}
+      <div className="absolute bottom-0 left-0 right-0 h-1/3">
         {/* Distant hills */}
         <div 
-          className="absolute bottom-0 left-0 right-0 h-1/3"
+          className="absolute bottom-0 left-0 right-0 h-1/2"
           style={{
             background: `linear-gradient(180deg, 
               rgba(144, 238, 144, 0.3) 0%,    /* Light green hills */
@@ -53,19 +53,6 @@ export default function PastoralBackground() {
               rgba(107, 142, 35, 0.5) 100%    /* Olive drab */
             )`,
             clipPath: 'polygon(0 80%, 15% 60%, 30% 70%, 50% 50%, 70% 65%, 85% 45%, 100% 60%, 100% 100%, 0% 100%)'
-          }}
-        />
-        
-        {/* Middle ground fields */}
-        <div 
-          className="absolute bottom-0 left-0 right-0 h-2/3"
-          style={{
-            background: `linear-gradient(180deg, 
-              rgba(124, 252, 0, 0.4) 0%,      /* Lawn green */
-              rgba(50, 205, 50, 0.5) 40%,     /* Lime green */
-              rgba(34, 139, 34, 0.6) 100%     /* Forest green */
-            )`,
-            clipPath: 'polygon(0 60%, 20% 40%, 40% 55%, 60% 35%, 80% 50%, 100% 30%, 100% 100%, 0% 100%)'
           }}
         />
         
@@ -105,108 +92,269 @@ export default function PastoralBackground() {
         />
       </div>
       
-      {/* Apple tree */}
+      {/* Enhanced Apple Tree with Detailed Vectors */}
       <div className="absolute bottom-0 right-[15%] transform translate-x-1/2" style={{ zIndex: 10 }}>
-        {/* Tree trunk */}
+        {/* Complex Tree Trunk with Detailed Bark */}
         <div className="relative">
+          {/* Main trunk structure */}
           <div 
-            className="w-8 h-32 mx-auto"
+            className="w-10 h-40 mx-auto rounded-t-lg"
             style={{
               background: `linear-gradient(90deg, 
-                #8B4513 0%,     /* Saddle brown */
-                #A0522D 20%,    /* Sienna */
+                #654321 0%,     /* Dark brown */
+                #8B4513 15%,    /* Saddle brown */
+                #A0522D 25%,    /* Sienna */
                 #CD853F 40%,    /* Sandy brown */
-                #A0522D 60%,    /* Sienna */
-                #8B4513 100%    /* Saddle brown */
+                #DEB887 50%,    /* Burlywood */
+                #CD853F 60%,    /* Sandy brown */
+                #A0522D 75%,    /* Sienna */
+                #8B4513 85%,    /* Saddle brown */
+                #654321 100%    /* Dark brown */
               )`
             }}
           />
           
-          {/* Tree trunk texture */}
-          <div 
-            className="absolute inset-0 w-8 h-32 mx-auto opacity-30"
-            style={{
-              backgroundImage: `
-                repeating-linear-gradient(
-                  0deg,
-                  transparent 0px,
-                  rgba(0, 0, 0, 0.2) 1px,
-                  transparent 2px,
-                  transparent 8px
-                )
-              `
-            }}
-          />
+          {/* Detailed bark texture with multiple layers */}
+          <div className="absolute inset-0 w-10 h-40 mx-auto overflow-hidden rounded-t-lg">
+            {/* Vertical bark lines */}
+            <div 
+              className="absolute inset-0 opacity-40"
+              style={{
+                backgroundImage: `
+                  repeating-linear-gradient(
+                    0deg,
+                    transparent 0px,
+                    rgba(0, 0, 0, 0.3) 1px,
+                    transparent 2px,
+                    transparent 6px
+                  ),
+                  repeating-linear-gradient(
+                    0deg,
+                    transparent 0px,
+                    rgba(139, 69, 19, 0.4) 3px,
+                    transparent 4px,
+                    transparent 12px
+                  )
+                `
+              }}
+            />
+            
+            {/* Horizontal bark ridges */}
+            <div 
+              className="absolute inset-0 opacity-25"
+              style={{
+                backgroundImage: `
+                  repeating-linear-gradient(
+                    90deg,
+                    transparent 0px,
+                    rgba(101, 67, 33, 0.6) 1px,
+                    transparent 3px,
+                    transparent 18px
+                  )
+                `
+              }}
+            />
+            
+            {/* Bark knots and imperfections */}
+            <div className="absolute top-8 left-2 w-3 h-2 bg-amber-900 rounded-full opacity-60"></div>
+            <div className="absolute top-16 right-1 w-2 h-3 bg-amber-800 rounded-full opacity-50"></div>
+            <div className="absolute top-24 left-1 w-4 h-2 bg-amber-900 rounded-full opacity-40"></div>
+            <div className="absolute top-32 right-2 w-2 h-2 bg-amber-800 rounded-full opacity-55"></div>
+          </div>
           
-          {/* Tree foliage - main canopy */}
-          <div className="absolute -top-16 left-1/2 transform -translate-x-1/2">
+          {/* Trunk shadow and highlight */}
+          <div className="absolute inset-0 w-10 h-40 mx-auto rounded-t-lg overflow-hidden">
+            <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-black/20 to-black/10"></div>
+            <div className="absolute top-0 right-0 w-1 h-full bg-gradient-to-b from-yellow-200/20 to-yellow-100/10"></div>
+          </div>
+          
+          {/* Complex Branch Structure */}
+          <div className="absolute -top-12 left-1/2 transform -translate-x-1/2">
+            {/* Main branches */}
             <div className="relative">
-              {/* Central large foliage mass */}
+              {/* Primary branch - left */}
               <div 
-                className="w-28 h-20 rounded-full"
+                className="absolute w-2 h-12 origin-bottom rounded-t-full"
                 style={{
-                  background: `radial-gradient(circle, 
+                  background: 'linear-gradient(to top, #8B4513, #A0522D)',
+                  transform: 'rotate(-35deg)',
+                  left: '-8px',
+                  top: '0px'
+                }}
+              />
+              
+              {/* Primary branch - right */}
+              <div 
+                className="absolute w-2 h-10 origin-bottom rounded-t-full"
+                style={{
+                  background: 'linear-gradient(to top, #8B4513, #A0522D)',
+                  transform: 'rotate(25deg)',
+                  right: '-6px',
+                  top: '2px'
+                }}
+              />
+              
+              {/* Secondary branches */}
+              <div 
+                className="absolute w-1.5 h-8 origin-bottom rounded-t-full"
+                style={{
+                  background: 'linear-gradient(to top, #A0522D, #CD853F)',
+                  transform: 'rotate(-15deg)',
+                  left: '-4px',
+                  top: '-4px'
+                }}
+              />
+              
+              <div 
+                className="absolute w-1.5 h-6 origin-bottom rounded-t-full"
+                style={{
+                  background: 'linear-gradient(to top, #A0522D, #CD853F)',
+                  transform: 'rotate(45deg)',
+                  right: '-2px',
+                  top: '-2px'
+                }}
+              />
+              
+              {/* Tertiary branches */}
+              <div 
+                className="absolute w-1 h-5 origin-bottom rounded-t-full"
+                style={{
+                  background: 'linear-gradient(to top, #CD853F, #DEB887)',
+                  transform: 'rotate(-60deg)',
+                  left: '-12px',
+                  top: '-8px'
+                }}
+              />
+              
+              <div 
+                className="absolute w-1 h-4 origin-bottom rounded-t-full"
+                style={{
+                  background: 'linear-gradient(to top, #CD853F, #DEB887)',
+                  transform: 'rotate(60deg)',
+                  right: '-8px',
+                  top: '-6px'
+                }}
+              />
+              
+              <div 
+                className="absolute w-1 h-6 origin-bottom rounded-t-full"
+                style={{
+                  background: 'linear-gradient(to top, #CD853F, #DEB887)',
+                  transform: 'rotate(10deg)',
+                  left: '2px',
+                  top: '-10px'
+                }}
+              />
+            </div>
+          </div>
+          
+          {/* Highly Detailed Foliage with Complex Layering */}
+          <div className="absolute -top-20 left-1/2 transform -translate-x-1/2">
+            <div className="relative">
+              {/* Base foliage layer */}
+              <div 
+                className="w-32 h-24 rounded-[60%]"
+                style={{
+                  background: `radial-gradient(ellipse at 40% 60%, 
                     #228B22 0%,     /* Forest green */
-                    #32CD32 30%,    /* Lime green */
-                    #9ACD32 60%,    /* Yellow green */
-                    #228B22 100%    /* Forest green */
+                    #32CD32 25%,    /* Lime green */
+                    #9ACD32 50%,    /* Yellow green */
+                    #228B22 75%,    /* Forest green */
+                    #1e5e1e 100%    /* Darker forest green */
                   )`
                 }}
               />
               
-              {/* Left foliage cluster */}
+              {/* Overlapping foliage clusters */}
               <div 
-                className="absolute -top-6 -left-8 w-20 h-16 rounded-full"
+                className="absolute -top-8 -left-10 w-24 h-20 rounded-[65%]"
                 style={{
-                  background: `radial-gradient(circle, 
+                  background: `radial-gradient(ellipse at 60% 70%, 
                     #32CD32 0%,     /* Lime green */
-                    #9ACD32 40%,    /* Yellow green */
-                    #228B22 100%    /* Forest green */
+                    #9ACD32 30%,    /* Yellow green */
+                    #228B22 70%,    /* Forest green */
+                    #1e5e1e 100%    /* Darker forest green */
                   )`
                 }}
               />
               
-              {/* Right foliage cluster */}
               <div 
-                className="absolute -top-4 -right-6 w-18 h-14 rounded-full"
+                className="absolute -top-6 -right-8 w-20 h-16 rounded-[70%]"
                 style={{
-                  background: `radial-gradient(circle, 
-                    #32CD32 0%,     /* Lime green */
-                    #9ACD32 40%,    /* Yellow green */
-                    #228B22 100%    /* Forest green */
-                  )`
-                }}
-              />
-              
-              {/* Top foliage cluster */}
-              <div 
-                className="absolute -top-12 left-2 w-16 h-12 rounded-full"
-                style={{
-                  background: `radial-gradient(circle, 
+                  background: `radial-gradient(ellipse at 30% 80%, 
                     #9ACD32 0%,     /* Yellow green */
-                    #32CD32 50%,    /* Lime green */
-                    #228B22 100%    /* Forest green */
+                    #32CD32 40%,    /* Lime green */
+                    #228B22 80%,    /* Forest green */
+                    #1e5e1e 100%    /* Darker forest green */
                   )`
                 }}
               />
               
-              {/* Additional smaller foliage clusters for fullness */}
               <div 
-                className="absolute top-2 -left-4 w-12 h-10 rounded-full"
+                className="absolute -top-14 left-4 w-18 h-14 rounded-[75%]"
                 style={{
-                  background: `radial-gradient(circle, 
+                  background: `radial-gradient(ellipse at 50% 60%, 
+                    #90EE90 0%,     /* Light green */
+                    #32CD32 35%,    /* Lime green */
+                    #228B22 75%,    /* Forest green */
+                    #1e5e1e 100%    /* Darker forest green */
+                  )`
+                }}
+              />
+              
+              {/* Additional depth layers */}
+              <div 
+                className="absolute top-2 -left-6 w-16 h-14 rounded-[80%]"
+                style={{
+                  background: `radial-gradient(ellipse at 70% 40%, 
                     #32CD32 0%,     /* Lime green */
+                    #228B22 50%,    /* Forest green */
+                    #1e5e1e 100%    /* Darker forest green */
+                  )`
+                }}
+              />
+              
+              <div 
+                className="absolute top-6 right-2 w-18 h-16 rounded-[85%]"
+                style={{
+                  background: `radial-gradient(ellipse at 20% 30%, 
+                    #ADFF2F 0%,     /* Green yellow */
+                    #32CD32 40%,    /* Lime green */
+                    #228B22 80%,    /* Forest green */
+                    #1e5e1e 100%    /* Darker forest green */
+                  )`
+                }}
+              />
+              
+              <div 
+                className="absolute -top-2 left-8 w-14 h-12 rounded-[90%]"
+                style={{
+                  background: `radial-gradient(ellipse at 80% 20%, 
+                    #98FB98 0%,     /* Pale green */
+                    #32CD32 45%,    /* Lime green */
+                    #228B22 85%,    /* Forest green */
+                    #1e5e1e 100%    /* Darker forest green */
+                  )`
+                }}
+              />
+              
+              {/* Fine detail clusters */}
+              <div 
+                className="absolute top-8 left-2 w-10 h-8 rounded-[95%]"
+                style={{
+                  background: `radial-gradient(ellipse, 
+                    #7CFC00 0%,     /* Lawn green */
+                    #32CD32 60%,    /* Lime green */
                     #228B22 100%    /* Forest green */
                   )`
                 }}
               />
               
               <div 
-                className="absolute top-4 right-2 w-14 h-12 rounded-full"
+                className="absolute top-4 right-6 w-8 h-10 rounded-[100%]"
                 style={{
-                  background: `radial-gradient(circle, 
-                    #9ACD32 0%,     /* Yellow green */
-                    #32CD32 70%,    /* Lime green */
+                  background: `radial-gradient(ellipse, 
+                    #90EE90 0%,     /* Light green */
                     #228B22 100%    /* Forest green */
                   )`
                 }}
@@ -214,22 +362,48 @@ export default function PastoralBackground() {
             </div>
           </div>
           
-          {/* Tree branches (subtle) */}
-          <div className="absolute -top-8 left-1/2 transform -translate-x-1/2">
-            <div className="w-1 h-8 bg-gradient-to-t from-amber-900 to-amber-700 transform rotate-12 origin-bottom"></div>
-            <div className="absolute top-0 w-1 h-6 bg-gradient-to-t from-amber-900 to-amber-700 transform -rotate-12 origin-bottom"></div>
-            <div className="absolute top-2 left-1 w-1 h-4 bg-gradient-to-t from-amber-900 to-amber-700 transform rotate-45 origin-bottom"></div>
+          {/* Enhanced Apple Distribution with Varied Sizes */}
+          <div className="absolute -top-16 left-1/2 transform -translate-x-1/2">
+            {/* Large apples */}
+            <div className="absolute top-6 left-10 w-3 h-3 bg-gradient-to-br from-red-400 to-red-600 rounded-full shadow-md">
+              <div className="absolute top-0.5 left-0.5 w-1 h-1 bg-red-300 rounded-full opacity-80"></div>
+            </div>
+            <div className="absolute top-12 left-6 w-3 h-3 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-md">
+              <div className="absolute top-0.5 left-0.5 w-1 h-1 bg-red-400 rounded-full opacity-80"></div>
+            </div>
+            <div className="absolute top-4 right-8 w-3 h-3 bg-gradient-to-br from-red-400 to-red-600 rounded-full shadow-md">
+              <div className="absolute top-0.5 left-0.5 w-1 h-1 bg-red-300 rounded-full opacity-80"></div>
+            </div>
+            
+            {/* Medium apples */}
+            <div className="absolute top-16 right-10 w-2.5 h-2.5 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-sm">
+              <div className="absolute top-0.5 left-0.5 w-0.5 h-0.5 bg-red-400 rounded-full opacity-70"></div>
+            </div>
+            <div className="absolute top-8 left-14 w-2.5 h-2.5 bg-gradient-to-br from-red-400 to-red-600 rounded-full shadow-sm">
+              <div className="absolute top-0.5 left-0.5 w-0.5 h-0.5 bg-red-300 rounded-full opacity-70"></div>
+            </div>
+            <div className="absolute top-14 right-6 w-2.5 h-2.5 bg-gradient-to-br from-red-600 to-red-800 rounded-full shadow-sm">
+              <div className="absolute top-0.5 left-0.5 w-0.5 h-0.5 bg-red-500 rounded-full opacity-70"></div>
+            </div>
+            
+            {/* Small apples */}
+            <div className="absolute top-2 left-12 w-2 h-2 bg-gradient-to-br from-red-400 to-red-600 rounded-full shadow-sm"></div>
+            <div className="absolute top-10 right-12 w-2 h-2 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-sm"></div>
+            <div className="absolute top-18 left-8 w-2 h-2 bg-gradient-to-br from-red-600 to-red-800 rounded-full shadow-sm"></div>
+            <div className="absolute top-6 right-4 w-2 h-2 bg-gradient-to-br from-red-400 to-red-600 rounded-full shadow-sm"></div>
+            <div className="absolute top-20 right-14 w-2 h-2 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-sm"></div>
+            
+            {/* Apple stems */}
+            <div className="absolute top-5 left-11.5 w-0.5 h-1 bg-amber-800 rounded-full"></div>
+            <div className="absolute top-11 left-7.5 w-0.5 h-1 bg-amber-800 rounded-full"></div>
+            <div className="absolute top-3 right-7.5 w-0.5 h-1 bg-amber-800 rounded-full"></div>
           </div>
           
-          {/* Apples on tree */}
-          <div className="absolute -top-12 left-1/2 transform -translate-x-1/2">
-            {/* Red apples scattered throughout foliage */}
-            <div className="absolute top-4 left-8 w-2 h-2 bg-red-500 rounded-full shadow-sm"></div>
-            <div className="absolute top-8 left-4 w-2 h-2 bg-red-600 rounded-full shadow-sm"></div>
-            <div className="absolute top-2 right-6 w-2 h-2 bg-red-500 rounded-full shadow-sm"></div>
-            <div className="absolute top-12 right-8 w-2 h-2 bg-red-400 rounded-full shadow-sm"></div>
-            <div className="absolute top-6 left-12 w-2 h-2 bg-red-600 rounded-full shadow-sm"></div>
-            <div className="absolute top-10 right-4 w-2 h-2 bg-red-500 rounded-full shadow-sm"></div>
+          {/* Fallen apples on ground */}
+          <div className="absolute top-40 left-1/2 transform -translate-x-1/2">
+            <div className="absolute left-2 w-2 h-2 bg-gradient-to-br from-red-300 to-red-500 rounded-full shadow-sm opacity-80"></div>
+            <div className="absolute right-4 w-1.5 h-1.5 bg-gradient-to-br from-red-400 to-red-600 rounded-full shadow-sm opacity-70"></div>
+            <div className="absolute left-6 top-2 w-2 h-2 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-sm opacity-75"></div>
           </div>
         </div>
       </div>
