@@ -52,7 +52,7 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="content-card max-w-md border-orange-400/20">
+      <DialogContent className="content-card max-w-md border-orange-400/20 !transform-none !translate-x-0 !translate-y-0 !scale-100 !animate-none">
         <DialogHeader>
           <DialogTitle className="font-serif text-2xl font-bold gradient-text text-center">
             Join Your Team
