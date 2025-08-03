@@ -78,7 +78,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
               
               <button
                 onClick={() => setShowJoinTeam(true)}
-                className="luxury-card flex items-center gap-1 px-3 py-2 text-xs gold-leaf-text font-bold rounded-lg transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card flex items-center gap-1 px-3 py-2 text-xs gold-leaf-text font-bold rounded-lg hover:shadow-lg transition-shadow duration-200 group"
                 title="Join Team"
               >
                 <UserCheck className="h-3 w-3 group-hover:text-gold-leaf-light transition-colors" />
