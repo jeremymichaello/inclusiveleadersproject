@@ -29,6 +29,7 @@ export default function Dashboard() {
   const { toast } = useToast();
   const [isAccessibilityMenuOpen, setIsAccessibilityMenuOpen] = useState(false);
   const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
   const [isMicroObjectivesOpen, setIsMicroObjectivesOpen] = useState(false);
 
@@ -168,7 +169,10 @@ export default function Dashboard() {
               </button>
 
               {/* Notifications */}
-              <button className="relative text-gray-300 hover:text-orange-400 transition-colors">
+              <button 
+                onClick={() => setIsNotificationsOpen(true)}
+                className="relative text-gray-300 hover:text-orange-400 transition-colors"
+              >
                 <Bell className="h-5 w-5" />
                 <span className="notification-badge">2</span>
               </button>
@@ -402,6 +406,56 @@ export default function Dashboard() {
                 </button>
               </div>
               <MicroLearningObjectives moduleId="current" unitId="north" />
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {/* Notifications Panel */}
+      {isNotificationsOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-start justify-end p-4">
+          <div className="w-full max-w-md bg-gray-900 border border-gray-700 rounded-lg mt-16 mr-4">
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-xl font-bold gradient-text">Notifications</h2>
+                <button 
+                  onClick={() => setIsNotificationsOpen(false)}
+                  className="text-gray-400 hover:text-orange-400 text-xl font-bold transition-colors"
+                  aria-label="Close notifications"
+                >
+                  ✕
+                </button>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="p-4 bg-gray-800 border border-gray-700 rounded-lg">
+                  <div className="flex items-start gap-3">
+                    <div className="w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></div>
+                    <div>
+                      <h3 className="font-medium text-gray-200">Team Update</h3>
+                      <p className="text-sm text-gray-400 mt-1">Sarah completed Module 1.2 - Contextual Embedding</p>
+                      <span className="text-xs text-gray-500 mt-2 block">2 hours ago</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="p-4 bg-gray-800 border border-gray-700 rounded-lg">
+                  <div className="flex items-start gap-3">
+                    <div className="w-2 h-2 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
+                    <div>
+                      <h3 className="font-medium text-gray-200">New Discussion</h3>
+                      <p className="text-sm text-gray-400 mt-1">Michael started a discussion about "Leadership in Remote Teams"</p>
+                      <span className="text-xs text-gray-500 mt-2 block">4 hours ago</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="mt-6 pt-4 border-t border-gray-700">
+                <button className="w-full text-center text-sm text-orange-400 hover:text-orange-300 transition-colors">
+                  View All Notifications
+                </button>
+              </div>
             </div>
           </div>
         </div>
