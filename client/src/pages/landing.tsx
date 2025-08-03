@@ -70,6 +70,15 @@ export default function Landing() {
         isOpen={showTeamModal} 
         onClose={() => setShowTeamModal(false)} 
       />
+      
+      {/* Hide toast notifications on landing page */}
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          [data-radix-toast-viewport] {
+            display: none !important;
+          }
+        `
+      }} />
     </div>
   );
 }
