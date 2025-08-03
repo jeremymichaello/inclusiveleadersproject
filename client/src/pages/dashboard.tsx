@@ -136,7 +136,7 @@ export default function Dashboard() {
         
         <div className="flex items-center justify-center gap-1 mb-1">
           <Compass className="w-3 h-3 text-black" />
-          <h2 className="font-display text-xs font-bold text-black drop-shadow-sm">Your Leadership Profile</h2>
+          <h2 className="font-display font-bold text-black drop-shadow-sm text-[20px]">Your Leadership Profile</h2>
         </div>
         <p className="text-black/80 opacity-90 mb-2 text-[16px]">
           <strong className="text-black">Evolving through Learning.</strong> Your leadership traits aren't static, they are changing dynamic depending on the context you're in. Your ILP leadership profile will also update with new insights with each module completed.
