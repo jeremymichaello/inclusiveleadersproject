@@ -181,15 +181,13 @@ export default function Dashboard() {
                       <div className="space-y-3">
                     {/* Contextual Leadership Profile */}
                     <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md">
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-2">
-                          <Compass className="w-4 h-4 text-blue-400" />
-                          <span className="text-sm font-semibold text-blue-200">
-                            <TooltipTerm content="Your adaptive leadership approach that changes based on different situations and team dynamics">
-                              Your Leadership Context
-                            </TooltipTerm>
-                          </span>
-                        </div>
+                      <div className="flex items-center gap-4 mb-3">
+                        <Compass className="w-4 h-4 text-blue-400" />
+                        <span className="text-sm font-semibold text-blue-200">
+                          <TooltipTerm content="Your adaptive leadership approach that changes based on different situations and team dynamics">
+                            Your Leadership Context
+                          </TooltipTerm>
+                        </span>
                         <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
                           {leadershipProfile?.profileType || 'Discovering'}
                         </span>
@@ -987,15 +985,6 @@ export default function Dashboard() {
                 className="px-4 py-2 text-sm bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 transition-colors duration-200"
               >
                 Cancel
-              </button>
-              <button
-                onClick={() => {
-                  setShowRetakeConfirmation(false);
-                  setIsAssessmentOpen(true);
-                }}
-                className="px-4 py-2 text-sm bg-gold-leaf text-slate-900 rounded-lg hover:bg-gold-leaf-light transition-colors duration-200 font-medium"
-              >
-                Retake Assessment
               </button>
             </div>
           </div>
