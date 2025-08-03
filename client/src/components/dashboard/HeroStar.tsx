@@ -15,7 +15,6 @@ const HeroStar = memo(function HeroStar() {
         {/* Enhanced radiant glow with professional colors */}
         <div className="absolute -inset-36 bg-gradient-radial from-brand-gold/8 via-brand-gold/4 to-transparent rounded-full blur-[8rem]"></div>
         <div className="absolute -inset-24 bg-gradient-radial from-brand-gold-light/6 via-brand-gold-light/3 to-transparent rounded-full blur-[5rem]"></div>
-        <div className="absolute -inset-12 bg-gradient-radial from-brand-accent/5 via-brand-accent/2 to-transparent rounded-full blur-[3rem]"></div>
         
         <div className="relative flex flex-col items-center space-y-12">
           {/* Professional Content Section */}
