@@ -236,7 +236,7 @@ export default function Dashboard() {
                           <div className="text-xs text-blue-300 mb-1">Primary Style</div>
                           <div className="text-sm font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive'}</div>
                           <div className="text-xs text-blue-200 mt-1">
-                            {leadershipProfile?.strengths?.length || 0} core strengths identified
+                            {(leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths.length : 0} core strengths identified
                           </div>
                         </div>
                         <div className="bg-blue-900/60 rounded p-2">
@@ -253,8 +253,8 @@ export default function Dashboard() {
                       
                       <p className="text-xs text-blue-100 leading-relaxed">
                         Your <strong>{leadershipProfile?.profileType || 'leadership style'}</strong> adapts across situations. 
-                        {leadershipProfile?.traits?.length ? 
-                          ` Key traits: ${leadershipProfile.traits?.slice(0, 2)?.join(', ') || ''}.` : 
+                        {(leadershipProfile?.traits && Array.isArray(leadershipProfile.traits) && leadershipProfile.traits.length > 0) ? 
+                          ` Key traits: ${leadershipProfile.traits.slice(0, 2).join(', ')}.` : 
                           ' Context shapes your leadership approach naturally.'
                         }
                       </p>
@@ -276,10 +276,10 @@ export default function Dashboard() {
                         <div className="bg-indigo-900/60 rounded p-2">
                           <div className="text-xs text-purple-300 mb-1">Growth Areas</div>
                           <div className="text-sm font-bold text-purple-100">
-                            {leadershipProfile?.growthAreas?.length || 2}
+                            {(leadershipProfile?.growthAreas && Array.isArray(leadershipProfile.growthAreas)) ? leadershipProfile.growthAreas.length : 2}
                           </div>
                           <div className="text-xs text-purple-200 mt-1">
-                            {leadershipProfile?.growthAreas?.[0] || 'Communication clarity'}
+                            {(leadershipProfile?.growthAreas && Array.isArray(leadershipProfile.growthAreas) && leadershipProfile.growthAreas.length > 0) ? leadershipProfile.growthAreas[0] : 'Communication clarity'}
                           </div>
                         </div>
                         <div className="bg-indigo-900/60 rounded p-2">
@@ -327,7 +327,7 @@ export default function Dashboard() {
                     
                     {/* Strengths with metrics */}
                     <div className="space-y-3">
-                      {(leadershipProfile?.strengths || ['Team building', 'Strategic thinking', 'Conflict resolution'])?.slice(0, 3)?.map((strength, index) => (
+                      {((leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths : ['Team building', 'Strategic thinking', 'Conflict resolution']).slice(0, 3).map((strength, index) => (
                         <div key={index} className="bg-orange-800/30 rounded p-2">
                           <div className="flex items-center justify-between mb-1">
                             <span className="text-xs text-orange-50 font-medium">✦ {strength}</span>
@@ -415,7 +415,7 @@ export default function Dashboard() {
                     <p className="text-xs text-blue-100 mb-3">Emerge most in certain situations</p>
                     
                     <div className="space-y-2">
-                      {(leadershipProfile?.traits || ['People-focused', 'Organized', 'Dependable', 'Patient'])?.slice(0, 4)?.map((trait, index) => (
+                      {((leadershipProfile?.traits && Array.isArray(leadershipProfile.traits)) ? leadershipProfile.traits : ['People-focused', 'Organized', 'Dependable', 'Patient']).slice(0, 4).map((trait, index) => (
                         <div key={index} className="bg-blue-800/40 rounded p-2 flex items-center justify-between">
                           <span className="text-xs text-blue-100">● {trait}</span>
                           <div className="flex items-center gap-1">
