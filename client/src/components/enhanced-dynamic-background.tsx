@@ -428,112 +428,119 @@ export default function EnhancedDynamicBackground() {
         </div>
       </div>
       
-      {/* Magical Enhanced Apple Tree with Even More Detail */}
+      {/* Beautiful Clean Apple Tree */}
       <div className="absolute bottom-0 right-[15%] transform translate-x-1/2" style={{ zIndex: 10 }}>
-        {/* Super detailed tree trunk */}
+        {/* Clean tree trunk */}
         <div className="relative">
           <div 
-            className="w-12 h-44 mx-auto rounded-t-2xl"
+            className="w-10 h-36 mx-auto rounded-t-lg"
             style={{
               background: `linear-gradient(90deg, 
-                #654321 0%, #8B4513 10%, #A0522D 20%, #CD853F 35%, 
-                #DEB887 50%, #F4A460 65%, #CD853F 80%, #A0522D 90%, #654321 100%
+                #8B4513 0%, #A0522D 25%, #CD853F 50%, #A0522D 75%, #8B4513 100%
               )`
             }}
           />
           
-          {/* Enhanced bark with cartoon-like details */}
-          <div className="absolute inset-0 w-12 h-44 mx-auto overflow-hidden rounded-t-2xl">
-            {/* Vertical bark ridges */}
-            {[...Array(8)].map((_, i) => (
-              <div
-                key={`bark-${i}`}
-                className="absolute top-0 bottom-0 w-0.5 bg-amber-900 opacity-40"
-                style={{ left: `${10 + i * 10}%` }}
-              />
-            ))}
+          {/* Simple bark details */}
+          <div className="absolute inset-0 w-10 h-36 mx-auto overflow-hidden rounded-t-lg">
+            {/* Simple vertical lines */}
+            <div className="absolute top-0 left-2 bottom-0 w-px bg-amber-900 opacity-30"></div>
+            <div className="absolute top-0 right-2 bottom-0 w-px bg-amber-900 opacity-30"></div>
+            <div className="absolute top-0 left-1/2 bottom-0 w-px bg-amber-800 opacity-20 transform -translate-x-1/2"></div>
             
-            {/* Cartoon-style bark knots */}
-            <div className="absolute top-10 left-2 w-4 h-3 bg-amber-800 rounded-full opacity-70"></div>
-            <div className="absolute top-20 right-1 w-3 h-4 bg-amber-800 rounded-full opacity-60"></div>
-            <div className="absolute top-30 left-1 w-5 h-2 bg-amber-800 rounded-full opacity-50"></div>
+            {/* Simple bark knots */}
+            <div className="absolute top-8 left-1 w-2 h-1.5 bg-amber-800 rounded-full opacity-60"></div>
+            <div className="absolute top-16 right-1 w-1.5 h-2 bg-amber-800 rounded-full opacity-50"></div>
+            <div className="absolute top-24 left-2 w-2 h-1 bg-amber-800 rounded-full opacity-55"></div>
             
-            {/* Tree face! */}
-            <div className="absolute top-24 left-1/2 transform -translate-x-1/2">
+            {/* Friendly tree face */}
+            <div className="absolute top-20 left-1/2 transform -translate-x-1/2">
               {/* Eyes */}
-              <div className="absolute top-0 left-2 w-1.5 h-1.5 bg-amber-900 rounded-full"></div>
-              <div className="absolute top-0 right-2 w-1.5 h-1.5 bg-amber-900 rounded-full"></div>
-              {/* Friendly smile */}
-              <div className="absolute top-4 left-1/2 transform -translate-x-1/2 w-4 h-2 border-2 border-amber-900 rounded-b-full" 
+              <div className="absolute top-0 left-1 w-1 h-1 bg-amber-900 rounded-full"></div>
+              <div className="absolute top-0 right-1 w-1 h-1 bg-amber-900 rounded-full"></div>
+              {/* Smile */}
+              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-3 h-1.5 border border-amber-900 rounded-b-full" 
                    style={{ borderTop: 'none' }}></div>
             </div>
           </div>
           
-          {/* Magical foliage with even more layers */}
-          <div className="absolute -top-24 left-1/2 transform -translate-x-1/2">
-            <div className="relative">
-              {/* Multiple overlapping foliage clusters */}
-              {[...Array(12)].map((_, i) => {
-                const angle = (i * 30) * Math.PI / 180;
-                const radius = 15 + Math.sin(i * 0.8) * 8;
-                const x = Math.cos(angle) * radius;
-                const y = Math.sin(angle) * radius;
-                const size = 18 + Math.cos(i * 0.6) * 6;
-                
-                return (
-                  <div
-                    key={`foliage-${i}`}
-                    className="absolute rounded-full"
-                    style={{
-                      left: `${x + 50}%`,
-                      top: `${y + 50}%`,
-                      width: `${size}px`,
-                      height: `${size}px`,
-                      background: `radial-gradient(circle at ${30 + i * 5}% ${40 + i * 3}%, 
-                        ${i % 3 === 0 ? '#90EE90' : i % 3 === 1 ? '#32CD32' : '#228B22'} 0%, 
-                        #228B22 ${60 + i * 2}%, 
-                        #1e5e1e 100%
-                      )`,
-                      transform: 'translate(-50%, -50%)'
-                    }}
-                  />
-                );
-              })}
-            </div>
+          {/* Clean layered foliage */}
+          <div className="absolute -top-18 left-1/2 transform -translate-x-1/2">
+            {/* Main foliage layer */}
+            <div 
+              className="w-28 h-20 rounded-full"
+              style={{
+                background: `radial-gradient(ellipse at 40% 30%, 
+                  #90EE90 0%, #32CD32 40%, #228B22 80%, #1e5e1e 100%
+                )`
+              }}
+            />
+            
+            {/* Secondary foliage clusters */}
+            <div 
+              className="absolute -top-4 -left-4 w-16 h-14 rounded-full"
+              style={{
+                background: `radial-gradient(ellipse at 60% 50%, 
+                  #98FB98 0%, #90EE90 50%, #32CD32 100%
+                )`
+              }}
+            />
+            
+            <div 
+              className="absolute -top-2 -right-6 w-18 h-16 rounded-full"
+              style={{
+                background: `radial-gradient(ellipse at 30% 40%, 
+                  #ADFF2F 0%, #90EE90 40%, #228B22 100%
+                )`
+              }}
+            />
+            
+            <div 
+              className="absolute top-6 -left-2 w-14 h-12 rounded-full"
+              style={{
+                background: `radial-gradient(ellipse at 70% 30%, 
+                  #9ACD32 0%, #32CD32 60%, #228B22 100%
+                )`
+              }}
+            />
+            
+            <div 
+              className="absolute top-4 -right-3 w-16 h-14 rounded-full"
+              style={{
+                background: `radial-gradient(ellipse at 40% 60%, 
+                  #90EE90 0%, #32CD32 50%, #1e7e1e 100%
+                )`
+              }}
+            />
           </div>
           
-          {/* Magical glowing apples with faces */}
-          <div className="absolute -top-20 left-1/2 transform -translate-x-1/2">
-            {[...Array(15)].map((_, i) => {
-              const angle = (i * 24) * Math.PI / 180;
-              const radius = 12 + Math.sin(i * 0.9) * 8;
-              const x = Math.cos(angle) * radius;
-              const y = Math.sin(angle) * radius;
-              const size = 3 + Math.cos(i * 0.4);
-              
-              return (
-                <div
-                  key={`apple-${i}`}
-                  className="absolute rounded-full shadow-lg"
-                  style={{
-                    left: `${x + 50}%`,
-                    top: `${y + 50}%`,
-                    width: `${size}px`,
-                    height: `${size}px`,
-                    background: `radial-gradient(circle at 30% 30%, 
-                      #FF6B6B 0%, #FF4444 50%, #CC0000 100%
-                    )`,
-                    transform: 'translate(-50%, -50%)',
-                    animation: `starTwinkle 3s ease-in-out infinite ${i * 0.2}s`
-                  }}
-                >
-                  {/* Apple highlight */}
-                  <div className="absolute top-0.5 left-0.5 w-1 h-1 bg-pink-200 rounded-full opacity-80"></div>
-                  {/* Tiny apple stem */}
-                  <div className="absolute -top-0.5 left-1/2 transform -translate-x-1/2 w-0.5 h-1 bg-green-700"></div>
-                </div>
-              );
-            })}
+          {/* Beautiful red apples */}
+          <div className="absolute -top-16 left-1/2 transform -translate-x-1/2">
+            {/* Large apples */}
+            <div className="absolute top-2 left-4 w-3 h-3 rounded-full bg-gradient-to-br from-red-400 via-red-500 to-red-700 shadow-sm">
+              <div className="absolute top-0.5 left-1 w-0.5 h-0.5 bg-red-200 rounded-full opacity-80"></div>
+              <div className="absolute -top-0.5 left-1/2 transform -translate-x-1/2 w-0.5 h-1 bg-green-600"></div>
+            </div>
+            
+            <div className="absolute top-6 right-2 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-red-400 via-red-500 to-red-700 shadow-sm">
+              <div className="absolute top-0.5 left-0.5 w-0.5 h-0.5 bg-red-200 rounded-full opacity-80"></div>
+              <div className="absolute -top-0.5 left-1/2 transform -translate-x-1/2 w-0.5 h-1 bg-green-600"></div>
+            </div>
+            
+            <div className="absolute top-10 left-2 w-2 h-2 rounded-full bg-gradient-to-br from-red-400 via-red-500 to-red-700 shadow-sm">
+              <div className="absolute top-0.5 left-0.5 w-0.5 h-0.5 bg-red-200 rounded-full opacity-80"></div>
+              <div className="absolute -top-0.5 left-1/2 transform -translate-x-1/2 w-0.5 h-0.5 bg-green-600"></div>
+            </div>
+            
+            <div className="absolute top-4 left-8 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-red-400 via-red-500 to-red-700 shadow-sm">
+              <div className="absolute top-0.5 left-0.5 w-0.5 h-0.5 bg-red-200 rounded-full opacity-80"></div>
+              <div className="absolute -top-0.5 left-1/2 transform -translate-x-1/2 w-0.5 h-1 bg-green-600"></div>
+            </div>
+            
+            <div className="absolute top-8 right-6 w-2 h-2 rounded-full bg-gradient-to-br from-red-400 via-red-500 to-red-700 shadow-sm">
+              <div className="absolute top-0.5 left-0.5 w-0.5 h-0.5 bg-red-200 rounded-full opacity-80"></div>
+              <div className="absolute -top-0.5 left-1/2 transform -translate-x-1/2 w-0.5 h-0.5 bg-green-600"></div>
+            </div>
           </div>
           
           {/* Cute animals around the tree */}
