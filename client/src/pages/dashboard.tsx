@@ -152,7 +152,9 @@ export default function Dashboard() {
                   progressData={{
                     overall: 0,
                     modulesCompleted: 0,
-                    totalModules: units.reduce((total, unit) => total + (unit.modules?.length || 8), 0)
+                    totalModules: units.length * 8, // Assuming 8 modules per unit
+                    currentStreak: 0,
+                    totalTimeSpent: 0
                   }}
                   teams={teams}
                 />
