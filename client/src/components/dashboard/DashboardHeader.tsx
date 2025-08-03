@@ -84,7 +84,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
                 title="Notifications"
               >
                 <Bell className="h-4 w-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                <span className="notification-badge animate-pulse">2</span>
+                <span className="notification-badge">2</span>
               </button>
             </div>
 

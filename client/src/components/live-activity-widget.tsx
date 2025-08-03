@@ -95,7 +95,7 @@ const LiveActivityWidget = memo(({
     return (
       <Card className={`bg-gray-800/50 border-gray-700 ${className}`}>
         <CardContent className="p-6">
-          <div className="animate-pulse space-y-3">
+          <div className="space-y-3">
             <div className="h-4 bg-gray-700 rounded w-3/4"></div>
             <div className="h-4 bg-gray-700 rounded w-1/2"></div>
             <div className="h-4 bg-gray-700 rounded w-2/3"></div>
@@ -112,7 +112,7 @@ const LiveActivityWidget = memo(({
           <CardTitle className="text-green-400 flex items-center gap-2">
             <Activity className="h-5 w-5" />
             Live Activity
-            <div className={`w-2 h-2 rounded-full ${isPaused ? 'bg-gray-500' : 'bg-green-400 animate-pulse'}`}></div>
+            <div className={`w-2 h-2 rounded-full ${isPaused ? 'bg-gray-500' : 'bg-green-400'}`}></div>
           </CardTitle>
           <Button
             size="sm"

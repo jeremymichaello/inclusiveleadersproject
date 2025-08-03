@@ -110,7 +110,7 @@ const TeamCollaborationChart = memo(({ teamData, className = "" }: TeamCollabora
         {/* Last Activity */}
         <div className="flex items-center justify-between p-4 bg-gray-700/20 rounded-lg">
           <div className="flex items-center gap-3">
-            <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+            <div className="w-3 h-3 bg-green-400 rounded-full"></div>
             <span className="text-gray-300">Last team activity</span>
           </div>
           <span className="text-blue-300 font-medium">

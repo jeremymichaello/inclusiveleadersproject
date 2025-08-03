@@ -365,7 +365,7 @@ const RealTimeAnalytics = memo(() => {
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2 px-3 py-2 bg-green-900/30 rounded-lg border border-green-700/30">
                 <div className="flex items-center gap-2">
-                  <div className={`w-2 h-2 rounded-full ${isMonitoring ? 'bg-green-400 animate-pulse' : 'bg-gray-500'}`}></div>
+                  <div className={`w-2 h-2 rounded-full ${isMonitoring ? 'bg-green-400' : 'bg-gray-500'}`}></div>
                   <span className="text-green-300 text-sm font-medium">
                     {isMonitoring ? 'Live' : 'Paused'}
                   </span>
@@ -515,7 +515,7 @@ const RealTimeAnalytics = memo(() => {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-3">
                           <div className="flex items-center gap-2">
-                            <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                            <div className="w-3 h-3 bg-green-400 rounded-full"></div>
                             <Badge className="bg-blue-600/20 text-blue-300 border-blue-500/30 capitalize">
                               {collab.type.replace('_', ' ')}
                             </Badge>
@@ -568,7 +568,7 @@ const RealTimeAnalytics = memo(() => {
                             {alert.priority}
                           </Badge>
                           {!alert.acknowledged && (
-                            <div className="w-2 h-2 bg-orange-400 rounded-full animate-pulse"></div>
+                            <div className="w-2 h-2 bg-orange-400 rounded-full"></div>
                           )}
                         </div>
                       </div>

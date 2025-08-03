@@ -344,7 +344,7 @@ const AIAnalytics = memo(() => {
               <div className="flex items-center gap-2 px-3 py-2 bg-purple-900/30 rounded-lg border border-purple-700/30">
                 <Bot className="h-4 w-4 text-purple-400" />
                 <span className="text-purple-300 text-sm font-medium">AI Engine Active</span>
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-green-400 rounded-full"></div>
               </div>
             </div>
           </div>
@@ -759,28 +759,28 @@ const AIAnalytics = memo(() => {
                   <div className="grid md:grid-cols-4 gap-4">
                     <div className="text-center p-4 bg-purple-800/30 rounded-lg">
                       <div className="flex items-center justify-center gap-2 mb-2">
-                        <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                        <div className="w-3 h-3 bg-green-400 rounded-full"></div>
                         <span className="text-sm text-gray-300">Learning Engine</span>
                       </div>
                       <p className="text-green-400 font-semibold">Active</p>
                     </div>
                     <div className="text-center p-4 bg-purple-800/30 rounded-lg">
                       <div className="flex items-center justify-center gap-2 mb-2">
-                        <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                        <div className="w-3 h-3 bg-green-400 rounded-full"></div>
                         <span className="text-sm text-gray-300">Risk Monitor</span>
                       </div>
                       <p className="text-green-400 font-semibold">Active</p>
                     </div>
                     <div className="text-center p-4 bg-purple-800/30 rounded-lg">
                       <div className="flex items-center justify-center gap-2 mb-2">
-                        <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                        <div className="w-3 h-3 bg-green-400 rounded-full"></div>
                         <span className="text-sm text-gray-300">Path Optimizer</span>
                       </div>
                       <p className="text-green-400 font-semibold">Active</p>
                     </div>
                     <div className="text-center p-4 bg-purple-800/30 rounded-lg">
                       <div className="flex items-center justify-center gap-2 mb-2">
-                        <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                        <div className="w-3 h-3 bg-green-400 rounded-full"></div>
                         <span className="text-sm text-gray-300">Insights Engine</span>
                       </div>
                       <p className="text-green-400 font-semibold">Active</p>

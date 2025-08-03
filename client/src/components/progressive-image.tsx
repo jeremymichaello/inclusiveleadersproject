@@ -88,7 +88,7 @@ export default function ProgressiveImage({
         loading={loading}
       />
       {!imageLoaded && (
-        <div className="absolute inset-0 bg-gray-800 animate-pulse flex items-center justify-center">
+        <div className="absolute inset-0 bg-gray-800 flex items-center justify-center">
           <div className="loading-skeleton w-full h-full" aria-hidden="true" />
         </div>
       )}
