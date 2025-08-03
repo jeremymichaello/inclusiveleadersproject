@@ -44,10 +44,10 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
           <div className="flex items-center space-x-4">
             {/* Teammate Icons Area */}
             <div className="hidden md:flex items-center space-x-2">
-              {teams.length > 0 ? (
+              {teams?.length > 0 ? (
                 <div className="flex items-center space-x-2">
                   <div className="luxury-card px-2 py-1 rounded-lg">
-                    <span className="text-xs executive-text">Team {teams[0].code}</span>
+                    <span className="text-xs executive-text">Team {teams[0]?.code}</span>
                   </div>
                   <div className="flex -space-x-1">
                     <div className="w-6 h-6 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center">

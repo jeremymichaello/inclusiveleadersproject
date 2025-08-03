@@ -254,7 +254,7 @@ export default function Dashboard() {
                       <p className="text-xs text-blue-100 leading-relaxed">
                         Your <strong>{leadershipProfile?.profileType || 'leadership style'}</strong> adapts across situations. 
                         {leadershipProfile?.traits?.length ? 
-                          ` Key traits: ${leadershipProfile.traits.slice(0, 2).join(', ')}.` : 
+                          ` Key traits: ${leadershipProfile.traits?.slice(0, 2)?.join(', ') || ''}.` : 
                           ' Context shapes your leadership approach naturally.'
                         }
                       </p>
@@ -327,7 +327,7 @@ export default function Dashboard() {
                     
                     {/* Strengths with metrics */}
                     <div className="space-y-3">
-                      {(leadershipProfile?.strengths || ['Team building', 'Strategic thinking', 'Conflict resolution']).slice(0, 3).map((strength, index) => (
+                      {(leadershipProfile?.strengths || ['Team building', 'Strategic thinking', 'Conflict resolution'])?.slice(0, 3)?.map((strength, index) => (
                         <div key={index} className="bg-orange-800/30 rounded p-2">
                           <div className="flex items-center justify-between mb-1">
                             <span className="text-xs text-orange-50 font-medium">✦ {strength}</span>
@@ -415,7 +415,7 @@ export default function Dashboard() {
                     <p className="text-xs text-blue-100 mb-3">Emerge most in certain situations</p>
                     
                     <div className="space-y-2">
-                      {(leadershipProfile?.traits || ['People-focused', 'Organized', 'Dependable', 'Patient']).slice(0, 4).map((trait, index) => (
+                      {(leadershipProfile?.traits || ['People-focused', 'Organized', 'Dependable', 'Patient'])?.slice(0, 4)?.map((trait, index) => (
                         <div key={index} className="bg-blue-800/40 rounded p-2 flex items-center justify-between">
                           <span className="text-xs text-blue-100">● {trait}</span>
                           <div className="flex items-center gap-1">
@@ -586,7 +586,7 @@ export default function Dashboard() {
               <span className="text-xs executive-text opacity-80 ml-1">Total</span>
             </div>
 
-            {teams.length === 0 && (
+            {(!teams || teams.length === 0) && (
               <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200">
                 <div className="w-1 h-1 bg-gold-leaf rounded-full shadow-lg"></div>
                 <span className="text-xs gold-leaf-text font-bold ml-1">Individual</span>
@@ -643,7 +643,7 @@ export default function Dashboard() {
       <SocialMediaShare 
         moduleTitle="Module 1.3: Contextual Embedding"
         unitName="NORTH (Sense)"
-        teamName={teams.length > 0 ? teams[0].name : "Your Team"}
+        teamName={teams?.length > 0 ? teams[0]?.name : "Your Team"}
         isOpen={isSocialShareOpen}
         onClose={() => setIsSocialShareOpen(false)}
       />
