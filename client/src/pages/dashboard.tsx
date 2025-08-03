@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Heart, Brain } from "lucide-react";
+import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Heart, Brain, ChevronLeft, ChevronRight } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import UnitCard from "@/components/unit-card";
@@ -18,8 +18,10 @@ import ProgressOverview from "@/components/dashboard/ProgressOverview";
 import HeroStar from "@/components/dashboard/HeroStar";
 import LearningUnits from "@/components/dashboard/LearningUnits";
 import TeamCollaboration from "@/components/dashboard/TeamCollaboration";
+import useEmblaCarousel from 'embla-carousel-react';
 
-import { User, Team, Unit } from '@/types/dashboard';
+import { User, Team } from '@/types/dashboard';
+import { Unit } from '@shared/schema';
 
 export default function Dashboard() {
   const { user, isLoading } = useAuth() as { user: User | null; isLoading: boolean };
@@ -33,6 +35,11 @@ export default function Dashboard() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
   const [isMicroObjectivesOpen, setIsMicroObjectivesOpen] = useState(false);
+  
+  // Carousel setup
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' });
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const slides = ['Progress', 'Overview', 'Units'];
 
   const { data: units = [] } = useQuery<Unit[]>({
     queryKey: ["/api/units"],
@@ -114,6 +121,34 @@ export default function Dashboard() {
     }
   };
 
+  // Carousel navigation
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
+
+  const scrollTo = useCallback((index: number) => {
+    if (emblaApi) emblaApi.scrollTo(index);
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const onSelect = () => {
+      setSelectedIndex(emblaApi.selectedScrollSnap());
+    };
+
+    emblaApi.on('select', onSelect);
+    onSelect();
+
+    return () => {
+      emblaApi.off('select', onSelect);
+    };
+  }, [emblaApi]);
+
   return (
     <div className="relative min-h-screen">
       <Starfield />
@@ -125,23 +160,74 @@ export default function Dashboard() {
         onOpenModal={handleOpenModal}
       />
 
-      {/* Professional Progress Overview */}
-      <ProgressOverview 
-        progressData={{
-          overall: 23,
-          modulesCompleted: 7,
-          totalModules: 32,
-          currentStreak: 5,
-          totalTimeSpent: 240
-        }}
-        teams={teams}
-      />
+      {/* Horizontal Slider for Main Dashboard Content */}
+      <div className="relative z-10">
+        {/* Carousel Container */}
+        <div className="overflow-hidden" ref={emblaRef}>
+          <div className="flex">
+            {/* Slide 1: Progress Overview */}
+            <div className="flex-[0_0_100%] min-w-0">
+              <ProgressOverview 
+                progressData={{
+                  overall: 23,
+                  modulesCompleted: 7,
+                  totalModules: 32,
+                  currentStreak: 5,
+                  totalTimeSpent: 240
+                }}
+                teams={teams}
+              />
+            </div>
 
-      {/* Professional Hero Star Section */}
-      <HeroStar />
+            {/* Slide 2: Hero Star Section */}
+            <div className="flex-[0_0_100%] min-w-0">
+              <HeroStar />
+            </div>
 
-      {/* Learning Units */}
-      <LearningUnits units={units} />
+            {/* Slide 3: Learning Units */}
+            <div className="flex-[0_0_100%] min-w-0">
+              <LearningUnits units={units} />
+            </div>
+          </div>
+        </div>
+
+        {/* Navigation Controls */}
+        <div className="flex items-center justify-center gap-4 py-6">
+          <button
+            onClick={scrollPrev}
+            className="p-2 rounded-full bg-surface-tertiary hover:bg-surface-secondary border border-border-primary transition-colors"
+            aria-label="Previous slide"
+          >
+            <ChevronLeft className="w-5 h-5 text-text-primary" />
+          </button>
+
+          {/* Slide Indicators */}
+          <div className="flex gap-2">
+            {slides.map((slide, index) => (
+              <button
+                key={index}
+                onClick={() => scrollTo(index)}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                  selectedIndex === index
+                    ? 'bg-brand-gold text-brand-navy'
+                    : 'bg-surface-tertiary text-text-secondary hover:bg-surface-secondary'
+                }`}
+                aria-label={`Go to ${slide} slide`}
+              >
+                {slide}
+              </button>
+            ))}
+          </div>
+
+          <button
+            onClick={scrollNext}
+            className="p-2 rounded-full bg-surface-tertiary hover:bg-surface-secondary border border-border-primary transition-colors"
+            aria-label="Next slide"
+          >
+            <ChevronRight className="w-5 h-5 text-text-primary" />
+          </button>
+        </div>
+      </div>
 
       {/* Professional Team Collaboration Section */}
       <TeamCollaboration 
