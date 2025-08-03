@@ -301,12 +301,13 @@ export default function Dashboard() {
           <div className="relative flex flex-col items-center space-y-12">
             {/* Professional Interactive Star */}
             <div 
-              className="relative group cursor-pointer transform transition-transform duration-300 hover:scale-105"
+              className="relative group cursor-pointer transition-opacity duration-500 hover:opacity-95"
               onClick={() => {
+                // Gentle feedback without motion
                 const element = document.querySelector('.star-container');
                 if (element) {
-                  element.classList.add('animate-pulse-slow');
-                  setTimeout(() => element.classList.remove('animate-pulse-slow'), 2000);
+                  element.style.filter = 'brightness(1.1)';
+                  setTimeout(() => element.style.filter = '', 1000);
                 }
               }}
             >
@@ -319,15 +320,13 @@ export default function Dashboard() {
                     loading="lazy"
                   />
                   
-                  {/* Professional shimmer effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-gold/10 to-transparent transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-out"></div>
+                  {/* Gentle shimmer effect - motion safe */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-2000 ease-out"></div>
                   
-                  {/* Elegant light rays */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity duration-700 star-rays">
-                    <div className="absolute top-1/2 left-1/2 w-full h-px bg-gradient-to-r from-transparent via-brand-gold-light/60 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-0"></div>
-                    <div className="absolute top-1/2 left-1/2 w-full h-px bg-gradient-to-r from-transparent via-brand-gold-light/40 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-45"></div>
-                    <div className="absolute top-1/2 left-1/2 w-full h-px bg-gradient-to-r from-transparent via-brand-gold-light/60 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-90"></div>
-                    <div className="absolute top-1/2 left-1/2 w-full h-px bg-gradient-to-r from-transparent via-brand-gold-light/40 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-135"></div>
+                  {/* Subtle static light rays - no motion */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-1000">
+                    <div className="absolute top-1/2 left-1/2 w-full h-px bg-gradient-to-r from-transparent via-brand-gold-light/20 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-0"></div>
+                    <div className="absolute top-1/2 left-1/2 w-full h-px bg-gradient-to-r from-transparent via-brand-gold-light/15 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-90"></div>
                   </div>
                   
                   {/* Professional overlay gradient */}
@@ -353,15 +352,15 @@ export default function Dashboard() {
               {/* Professional Call-to-Action */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
                 <div className="flex items-center gap-2 text-body-small text-text-tertiary">
-                  <div className="w-2 h-2 bg-brand-success rounded-full animate-subtle-pulse"></div>
+                  <div className="w-2 h-2 bg-brand-success rounded-full"></div>
                   <span>Interactive Learning</span>
                 </div>
                 <div className="flex items-center gap-2 text-body-small text-text-tertiary">
-                  <div className="w-2 h-2 bg-brand-accent rounded-full animate-subtle-pulse"></div>
+                  <div className="w-2 h-2 bg-brand-accent rounded-full"></div>
                   <span>Team Collaboration</span>
                 </div>
                 <div className="flex items-center gap-2 text-body-small text-text-tertiary">
-                  <div className="w-2 h-2 bg-brand-warning rounded-full animate-subtle-pulse"></div>
+                  <div className="w-2 h-2 bg-brand-warning rounded-full"></div>
                   <span>Real-time Progress</span>
                 </div>
               </div>
