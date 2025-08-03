@@ -48,6 +48,11 @@
   --brand-error: hsl(0, 80%, 60%);
   --brand-info: hsl(205, 85%, 65%);
   
+  /* Modern Teal Gradient Colors - WCAG Compliant */
+  --brand-teal: hsl(174, 72%, 56%);
+  --brand-teal-light: hsl(172, 76%, 64%);
+  --brand-teal-dark: hsl(176, 68%, 48%);
+  
   /* ==========================================================================
      SURFACE & OVERLAY SYSTEM - Layer Management
      ========================================================================== */
@@ -152,7 +157,7 @@
 
 /* Professional Gradient Text */
 .gradient-text {
-  background: linear-gradient(135deg, var(--brand-gold) 0%, var(--brand-gold-light) 50%, var(--brand-gold) 100%);
+  background: linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-teal-light) 50%, var(--brand-teal) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -676,7 +681,7 @@ a:focus-visible {
 }
 
 .high-contrast .gradient-text {
-  background: linear-gradient(to right, hsl(45, 100%, 70%), hsl(45, 100%, 50%)) !important;
+  background: linear-gradient(to right, hsl(174, 100%, 70%), hsl(174, 100%, 60%)) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
