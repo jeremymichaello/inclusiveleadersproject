@@ -213,25 +213,6 @@ export default function EnhancedDynamicBackground() {
               : 'none',
           }}
         >
-          {/* Sun face */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            {/* Eyes */}
-            <div className="absolute top-6 left-6 w-2 h-2 bg-orange-800 rounded-full"></div>
-            <div className="absolute top-6 right-6 w-2 h-2 bg-orange-800 rounded-full"></div>
-            {/* Eye shine */}
-            <div className="absolute top-6 left-6.5 w-0.5 h-0.5 bg-white rounded-full"></div>
-            <div className="absolute top-6 right-6.5 w-0.5 h-0.5 bg-white rounded-full"></div>
-            {/* Nose */}
-            <div className="absolute top-9 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-orange-700 rounded-full"></div>
-            {/* Happy smile */}
-            <div 
-              className="absolute top-12 left-1/2 transform -translate-x-1/2 w-8 h-4 border-2 border-orange-800 rounded-b-full"
-              style={{ borderTop: 'none' }}
-            ></div>
-            {/* Rosy cheeks */}
-            <div className="absolute top-10 left-4 w-3 h-2 bg-orange-400 rounded-full opacity-60"></div>
-            <div className="absolute top-10 right-4 w-3 h-2 bg-orange-400 rounded-full opacity-60"></div>
-          </div>
         </div>
 
         {/* Animated sun rays */}
@@ -317,10 +298,6 @@ export default function EnhancedDynamicBackground() {
             <div className="absolute -top-3 left-12 w-14 h-8 bg-white rounded-full opacity-80" />
             <div className="absolute top-2 left-16 w-10 h-6 bg-white rounded-full opacity-75" />
             
-            {/* Cloud face */}
-            <div className="absolute top-3 left-8 w-1 h-1 bg-gray-600 rounded-full"></div>
-            <div className="absolute top-3 left-12 w-1 h-1 bg-gray-600 rounded-full"></div>
-            <div className="absolute top-6 left-10 w-3 h-1.5 border border-gray-600 rounded-b-full" style={{ borderTop: 'none' }}></div>
           </div>
         </div>
         
@@ -334,10 +311,6 @@ export default function EnhancedDynamicBackground() {
             <div className="absolute -top-5 -left-5 w-18 h-11 bg-white rounded-full opacity-80" />
             <div className="absolute -top-4 left-14 w-16 h-9 bg-white rounded-full opacity-75" />
             
-            {/* Cloud face */}
-            <div className="absolute top-4 left-9 w-1 h-1 bg-gray-600 rounded-full"></div>
-            <div className="absolute top-4 left-14 w-1 h-1 bg-gray-600 rounded-full"></div>
-            <div className="absolute top-7 left-11.5 w-3 h-1.5 border border-gray-600 rounded-b-full" style={{ borderTop: 'none' }}></div>
           </div>
         </div>
         
@@ -351,10 +324,6 @@ export default function EnhancedDynamicBackground() {
             <div className="absolute -top-3 -left-3 w-12 h-8 bg-white rounded-full opacity-75" />
             <div className="absolute top-1 left-10 w-8 h-5 bg-white rounded-full opacity-70" />
             
-            {/* Cloud face */}
-            <div className="absolute top-3 left-6 w-1 h-1 bg-gray-600 rounded-full"></div>
-            <div className="absolute top-3 left-10 w-1 h-1 bg-gray-600 rounded-full"></div>
-            <div className="absolute top-5 left-8 w-2 h-1 border border-gray-600 rounded-b-full" style={{ borderTop: 'none' }}></div>
           </div>
         </div>
       </div>
@@ -441,15 +410,6 @@ export default function EnhancedDynamicBackground() {
           <div className="absolute top-6 -left-4 w-18 h-14 bg-white rounded-full opacity-80"></div>
           <div className="absolute top-4 left-4 w-14 h-10 bg-white rounded-full opacity-70"></div>
           
-          {/* Cloud face */}
-          <div className="absolute top-6 left-12 transform -translate-x-1/2">
-            {/* Sleepy eyes */}
-            <div className="absolute top-0 left-2 w-2 h-1 bg-gray-400 rounded-full opacity-60"></div>
-            <div className="absolute top-0 right-2 w-2 h-1 bg-gray-400 rounded-full opacity-60"></div>
-            {/* Peaceful smile */}
-            <div className="absolute top-3 left-1/2 transform -translate-x-1/2 w-4 h-2 border border-gray-400 rounded-b-full opacity-50" 
-                 style={{ borderTop: 'none' }}></div>
-          </div>
         </div>
       </div>
       
