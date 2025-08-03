@@ -71,43 +71,56 @@ export default function Landing() {
         onClose={() => setShowTeamModal(false)} 
       />
       
-      {/* Hide unwanted UI elements on landing page */}
+      {/* Crop out unwanted UI elements */}
       <style dangerouslySetInnerHTML={{
         __html: `
+          /* Hide toast notifications */
           [data-radix-toast-viewport] {
             display: none !important;
           }
-          /* Hide Replit deployment banner */
-          div[style*="background-color: rgb(0, 102, 204)"],
-          div[style*="background: rgb(0, 102, 204)"],
-          .replit-ui-banner,
-          [data-cy="deployment-banner"],
-          .banner,
-          .deployment-prompt,
-          div:contains("Ready to share with the world"),
-          div:contains("Deploy") {
-            display: none !important;
+          
+          /* Crop out blue banner from top */
+          body {
+            margin-top: -50px !important;
+            padding-top: 50px !important;
+            overflow-x: hidden !important;
           }
-          /* Hide video watermarks and overlays */
-          video::after,
-          video::before,
-          .video-watermark,
-          .veo-logo,
-          div:contains("Veo"),
-          span:contains("Veo") {
+          
+          /* Crop video to remove watermark and adjust positioning */
+          .video-bg {
+            object-fit: cover !important;
+            object-position: 0% 0% !important;
+            transform: scale(1.1) translateY(-25px) !important;
+            clip-path: inset(25px 80px 0px 0px) !important;
+          }
+          
+          /* Create overlay to mask Veo watermark area */
+          .video-bg::after {
+            content: '' !important;
+            position: absolute !important;
+            bottom: 10px !important;
+            right: 10px !important;
+            width: 100px !important;
+            height: 40px !important;
+            background: rgba(0, 0, 0, 0.8) !important;
+            backdrop-filter: blur(10px) !important;
+            display: block !important;
+            z-index: 5 !important;
+          }
+          
+          /* Force hide any remaining UI elements */
+          div[style*="position: fixed"][style*="top: 0"],
+          div[style*="background-color: rgb(0, 102, 204)"],
+          .replit-ui-banner,
+          [data-cy="deployment-banner"] {
             display: none !important;
-            opacity: 0 !important;
             visibility: hidden !important;
           }
-          /* Hide any overlay text on video */
-          .video-bg::after,
-          .video-bg::before {
-            display: none !important;
-          }
-          /* Force hide blue overlays */
-          div[style*="position: fixed"][style*="top: 0"],
-          div[style*="position: absolute"][style*="top: 0"] {
-            background: transparent !important;
+          
+          /* Adjust main container to account for cropping */
+          .relative.min-h-screen {
+            margin-top: 0 !important;
+            min-height: calc(100vh + 25px) !important;
           }
         `
       }} />
