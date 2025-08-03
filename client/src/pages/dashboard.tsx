@@ -137,7 +137,7 @@ export default function Dashboard() {
           </div>
 
             {/* Leadership Profile Horizontal Slider */}
-            <div className="rounded-lg p-3 bg-white/90 border-8 border-amber-900 shadow-[0_0_0_2px_#8b4513,0_0_0_4px_#a0522d,inset_0_2px_4px_rgba(139,69,19,0.3),0_8px_16px_rgba(0,0,0,0.4)] relative before:absolute before:inset-2 before:border-2 before:border-amber-800/30 before:rounded before:pointer-events-none after:absolute after:inset-0 after:bg-gradient-to-br after:from-amber-100/20 after:via-transparent after:to-amber-900/10 after:rounded-lg after:pointer-events-none transition-all duration-300">
+            <div className="p-3 bg-gradient-to-b from-amber-100 to-amber-200 border-t-4 border-amber-900 border-b-8 border-l-2 border-r-2 border-amber-800 shadow-[0_6px_12px_rgba(0,0,0,0.3),0_-2px_4px_rgba(139,69,19,0.2),inset_0_1px_0_rgba(255,255,255,0.4)] relative before:absolute before:-bottom-2 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_4px_8px_rgba(0,0,0,0.4)] after:absolute after:inset-x-0 after:top-0 after:h-1 after:bg-gradient-to-r after:from-amber-200 after:via-amber-50 after:to-amber-200 transition-all duration-300">
               <div className="text-center mb-3 bg-gradient-to-b from-stone-200 to-stone-300 border-t-2 border-stone-100 border-b border-stone-400 shadow-[0_4px_8px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.5)] rounded-t-sm px-4 py-3 relative before:absolute before:inset-x-0 before:-bottom-1 before:h-1 before:bg-gradient-to-b before:from-stone-400 before:to-stone-500 before:shadow-sm">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Compass className="w-4 h-4 text-slate-700" />
