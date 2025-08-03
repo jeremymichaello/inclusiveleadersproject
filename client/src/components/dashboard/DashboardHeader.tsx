@@ -25,7 +25,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
   return (
     <nav 
       id="navigation"
-      className="relative z-30 backdrop-blur-xl bg-surface-overlay border-b border-border-accent"
+      className="relative z-30 nav-executive"
       role="navigation"
       aria-label="Main navigation"
     >
@@ -38,16 +38,16 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
               alt="Leadership Star Logo" 
               className="w-10 h-10 rounded-xl shadow-lg object-cover"
             />
-            <h2 className="font-display text-heading-3 gradient-text">Inclusive Leadership</h2>
+            <h2 className="font-display text-2xl gold-leaf-text">Inclusive Leadership</h2>
           </div>
           
           <div className="flex items-center space-x-4">
             {/* Team Status */}
             {teams.length > 0 ? (
               <div className="hidden md:flex items-center space-x-3">
-                <div className="bg-surface-tertiary px-3 py-1.5 rounded-lg border border-border-primary">
-                  <span className="text-caption text-text-tertiary">Team</span>
-                  <span className="text-body-small text-brand-gold font-semibold ml-2">{teams[0].code}</span>
+                <div className="luxury-card px-4 py-2 rounded-lg">
+                  <span className="text-sm executive-text">Team</span>
+                  <span className="text-base gold-leaf-text font-bold ml-2">{teams[0].code}</span>
                 </div>
                 <div className="flex -space-x-1.5">
                   <div className="w-7 h-7 bg-brand-success rounded-full border-2 border-surface-primary shadow-sm"></div>
@@ -57,9 +57,9 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
               </div>
             ) : (
               <div className="hidden md:flex items-center space-x-3">
-                <div className="bg-surface-tertiary px-3 py-1.5 rounded-lg border border-border-primary">
-                  <span className="text-caption text-text-tertiary">Learning</span>
-                  <span className="text-body-small text-brand-info font-semibold ml-2">Individual</span>
+                <div className="luxury-card px-4 py-2 rounded-lg">
+                  <span className="text-sm executive-text">Learning</span>
+                  <span className="text-base gold-leaf-text font-bold ml-2">Individual</span>
                 </div>
               </div>
             )}
@@ -69,7 +69,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
               {/* Team Management */}
               <button
                 onClick={() => setShowCreateTeam(true)}
-                className="nav-action-btn flex items-center gap-1 px-2 py-1.5 text-xs"
+                className="executive-button flex items-center gap-2 px-3 py-2 text-sm rounded-lg"
                 title="Create Team"
               >
                 <UserPlus className="h-4 w-4" />
@@ -78,24 +78,24 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
               
               <button
                 onClick={() => setShowJoinTeam(true)}
-                className="nav-action-btn flex items-center gap-1 px-2 py-1.5 text-xs"
+                className="executive-button flex items-center gap-2 px-3 py-2 text-sm rounded-lg"
                 title="Join Team"
               >
                 <UserCheck className="h-4 w-4" />
                 <span className="hidden sm:inline">Join</span>
               </button>
               
-              <div className="w-px h-4 bg-border-primary mx-1"></div>
+              <div className="w-px h-6 wood-accent mx-2"></div>
               
               <Link href="/analytics">
-                <button className="nav-action-btn" title="Analytics">
+                <button className="executive-button p-2 rounded-lg" title="Analytics">
                   <BarChart3 className="h-5 w-5" />
                 </button>
               </Link>
 
               <button 
                 onClick={() => onOpenModal('accessibility')}
-                className="nav-action-btn"
+                className="executive-button p-2 rounded-lg"
                 title="Accessibility"
               >
                 <Eye className="h-5 w-5" />
@@ -103,7 +103,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
 
               <button 
                 onClick={() => onOpenModal('sensoryLessons')}
-                className="nav-action-btn"
+                className="executive-button p-2 rounded-lg"
                 title="Sensory Lessons"
               >
                 <Brain className="h-5 w-5" />
@@ -111,7 +111,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
 
               <button 
                 onClick={() => onOpenModal('microObjectives')}
-                className="nav-action-btn"
+                className="executive-button p-2 rounded-lg"
                 title="Learning Objectives"
               >
                 <BookOpen className="h-5 w-5" />
@@ -119,7 +119,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
 
               <button 
                 onClick={() => onOpenModal('socialShare')}
-                className="nav-action-btn"
+                className="executive-button p-2 rounded-lg"
                 title="Share"
               >
                 <Share2 className="h-5 w-5" />
@@ -127,7 +127,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
 
               <button 
                 onClick={() => onOpenModal('notifications')}
-                className="nav-action-btn relative"
+                className="executive-button p-2 rounded-lg relative"
                 title="Notifications"
               >
                 <Bell className="h-5 w-5" />
@@ -136,24 +136,24 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
             </div>
 
             {/* User Profile */}
-            <div className="flex items-center space-x-3 ml-4 pl-4 border-l border-border-primary">
+            <div className="flex items-center space-x-4 ml-6 pl-6 border-l-2 border-gold-leaf/30">
               <Link href="/profile">
-                <button className="flex items-center space-x-3 hover:bg-surface-tertiary rounded-lg p-2 transition-all group">
-                  <div className="w-9 h-9 bg-gradient-to-br from-brand-gold to-brand-gold-dark rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
-                    <span className="text-brand-navy font-semibold text-sm">{userInitials}</span>
+                <button className="executive-button flex items-center space-x-3 rounded-xl p-3 group">
+                  <div className="w-10 h-10 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-xl flex items-center justify-center shadow-xl">
+                    <span className="text-leather-dark font-bold text-base">{userInitials}</span>
                   </div>
                   <div className="hidden lg:block text-left">
-                    <div className="text-body-small font-semibold text-text-primary">
+                    <div className="text-base font-bold executive-text">
                       {user?.firstName} {user?.lastName}
                     </div>
-                    <div className="text-caption text-text-tertiary">View Profile</div>
+                    <div className="text-sm text-text-wood">View Profile</div>
                   </div>
                 </button>
               </Link>
 
               <button 
                 onClick={() => window.location.href = "/api/logout"}
-                className="themed-btn-ghost text-caption px-3 py-2"
+                className="executive-button text-sm px-4 py-2 rounded-lg"
                 title="Sign Out"
               >
                 Logout

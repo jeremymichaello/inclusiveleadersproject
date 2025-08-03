@@ -18,41 +18,41 @@ const TeamCollaboration = memo(function TeamCollaboration({ teams, user, userIni
     <section className="relative z-10 section-padding">
       <div className="container-max">
         {teams.length > 0 && (
-          <div className="content-card-feature p-8 fade-in">
+          <div className="luxury-card p-10 fade-in rounded-3xl">
             <div className="grid lg:grid-cols-2 gap-12">
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-display text-heading-2 gradient-text mb-4">Team Workspace</h3>
-                  <p className="text-body text-text-secondary mb-6 leading-relaxed">
+                  <h3 className="font-display text-3xl gold-leaf-text mb-6">Team Workspace</h3>
+                  <p className="text-lg executive-text mb-8 leading-relaxed">
                     Collaborate seamlessly with your colleagues in real-time. Access shared resources, participate in discussions, and track collective progress toward leadership excellence.
                   </p>
                 </div>
                 
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4 p-4 bg-surface-secondary rounded-lg border border-border-primary">
-                    <div className="p-2 bg-brand-accent/20 rounded-lg">
-                      <Users className="h-5 w-5 text-brand-accent" />
+                  <div className="flex items-center gap-4 p-6 luxury-card rounded-xl">
+                    <div className="p-3 wood-accent rounded-xl">
+                      <Users className="h-6 w-6 text-gold-leaf" />
                     </div>
                     <div>
-                      <div className="text-body-small font-semibold text-text-primary">Team Code</div>
-                      <div className="text-heading-3 font-display gradient-text">{teams[0]?.code}</div>
+                      <div className="text-base font-bold executive-text">Team Code</div>
+                      <div className="text-2xl font-display gold-leaf-text">{teams[0]?.code}</div>
                     </div>
                   </div>
                   
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="status-indicator info">
-                      <div className="w-2 h-2 bg-brand-info rounded-full"></div>
-                      Active Sessions
+                    <div className="flex items-center gap-2 luxury-card p-3 rounded-lg">
+                      <div className="w-3 h-3 bg-gold-leaf rounded-full shadow-lg"></div>
+                      <span className="executive-text font-medium">Active Sessions</span>
                     </div>
-                    <div className="status-indicator success">
-                      <div className="w-2 h-2 bg-brand-success rounded-full"></div>
-                      Synchronized Progress
+                    <div className="flex items-center gap-2 luxury-card p-3 rounded-lg">
+                      <div className="w-3 h-3 bg-gold-leaf rounded-full shadow-lg"></div>
+                      <span className="executive-text font-medium">Synchronized Progress</span>
                     </div>
                   </div>
                 </div>
 
                 <Link href="/team">
-                  <button className="themed-btn w-full sm:w-auto px-8 py-4 text-body font-ui">
+                  <button className="executive-button w-full sm:w-auto px-10 py-4 text-lg font-semibold rounded-xl">
                     Enter Team Workspace
                   </button>
                 </Link>
@@ -60,7 +60,7 @@ const TeamCollaboration = memo(function TeamCollaboration({ teams, user, userIni
 
               <div className="space-y-6">
                 <div>
-                  <h4 className="text-heading-3 font-display gradient-text-accent mb-6">Team Members</h4>
+                  <h4 className="text-2xl font-display gold-leaf-text mb-8">Team Members</h4>
                 </div>
                 
                 <div className="space-y-3">
@@ -101,7 +101,7 @@ const TeamCollaboration = memo(function TeamCollaboration({ teams, user, userIni
                 
                 <div className="pt-4 border-t border-border-primary">
                   <div className="text-center">
-                    <button className="themed-btn-ghost text-body-small">
+                    <button className="executive-button text-base px-6 py-3 rounded-xl">
                       Invite More Colleagues
                     </button>
                   </div>

@@ -114,7 +114,7 @@ export default function Dashboard() {
 
 
   return (
-    <div className="relative min-h-screen leather-background">
+    <div className="relative min-h-screen executive-background">
       
       {/* Professional Navigation Header with Star Logo */}
       <DashboardHeader 
@@ -128,62 +128,62 @@ export default function Dashboard() {
         <div className="dashboard-container">
           {/* Leadership Journey Card */}
           <section className="flex justify-center">
-            <div className="embossed-card rounded-2xl p-8 text-center max-w-4xl mx-auto">
-              {/* Elegant Title Header */}
-              <div className="mb-8">
-                <h1 className="font-display text-5xl font-bold gradient-text mb-4 embossed-text">Your Leadership Journey</h1>
-                <p className="text-lg text-text-secondary embossed-text">Navigate your path through the four dimensions of inclusive leadership</p>
+            <div className="luxury-card rounded-3xl p-12 text-center max-w-5xl mx-auto">
+              {/* Executive Title Header */}
+              <div className="mb-12">
+                <h1 className="font-display text-6xl font-bold gold-leaf-text mb-6">Your Leadership Journey</h1>
+                <p className="text-xl executive-text">Navigate your path through the four dimensions of inclusive leadership</p>
               </div>
 
               {/* Hero Star Component */}
-              <div className="mb-8">
+              <div className="mb-12">
                 <HeroStar />
               </div>
 
-              {/* Refined Progress Display */}
-              <div className="mb-8">
-                <div className="embossed-card rounded-xl p-6 border border-amber-900/30">
-                  <h3 className="text-xl font-bold gradient-text mb-4 embossed-text">Progress Overview</h3>
-                  <div className="grid grid-cols-2 gap-6 text-center">
-                    <div className="p-4 rounded-lg bg-gradient-to-b from-amber-900/20 to-amber-950/30">
-                      <div className="text-3xl font-bold text-amber-400 embossed-text mb-2">0</div>
-                      <div className="text-sm text-amber-200/80 embossed-text">Modules Completed</div>
+              {/* Executive Progress Display */}
+              <div className="mb-12">
+                <div className="luxury-card rounded-2xl p-8 wood-accent">
+                  <h3 className="text-2xl font-bold gold-leaf-text mb-6">Progress Overview</h3>
+                  <div className="grid grid-cols-2 gap-8 text-center">
+                    <div className="luxury-card p-6 rounded-xl">
+                      <div className="text-4xl font-bold gold-leaf-text mb-3">0</div>
+                      <div className="text-base executive-text">Modules Completed</div>
                     </div>
-                    <div className="p-4 rounded-lg bg-gradient-to-b from-amber-900/20 to-amber-950/30">
-                      <div className="text-3xl font-bold text-amber-400 embossed-text mb-2">{units.length * 8}</div>
-                      <div className="text-sm text-amber-200/80 embossed-text">Total Modules</div>
+                    <div className="luxury-card p-6 rounded-xl">
+                      <div className="text-4xl font-bold gold-leaf-text mb-3">{units.length * 8}</div>
+                      <div className="text-base executive-text">Total Modules</div>
                     </div>
                   </div>
-                  <div className="mt-6">
-                    <div className="bg-amber-950/50 rounded-full h-3 border border-amber-900/40">
-                      <div className="bg-gradient-to-r from-amber-500 to-amber-400 h-3 rounded-full shadow-lg" style={{width: '0%'}}></div>
+                  <div className="mt-8">
+                    <div className="wood-accent rounded-full h-4 border-2 border-gold-leaf shadow-inner">
+                      <div className="bg-gradient-to-r from-gold-leaf via-gold-leaf-light to-gold-leaf h-4 rounded-full shadow-xl" style={{width: '0%'}}></div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Refined Action Buttons */}
-              <div className="flex flex-wrap justify-center gap-4">
+              {/* Executive Action Buttons */}
+              <div className="flex flex-wrap justify-center gap-6">
                 <button 
                   onClick={() => handleOpenModal('microObjectives')}
-                  className="embossed-card px-6 py-3 rounded-lg border border-amber-900/30 bg-gradient-to-b from-amber-900/20 to-amber-950/30 text-amber-200 hover:from-amber-800/30 hover:to-amber-900/40 transition-all duration-300 flex items-center gap-2"
+                  className="executive-button px-8 py-4 rounded-xl flex items-center gap-3"
                 >
-                  <BookOpen className="w-5 h-5" />
-                  <span className="embossed-text font-medium">Current Objectives</span>
+                  <BookOpen className="w-6 h-6" />
+                  <span className="font-semibold text-lg">Current Objectives</span>
                 </button>
                 <button 
                   onClick={() => handleOpenModal('socialShare')}
-                  className="embossed-card px-6 py-3 rounded-lg border border-amber-900/30 bg-gradient-to-b from-amber-900/20 to-amber-950/30 text-amber-200 hover:from-amber-800/30 hover:to-amber-900/40 transition-all duration-300 flex items-center gap-2"
+                  className="executive-button px-8 py-4 rounded-xl flex items-center gap-3"
                 >
-                  <Share2 className="w-5 h-5" />
-                  <span className="embossed-text font-medium">Share Progress</span>
+                  <Share2 className="w-6 h-6" />
+                  <span className="font-semibold text-lg">Share Progress</span>
                 </button>
                 <button 
                   onClick={() => handleOpenModal('sensoryLessons')}
-                  className="embossed-card px-6 py-3 rounded-lg border border-amber-900/30 bg-gradient-to-b from-amber-900/20 to-amber-950/30 text-amber-200 hover:from-amber-800/30 hover:to-amber-900/40 transition-all duration-300 flex items-center gap-2"
+                  className="executive-button px-8 py-4 rounded-xl flex items-center gap-3"
                 >
-                  <Brain className="w-5 h-5" />
-                  <span className="embossed-text font-medium">Mindfulness</span>
+                  <Brain className="w-6 h-6" />
+                  <span className="font-semibold text-lg">Mindfulness</span>
                 </button>
               </div>
             </div>
