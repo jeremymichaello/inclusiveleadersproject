@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { BookOpen, Eye, Share2, Brain, BarChart3, Bell } from "lucide-react";
+import { BookOpen, Eye, Share2, Brain, BarChart3, Bell, Compass, Target, Heart, Lightbulb, TrendingUp, AlertTriangle } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import AccessibilityMenu from "@/components/accessibility-menu";
@@ -48,6 +48,11 @@ export default function Dashboard() {
         }
       }
     }
+  });
+
+  const { data: leadershipProfile } = useQuery({
+    queryKey: ["/api/profile/leadership"],
+    retry: false,
   });
 
   // Allow all authenticated users to access dashboard directly
@@ -125,39 +130,159 @@ export default function Dashboard() {
               <p className="text-xs executive-text opacity-90">Navigate your path through the four dimensions of inclusive leadership</p>
             </div>
 
-            {/* Progress Overview Section */}
-            <div className="luxury-card rounded-lg p-2 wood-accent shadow-elevated hover:shadow-floating transition-all duration-300">
-              <h2 className="font-display text-sm font-bold gold-leaf-text text-center mb-2 drop-shadow-sm">Progress Overview</h2>
+            {/* Leadership Profile Section */}
+            <div className="luxury-card rounded-lg p-3 wood-accent shadow-elevated hover:shadow-floating transition-all duration-300">
+              <div className="text-center mb-3">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Compass className="w-4 h-4 text-blue-400" />
+                  <h2 className="font-display text-sm font-bold gold-leaf-text drop-shadow-sm">Your Evolving Leadership Profile</h2>
+                </div>
+                <p className="text-xs executive-text opacity-80 leading-relaxed">
+                  Leadership is contextual and adaptive. Your profile represents patterns and tendencies, not fixed traits. 
+                  As you engage with training modules, <strong className="text-gold-leaf">every aspect evolves</strong> — your strengths deepen, 
+                  new traits emerge, and your philosophy matures.
+                </p>
+              </div>
               
-              <div className="grid grid-cols-2 gap-2 mb-2">
-                {/* Modules Completed Card */}
-                <div className="luxury-card rounded p-2 text-center transform hover:scale-105 transition-all duration-200 cursor-pointer group" 
-                     onClick={() => handleOpenModal('microObjectives')}>
-                  <div className="text-lg font-bold gold-leaf-text mb-0.5 group-hover:text-gold-leaf-light transition-colors">0</div>
-                  <div className="text-xs executive-text group-hover:text-gold-leaf transition-colors">Completed</div>
+              {/* Contextual & Growth Info */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-3">
+                <div className="luxury-card rounded p-2 bg-gradient-to-br from-blue-900/20 to-purple-900/20 border border-blue-500/30">
+                  <div className="flex items-center gap-2 mb-1">
+                    <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                    <span className="text-xs font-semibold text-blue-200">Contextual Nature</span>
+                  </div>
+                  <p className="text-xs text-blue-100 leading-relaxed">
+                    While {leadershipProfile?.profileType || 'your style'} represents your primary tendency, you naturally shift between 
+                    all compass directions based on what each situation requires.
+                  </p>
+                </div>
+                <div className="luxury-card rounded p-2 bg-gradient-to-br from-purple-900/20 to-green-900/20 border border-purple-500/30">
+                  <div className="flex items-center gap-2 mb-1">
+                    <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
+                    <span className="text-xs font-semibold text-purple-200">Continuous Growth</span>
+                  </div>
+                  <p className="text-xs text-purple-100 leading-relaxed">
+                    Each module updates your profile based on new insights, reflections, and learning experiences. 
+                    Your leadership identity grows with you.
+                  </p>
+                </div>
+              </div>
+              
+              {/* Leadership Profile Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                {/* Primary Strengths */}
+                <div className="luxury-card rounded p-2 bg-gradient-to-br from-orange-900/20 to-red-900/20 border border-orange-500/30">
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center gap-1">
+                      <Target className="w-3 h-3 text-orange-400" />
+                      <span className="text-xs font-semibold text-orange-200">Primary Strengths</span>
+                    </div>
+                    <span className="text-xs bg-green-600 text-white px-1 py-0.5 rounded-full font-semibold">Evolving</span>
+                  </div>
+                  <p className="text-xs text-orange-100 mb-1">Most prominent in {leadershipProfile?.profileType || 'leadership'} scenarios</p>
+                  <div className="flex flex-wrap gap-1">
+                    {(leadershipProfile?.strengths || ['Team building', 'Strategic thinking']).slice(0, 3).map((strength, index) => (
+                      <span key={index} className="text-xs bg-orange-700/60 text-orange-50 px-1 py-0.5 rounded border border-orange-500/50">
+                        ✦ {strength}
+                      </span>
+                    ))}
+                  </div>
                 </div>
                 
-                {/* Total Modules Card */}
-                <div className="luxury-card rounded p-2 text-center transform hover:scale-105 transition-all duration-200 cursor-pointer group" 
-                     onClick={() => handleOpenModal('microObjectives')}>
-                  <div className="text-lg font-bold gold-leaf-text mb-0.5 group-hover:text-gold-leaf-light transition-colors">{units.length * 8}</div>
-                  <div className="text-xs executive-text group-hover:text-gold-leaf transition-colors">Total</div>
+                {/* Communication Style */}
+                <div className="luxury-card rounded p-2 bg-gradient-to-br from-purple-900/20 to-blue-900/20 border border-purple-500/30">
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center gap-1">
+                      <Heart className="w-3 h-3 text-purple-400" />
+                      <span className="text-xs font-semibold text-purple-200">Communication Style</span>
+                    </div>
+                    <span className="text-xs bg-green-600 text-white px-1 py-0.5 rounded-full font-semibold">Evolving</span>
+                  </div>
+                  <div className="bg-purple-800/40 rounded p-1 mt-1">
+                    <p className="text-xs text-purple-100 italic">
+                      {leadershipProfile?.communicationStyle || 'Your communication style refines through feedback and module insights'}
+                    </p>
+                  </div>
+                </div>
+                
+                {/* Contextual Traits */}
+                <div className="luxury-card rounded p-2 bg-gradient-to-br from-blue-900/20 to-teal-900/20 border border-blue-500/30">
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center gap-1">
+                      <Brain className="w-3 h-3 text-blue-400" />
+                      <span className="text-xs font-semibold text-blue-200">Contextual Traits</span>
+                    </div>
+                    <span className="text-xs bg-green-600 text-white px-1 py-0.5 rounded-full font-semibold">Evolving</span>
+                  </div>
+                  <p className="text-xs text-blue-100 mb-1">Emerge most in certain situations</p>
+                  <div className="space-y-0.5">
+                    {(leadershipProfile?.traits || ['People-focused', 'Organized', 'Dependable']).slice(0, 3).map((trait, index) => (
+                      <div key={index} className="bg-blue-800/40 rounded px-1 py-0.5">
+                        <span className="text-xs text-blue-100">● {trait}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Leadership Philosophy */}
+                <div className="luxury-card rounded p-2 bg-gradient-to-br from-amber-900/20 to-yellow-900/20 border border-amber-500/30">
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center gap-1">
+                      <Lightbulb className="w-3 h-3 text-amber-400" />
+                      <span className="text-xs font-semibold text-amber-200">Leadership Philosophy</span>
+                    </div>
+                    <span className="text-xs bg-green-600 text-white px-1 py-0.5 rounded-full font-semibold">Evolving</span>
+                  </div>
+                  <div className="bg-amber-800/40 rounded p-1 mt-1">
+                    <p className="text-xs text-amber-100 italic">
+                      {leadershipProfile?.leadershipPhilosophy || 'This philosophy grows and adapts based on your module reflections and feedback'}
+                    </p>
+                  </div>
+                </div>
+                
+                {/* Growth Areas */}
+                <div className="luxury-card rounded p-2 bg-gradient-to-br from-teal-900/20 to-green-900/20 border border-teal-500/30">
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center gap-1">
+                      <TrendingUp className="w-3 h-3 text-teal-400" />
+                      <span className="text-xs font-semibold text-teal-200">Growth Areas</span>
+                    </div>
+                    <span className="text-xs bg-green-600 text-white px-1 py-0.5 rounded-full font-semibold">Evolving</span>
+                  </div>
+                  <p className="text-xs text-teal-100 mb-1">Identified through module insights</p>
+                  <div className="text-xs text-teal-100">
+                    🌱 {(leadershipProfile?.growthAreas || ['Communication clarity', 'Decision confidence']).join(', ') || 'New growth opportunities identified as you progress through modules'}
+                  </div>
+                </div>
+                
+                {/* Stress Responses */}
+                <div className="luxury-card rounded p-2 bg-gradient-to-br from-rose-900/20 to-red-900/20 border border-rose-500/30">
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center gap-1">
+                      <AlertTriangle className="w-3 h-3 text-rose-400" />
+                      <span className="text-xs font-semibold text-rose-200">Stress Responses</span>
+                    </div>
+                    <span className="text-xs bg-green-600 text-white px-1 py-0.5 rounded-full font-semibold">Evolving</span>
+                  </div>
+                  <p className="text-xs text-rose-100 mb-1">How you typically respond under pressure</p>
+                  <div className="text-xs text-rose-100">
+                    🔄 {(leadershipProfile?.stressResponses || ['Seek consensus', 'Analyze options']).join(', ') || 'These responses adapt as you learn better coping strategies through training'}
+                  </div>
                 </div>
               </div>
-
-              {/* Enhanced Progress Bar */}
-              <div className="relative">
-                <div className="wood-accent rounded-full h-1.5 border border-gold-leaf cursor-pointer shadow-inner hover:shadow-lg transition-all duration-300" 
-                     onClick={() => handleOpenModal('microObjectives')}
-                     title="Click for detailed progress">
-                  <div className="bg-gradient-to-r from-gold-leaf via-gold-leaf-light to-gold-leaf h-full rounded-full shadow-sm transition-all duration-700 ease-out" 
-                       style={{width: '0%'}}></div>
+              
+              {leadershipProfile?.updatedAt && (
+                <div className="text-center mt-2 pt-2 border-t border-gold-leaf/20">
+                  <p className="text-xs gold-leaf-text font-medium">
+                    Profile last evolved: {new Date(leadershipProfile.updatedAt).toLocaleDateString('en-US', { 
+                      weekday: 'short', month: 'short', day: 'numeric' 
+                    })}
+                  </p>
                 </div>
-                <div className="absolute -top-0.5 left-0 w-1 h-1 bg-gold-leaf rounded-full shadow-lg"></div>
-              </div>
+              )}
             </div>
 
-            {/* Primary Actions */}
+            {/* Primary Actions with Progress Stats */}
             <div className="grid grid-cols-2 gap-2 mt-2">
               <Link href="/units">
                 <button className="luxury-card w-full px-2 py-2 rounded flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
@@ -173,6 +298,19 @@ export default function Dashboard() {
                 <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
                 <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">View Objectives</span>
               </button>
+            </div>
+            
+            {/* Progress Stats Row */}
+            <div className="flex items-center justify-center gap-4 mt-2 pt-2 border-t border-gold-leaf/20">
+              <div className="text-center">
+                <div className="text-sm font-bold gold-leaf-text">0</div>
+                <div className="text-xs executive-text opacity-80">Completed</div>
+              </div>
+              <div className="w-12 h-0.5 bg-gradient-to-r from-gold-leaf via-gold-leaf-light to-gold-leaf rounded-full opacity-60"></div>
+              <div className="text-center">
+                <div className="text-sm font-bold gold-leaf-text">{units.length * 8}</div>
+                <div className="text-xs executive-text opacity-80">Total</div>
+              </div>
             </div>
             
             {/* Status & Tools Row */}
