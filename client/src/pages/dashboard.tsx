@@ -13,6 +13,7 @@ import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import MicroLearningObjectives from "@/components/micro-learning-objectives";
 import Starfield from "@/components/starfield";
+import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import ProgressOverview from "@/components/dashboard/ProgressOverview";
 import HeroStar from "@/components/dashboard/HeroStar";
 import LearningUnits from "@/components/dashboard/LearningUnits";
@@ -92,131 +93,37 @@ export default function Dashboard() {
     ? `${user.firstName[0]}${user.lastName[0]}`
     : user?.email?.[0]?.toUpperCase() || "U";
 
+  // Modal handler for header buttons
+  const handleOpenModal = (modalKey: string) => {
+    switch (modalKey) {
+      case 'accessibility':
+        setIsAccessibilityMenuOpen(true);
+        break;
+      case 'sensoryLessons':
+        setIsSensoryLessonsOpen(true);
+        break;
+      case 'microObjectives':
+        setIsMicroObjectivesOpen(true);
+        break;
+      case 'socialShare':
+        setIsSocialShareOpen(true);
+        break;
+      case 'notifications':
+        setIsNotificationsOpen(true);
+        break;
+    }
+  };
+
   return (
     <div className="relative min-h-screen">
       <Starfield />
       
-      {/* Professional Navigation Header */}
-      <nav 
-        id="navigation"
-        className="relative z-30 backdrop-blur-xl bg-surface-overlay border-b border-border-accent"
-        role="navigation"
-        aria-label="Main navigation"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-brand-gold to-brand-gold-dark rounded-xl flex items-center justify-center shadow-lg">
-                <span className="text-lg font-bold text-brand-navy">ILP</span>
-              </div>
-              <h2 className="font-display text-heading-3 gradient-text">Inclusive Leadership</h2>
-            </div>
-            
-            <div className="flex items-center space-x-4">
-              {/* Professional Team Status */}
-              {teams.length > 0 ? (
-                <div className="hidden md:flex items-center space-x-3">
-                  <div className="bg-surface-tertiary px-3 py-1.5 rounded-lg border border-border-primary">
-                    <span className="text-caption text-text-tertiary">Team</span>
-                    <span className="text-body-small text-brand-gold font-semibold ml-2">{teams[0].code}</span>
-                  </div>
-                  <div className="flex -space-x-1.5">
-                    <div className="w-7 h-7 bg-brand-success rounded-full border-2 border-surface-primary shadow-sm"></div>
-                    <div className="w-7 h-7 bg-brand-accent rounded-full border-2 border-surface-primary shadow-sm"></div>
-                    <div className="w-7 h-7 bg-brand-info rounded-full border-2 border-surface-primary shadow-sm"></div>
-                  </div>
-                </div>
-              ) : (
-                <div className="hidden md:flex items-center space-x-3">
-                  <div className="bg-surface-tertiary px-3 py-1.5 rounded-lg border border-border-primary">
-                    <span className="text-caption text-text-tertiary">Learning</span>
-                    <span className="text-body-small text-brand-info font-semibold ml-2">Individual</span>
-                  </div>
-                </div>
-              )}
-
-              {/* Professional Navigation Actions */}
-              <div className="flex items-center space-x-2">
-                <Link href="/analytics">
-                  <button className="nav-action-btn" title="Analytics">
-                    <BarChart3 className="h-5 w-5" />
-                  </button>
-                </Link>
-
-                <button 
-                  onClick={() => setIsAccessibilityMenuOpen(true)}
-                  className="nav-action-btn"
-                  aria-label="Open accessibility options"
-                  title="Accessibility"
-                >
-                  <Eye className="h-5 w-5" />
-                </button>
-
-                <button 
-                  onClick={() => setIsSensoryLessonsOpen(true)}
-                  className="nav-action-btn"
-                  aria-label="Open sensory regulation lessons"
-                  title="Sensory Lessons"
-                >
-                  <Brain className="h-5 w-5" />
-                </button>
-
-                <button 
-                  onClick={() => setIsMicroObjectivesOpen(true)}
-                  className="nav-action-btn"
-                  aria-label="View learning objectives"
-                  title="Learning Objectives"
-                >
-                  <BookOpen className="h-5 w-5" />
-                </button>
-
-                <button 
-                  onClick={() => setIsSocialShareOpen(true)}
-                  className="nav-action-btn"
-                  title="Share"
-                >
-                  <Share2 className="h-5 w-5" />
-                </button>
-
-                <button 
-                  onClick={() => setIsNotificationsOpen(true)}
-                  className="nav-action-btn relative"
-                  title="Notifications"
-                >
-                  <Bell className="h-5 w-5" />
-                  <span className="notification-badge">2</span>
-                </button>
-              </div>
-
-              <div className="flex items-center space-x-3 ml-4 pl-4 border-l border-border-primary">
-                {/* Professional User Menu */}
-                <Link href="/profile">
-                  <button className="flex items-center space-x-3 hover:bg-surface-tertiary rounded-lg p-2 transition-all group">
-                    <div className="w-9 h-9 bg-gradient-to-br from-brand-gold to-brand-gold-dark rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
-                      <span className="text-brand-navy font-semibold text-sm">{userInitials}</span>
-                    </div>
-                    <div className="hidden lg:block text-left">
-                      <div className="text-body-small font-semibold text-text-primary">
-                        {user?.firstName} {user?.lastName}
-                      </div>
-                      <div className="text-caption text-text-tertiary">View Profile</div>
-                    </div>
-                  </button>
-                </Link>
-
-                {/* Professional Logout */}
-                <button 
-                  onClick={() => window.location.href = "/api/logout"}
-                  className="themed-btn-ghost text-caption px-3 py-2"
-                  title="Sign Out"
-                >
-                  Logout
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
+      {/* Professional Navigation Header with Star Logo */}
+      <DashboardHeader 
+        user={user}
+        teams={teams}
+        onOpenModal={handleOpenModal}
+      />
 
       {/* Professional Progress Overview */}
       <ProgressOverview 
