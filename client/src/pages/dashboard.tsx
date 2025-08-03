@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { BookOpen, Eye, Share2, Brain } from "lucide-react";
+import { BookOpen, Eye, Share2, Brain, BarChart3 } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import AccessibilityMenu from "@/components/accessibility-menu";
@@ -157,37 +157,55 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Enhanced Quick Actions */}
-            <div className="grid grid-cols-4 gap-3 mt-5">
+            {/* Primary Actions */}
+            <div className="grid grid-cols-2 gap-3 mt-5">
               <Link href="/units">
-                <button className="luxury-card w-full px-3 py-3 rounded-lg flex items-center gap-2 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
+                <button className="luxury-card w-full px-4 py-3 rounded-lg flex items-center gap-2 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
                   <BookOpen className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                  <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Start Learning</span>
+                  <span className="font-semibold text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Start Learning</span>
                 </button>
               </Link>
               
               <button 
                 onClick={() => handleOpenModal('microObjectives')}
-                className="luxury-card px-3 py-3 rounded-lg flex items-center gap-2 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card px-4 py-3 rounded-lg flex items-center gap-2 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
               >
                 <Eye className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Objectives</span>
+                <span className="font-semibold text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors">View Objectives</span>
               </button>
+            </div>
+            
+            {/* Tools & Features */}
+            <div className="grid grid-cols-4 gap-2 mt-3">
+              <Link href="/analytics">
+                <button className="luxury-card px-3 py-2 rounded-lg flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group" title="Analytics">
+                  <BarChart3 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                  <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Analytics</span>
+                </button>
+              </Link>
               
               <button 
                 onClick={() => handleOpenModal('socialShare')}
-                className="luxury-card px-3 py-3 rounded-lg flex items-center gap-2 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card px-3 py-2 rounded-lg flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
               >
-                <Share2 className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Share</span>
+                <Share2 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Share</span>
               </button>
               
               <button 
                 onClick={() => handleOpenModal('sensoryLessons')}
-                className="luxury-card px-3 py-3 rounded-lg flex items-center gap-2 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card px-3 py-2 rounded-lg flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
               >
-                <Brain className="w-4 h-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Focus</span>
+                <Brain className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Focus</span>
+              </button>
+              
+              <button 
+                onClick={() => handleOpenModal('accessibility')}
+                className="luxury-card px-3 py-2 rounded-lg flex items-center gap-1 justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+              >
+                <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                <span className="font-medium text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Access</span>
               </button>
             </div>
           </div>

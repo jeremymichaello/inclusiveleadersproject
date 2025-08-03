@@ -63,78 +63,39 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
               </div>
             )}
 
-            {/* Navigation Actions */}
-            <div className="flex items-center space-x-1.5">
+            {/* Essential Navigation */}
+            <div className="flex items-center space-x-4">
               {/* Team Management */}
               <button
                 onClick={() => setShowCreateTeam(true)}
-                className="luxury-card flex items-center gap-1 px-3 py-2 text-sm gold-leaf-text font-bold rounded-lg transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card flex items-center gap-2 px-4 py-2 text-sm gold-leaf-text font-bold rounded-lg transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
                 title="Create Team"
               >
-                <UserPlus className="h-3 w-3 group-hover:text-gold-leaf-light transition-colors" />
-                <span className="hidden sm:inline group-hover:text-gold-leaf-light transition-colors">Create</span>
+                <UserPlus className="h-4 w-4 group-hover:text-gold-leaf-light transition-colors" />
+                <span className="group-hover:text-gold-leaf-light transition-colors">Create</span>
               </button>
               
               <button
                 onClick={() => setShowJoinTeam(true)}
-                className="luxury-card flex items-center gap-1 px-3 py-2 text-sm gold-leaf-text font-bold rounded-lg transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card flex items-center gap-2 px-4 py-2 text-sm gold-leaf-text font-bold rounded-lg transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
                 title="Join Team"
               >
-                <UserCheck className="h-3 w-3 group-hover:text-gold-leaf-light transition-colors" />
-                <span className="hidden sm:inline group-hover:text-gold-leaf-light transition-colors">Join</span>
+                <UserCheck className="h-4 w-4 group-hover:text-gold-leaf-light transition-colors" />
+                <span className="group-hover:text-gold-leaf-light transition-colors">Join</span>
               </button>
               
-              
-              <Link href="/analytics">
-                <button className="luxury-card px-3 py-2 rounded-lg transform hover:scale-110 hover:shadow-lg transition-all duration-200 group" title="Analytics">
-                  <BarChart3 className="h-3 w-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                </button>
-              </Link>
-
-              <button 
-                onClick={() => onOpenModal('accessibility')}
-                className="luxury-card px-3 py-2 rounded-lg transform hover:scale-110 hover:shadow-lg transition-all duration-200 group"
-                title="Accessibility"
-              >
-                <Eye className="h-3 w-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-              </button>
-
-              <button 
-                onClick={() => onOpenModal('sensoryLessons')}
-                className="luxury-card px-3 py-2 rounded-lg transform hover:scale-110 hover:shadow-lg transition-all duration-200 group"
-                title="Sensory Lessons"
-              >
-                <Brain className="h-3 w-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-              </button>
-
-              <button 
-                onClick={() => onOpenModal('microObjectives')}
-                className="luxury-card px-3 py-2 rounded-lg transform hover:scale-110 hover:shadow-lg transition-all duration-200 group"
-                title="Learning Objectives"
-              >
-                <BookOpen className="h-3 w-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-              </button>
-
-              <button 
-                onClick={() => onOpenModal('socialShare')}
-                className="luxury-card px-3 py-2 rounded-lg transform hover:scale-110 hover:shadow-lg transition-all duration-200 group"
-                title="Share"
-              >
-                <Share2 className="h-3 w-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-              </button>
-
               <button 
                 onClick={() => onOpenModal('notifications')}
-                className="luxury-card px-3 py-2 rounded-lg relative transform hover:scale-110 hover:shadow-lg transition-all duration-200 group"
+                className="luxury-card px-4 py-2 rounded-lg relative transform hover:scale-105 hover:shadow-lg transition-all duration-200 group"
                 title="Notifications"
               >
-                <Bell className="h-3 w-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                <Bell className="h-4 w-4 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
                 <span className="notification-badge animate-pulse">2</span>
               </button>
             </div>
 
             {/* User Profile */}
-            <div className="flex items-center space-x-2 ml-2 pl-2 border-l border-gold-leaf/30">
+            <div className="flex items-center space-x-3 ml-6 pl-6 border-l-2 border-gold-leaf/30">
               <Link href="/profile">
                 <button className="luxury-card flex items-center space-x-1 rounded-lg px-3 py-2 transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
                   <div className="w-4 h-4 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-lg flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-all duration-200">
