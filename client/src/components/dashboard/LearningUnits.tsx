@@ -13,7 +13,7 @@ interface LearningUnitsProps {
 
 const LearningUnits = memo(function LearningUnits({ units }: LearningUnitsProps) {
   return (
-    <section className="relative z-10 py-12 px-4">
+    <section className="relative z-10 pb-12 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {units.map((unit, index) => (
