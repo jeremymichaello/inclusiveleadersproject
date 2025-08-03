@@ -181,16 +181,24 @@ export default function Dashboard() {
                       <div className="space-y-3">
                     {/* Contextual Leadership Profile */}
                     <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md">
-                      <div className="flex items-center gap-4 mb-3">
-                        <Compass className="w-4 h-4 text-blue-400" />
-                        <span className="text-sm font-semibold text-blue-200">
-                          <TooltipTerm content="Your adaptive leadership approach that changes based on different situations and team dynamics">
-                            Your Leadership Context
-                          </TooltipTerm>
-                        </span>
-                        <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
-                          {leadershipProfile?.profileType || 'Discovering'}
-                        </span>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-4">
+                          <Compass className="w-4 h-4 text-blue-400" />
+                          <span className="text-sm font-semibold text-blue-200">
+                            <TooltipTerm content="Your adaptive leadership approach that changes based on different situations and team dynamics">
+                              Your Leadership Context
+                            </TooltipTerm>
+                          </span>
+                          <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
+                            {leadershipProfile?.profileType || 'Discovering'}
+                          </span>
+                        </div>
+                        <button
+                          onClick={() => leadershipProfile ? setShowRetakeConfirmation(true) : setIsAssessmentOpen(true)}
+                          className="text-xs bg-blue-700 hover:bg-blue-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium"
+                        >
+                          {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
+                        </button>
                       </div>
                       
                       <div className="grid grid-cols-2 gap-3 mb-3">
