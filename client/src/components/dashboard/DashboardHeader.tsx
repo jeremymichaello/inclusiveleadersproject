@@ -80,7 +80,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
                 title="Create Team"
               >
                 <UserPlus className="h-3 w-3 group-hover:text-gold-leaf-light transition-colors" />
-                <span className="group-hover:text-gold-leaf-light transition-colors">Create</span>
+                <span className="group-hover:text-gold-leaf-light transition-colors text-center ml-[-10px] mr-[-10px]">Create</span>
               </button>
               
               <button
