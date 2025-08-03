@@ -13,7 +13,7 @@ interface LearningUnitsProps {
 
 const LearningUnits = memo(function LearningUnits({ units }: LearningUnitsProps) {
   return (
-    <div className="dashboard-grid">
+    <>
       {units.map((unit, index) => (
         <div key={unit.id} className="content-card p-6 group hover:shadow-elevated transition-all duration-300">
           <div className="space-y-4">
@@ -76,7 +76,7 @@ const LearningUnits = memo(function LearningUnits({ units }: LearningUnitsProps)
           </div>
         </div>
       ))}
-    </div>
+    </>
   );
 });
 
