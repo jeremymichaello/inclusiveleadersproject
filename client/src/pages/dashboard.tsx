@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { BookOpen, Eye, Share2, Brain, BarChart3, Bell, Compass, Target, Heart, Lightbulb, TrendingUp, AlertTriangle, ChevronLeft, ChevronRight, TrendingUp as TrendingUpIcon, BarChart, PieChart, Activity } from "lucide-react";
+import { BookOpen, Eye, Share2, Brain, BarChart3, Bell, Compass, Target, Heart, Lightbulb, TrendingUp, AlertTriangle, ChevronLeft, ChevronRight, TrendingUp as TrendingUpIcon, BarChart, PieChart, Activity, RefreshCw } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import AccessibilityMenu from "@/components/accessibility-menu";
@@ -160,9 +160,17 @@ export default function Dashboard() {
               <Compass className="w-3 h-3 text-black" />
               <h2 className="font-display text-xs font-bold text-black drop-shadow-sm">Your Leadership Profile</h2>
             </div>
-            <p className="text-[10px] text-black/80 opacity-90 leading-tight">
-              <strong className="text-black">Evolving</strong> through training insights
+            <p className="text-[10px] text-black/80 opacity-90 leading-tight mb-2">
+              <strong className="text-black">Evolving through Learning.</strong> Your leadership traits aren't static, they are changing dynamic depending on the context you're in. Your ILP leadership profile will also update with new insights with each module completed.
             </p>
+            
+            {/* Retake Assessment Button */}
+            <div className="flex justify-center mt-2">
+              <button className="luxury-card h-6 px-2 rounded flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group">
+                <RefreshCw className="w-2 h-2 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
+                <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Retake Assessment</span>
+              </button>
+            </div>
             
             {/* Curtain draping effect */}
             <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-b from-transparent to-amber-300/30 rounded-b-[50px]"></div>
