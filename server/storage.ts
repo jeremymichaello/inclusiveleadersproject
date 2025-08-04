@@ -457,7 +457,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getAllUserProgress(userId: string): Promise<any[]> {
-    return await db
+    const results = await db
       .select({
         id: userProgress.id,
         userId: userProgress.userId,
@@ -467,29 +467,53 @@ export class DatabaseStorage implements IStorage {
         timeSpent: userProgress.timeSpent,
         data: userProgress.data,
         updatedAt: userProgress.updatedAt,
-        module: {
-          id: modules.id,
-          unitId: modules.unitId,
-          title: modules.title,
-          description: modules.description,
-          content: modules.content,
-          order: modules.order,
-          estimatedDuration: modules.estimatedDuration,
-          unit: {
-            id: units.id,
-            name: units.name,
-            description: units.description,
-            color: units.color,
-            icon: units.icon,
-            order: units.order
-          }
-        }
+        moduleId_mod: modules.id,
+        moduleUnitId: modules.unitId,
+        moduleTitle: modules.title,
+        moduleDescription: modules.description,
+        moduleContent: modules.content,
+        moduleOrder: modules.order,
+        moduleEstimatedDuration: modules.estimatedDuration,
+        unitId: units.id,
+        unitName: units.name,
+        unitDescription: units.description,
+        unitColor: units.color,
+        unitIcon: units.icon,
+        unitOrder: units.order
       })
       .from(userProgress)
       .innerJoin(modules, eq(userProgress.moduleId, modules.id))
       .innerJoin(units, eq(modules.unitId, units.id))
       .where(eq(userProgress.userId, userId))
       .orderBy(asc(units.order), asc(modules.order));
+
+    return results.map(row => ({
+      id: row.id,
+      userId: row.userId,
+      moduleId: row.moduleId,
+      completed: row.completed,
+      completedAt: row.completedAt,
+      timeSpent: row.timeSpent,
+      data: row.data,
+      updatedAt: row.updatedAt,
+      module: {
+        id: row.moduleId_mod,
+        unitId: row.moduleUnitId,
+        title: row.moduleTitle,
+        description: row.moduleDescription,
+        content: row.moduleContent,
+        order: row.moduleOrder,
+        estimatedDuration: row.moduleEstimatedDuration,
+        unit: {
+          id: row.unitId,
+          name: row.unitName,
+          description: row.unitDescription,
+          color: row.unitColor,
+          icon: row.unitIcon,
+          order: row.unitOrder
+        }
+      }
+    }));
   }
 
   async getUserProgressByUnit(userId: string, unitId: string): Promise<UserProgress[]> {
@@ -1144,12 +1168,25 @@ export class DatabaseStorage implements IStorage {
         traits: leadershipProfiles.traits,
         strengths: leadershipProfiles.strengths,
         challenges: leadershipProfiles.challenges,
+        naturalTendencies: leadershipProfiles.naturalTendencies,
+        stressResponses: leadershipProfiles.stressResponses,
+        growthAreas: leadershipProfiles.growthAreas,
+        communicationStyle: leadershipProfiles.communicationStyle,
         decisionMakingStyle: leadershipProfiles.decisionMakingStyle,
+        leadershipPhilosophy: leadershipProfiles.leadershipPhilosophy,
         overallImpact: leadershipProfiles.overallImpact,
         assessmentScore: leadershipProfiles.assessmentScore,
         createdAt: leadershipProfiles.createdAt,
         updatedAt: leadershipProfiles.updatedAt,
-        user: users,
+        user: {
+          id: users.id,
+          email: users.email,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          profileImageUrl: users.profileImageUrl,
+          createdAt: users.createdAt,
+          updatedAt: users.updatedAt,
+        },
       })
       .from(leadershipProfiles)
       .innerJoin(teamMembers, eq(leadershipProfiles.userId, teamMembers.userId))
@@ -1422,13 +1459,13 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getTeamRituals(teamId: string, includeInactive = false): Promise<TeamRitual[]> {
-    const query = db
+    let query = db
       .select()
       .from(teamRituals)
       .where(eq(teamRituals.teamId, teamId));
     
     if (!includeInactive) {
-      query.where(eq(teamRituals.isActive, true));
+      query = query.where(eq(teamRituals.isActive, true));
     }
     
     return await query.orderBy(desc(teamRituals.createdAt));
@@ -1467,19 +1504,20 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getRitualSessions(teamId: string, filters?: { status?: string; ritualId?: string; limit?: number }): Promise<RitualSession[]> {
+    let whereConditions = [eq(ritualSessions.teamId, teamId)];
+
+    if (filters?.status) {
+      whereConditions.push(eq(ritualSessions.status, filters.status));
+    }
+    if (filters?.ritualId) {
+      whereConditions.push(eq(ritualSessions.ritualId, filters.ritualId));
+    }
+
     let query = db
       .select()
       .from(ritualSessions)
-      .where(eq(ritualSessions.teamId, teamId));
-
-    if (filters?.status) {
-      query = query.where(eq(ritualSessions.status, filters.status));
-    }
-    if (filters?.ritualId) {
-      query = query.where(eq(ritualSessions.ritualId, filters.ritualId));
-    }
-
-    query = query.orderBy(desc(ritualSessions.scheduledStart));
+      .where(and(...whereConditions))
+      .orderBy(desc(ritualSessions.scheduledStart));
 
     if (filters?.limit) {
       query = query.limit(filters.limit);
@@ -1589,19 +1627,20 @@ export class DatabaseStorage implements IStorage {
 
   // Ritual Templates implementations
   async getRitualTemplates(filters?: { category?: string; starCompassFocus?: string }): Promise<RitualTemplate[]> {
-    let query = db
-      .select()
-      .from(ritualTemplates)
-      .where(eq(ritualTemplates.isPublic, true));
+    let whereConditions = [eq(ritualTemplates.isPublic, true)];
 
     if (filters?.category) {
-      query = query.where(eq(ritualTemplates.category, filters.category));
+      whereConditions.push(eq(ritualTemplates.category, filters.category));
     }
     if (filters?.starCompassFocus) {
-      query = query.where(eq(ritualTemplates.starCompassFocus, filters.starCompassFocus));
+      whereConditions.push(eq(ritualTemplates.starCompassFocus, filters.starCompassFocus));
     }
 
-    return await query.orderBy(desc(ritualTemplates.averageRating), asc(ritualTemplates.name));
+    return await db
+      .select()
+      .from(ritualTemplates)
+      .where(and(...whereConditions))
+      .orderBy(desc(ritualTemplates.averageRating), asc(ritualTemplates.name));
   }
 
   async getRitualTemplateById(templateId: string): Promise<RitualTemplate | undefined> {
