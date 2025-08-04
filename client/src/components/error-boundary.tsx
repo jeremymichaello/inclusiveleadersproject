@@ -1,6 +1,7 @@
 import React, { Component, ReactNode } from 'react';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { errorHandler, logErrorToService } from '@/lib/errorHandler';
 
 interface Props {
   children: ReactNode;
@@ -23,7 +24,13 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error('Error Boundary caught an error:', error, errorInfo);
+    // Log to error monitoring service
+    logErrorToService(error, errorInfo);
+    
+    // Log in development
+    if (process.env.NODE_ENV === 'development') {
+      console.error('Error Boundary caught an error:', error, errorInfo);
+    }
   }
 
   render() {
@@ -48,6 +55,14 @@ class ErrorBoundary extends Component<Props, State> {
               >
                 <RefreshCw className="h-4 w-4 mr-2" />
                 Try Again
+              </Button>
+              <Button
+                onClick={() => window.location.href = '/'}
+                variant="outline"
+                className="text-gray-300 border-gray-600"
+              >
+                <Home className="h-4 w-4 mr-2" />
+                Go Home
               </Button>
               <Button
                 onClick={() => window.location.reload()}

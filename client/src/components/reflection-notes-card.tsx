@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, memo, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
@@ -26,7 +26,7 @@ interface ReflectionNotesCardProps {
   isSaving?: boolean;
 }
 
-export default function ReflectionNotesCard(props: ReflectionNotesCardProps) {
+const ReflectionNotesCard = memo(function ReflectionNotesCard(props: ReflectionNotesCardProps) {
   const [showTeam, setShowTeam] = useState(props.showTeamReflections ?? true);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
@@ -34,10 +34,10 @@ export default function ReflectionNotesCard(props: ReflectionNotesCardProps) {
     setHasUnsavedChanges(false);
   }, [props.isSaving]);
 
-  const handleReflectionChange = (value: string) => {
+  const handleReflectionChange = useCallback((value: string) => {
     props.setReflections(value);
     setHasUnsavedChanges(true);
-  };
+  }, [props]);
 
   return (
     <Card className="content-card border-orange-400/20">
@@ -159,4 +159,6 @@ export default function ReflectionNotesCard(props: ReflectionNotesCardProps) {
       </CardContent>
     </Card>
   );
-}
+});
+
+export default ReflectionNotesCard;

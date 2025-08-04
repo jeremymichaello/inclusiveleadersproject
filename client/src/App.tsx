@@ -1,29 +1,38 @@
 import { Switch, Route } from "wouter";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Starfield from "@/components/starfield";
+// Eager load critical pages
 import Landing from "@/pages/landing";
 import Signup from "@/pages/signup";
-import Dashboard from "@/pages/dashboard";
-import Unit from "@/pages/unit";
-import Module from "@/pages/module";
-import MyNotes from "@/pages/my-notes";
-import Team from "@/pages/team";
-import Analytics from "@/pages/analytics";
-import AdminAnalytics from "@/pages/admin-analytics";
-import AIAnalytics from "@/pages/ai-analytics";
-import RealTimeAnalytics from "@/pages/realtime-analytics";
-import TeamAnalytics from "@/pages/team-analytics";
-import Gamification from "@/pages/gamification";
-import NotFound from "@/pages/not-found";
-import LeadershipStylesComparison from "@/pages/leadership-styles-comparison";
+
+// Lazy load all other pages for better performance
+const Dashboard = lazy(() => import("@/pages/dashboard"));
+const Unit = lazy(() => import("@/pages/unit"));
+const Module = lazy(() => import("@/pages/module"));
+const MyNotes = lazy(() => import("@/pages/my-notes"));
+const Team = lazy(() => import("@/pages/team"));
+const Analytics = lazy(() => import("@/pages/analytics"));
+const AdminAnalytics = lazy(() => import("@/pages/admin-analytics"));
+const AIAnalytics = lazy(() => import("@/pages/ai-analytics"));
+const RealTimeAnalytics = lazy(() => import("@/pages/realtime-analytics"));
+const TeamAnalytics = lazy(() => import("@/pages/team-analytics"));
+const Gamification = lazy(() => import("@/pages/gamification"));
+const NotFound = lazy(() => import("@/pages/not-found"));
+const LeadershipStylesComparison = lazy(() => import("@/pages/leadership-styles-comparison"));
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
+
+  const LoadingFallback = (
+    <div className="min-h-screen flex items-center justify-center bg-gray-900">
+      <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-400"></div>
+    </div>
+  );
 
   return (
     <Switch>
@@ -33,7 +42,7 @@ function Router() {
       
       {/* Protected routes only for authenticated users */}
       {!isLoading && isAuthenticated && (
-        <>
+        <Suspense fallback={LoadingFallback}>
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/unit/:unitId" component={Unit} />
           <Route path="/module/:moduleId" component={Module} />
@@ -46,9 +55,11 @@ function Router() {
           <Route path="/team-analytics" component={TeamAnalytics} />
           <Route path="/gamification" component={Gamification} />
           <Route path="/leadership-styles" component={LeadershipStylesComparison} />
-        </>
+        </Suspense>
       )}
-      <Route component={NotFound} />
+      <Suspense fallback={LoadingFallback}>
+        <Route component={NotFound} />
+      </Suspense>
     </Switch>
   );
 }
