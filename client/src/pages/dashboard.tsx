@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { BookOpen, Eye, Share2, Bell, ChevronLeft, ChevronRight, Brain, BarChart3 } from "lucide-react";
+import { BookOpen, Eye, Share2, Bell, ChevronLeft, ChevronRight, Brain, BarChart3, Compass, Sun, Users, Star } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import AccessibilityMenu from "@/components/accessibility-menu";
@@ -131,27 +131,129 @@ export default function Dashboard() {
             
 
             
-            {/* Page 1 - New Blank Page */}
+            {/* Page 1 - SSD STAR Compass Layout */}
             <div className="w-full">
-              <div className="rounded p-4 bg-gradient-to-br from-blue-950/80 to-purple-950/80 border border-blue-800/60 shadow-md">
-                    <div className="flex items-center justify-center h-full">
-                      <div className="text-center">
-                        <h2 className="text-2xl font-bold text-blue-100 mb-4">Page 1</h2>
-                        <p className="text-lg text-blue-300 mb-6">This is your new blank page, ready for content.</p>
-                        <div className="bg-blue-900/40 rounded-lg p-4">
-                          <p className="text-sm text-blue-200">
-                            This page can be customized with any content you need. You can add:
-                          </p>
-                          <ul className="text-sm text-blue-200 mt-2 space-y-1">
-                            <li>• Custom forms or input fields</li>
-                            <li>• Data visualizations</li>
-                            <li>• Interactive components</li>
-                            <li>• Team collaboration tools</li>
-                            <li>• Learning resources</li>
-                          </ul>
-                        </div>
+              <div className="rounded-lg p-8 bg-gradient-to-br from-slate-900/90 to-slate-800/90 border border-slate-600/50 shadow-xl">
+                <h2 className="text-3xl font-bold text-center text-white mb-8">SSD STAR Leadership Compass</h2>
+                
+                {/* Compass Layout Container */}
+                <div className="relative w-full max-w-4xl mx-auto">
+                  {/* Central STAR Image */}
+                  <div className="flex justify-center mb-8">
+                    <div className="relative">
+                      <img 
+                        src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
+                        alt="SSD STAR" 
+                        className="w-80 h-80 object-contain rounded-lg shadow-2xl border-4 border-gold-leaf/30"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/20 rounded-lg"></div>
+                    </div>
+                  </div>
+
+                  {/* Compass Grid Layout */}
+                  <div className="grid grid-cols-3 grid-rows-3 gap-4 w-full max-w-3xl mx-auto min-h-[400px]">
+                    {/* Empty Top Left */}
+                    <div></div>
+                    
+                    {/* NORTH - Top Center */}
+                    <div className="flex items-center justify-center">
+                      <div className="w-48 h-20">
+                        <Link href="/unit/north">
+                          <button
+                            type="button"
+                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-xl hover:scale-105 hover:shadow-lg"
+                          >
+                            <div className="absolute inset-0 w-full h-full rounded-xl border-2 bg-gradient-to-br from-orange-500/30 to-orange-600/30 border-orange-400/50 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] transition-all duration-200 transform translate-y-[1px]">
+                              <Compass className="w-4 h-4 text-orange-400 mb-1" />
+                              <div className="font-bold text-sm text-orange-400 mb-1">NORTH</div>
+                              <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">Sense</div>
+                            </div>
+                          </button>
+                        </Link>
                       </div>
                     </div>
+                    
+                    {/* Empty Top Right */}
+                    <div></div>
+                    
+                    {/* WEST - Middle Left */}
+                    <div className="flex items-center justify-center">
+                      <div className="w-48 h-20">
+                        <Link href="/unit/west">
+                          <button
+                            type="button"
+                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-xl hover:scale-105 hover:shadow-lg"
+                          >
+                            <div className="absolute inset-0 w-full h-full rounded-xl border-2 bg-gradient-to-br from-purple-500/30 to-purple-600/30 border-purple-400/50 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] transition-all duration-200 transform translate-y-[1px]">
+                              <Star className="w-4 h-4 text-purple-400 mb-1" />
+                              <div className="font-bold text-sm text-purple-400 mb-1">WEST</div>
+                              <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">Repair, Restore, Rejoice</div>
+                            </div>
+                          </button>
+                        </Link>
+                      </div>
+                    </div>
+                    
+                    {/* Center - Empty (STAR image is above) */}
+                    <div></div>
+                    
+                    {/* EAST - Middle Right */}
+                    <div className="flex items-center justify-center">
+                      <div className="w-48 h-20">
+                        <Link href="/unit/east">
+                          <button
+                            type="button"
+                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-xl hover:scale-105 hover:shadow-lg"
+                          >
+                            <div className="absolute inset-0 w-full h-full rounded-xl border-2 bg-gradient-to-br from-green-500/30 to-green-600/30 border-green-400/50 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] transition-all duration-200 transform translate-y-[1px]">
+                              <Sun className="w-4 h-4 text-green-400 mb-1" />
+                              <div className="font-bold text-sm text-green-400 mb-1">EAST</div>
+                              <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">Track</div>
+                            </div>
+                          </button>
+                        </Link>
+                      </div>
+                    </div>
+                    
+                    {/* Empty Bottom Left */}
+                    <div></div>
+                    
+                    {/* SOUTH - Bottom Center */}
+                    <div className="flex items-center justify-center">
+                      <div className="w-48 h-20">
+                        <Link href="/unit/south">
+                          <button
+                            type="button"
+                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-xl hover:scale-105 hover:shadow-lg"
+                          >
+                            <div className="absolute inset-0 w-full h-full rounded-xl border-2 bg-gradient-to-br from-orange-500/30 to-red-600/30 border-orange-400/50 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] transition-all duration-200 transform translate-y-[1px]">
+                              <Users className="w-4 h-4 text-orange-400 mb-1" />
+                              <div className="font-bold text-sm text-orange-400 mb-1">SOUTH</div>
+                              <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">Align</div>
+                            </div>
+                          </button>
+                        </Link>
+                      </div>
+                    </div>
+                    
+                    {/* Empty Bottom Right */}
+                    <div></div>
+                  </div>
+
+                  {/* Compass Direction Labels */}
+                  <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-4">
+                    <div className="text-xs font-bold text-slate-400">N</div>
+                  </div>
+                  <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-4">
+                    <div className="text-xs font-bold text-slate-400">S</div>
+                  </div>
+                  <div className="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4">
+                    <div className="text-xs font-bold text-slate-400">W</div>
+                  </div>
+                  <div className="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4">
+                    <div className="text-xs font-bold text-slate-400">E</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
