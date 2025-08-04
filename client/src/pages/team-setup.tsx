@@ -36,16 +36,21 @@ export default function TeamSetup() {
   const { toast } = useToast();
 
   // Check if user already has a team
-  const { data: userTeams, isLoading: isLoadingTeams } = useQuery({
+  const { data: userTeams, isLoading: isLoadingTeams, error: teamsError } = useQuery({
     queryKey: ["/api/teams/my"],
+    queryFn: async () => {
+      const response = await apiRequest("/api/teams/my");
+      return response || [];
+    },
+    retry: false,
   });
 
   // Redirect if user already has a team
   useEffect(() => {
-    if (userTeams && userTeams.length > 0) {
+    if (!isLoadingTeams && userTeams && Array.isArray(userTeams) && userTeams.length > 0) {
       setLocation("/dashboard");
     }
-  }, [userTeams, setLocation]);
+  }, [userTeams, setLocation, isLoadingTeams]);
 
   // Create team mutation
   const createTeamMutation = useMutation({
@@ -116,8 +121,19 @@ export default function TeamSetup() {
     );
   }
 
+  // If there's an error, show it
+  if (teamsError) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-red-600">Error loading teams. Please refresh the page.</p>
+        </div>
+      </div>
+    );
+  }
+
   // If user already has a team, show nothing (redirect will happen via useEffect)
-  if (userTeams && userTeams.length > 0) {
+  if (userTeams && Array.isArray(userTeams) && userTeams.length > 0) {
     return null;
   }
 
