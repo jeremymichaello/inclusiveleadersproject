@@ -65,7 +65,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
   return (
     <div className="w-full bg-slate-900/90 border-b-2 border-slate-700/60 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 py-4">
-        <div className="flex items-center justify-center gap-3 sm:gap-6">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
           {units.map((unit) => {
             const IconComponent = unit.icon;
             const isActive = currentUnitId === unit.id || location === `/unit/${unit.id}`;
@@ -74,7 +74,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
             return (
               <div
                 key={unit.id}
-                className="relative w-24 h-20 sm:w-32 sm:h-24 [perspective:1000px]"
+                className="relative flex-1 h-24 sm:h-28 [perspective:1000px]"
                 onMouseEnter={() => setFlippedCard(unit.id)}
                 onMouseLeave={() => setFlippedCard(null)}
               >
@@ -90,9 +90,9 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
                     shadow-lg hover:shadow-xl transition-all duration-200
                     ${isActive ? 'ring-2 ring-white/30 shadow-2xl' : ''}
                   `}>
-                    <IconComponent className={`w-6 h-6 sm:w-8 sm:h-8 ${unit.textColor} mb-1`} />
-                    <div className={`font-bold text-xs sm:text-sm ${unit.textColor}`}>{unit.name}</div>
-                    <div className="text-xs text-slate-300 opacity-80">{unit.description}</div>
+                    <IconComponent className={`w-5 h-5 sm:w-6 sm:h-6 ${unit.textColor} mb-1`} />
+                    <div className={`font-bold text-xs sm:text-sm ${unit.textColor} mb-1`}>{unit.name}</div>
+                    <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">{unit.description}</div>
                   </div>
 
                   {/* Back Side */}
@@ -102,7 +102,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
                     flex flex-col items-center justify-center text-center p-3
                     shadow-lg
                   `}>
-                    <div className="text-xs text-slate-200 mb-2 leading-tight">
+                    <div className="text-xs text-slate-200 mb-2 leading-tight px-1">
                       {unit.definition}
                     </div>
                     <Link href={`/unit/${unit.id}`}>
