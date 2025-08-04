@@ -1,9 +1,10 @@
 /* ==========================================================================
-   UNIT NAVIGATION BANNER - Top Banner for Unit Navigation
+   UNIT CONTROLLER - Interactive Flip Cards for Unit Navigation
    ========================================================================== */
 
 import { Link, useLocation } from 'wouter';
-import { Compass, Sun, Users, Star } from 'lucide-react';
+import { Compass, Sun, Users, Star, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
 
 interface UnitBannerProps {
   currentUnitId?: string;
@@ -12,76 +13,109 @@ interface UnitBannerProps {
 export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps) {
   const [location] = useLocation();
 
+  const [flippedCard, setFlippedCard] = useState<string | null>(null);
+
   const units = [
     {
       id: 'north',
       name: 'NORTH',
       description: 'Sense',
+      definition: 'Discover your foundational identity and build authentic team connections through shared values and storytelling.',
       color: '#f39c12',
       icon: Compass,
       textColor: 'text-orange-400',
-      bgColor: 'bg-orange-500/20',
-      borderColor: 'border-orange-400/30'
+      bgGradient: 'from-orange-500/30 to-orange-600/30',
+      borderColor: 'border-orange-400/50'
     },
     {
       id: 'east',
       name: 'EAST', 
       description: 'Track',
+      definition: 'Master systematic tracking and process optimization to enhance organizational effectiveness and flow.',
       color: '#10b981',
       icon: Sun,
       textColor: 'text-green-400',
-      bgColor: 'bg-green-500/20',
-      borderColor: 'border-green-400/30'
+      bgGradient: 'from-green-500/30 to-green-600/30',
+      borderColor: 'border-green-400/50'
     },
     {
       id: 'south',
       name: 'SOUTH',
       description: 'Align', 
+      definition: 'Align resources and stakeholders to create sustainable organizational change and lasting impact.',
       color: '#f97316',
       icon: Users,
       textColor: 'text-orange-400',
-      bgColor: 'bg-orange-500/20',
-      borderColor: 'border-orange-400/30'
+      bgGradient: 'from-orange-500/30 to-red-600/30',
+      borderColor: 'border-orange-400/50'
     },
     {
       id: 'west',
       name: 'WEST',
       description: 'Repair, Restore, Rejoice',
+      definition: 'Integrate learnings, restore balance, and celebrate achievements while seeding future growth.',
       color: '#8b5cf6',
       icon: Star,
       textColor: 'text-purple-400',
-      bgColor: 'bg-purple-500/20', 
-      borderColor: 'border-purple-400/30'
+      bgGradient: 'from-purple-500/30 to-purple-600/30', 
+      borderColor: 'border-purple-400/50'
     }
   ];
 
   return (
-    <div className="w-full bg-slate-900/80 border-b border-slate-700/50 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-4 py-3">
-        <div className="flex items-center justify-center gap-2 sm:gap-4">
+    <div className="w-full bg-slate-900/90 border-b-2 border-slate-700/60 backdrop-blur-sm">
+      <div className="max-w-7xl mx-auto px-4 py-4">
+        <div className="flex items-center justify-center gap-3 sm:gap-6">
           {units.map((unit) => {
             const IconComponent = unit.icon;
             const isActive = currentUnitId === unit.id || location === `/unit/${unit.id}`;
+            const isFlipped = flippedCard === unit.id;
             
             return (
-              <Link key={unit.id} href={`/unit/${unit.id}`}>
+              <div
+                key={unit.id}
+                className="relative w-24 h-20 sm:w-32 sm:h-24 [perspective:1000px]"
+                onMouseEnter={() => setFlippedCard(unit.id)}
+                onMouseLeave={() => setFlippedCard(null)}
+              >
                 <div className={`
-                  flex items-center gap-2 px-3 py-2 rounded-lg transition-all duration-200 cursor-pointer
-                  ${isActive 
-                    ? `${unit.bgColor} ${unit.borderColor} border shadow-lg ${unit.textColor}` 
-                    : 'hover:bg-slate-800/60 text-slate-400 hover:text-slate-200'
-                  }
+                  relative w-full h-full transition-transform duration-500 [transform-style:preserve-3d] cursor-pointer
+                  ${isFlipped ? '[transform:rotateY(180deg)]' : ''}
                 `}>
-                  <IconComponent className="w-4 h-4" />
-                  <div className="hidden sm:block">
-                    <div className="font-semibold text-sm">{unit.name}</div>
-                    <div className="text-xs opacity-80">{unit.description}</div>
+                  {/* Front Side */}
+                  <div className={`
+                    absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-xl border-2 
+                    bg-gradient-to-br ${unit.bgGradient} ${unit.borderColor}
+                    flex flex-col items-center justify-center text-center p-2
+                    shadow-lg hover:shadow-xl transition-all duration-200
+                    ${isActive ? 'ring-2 ring-white/30 shadow-2xl' : ''}
+                  `}>
+                    <IconComponent className={`w-6 h-6 sm:w-8 sm:h-8 ${unit.textColor} mb-1`} />
+                    <div className={`font-bold text-xs sm:text-sm ${unit.textColor}`}>{unit.name}</div>
+                    <div className="text-xs text-slate-300 opacity-80">{unit.description}</div>
                   </div>
-                  <div className="sm:hidden">
-                    <div className="font-semibold text-xs">{unit.name}</div>
+
+                  {/* Back Side */}
+                  <div className={`
+                    absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-xl border-2
+                    bg-gradient-to-br from-slate-800/90 to-slate-900/90 border-slate-600/50
+                    flex flex-col items-center justify-center text-center p-3
+                    shadow-lg
+                  `}>
+                    <div className="text-xs text-slate-200 mb-2 leading-tight">
+                      {unit.definition}
+                    </div>
+                    <Link href={`/unit/${unit.id}`}>
+                      <button className={`
+                        flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium
+                        ${unit.textColor} hover:bg-white/10 transition-colors duration-200
+                      `}>
+                        Enter <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </Link>
                   </div>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>
