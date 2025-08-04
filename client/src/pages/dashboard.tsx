@@ -143,8 +143,8 @@ export default function Dashboard() {
       </button>
       {/* Fixed Right Navigation Button */}
       <button 
-        onClick={() => setCurrentSlide(Math.min(5, currentSlide + 1))}
-        disabled={currentSlide === 5}
+        onClick={() => setCurrentSlide(Math.min(6, currentSlide + 1))}
+        disabled={currentSlide === 6}
         className="fixed right-4 top-1/2 transform -translate-y-1/2 bg-slate-800/60 border border-slate-600/40 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed z-50"
       >
         <ChevronRight className="w-6 h-6 text-gold-leaf" />
@@ -178,20 +178,60 @@ export default function Dashboard() {
                         </button>
                       </div>
                     ) : (
-                      <div className="space-y-3">
-                    {/* Contextual Leadership Profile */}
+                      <div className="space-y-4">
+                    {/* Dynamic Leadership Introduction */}
+                    <div className="rounded p-4 bg-gradient-to-br from-blue-950/90 to-indigo-950/90 border border-blue-800/60 shadow-lg">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center shadow-lg">
+                          <Compass className="w-6 h-6 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <h2 className="text-lg font-bold text-blue-100 mb-1">Dynamic Leadership Traits</h2>
+                          <p className="text-xs text-blue-300">Leadership evolves with experience and context</p>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-blue-900/40 rounded-lg p-3 mb-4">
+                        <p className="text-xs text-blue-100 leading-relaxed text-center italic">
+                          "Leadership traits are not fixed characteristics but dynamic capabilities that grow, shift, and adapt as you encounter new challenges, gain experience, and develop deeper self-awareness. Your leadership identity evolves through every interaction, decision, and reflection."
+                        </p>
+                      </div>
+                      
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="flex items-center gap-1">
+                          <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+                          <div className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-pulse" style={{animationDelay: '0.3s'}}></div>
+                          <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{animationDelay: '0.6s'}}></div>
+                          <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" style={{animationDelay: '0.9s'}}></div>
+                        </div>
+                        <span className="text-xs text-blue-200">Traits evolving continuously</span>
+                      </div>
+                    </div>
+
+                    {/* Leadership Archetype Profile */}
                     <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md">
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-4">
-                          <Compass className="w-4 h-4 text-blue-400" />
-                          <span className="text-sm font-semibold text-blue-200">
-                            <TooltipTerm content="Your adaptive leadership approach that changes based on different situations and team dynamics">
-                              Your Leadership Context
-                            </TooltipTerm>
-                          </span>
-                          <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
-                            {leadershipProfile?.profileType || 'Discovering'}
-                          </span>
+                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-md">
+                            {leadershipProfile?.profileType === 'Visionary' ? <Star className="w-5 h-5 text-white" /> :
+                             leadershipProfile?.profileType === 'Collaborator' ? <Users className="w-5 h-5 text-white" /> :
+                             leadershipProfile?.profileType === 'Strategist' ? <Brain className="w-5 h-5 text-white" /> :
+                             leadershipProfile?.profileType === 'Executor' ? <Target className="w-5 h-5 text-white" /> :
+                             <Compass className="w-5 h-5 text-white" />}
+                          </div>
+                          <div>
+                            <span className="text-sm font-semibold text-blue-200">
+                              <TooltipTerm content="Your primary leadership archetype - the foundational pattern that shapes your approach to leading others">
+                                Your Leadership Archetype
+                              </TooltipTerm>
+                            </span>
+                            <div className="flex items-center gap-2 mt-1">
+                              <span className="text-lg font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive Leader'}</span>
+                              <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
+                                Primary
+                              </span>
+                            </div>
+                          </div>
                         </div>
                         <div className="flex gap-2">
                           <button
@@ -240,98 +280,131 @@ export default function Dashboard() {
                         </div>
                       </div>
                       
-                      <p className="text-xs text-blue-100 leading-relaxed">
-                        Your <strong>{leadershipProfile?.profileType || 'leadership style'}</strong> adapts across situations. 
-                        {(leadershipProfile?.traits && Array.isArray(leadershipProfile.traits) && leadershipProfile.traits.length > 0) ? 
-                          ` Key traits: ${leadershipProfile.traits.slice(0, 2).join(', ')}.` : 
-                          ' Context shapes your leadership approach naturally.'
-                        }
-                      </p>
-                    </div>
-
-                    {/* Dynamic Growth & Evolution */}
-                    <div className="rounded p-4 bg-indigo-950/80 border border-indigo-800/60 shadow-md">
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-2">
-                          <TrendingUp className="w-4 h-4 text-purple-400" />
-                          <span className="text-sm font-semibold text-purple-200">
-                            <TooltipTerm content="How your leadership skills and approaches develop and improve over time through learning and experience">
-                              Evolution Tracking
-                            </TooltipTerm>
-                          </span>
-                        </div>
-                        
-                      </div>
-                      
-                      <div className="grid grid-cols-2 gap-3 mb-3 items-center">
-                        <div className="bg-indigo-900/60 rounded p-2 flex flex-col justify-center min-h-[80px]">
-                          <div className="text-xs text-purple-300 mb-1">
-                            <TooltipTerm content="Specific leadership skills and competencies you're actively developing and improving">
-                              Growth Areas
-                            </TooltipTerm>
-                          </div>
-                          <div className="text-sm font-bold text-purple-100">
-                            {(leadershipProfile?.growthAreas && Array.isArray(leadershipProfile.growthAreas)) ? leadershipProfile.growthAreas.length : 2}
-                          </div>
-                          <div className="text-xs text-purple-200 mt-1">
-                            {(leadershipProfile?.growthAreas && Array.isArray(leadershipProfile.growthAreas) && leadershipProfile.growthAreas.length > 0) ? leadershipProfile.growthAreas[0] : 'Communication clarity'}
-                          </div>
-                        </div>
-                        <div className="bg-indigo-900/60 rounded p-2 flex flex-col justify-center min-h-[80px]">
-                          <div className="text-xs text-purple-300 mb-1">Last Updated</div>
-                          <div className="text-sm font-bold text-purple-100">
-                            {leadershipProfile?.updatedAt ? 
-                              new Date(leadershipProfile.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) :
-                              'Today'
-                            }
-                          </div>
-                          <div className="text-xs text-purple-200 mt-1">Profile refresh</div>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs text-purple-100 leading-relaxed flex-1">
-                          {leadershipProfile?.communicationStyle ? 
-                            `Your ${leadershipProfile.communicationStyle.toLowerCase()} approach evolves through module insights and peer feedback.` :
-                            'Each assessment and reflection refines your leadership identity and capabilities.'
+                      {/* Archetype Description */}
+                      <div className="bg-blue-900/40 rounded-lg p-3 mb-3">
+                        <p className="text-xs text-blue-100 leading-relaxed">
+                          {leadershipProfile?.profileType === 'Visionary' ? 
+                            'As a Visionary leader, you excel at seeing the big picture and inspiring others toward compelling futures. You naturally think strategically, communicate purpose effectively, and mobilize teams around shared goals.' :
+                           leadershipProfile?.profileType === 'Collaborator' ? 
+                            'As a Collaborator, you thrive on building consensus and leveraging collective intelligence. You excel at facilitating teamwork, managing diverse perspectives, and creating inclusive environments where everyone contributes.' :
+                           leadershipProfile?.profileType === 'Strategist' ? 
+                            'As a Strategist, you bring analytical depth and systematic thinking to leadership challenges. You excel at breaking down complex problems, developing robust plans, and optimizing processes for maximum effectiveness.' :
+                           leadershipProfile?.profileType === 'Executor' ? 
+                            'As an Executor, you excel at turning vision into reality through disciplined action. You bring focus, accountability, and results-oriented thinking that drives consistent progress toward goals.' :
+                            'Your adaptive leadership style allows you to fluidly shift between different approaches based on situational needs. This flexibility is a significant strength in today\'s dynamic environments.'
                           }
                         </p>
-                        <div className="flex items-end gap-1 ml-3">
-                          {[65, 75, 85, 90, 95].map((height, i) => (
-                            <div key={i} className={`bg-gradient-to-t from-purple-400 to-green-400 rounded-sm w-1.5`} style={{height: `${height/5}px`}}></div>
-                          ))}
-                        </div>
                       </div>
                       
-                      {/* Leadership Compass Chart */}
-                      <div className="mt-4 bg-blue-900/40 rounded p-3">
-                        <div className="flex items-center gap-2 mb-3">
-                          <Compass className="w-3 h-3 text-blue-400" />
-                          <span className="text-xs font-medium text-blue-200">Leadership Compass</span>
+                      {/* Core Capabilities */}
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="bg-blue-900/40 rounded p-2">
+                          <div className="text-xs text-blue-300 mb-1">Core Strengths</div>
+                          <div className="text-sm font-bold text-blue-100">
+                            {(leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths.length : 3}
+                          </div>
+                          <div className="text-xs text-blue-200 mt-1">Identified capabilities</div>
                         </div>
-                        <div className="grid grid-cols-2 gap-2 text-xs items-center">
-                          <div className="flex items-center gap-2 py-1">
-                            <Star className="w-3 h-3 text-amber-400" />
-                            <span className="text-blue-100">Vision-Driven: 85%</span>
+                        <div className="bg-blue-900/40 rounded p-2">
+                          <div className="text-xs text-blue-300 mb-1">Leadership Range</div>
+                          <div className="flex items-center gap-1 mb-1">
+                            <div className="w-1.5 h-1.5 bg-blue-400 rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-purple-400 rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-teal-400 rounded-full"></div>
                           </div>
-                          <div className="flex items-center gap-2 py-1">
-                            <Users className="w-3 h-3 text-green-400" />
-                            <span className="text-blue-100">People-Focused: 78%</span>
-                          </div>
-                          <div className="flex items-center gap-2 py-1">
-                            <Zap className="w-3 h-3 text-orange-400" />
-                            <span className="text-blue-100">Action-Oriented: 82%</span>
-                          </div>
-                          <div className="flex items-center gap-2 py-1">
-                            <Brain className="w-3 h-3 text-purple-400" />
-                            <span className="text-blue-100">Analytical: 73%</span>
-                          </div>
+                          <div className="text-xs text-blue-200">Multi-contextual adaptability</div>
                         </div>
                       </div>
                     </div>
                       </div>
                     )}
                   </ErrorBoundary>
+                </div>
+                
+                {/* Slide 1: Evolution Tracking */}
+                <div className="w-full flex-shrink-0 px-2">
+                  <div className="rounded p-4 bg-indigo-950/80 border border-indigo-800/60 shadow-md h-full">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="w-4 h-4 text-purple-400" />
+                        <span className="text-sm font-semibold text-purple-200">
+                          <TooltipTerm content="How your leadership skills and approaches develop and improve over time through learning and experience">
+                            Evolution Tracking
+                          </TooltipTerm>
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <p className="text-xs text-purple-100 mb-4 leading-relaxed">
+                      Your leadership evolution reflects continuous growth through experience, feedback, and self-reflection. Each challenge shapes your capabilities.
+                    </p>
+                    
+                    <div className="grid grid-cols-2 gap-3 mb-4 items-center">
+                      <div className="bg-indigo-900/60 rounded p-3 flex flex-col justify-center min-h-[90px]">
+                        <div className="text-xs text-purple-300 mb-2">
+                          <TooltipTerm content="Specific leadership skills and competencies you're actively developing and improving">
+                            Growth Areas
+                          </TooltipTerm>
+                        </div>
+                        <div className="text-lg font-bold text-purple-100 mb-1">
+                          {(leadershipProfile?.growthAreas && Array.isArray(leadershipProfile.growthAreas)) ? leadershipProfile.growthAreas.length : 2}
+                        </div>
+                        <div className="text-xs text-purple-200">
+                          {(leadershipProfile?.growthAreas && Array.isArray(leadershipProfile.growthAreas) && leadershipProfile.growthAreas.length > 0) ? leadershipProfile.growthAreas[0] : 'Communication clarity'}
+                        </div>
+                      </div>
+                      <div className="bg-indigo-900/60 rounded p-3 flex flex-col justify-center min-h-[90px]">
+                        <div className="text-xs text-purple-300 mb-2">Last Updated</div>
+                        <div className="text-lg font-bold text-purple-100 mb-1">
+                          {leadershipProfile?.updatedAt ? 
+                            new Date(leadershipProfile.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) :
+                            'Today'
+                          }
+                        </div>
+                        <div className="text-xs text-purple-200">Profile refresh</div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-4">
+                      <p className="text-xs text-purple-100 leading-relaxed flex-1">
+                        {leadershipProfile?.communicationStyle ? 
+                          `Your ${leadershipProfile.communicationStyle.toLowerCase()} approach evolves through module insights and peer feedback.` :
+                          'Each assessment and reflection refines your leadership identity and capabilities.'
+                        }
+                      </p>
+                      <div className="flex items-end gap-1 ml-3">
+                        {[65, 75, 85, 90, 95].map((height, i) => (
+                          <div key={i} className={`bg-gradient-to-t from-purple-400 to-green-400 rounded-sm w-1.5`} style={{height: `${height/5}px`}}></div>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    {/* Leadership Compass Chart */}
+                    <div className="bg-blue-900/40 rounded p-3">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Compass className="w-3 h-3 text-blue-400" />
+                        <span className="text-xs font-medium text-blue-200">Leadership Compass</span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-xs items-center">
+                        <div className="flex items-center gap-2 py-1">
+                          <Star className="w-3 h-3 text-amber-400" />
+                          <span className="text-blue-100">Vision-Driven: 85%</span>
+                        </div>
+                        <div className="flex items-center gap-2 py-1">
+                          <Users className="w-3 h-3 text-green-400" />
+                          <span className="text-blue-100">People-Focused: 78%</span>
+                        </div>
+                        <div className="flex items-center gap-2 py-1">
+                          <Zap className="w-3 h-3 text-orange-400" />
+                          <span className="text-blue-100">Action-Oriented: 82%</span>
+                        </div>
+                        <div className="flex items-center gap-2 py-1">
+                          <Brain className="w-3 h-3 text-purple-400" />
+                          <span className="text-blue-100">Analytical: 73%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 
                 {/* Slide 2: Primary Strengths */}
@@ -775,11 +848,11 @@ export default function Dashboard() {
                     ? 'w-8 h-2 bg-gold-leaf shadow-lg shadow-gold-leaf/50'
                     : 'w-2 h-2 bg-slate-400/70 border border-slate-300/50 hover:bg-gold-leaf/70 hover:border-gold-leaf/50 hover:scale-125'
                 } transform hover:shadow-md`}
-                aria-label={`Go to slide ${slideIndex + 1} of 6`}
+                aria-label={`Go to slide ${slideIndex + 1} of 7`}
               />
             ))}
             <span className="ml-3 text-xs text-gold-leaf/70 font-medium">
-              {currentSlide + 1} of 6
+              {currentSlide + 1} of 7
             </span>
           </div>
         </div>
