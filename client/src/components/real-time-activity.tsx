@@ -41,21 +41,21 @@ const RealTimeActivity = memo(({ teamId }: RealTimeActivityProps) => {
         id: '1',
         type: 'module_completed',
         user: { firstName: 'Sarah', lastName: 'Chen', id: 'user1' },
-        data: { moduleTitle: 'Narrative Memory', moduleId: 'north-2' },
+        data: { moduleTitle: 'Narrative Memory', moduleId: '1.2' },
         timestamp: new Date(Date.now() - 300000).toISOString() // 5 minutes ago
       },
       {
         id: '2', 
         type: 'module_started',
         user: { firstName: 'Mike', lastName: 'Johnson', id: 'user2' },
-        data: { moduleTitle: 'Purpose Activation', moduleId: 'north-4' },
+        data: { moduleTitle: 'Purpose Activation', moduleId: '1.4' },
         timestamp: new Date(Date.now() - 180000).toISOString() // 3 minutes ago
       },
       {
         id: '3',
         type: 'note_added',
         user: { firstName: 'Lisa', lastName: 'Wang', id: 'user3' },
-        data: { moduleTitle: 'Awareness Building', moduleId: 'north-1' },
+        data: { moduleTitle: 'Awareness Building', moduleId: '1.1' },
         timestamp: new Date(Date.now() - 120000).toISOString() // 2 minutes ago
       }
     ];

@@ -806,7 +806,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           id: "rec1",
           title: "Complete EAST Direction Focus",
           description: "Based on your NORTH progress, diving into EAST modules will provide complementary systems thinking skills.",
-          modules: ["east-1", "east-2", "east-3"],
+          modules: ["2.1", "2.2", "2.3"],
           estimatedTime: 180, // minutes
           priority: "high",
           reasoning: "Balances your leadership compass profile"
@@ -815,7 +815,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           id: "rec2",
           title: "Advanced Team Collaboration",
           description: "Your strong discussion participation suggests readiness for advanced collaboration modules.",
-          modules: ["south-4", "south-5"],
+          modules: ["3.4", "3.5"],
           estimatedTime: 120,
           priority: "medium",
           reasoning: "Builds on your collaboration strengths"

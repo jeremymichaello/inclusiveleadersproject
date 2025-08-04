@@ -610,8 +610,12 @@ export class DatabaseStorage implements IStorage {
     ];
 
     for (const module of moduleData) {
+      // Create numbered ID based on unit order and module order
+      const unitMap = { north: 1, east: 2, south: 3, west: 4 };
+      const moduleId = `${unitMap[module.unitId as keyof typeof unitMap]}.${module.order}`;
+      
       await db.insert(modules).values({
-        id: `${module.unitId}-${module.order}`,
+        id: moduleId,
         unitId: module.unitId,
         title: module.title,
         description: module.description,

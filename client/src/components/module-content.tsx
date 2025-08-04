@@ -148,7 +148,7 @@ export default function ModuleContent({
       );
     }
     
-    if (module.id === "north-2") {
+    if (module.id === "1.2") {
       // Module 1.2: Narrative Memory content
       return (
         <div className="space-y-8">
@@ -336,7 +336,7 @@ export default function ModuleContent({
     if (module.id.match(/^[1-4]\.[1-8]$/)) {
       return 'professional';
     }
-    if (module.id === "north-2" || module.id.includes('pastoral')) {
+    if (module.id === "1.2" || module.id.includes('pastoral')) {
       return 'pastoral';
     }
     return 'dynamic';
@@ -351,7 +351,7 @@ export default function ModuleContent({
       {!isProfessionalModule && (
         <UnifiedBackground 
           theme={getBackgroundTheme()}
-          showPastoralElements={module.id === "north-2" || module.id.includes('pastoral')}
+          showPastoralElements={module.id === "1.2" || module.id.includes('pastoral')}
           opacity={0.95}
         />
       )}

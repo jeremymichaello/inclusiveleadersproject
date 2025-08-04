@@ -37,7 +37,7 @@ const MyNotes = memo(() => {
       content: "This module really helped me understand the importance of self-awareness in leadership. The reflection exercises were particularly powerful.",
       createdAt: "2024-01-15T10:30:00Z",
       updatedAt: "2024-01-15T10:30:00Z",
-      moduleId: "north-1",
+      moduleId: "1.1",
       moduleTitle: "Module 1.1: Awareness Building",
       unitId: "north",
       unitName: "NORTH: Sense"
@@ -47,7 +47,7 @@ const MyNotes = memo(() => {
       content: "The narrative memory exercise brought up some interesting insights about my leadership journey. I need to reflect more on how my past experiences shape my current approach.",
       createdAt: "2024-01-16T14:20:00Z",
       updatedAt: "2024-01-16T14:20:00Z",
-      moduleId: "north-2",
+      moduleId: "1.2",
       moduleTitle: "Module 1.2: Narrative Memory",
       unitId: "north",
       unitName: "NORTH: Sense"
@@ -57,7 +57,7 @@ const MyNotes = memo(() => {
       content: "Working with my team on this module showed me different perspectives on collaboration. We had great discussions about inclusive practices.",
       createdAt: "2024-01-17T09:15:00Z",
       updatedAt: "2024-01-17T09:15:00Z",
-      moduleId: "east-1",
+      moduleId: "2.1",
       moduleTitle: "Module 2.1: Systems Thinking",
       unitId: "east",
       unitName: "EAST: Track"

@@ -39,80 +39,80 @@ const assessmentQuestions: AssessmentQuestion[] = [
     id: "decision-making-current",
     question: "In your current challenging situation, when making important decisions, you find yourself:",
     options: [
-      { value: "north-1", text: "Focusing on the long-term vision and inspiring others toward the goal", direction: "north" },
-      { value: "east-1", text: "Analyzing data thoroughly and creating detailed action plans", direction: "east" },
-      { value: "south-1", text: "Considering how decisions affect relationships and team morale", direction: "south" },
-      { value: "west-1", text: "Encouraging brainstorming and exploring creative alternatives", direction: "west" }
+      { value: "1.1", text: "Focusing on the long-term vision and inspiring others toward the goal", direction: "north" },
+      { value: "2.1", text: "Analyzing data thoroughly and creating detailed action plans", direction: "east" },
+      { value: "3.1", text: "Considering how decisions affect relationships and team morale", direction: "south" },
+      { value: "4.1", text: "Encouraging brainstorming and exploring creative alternatives", direction: "west" }
     ]
   },
   {
     id: "current-conflict",
     question: "When conflict arises in your current situation, you are naturally inclined to:",
     options: [
-      { value: "north-2", text: "Address it directly and maintain focus on objectives", direction: "north" },
-      { value: "east-2", text: "Gather facts and create a systematic resolution process", direction: "east" },
-      { value: "south-2", text: "Listen to all perspectives and find common ground", direction: "south" },
-      { value: "west-2", text: "Facilitate discussion to uncover innovative solutions", direction: "west" }
+      { value: "1.2", text: "Address it directly and maintain focus on objectives", direction: "north" },
+      { value: "2.2", text: "Gather facts and create a systematic resolution process", direction: "east" },
+      { value: "3.2", text: "Listen to all perspectives and find common ground", direction: "south" },
+      { value: "4.2", text: "Facilitate discussion to uncover innovative solutions", direction: "west" }
     ]
   },
   {
     id: "communication-now",
     question: "In meetings related to your current challenge, you tend to:",
     options: [
-      { value: "north-3", text: "Drive the agenda and keep discussions focused on outcomes", direction: "north" },
-      { value: "east-3", text: "Present structured information and ask clarifying questions", direction: "east" },
-      { value: "south-3", text: "Ensure everyone feels heard and comfortable participating", direction: "south" },
-      { value: "west-3", text: "Encourage open dialogue and think outside the box", direction: "west" }
+      { value: "1.3", text: "Drive the agenda and keep discussions focused on outcomes", direction: "north" },
+      { value: "2.3", text: "Present structured information and ask clarifying questions", direction: "east" },
+      { value: "3.3", text: "Ensure everyone feels heard and comfortable participating", direction: "south" },
+      { value: "4.3", text: "Encourage open dialogue and think outside the box", direction: "west" }
     ]
   },
   {
     id: "stress-response-current",
     question: "Under the pressure of your current situation, you typically:",
     options: [
-      { value: "north-4", text: "Take charge and push through obstacles with determination", direction: "north" },
-      { value: "east-4", text: "Create detailed plans and break problems into manageable steps", direction: "east" },
-      { value: "south-4", text: "Seek support from others and maintain team cohesion", direction: "south" },
-      { value: "west-4", text: "Step back to see the bigger picture and explore alternatives", direction: "west" }
+      { value: "1.4", text: "Take charge and push through obstacles with determination", direction: "north" },
+      { value: "2.4", text: "Create detailed plans and break problems into manageable steps", direction: "east" },
+      { value: "3.4", text: "Seek support from others and maintain team cohesion", direction: "south" },
+      { value: "4.4", text: "Step back to see the bigger picture and explore alternatives", direction: "west" }
     ]
   },
   {
     id: "motivation-current",
     question: "What is motivating you most in your current leadership challenge?",
     options: [
-      { value: "north-5", text: "Achieving ambitious goals and driving meaningful change", direction: "north" },
-      { value: "east-5", text: "Building efficient systems and delivering quality results", direction: "east" },
-      { value: "south-5", text: "Developing people and creating inclusive environments", direction: "south" },
-      { value: "west-5", text: "Fostering innovation and exploring new possibilities", direction: "west" }
+      { value: "1.5", text: "Achieving ambitious goals and driving meaningful change", direction: "north" },
+      { value: "2.5", text: "Building efficient systems and delivering quality results", direction: "east" },
+      { value: "3.5", text: "Developing people and creating inclusive environments", direction: "south" },
+      { value: "4.5", text: "Fostering innovation and exploring new possibilities", direction: "west" }
     ]
   },
   {
     id: "planning-current",
     question: "When planning to address your current challenge, you prefer to:",
     options: [
-      { value: "north-6", text: "Set the vision and delegate detailed planning to others", direction: "north" },
-      { value: "east-6", text: "Create comprehensive timelines and resource allocation plans", direction: "east" },
-      { value: "south-6", text: "Involve the team in collaborative planning sessions", direction: "south" },
-      { value: "west-6", text: "Keep plans flexible to allow for creative adaptation", direction: "west" }
+      { value: "1.6", text: "Set the vision and delegate detailed planning to others", direction: "north" },
+      { value: "2.6", text: "Create comprehensive timelines and resource allocation plans", direction: "east" },
+      { value: "3.6", text: "Involve the team in collaborative planning sessions", direction: "south" },
+      { value: "4.6", text: "Keep plans flexible to allow for creative adaptation", direction: "west" }
     ]
   },
   {
     id: "feedback-current",
     question: "When giving feedback in your current situation, you:",
     options: [
-      { value: "north-7", text: "Are direct and focus on performance outcomes", direction: "north" },  
-      { value: "east-7", text: "Provide specific examples and actionable improvement steps", direction: "east" },
-      { value: "south-7", text: "Consider their feelings and frame feedback constructively", direction: "south" },
-      { value: "west-7", text: "Encourage them to explore different approaches", direction: "west" }
+      { value: "1.7", text: "Are direct and focus on performance outcomes", direction: "north" },  
+      { value: "2.7", text: "Provide specific examples and actionable improvement steps", direction: "east" },
+      { value: "3.7", text: "Consider their feelings and frame feedback constructively", direction: "south" },
+      { value: "4.7", text: "Encourage them to explore different approaches", direction: "west" }
     ]
   },
   {
     id: "team-building-current",
     question: "To address your current challenge effectively, you emphasize:",
     options: [
-      { value: "north-8", text: "Clear roles, accountability, and results orientation", direction: "north" },
-      { value: "east-8", text: "Processes, standards, and continuous improvement", direction: "east" },
-      { value: "south-8", text: "Trust, collaboration, and mutual support", direction: "south" },
-      { value: "west-8", text: "Creativity, adaptability, and diverse perspectives", direction: "west" }
+      { value: "1.8", text: "Clear roles, accountability, and results orientation", direction: "north" },
+      { value: "2.8", text: "Processes, standards, and continuous improvement", direction: "east" },
+      { value: "3.8", text: "Trust, collaboration, and mutual support", direction: "south" },
+      { value: "4.8", text: "Creativity, adaptability, and diverse perspectives", direction: "west" }
     ]
   }
 ];
@@ -297,7 +297,8 @@ export default function StarCompassAssessment({ onComplete, onCancel }: StarComp
     const directionCounts = { north: 0, east: 0, south: 0, west: 0 };
     
     Object.values(answers).forEach(answer => {
-      const direction = answer.split('-')[0] as 'north' | 'east' | 'south' | 'west';
+      const quadrant = answer.split('.')[0];
+      const direction = quadrant === '1' ? 'north' : quadrant === '2' ? 'east' : quadrant === '3' ? 'south' : 'west';
       directionCounts[direction]++;
     });
 
