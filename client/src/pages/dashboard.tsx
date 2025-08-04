@@ -14,6 +14,7 @@ import ErrorBoundary from "@/components/error-boundary";
 import DashboardLoadingSkeleton from "@/components/dashboard-loading-skeleton";
 import { TooltipTerm } from "@/components/tooltip-term";
 import UnitNavigationBanner from "@/components/unit-navigation-banner";
+import TeamCodeModal from "@/components/team-code-modal";
 
 import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
@@ -30,6 +31,7 @@ export default function Dashboard() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
   const [showRetakeConfirmation, setShowRetakeConfirmation] = useState(false);
+  const [showJoinTeam, setShowJoinTeam] = useState(false);
   
 
   const { data: units = [] } = useQuery<Unit[]>({
@@ -787,12 +789,20 @@ export default function Dashboard() {
       <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] before:absolute before:top-0 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-40 mt-[0px] mb-[0px] pt-[25px] pb-[25px]">
         <div className="max-w-3xl mx-auto px-2 pt-2 pb-1 ml-[188px] mr-[188px]">
           <div className="flex items-center justify-start gap-2">
+            <button
+              onClick={() => setShowJoinTeam(true)}
+              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap"
+            >
+              <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Join</span>
+            </button>
             
+            <button 
+              onClick={() => window.location.href = "/api/logout"}
+              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap"
+            >
+              <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Logout</span>
+            </button>
             
-
-
-
-
             <Link href="/analytics">
               <button className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap">
                 <BarChart3 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
@@ -942,6 +952,11 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+      {/* Team Code Modal for Join functionality */}
+      <TeamCodeModal 
+        isOpen={showJoinTeam} 
+        onClose={() => setShowJoinTeam(false)}
+      />
     </div>
   );
 }

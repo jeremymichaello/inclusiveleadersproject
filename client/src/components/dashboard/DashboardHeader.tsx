@@ -72,25 +72,9 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
             </div>
 
 
-            {/* User Profile & Team Management */}
+            {/* User Profile & Team Management - Buttons moved to bottom banner */}
             <div className="flex items-center space-x-2 ml-6 pl-6 border-l-2 border-gold-leaf/30">
-              
-              
-              <button
-                onClick={() => setShowJoinTeam(true)}
-                className="luxury-card flex items-center justify-center px-3 py-2 text-xs gold-leaf-text font-bold rounded-lg hover:shadow-lg transition-shadow duration-200 group"
-                title="Join Team"
-              >
-                <span className="group-hover:text-gold-leaf-light transition-colors">Join</span>
-              </button>
-
-              <button 
-                onClick={() => window.location.href = "/api/logout"}
-                className="luxury-card text-xs px-3 py-2 rounded-lg gold-leaf-text font-bold transform hover:scale-105 hover:shadow-lg hover:text-gold-leaf-light transition-all duration-200"
-                title="Sign Out"
-              >
-                Logout
-              </button>
+              {/* Join and Logout buttons moved to bottom banner */}
             </div>
           </div>
         </div>
