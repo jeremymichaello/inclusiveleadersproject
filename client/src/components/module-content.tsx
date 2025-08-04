@@ -12,6 +12,7 @@ import ProfessionalSpotlightCard from "@/components/professional-spotlight-card"
 import MeaningfulReadingsCard from "@/components/meaningful-readings-card";
 import InteractiveActivityCard from "@/components/interactive-activity-card";
 import ReflectionNotesCard from "@/components/reflection-notes-card";
+import ModuleNarrativeCard from "@/components/module-narrative-card";
 import { useToast } from "@/hooks/use-toast";
 import { getModuleContentData } from "../lib/module-content-data";
 
@@ -112,6 +113,14 @@ export default function ModuleContent({
 
           {/* Learning Objectives - Embedded for this module */}
           <MicroLearningObjectives moduleId={module.id} unitId={unitId} />
+
+          {/* Module Narrative Content */}
+          {moduleContent?.narrativeContent && (
+            <ModuleNarrativeCard 
+              narrativeContent={moduleContent.narrativeContent} 
+              moduleId={module.id} 
+            />
+          )}
 
           {/* Educator Spotlight */}
           {moduleContent?.educator && (
