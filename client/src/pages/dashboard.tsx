@@ -9,6 +9,7 @@ import AccessibilityMenu from "@/components/accessibility-menu";
 import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
+import LeadershipAssessment from "@/components/leadership-assessment";
 
 import UnitNavigationSection from "@/components/unit-navigation-section";
 
@@ -26,7 +27,8 @@ export default function Dashboard() {
   const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
-
+  const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
+  const [showRetakeConfirmation, setShowRetakeConfirmation] = useState(false);
 
   const [showJoinTeam, setShowJoinTeam] = useState(false);
   
@@ -288,7 +290,7 @@ export default function Dashboard() {
       {isAssessmentOpen && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-slate-900 rounded-lg w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl border border-gold-leaf/20">
-            <StarCompassAssessment
+            <LeadershipAssessment
               onComplete={() => {
                 setIsAssessmentOpen(false);
                 toast({
