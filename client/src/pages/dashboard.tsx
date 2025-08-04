@@ -179,106 +179,101 @@ export default function Dashboard() {
                         </button>
                       </div>
                     ) : (
-                      <div className="space-y-4">
-                    {/* Dynamic Leadership Introduction */}
-                    <div className="rounded p-4 bg-gradient-to-br from-blue-950/90 to-indigo-950/90 border border-blue-800/60 shadow-lg pt-[4px] pb-[4px]">
-                      <div className="flex items-center justify-between mb-4">
-                        <div>
-                          <h2 className="text-lg font-bold text-blue-100 mb-1">Dynamic Leadership Traits</h2>
-                          <p className="text-xs text-blue-300">Leadership evolves with experience and context</p>
-                        </div>
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => leadershipProfile ? setShowRetakeConfirmation(true) : setIsAssessmentOpen(true)}
-                            className="text-xs bg-blue-700 hover:bg-blue-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium"
-                          >
-                            {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
-                          </button>
-                          <Link href="/leadership-styles">
-                            <button className="text-xs bg-purple-700 hover:bg-purple-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium">
-                              Compare Styles
-                            </button>
-                          </Link>
-                        </div>
-                      </div>
-                      
-                      <div className="bg-blue-900/40 rounded-lg p-3 mb-4">
-                        <p className="text-xs text-blue-100 leading-relaxed text-center italic">"Leadership traits are not fixed characteristics but dynamic capabilities that grow, shift, and adapt as you encounter new challenges, gain experience, and develop deeper self-awareness. Your leadership identity evolves through every interaction, decision, and reflection. Feel free to retake the leadership assessment as many times as you'd like to reflect on your current mindset or your growth over time!</p>
-                      </div>
-                      
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-2">
-                          <div className="flex items-center gap-1">
-                            <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
-                            <div className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-pulse" style={{animationDelay: '0.3s'}}></div>
-                            <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{animationDelay: '0.6s'}}></div>
-                            <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" style={{animationDelay: '0.9s'}}></div>
+                      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        {/* Leadership Archetype Profile - Left Column */}
+                        <div className="lg:col-span-1">
+                          <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md h-full">
+                            <div className="mb-3">
+                              <span className="text-sm font-semibold text-blue-200">
+                                <TooltipTerm content="Your primary leadership archetype - the foundational pattern that shapes your approach to leading others">
+                                  Your Leadership Archetype
+                                </TooltipTerm>
+                              </span>
+                              <div className="flex items-center gap-2 mt-1">
+                                <span className="text-lg font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive Leader'}</span>
+                                <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
+                                  Primary
+                                </span>
+                              </div>
+                            </div>
+                            
+                            {/* Archetype Description */}
+                            <div className="bg-blue-900/40 rounded-lg p-3 mb-3">
+                              <p className="text-xs text-blue-100 leading-relaxed">
+                                {leadershipProfile?.profileType === 'Visionary' ? 
+                                  'As a Visionary leader, you excel at seeing the big picture and inspiring others toward compelling futures. You naturally think strategically, communicate purpose effectively, and mobilize teams around shared goals.' :
+                                 leadershipProfile?.profileType === 'Collaborator' ? 
+                                  'As a Collaborator, you thrive on building consensus and leveraging collective intelligence. You excel at facilitating teamwork, managing diverse perspectives, and creating inclusive environments where everyone contributes.' :
+                                 leadershipProfile?.profileType === 'Strategist' ? 
+                                  'As a Strategist, you bring analytical depth and systematic thinking to leadership challenges. You excel at breaking down complex problems, developing robust plans, and optimizing processes for maximum effectiveness.' :
+                                 leadershipProfile?.profileType === 'Executor' ? 
+                                  'As an Executor, you excel at turning vision into reality through disciplined action. You bring focus, accountability, and results-oriented thinking that drives consistent progress toward goals.' :
+                                  'Your adaptive leadership style allows you to fluidly shift between different approaches based on situational needs. This flexibility is a significant strength in today\'s dynamic environments.'
+                                }
+                              </p>
+                            </div>
+                            
+                            {/* Core Capabilities */}
+                            <div className="grid grid-cols-1 gap-3">
+                              <div className="bg-blue-900/40 rounded p-2">
+                                <div className="text-xs text-blue-300 mb-1">Core Strengths</div>
+                                <div className="text-sm font-bold text-blue-100">
+                                  {(leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths.length : 3}
+                                </div>
+                                <div className="text-xs text-blue-200 mt-1">Identified capabilities</div>
+                              </div>
+                              <div className="bg-blue-900/40 rounded p-2">
+                                <div className="text-xs text-blue-300 mb-1">Leadership Range</div>
+                                <div className="flex items-center gap-1 mb-1">
+                                  <div className="w-1.5 h-1.5 bg-blue-400 rounded-full"></div>
+                                  <div className="w-1.5 h-1.5 bg-purple-400 rounded-full"></div>
+                                  <div className="w-1.5 h-1.5 bg-teal-400 rounded-full"></div>
+                                </div>
+                                <div className="text-xs text-blue-200">Multi-contextual adaptability</div>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </div>
 
-                    {/* Leadership Archetype Profile */}
-                    <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md">
-                      <div className="flex items-center gap-4 mb-3">
-                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-md">
-                          {leadershipProfile?.profileType === 'Visionary' ? <Star className="w-5 h-5 text-white" /> :
-                           leadershipProfile?.profileType === 'Collaborator' ? <Users className="w-5 h-5 text-white" /> :
-                           leadershipProfile?.profileType === 'Strategist' ? <Brain className="w-5 h-5 text-white" /> :
-                           leadershipProfile?.profileType === 'Executor' ? <Target className="w-5 h-5 text-white" /> :
-                           <Compass className="w-5 h-5 text-white" />}
-                        </div>
-                        <div className="flex-1">
-                          <span className="text-sm font-semibold text-blue-200">
-                            <TooltipTerm content="Your primary leadership archetype - the foundational pattern that shapes your approach to leading others">
-                              Your Leadership Archetype
-                            </TooltipTerm>
-                          </span>
-                          <div className="flex items-center gap-2 mt-1">
-                            <span className="text-lg font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive Leader'}</span>
-                            <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
-                              Primary
-                            </span>
+                        {/* Dynamic Leadership Introduction - Right Column */}
+                        <div className="lg:col-span-2">
+                          <div className="rounded p-4 bg-gradient-to-br from-blue-950/90 to-indigo-950/90 border border-blue-800/60 shadow-lg pt-[4px] pb-[4px] h-full">
+                            <div className="flex items-center justify-between mb-4">
+                              <div>
+                                <h2 className="text-lg font-bold text-blue-100 mb-1">Dynamic Leadership Traits</h2>
+                                <p className="text-xs text-blue-300">Leadership evolves with experience and context</p>
+                              </div>
+                              <div className="flex gap-2">
+                                <button
+                                  onClick={() => leadershipProfile ? setShowRetakeConfirmation(true) : setIsAssessmentOpen(true)}
+                                  className="text-xs bg-blue-700 hover:bg-blue-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium"
+                                >
+                                  {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
+                                </button>
+                                <Link href="/leadership-styles">
+                                  <button className="text-xs bg-purple-700 hover:bg-purple-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium">
+                                    Compare Styles
+                                  </button>
+                                </Link>
+                              </div>
+                            </div>
+                            
+                            <div className="bg-blue-900/40 rounded-lg p-3 mb-4">
+                              <p className="text-xs text-blue-100 leading-relaxed text-center italic">"Leadership traits are not fixed characteristics but dynamic capabilities that grow, shift, and adapt as you encounter new challenges, gain experience, and develop deeper self-awareness. Your leadership identity evolves through every interaction, decision, and reflection. Feel free to retake the leadership assessment as many times as you'd like to reflect on your current mindset or your growth over time!</p>
+                            </div>
+                            
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-1">
+                                  <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+                                  <div className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-pulse" style={{animationDelay: '0.3s'}}></div>
+                                  <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{animationDelay: '0.6s'}}></div>
+                                  <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" style={{animationDelay: '0.9s'}}></div>
+                                </div>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                      
-                      {/* Archetype Description */}
-                      <div className="bg-blue-900/40 rounded-lg p-3 mb-3">
-                        <p className="text-xs text-blue-100 leading-relaxed">
-                          {leadershipProfile?.profileType === 'Visionary' ? 
-                            'As a Visionary leader, you excel at seeing the big picture and inspiring others toward compelling futures. You naturally think strategically, communicate purpose effectively, and mobilize teams around shared goals.' :
-                           leadershipProfile?.profileType === 'Collaborator' ? 
-                            'As a Collaborator, you thrive on building consensus and leveraging collective intelligence. You excel at facilitating teamwork, managing diverse perspectives, and creating inclusive environments where everyone contributes.' :
-                           leadershipProfile?.profileType === 'Strategist' ? 
-                            'As a Strategist, you bring analytical depth and systematic thinking to leadership challenges. You excel at breaking down complex problems, developing robust plans, and optimizing processes for maximum effectiveness.' :
-                           leadershipProfile?.profileType === 'Executor' ? 
-                            'As an Executor, you excel at turning vision into reality through disciplined action. You bring focus, accountability, and results-oriented thinking that drives consistent progress toward goals.' :
-                            'Your adaptive leadership style allows you to fluidly shift between different approaches based on situational needs. This flexibility is a significant strength in today\'s dynamic environments.'
-                          }
-                        </p>
-                      </div>
-                      
-                      {/* Core Capabilities */}
-                      <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-blue-900/40 rounded p-2">
-                          <div className="text-xs text-blue-300 mb-1">Core Strengths</div>
-                          <div className="text-sm font-bold text-blue-100">
-                            {(leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths.length : 3}
-                          </div>
-                          <div className="text-xs text-blue-200 mt-1">Identified capabilities</div>
-                        </div>
-                        <div className="bg-blue-900/40 rounded p-2">
-                          <div className="text-xs text-blue-300 mb-1">Leadership Range</div>
-                          <div className="flex items-center gap-1 mb-1">
-                            <div className="w-1.5 h-1.5 bg-blue-400 rounded-full"></div>
-                            <div className="w-1.5 h-1.5 bg-purple-400 rounded-full"></div>
-                            <div className="w-1.5 h-1.5 bg-teal-400 rounded-full"></div>
-                          </div>
-                          <div className="text-xs text-blue-200">Multi-contextual adaptability</div>
-                        </div>
-                      </div>
-                    </div>
                       </div>
                     )}
                   </ErrorBoundary>
