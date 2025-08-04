@@ -248,38 +248,6 @@ export default function Dashboard() {
                         </div>
                       </div>
                       
-                      <div className="grid grid-cols-2 gap-4 mb-3 items-center">
-                        <div className="bg-blue-900/60 rounded p-2 flex flex-col justify-center min-h-[80px]">
-                          <div className="text-xs text-blue-300 mb-1">
-                            <TooltipTerm content="Your most natural and frequently used leadership approach when leading others">
-                              Primary Style
-                            </TooltipTerm>
-                          </div>
-                          <div className="text-sm font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive'}</div>
-                          <div className="text-xs text-blue-200 mt-1">
-                            {(leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths.length : 0} core strengths identified
-                          </div>
-                        </div>
-                        <div className="bg-blue-900/60 rounded p-2 flex flex-col justify-center min-h-[80px]">
-                          <div className="text-xs text-blue-300 mb-1">
-                            <TooltipTerm content="Leadership traits are not fixed - they evolve as you encounter new challenges, learn from experiences, and develop deeper self-awareness">
-                              Adaptive Nature
-                            </TooltipTerm>
-                          </div>
-                          <div className="flex items-center gap-1 mb-1">
-                            <div className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse"></div>
-                            <div className="w-1 h-1 bg-purple-400 rounded-full opacity-70"></div>
-                            <div className="w-1.5 h-1.5 bg-teal-400 rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
-                            <div className="w-1 h-1 bg-amber-400 rounded-full opacity-70"></div>
-                          </div>
-                          <div className="text-xs text-blue-200">
-                            <TooltipTerm content="Your leadership traits shift and grow as you adapt to new contexts, teams, and challenges - this evolution is a sign of effective leadership development">
-                              Traits evolve with context
-                            </TooltipTerm>
-                          </div>
-                        </div>
-                      </div>
-                      
                       {/* Archetype Description */}
                       <div className="bg-blue-900/40 rounded-lg p-3 mb-3">
                         <p className="text-xs text-blue-100 leading-relaxed">
