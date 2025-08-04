@@ -29,7 +29,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[18px] pb-[18px]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[16px] pb-[16px]">
         <div className="flex justify-between items-center h-16">
           {/* Brand */}
           <div className="flex items-center gap-4">
@@ -38,7 +38,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
               alt="Leadership Star Logo" 
               className="h-16 w-auto rounded-lg shadow-lg object-cover"
             />
-            <h2 className="font-display text-xl gold-leaf-text">Inclusive Leadership</h2>
+            <h2 className="font-display text-xl gold-leaf-text">Inclusive Leaders Project</h2>
           </div>
           
           <div className="flex items-center space-x-4">
