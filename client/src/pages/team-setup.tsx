@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -36,9 +36,16 @@ export default function TeamSetup() {
   const { toast } = useToast();
 
   // Check if user already has a team
-  const { data: userTeams } = useQuery({
+  const { data: userTeams, isLoading: isLoadingTeams } = useQuery({
     queryKey: ["/api/teams/my"],
   });
+
+  // Redirect if user already has a team
+  useEffect(() => {
+    if (userTeams && userTeams.length > 0) {
+      setLocation("/dashboard");
+    }
+  }, [userTeams, setLocation]);
 
   // Create team mutation
   const createTeamMutation = useMutation({
@@ -97,9 +104,20 @@ export default function TeamSetup() {
     setLocation("/dashboard");
   };
 
-  // If user already has a team, redirect to dashboard
+  // Show loading state while checking teams
+  if (isLoadingTeams) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // If user already has a team, show nothing (redirect will happen via useEffect)
   if (userTeams && userTeams.length > 0) {
-    setLocation("/dashboard");
     return null;
   }
 
