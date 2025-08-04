@@ -35,21 +35,27 @@ function Router() {
     </div>
   );
 
+  // Show loading state while checking authentication
+  if (isLoading) {
+    return LoadingFallback;
+  }
+
   return (
     <Switch>
-      {/* Public pages available for everyone */}
-      <Route path="/" component={Landing} />
-      <Route path="/signup" component={Signup} />
-      <Route path="/team-setup">
-        <Suspense fallback={LoadingFallback}>
-          <TeamSetup />
-        </Suspense>
-      </Route>
+      {/* Public pages available only for non-authenticated users */}
+      {!isAuthenticated && (
+        <>
+          <Route path="/" component={Landing} />
+          <Route path="/signup" component={Signup} />
+        </>
+      )}
       
       {/* Protected routes only for authenticated users */}
-      {!isLoading && isAuthenticated && (
+      {isAuthenticated && (
         <Suspense fallback={LoadingFallback}>
+          <Route path="/" component={Dashboard} />
           <Route path="/dashboard" component={Dashboard} />
+          <Route path="/team-setup" component={TeamSetup} />
           <Route path="/unit/:unitId" component={Unit} />
           <Route path="/module/:moduleId" component={Module} />
           <Route path="/my-notes" component={MyNotes} />
@@ -63,6 +69,7 @@ function Router() {
           <Route path="/leadership-styles" component={LeadershipStylesComparison} />
         </Suspense>
       )}
+      
       <Suspense fallback={LoadingFallback}>
         <Route component={NotFound} />
       </Suspense>

@@ -29,7 +29,8 @@ export default function PasswordEntryModal({ isOpen, onClose }: PasswordEntryMod
       });
     },
     onSuccess: () => {
-      setLocation("/team-setup");
+      // Invalidate auth cache and redirect to dashboard
+      window.location.reload();
     },
   });
 
