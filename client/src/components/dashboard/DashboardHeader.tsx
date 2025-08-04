@@ -6,6 +6,7 @@ import { Link } from 'wouter';
 import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Brain, UserPlus, UserCheck } from 'lucide-react';
 import { useState } from 'react';
 import TeamCodeModal from '@/components/team-code-modal';
+import UnitNavigationBanner from '@/components/unit-navigation-banner';
 import { User, Team } from '@/types/dashboard';
 
 interface DashboardHeaderProps {
@@ -31,14 +32,19 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
     >
       <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8 py-6 sm:py-8 md:py-10 pt-[6px] pb-[6px]">
         <div className="flex justify-between items-center min-h-[60px] md:min-h-[80px]">
-          {/* Brand - Always far left */}
+          {/* Brand with Unit Navigation Banner - Always far left */}
           <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 mt-4">
-            <img 
-              src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
-              alt="Leadership Star Logo" 
-              className="h-12 sm:h-16 md:h-20 w-auto rounded-lg shadow-lg object-cover flex-shrink-0"
-            />
-            <h2 className="font-display text-sm sm:text-lg md:text-2xl font-bold gold-leaf-text whitespace-nowrap">Inclusive Leaders Project</h2>
+            <div className="relative">
+              <UnitNavigationBanner />
+              <div className="absolute inset-0 flex items-center gap-2 md:gap-4 pointer-events-none z-10">
+                <img 
+                  src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
+                  alt="Leadership Star Logo" 
+                  className="h-12 sm:h-16 md:h-20 w-auto rounded-lg shadow-lg object-cover flex-shrink-0 pointer-events-auto"
+                />
+                <h2 className="font-display text-sm sm:text-lg md:text-2xl font-bold gold-leaf-text whitespace-nowrap">Inclusive Leaders Project</h2>
+              </div>
+            </div>
           </div>
           
           {/* Team Icons - Always far right */}
