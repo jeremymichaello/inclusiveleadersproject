@@ -25,7 +25,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
   return (
     <nav 
       id="navigation"
-      className="relative z-50 nav-executive bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200 border-b-8 border-amber-900 shadow-[0_16px_64px_rgba(0,0,0,0.4),0_8px_32px_rgba(139,69,19,0.5),0_4px_16px_rgba(0,0,0,0.3),inset_0_2px_0_rgba(255,255,255,0.8),inset_0_-2px_0_rgba(139,69,19,0.4),inset_0_-4px_8px_rgba(139,69,19,0.2)] before:absolute before:bottom-0 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-r before:from-amber-900 before:via-amber-950 before:to-amber-900 before:shadow-[0_4px_16px_rgba(0,0,0,0.6)] after:absolute after:bottom-[-8px] after:left-0 after:right-0 after:h-1 after:bg-gradient-to-r after:from-transparent after:via-black/20 after:to-transparent after:blur-sm"
+      className="relative z-50 nav-executive bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200 border-b-12 border-amber-900 transform translate-y-[-4px] shadow-[0_24px_96px_rgba(0,0,0,0.5),0_16px_48px_rgba(139,69,19,0.6),0_8px_24px_rgba(0,0,0,0.4),0_4px_12px_rgba(139,69,19,0.3),inset_0_3px_0_rgba(255,255,255,0.9),inset_0_-3px_0_rgba(139,69,19,0.5),inset_0_-6px_12px_rgba(139,69,19,0.3)] before:absolute before:bottom-0 before:left-0 before:right-0 before:h-3 before:bg-gradient-to-r before:from-amber-900 before:via-amber-950 before:to-amber-900 before:shadow-[0_6px_24px_rgba(0,0,0,0.7)] after:absolute after:bottom-[-12px] after:left-0 after:right-0 after:h-2 after:bg-gradient-to-r after:from-transparent after:via-black/30 after:to-transparent after:blur-md"
       role="navigation"
       aria-label="Main navigation"
     >
