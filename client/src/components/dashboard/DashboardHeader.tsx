@@ -36,7 +36,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
             <img 
               src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
               alt="Leadership Star Logo" 
-              className="w-12 h-12 rounded-lg shadow-lg object-cover"
+              className="h-16 w-auto rounded-lg shadow-lg object-cover"
             />
             <h2 className="font-display text-xl gold-leaf-text">Inclusive Leadership</h2>
           </div>
