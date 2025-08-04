@@ -178,10 +178,10 @@ export default function Dashboard() {
                         </button>
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-4">
                         {/* Leadership Archetype Profile - Left Column */}
                         <div className="lg:col-span-1">
-                          <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md h-full">
+                          <div className="rounded p-3 bg-blue-950/80 border border-blue-800/60 shadow-md h-full">
                             <div className="mb-3">
                               <span className="text-sm font-semibold text-blue-200">
                                 <TooltipTerm content="Your primary leadership archetype - the foundational pattern that shapes your approach to leading others">
@@ -236,7 +236,7 @@ export default function Dashboard() {
 
                         {/* Dynamic Leadership Introduction - Right Column */}
                         <div className="lg:col-span-2">
-                          <div className="rounded p-4 bg-gradient-to-br from-blue-950/90 to-indigo-950/90 border border-blue-800/60 shadow-lg pt-[4px] pb-[4px] h-full">
+                          <div className="rounded p-3 bg-gradient-to-br from-blue-950/90 to-indigo-950/90 border border-blue-800/60 shadow-lg h-full">
                             <div className="flex items-center justify-between mb-4">
                               <div>
                                 <h2 className="text-lg font-bold text-blue-100 mb-1">Dynamic Leadership Traits</h2>
