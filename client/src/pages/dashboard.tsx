@@ -150,7 +150,7 @@ export default function Dashboard() {
         <ChevronRight className="w-6 h-6 text-gold-leaf" />
       </button>
       {/* Main Leadership Journey Display */}
-      <main className="relative z-10 flex-1 flex flex-col justify-center min-h-0 px-4 pt-[-1px] pb-[-1px] mt-[0px] mb-[0px]">
+      <main className="relative z-10 flex-1 flex flex-col min-h-0 px-4">
         <div className="max-w-4xl mx-auto">
           
           {/* Central Journey Display */}
