@@ -72,12 +72,12 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
             const isFlipped = flippedCard === unit.id;
             
             return (
-              <div
-                key={unit.id}
-                className="relative flex-1 h-[79.8px] sm:h-[95.8px] [perspective:1000px]"
-                onMouseEnter={() => setFlippedCard(unit.id)}
-                onMouseLeave={() => setFlippedCard(null)}
-              >
+              <Link href={`/unit/${unit.id}`} key={unit.id}>
+                <div
+                  className="relative flex-1 h-[79.8px] sm:h-[95.8px] [perspective:1000px]"
+                  onMouseEnter={() => setFlippedCard(unit.id)}
+                  onMouseLeave={() => setFlippedCard(null)}
+                >
                 <div className={`
                   relative w-full h-full transition-transform duration-500 [transform-style:preserve-3d] cursor-pointer
                   ${isFlipped ? '[transform:rotateY(180deg)]' : ''}
@@ -101,24 +101,17 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
                   <div className={`
                     absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-xl border-2
                     bg-gradient-to-br from-slate-800/90 to-slate-900/90 border-slate-600/50
-                    flex flex-col items-center justify-between text-center p-3
+                    flex flex-col items-center justify-center text-center p-3
                     shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] 
                     transform translate-y-[1px]
                   `}>
                     <div className="text-xs text-slate-200 leading-tight px-1">
                       {unit.definition}
                     </div>
-                    <Link href={`/unit/${unit.id}`}>
-                      <button className={`
-                        flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium
-                        ${unit.textColor} hover:bg-white/10 transition-colors duration-200
-                      `}>
-                        Enter <ArrowRight className="w-3 h-3" />
-                      </button>
-                    </Link>
                   </div>
                 </div>
-              </div>
+                </div>
+              </Link>
             );
           })}
         </div>
