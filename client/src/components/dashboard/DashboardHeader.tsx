@@ -25,11 +25,11 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
   return (
     <nav 
       id="navigation"
-      className="relative z-30 nav-executive"
+      className="relative z-50 nav-executive bg-gradient-to-b from-amber-100 via-amber-50 to-amber-200 border-b-4 border-amber-900/80 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_4px_16px_rgba(139,69,19,0.4),inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-1px_0_rgba(139,69,19,0.2)] before:absolute before:bottom-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-amber-800 before:via-amber-900 before:to-amber-800 before:shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[5px] pb-[5px]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[12px] pb-[12px]">
         <div className="flex justify-between items-center h-16">
           {/* Brand */}
           <div className="flex items-center gap-4">
