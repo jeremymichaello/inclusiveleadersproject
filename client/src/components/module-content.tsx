@@ -385,5 +385,6 @@ export default function ModuleContent({
         </div>
       )}
     </div>
+    </>
   );
 }
