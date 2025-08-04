@@ -281,7 +281,10 @@ export default function StarCompassAssessment({ onComplete, onCancel }: StarComp
 
   const createLeadershipProfileMutation = useMutation({
     mutationFn: async (profileData: any) => {
-      return apiRequest("POST", "/api/profile/leadership", profileData);
+      return apiRequest("/api/profile/leadership", {
+        method: "POST",
+        body: JSON.stringify(profileData),
+      });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile/leadership"] });
