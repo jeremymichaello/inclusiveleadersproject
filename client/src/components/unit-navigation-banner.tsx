@@ -74,7 +74,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
             return (
               <div
                 key={unit.id}
-                className="relative flex-1 h-24 sm:h-28 [perspective:1000px]"
+                className="relative flex-1 h-20 sm:h-24 [perspective:1000px]"
                 onMouseEnter={() => setFlippedCard(unit.id)}
                 onMouseLeave={() => setFlippedCard(null)}
               >
@@ -87,8 +87,10 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
                     absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-xl border-2 
                     bg-gradient-to-br ${unit.bgGradient} ${unit.borderColor}
                     flex flex-col items-center justify-center text-center p-2
-                    shadow-lg hover:shadow-xl transition-all duration-200
-                    ${isActive ? 'ring-2 ring-white/30 shadow-2xl' : ''}
+                    shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] 
+                    hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] 
+                    transition-all duration-200 transform translate-y-[1px]
+                    ${isActive ? 'ring-2 ring-white/30 shadow-[inset_0_4px_8px_rgba(0,0,0,0.8),inset_0_-4px_8px_rgba(255,255,255,0.2)]' : ''}
                   `}>
                     <IconComponent className={`w-5 h-5 sm:w-6 sm:h-6 ${unit.textColor} mb-1`} />
                     <div className={`font-bold text-xs sm:text-sm ${unit.textColor} mb-1`}>{unit.name}</div>
@@ -100,7 +102,8 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
                     absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-xl border-2
                     bg-gradient-to-br from-slate-800/90 to-slate-900/90 border-slate-600/50
                     flex flex-col items-center justify-center text-center p-3
-                    shadow-lg
+                    shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] 
+                    transform translate-y-[1px]
                   `}>
                     <div className="text-xs text-slate-200 mb-2 leading-tight px-1">
                       {unit.definition}
