@@ -192,9 +192,7 @@ export default function Dashboard() {
                       </div>
                       
                       <div className="bg-blue-900/40 rounded-lg p-3 mb-4">
-                        <p className="text-xs text-blue-100 leading-relaxed text-center italic">
-                          "Leadership traits are not fixed characteristics but dynamic capabilities that grow, shift, and adapt as you encounter new challenges, gain experience, and develop deeper self-awareness. Your leadership identity evolves through every interaction, decision, and reflection."
-                        </p>
+                        <p className="text-xs text-blue-100 leading-relaxed text-center italic">"Leadership traits are not fixed characteristics but dynamic capabilities that grow, shift, and adapt as you encounter new challenges, gain experience, and develop deeper self-awareness. Your leadership identity evolves through every interaction, decision, and reflection. Feel free to retake the leadership assessment as many times as you'd like to reflect on your current mindset or your growth over time!</p>
                       </div>
                       
                       <div className="flex items-center justify-between mb-3">
