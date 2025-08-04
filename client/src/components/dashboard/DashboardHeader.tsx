@@ -47,7 +47,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
       <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8 py-2 sm:py-3 md:py-4">
         <div className="flex justify-between items-center min-h-[40px] md:min-h-[50px]">
           {/* Brand - Always far left */}
-          <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 mt-4">
+          <div className="flex items-center gap-2 md:gap-4 flex-shrink-0">
             <img 
               src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
               alt="Leadership Star Logo" 
@@ -109,7 +109,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center space-x-1 mt-4">
+                <div className="flex items-center space-x-1">
                   <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
                     <span className="text-xs font-bold text-amber-900">{userInitials}</span>
                   </div>
