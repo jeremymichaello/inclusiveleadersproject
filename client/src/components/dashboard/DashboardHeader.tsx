@@ -25,11 +25,11 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
   return (
     <nav 
       id="navigation"
-      className="relative z-50 nav-executive bg-gradient-to-b from-amber-100 via-amber-50 to-amber-200 border-b-4 border-amber-900/80 shadow-[0_8px_32px_rgba(0,0,0,0.3),0_4px_16px_rgba(139,69,19,0.4),inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-1px_0_rgba(139,69,19,0.2)] before:absolute before:bottom-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-amber-800 before:via-amber-900 before:to-amber-800 before:shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+      className="relative z-50 nav-executive bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200 border-b-8 border-amber-900 shadow-[0_16px_64px_rgba(0,0,0,0.4),0_8px_32px_rgba(139,69,19,0.5),0_4px_16px_rgba(0,0,0,0.3),inset_0_2px_0_rgba(255,255,255,0.8),inset_0_-2px_0_rgba(139,69,19,0.4),inset_0_-4px_8px_rgba(139,69,19,0.2)] before:absolute before:bottom-0 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-r before:from-amber-900 before:via-amber-950 before:to-amber-900 before:shadow-[0_4px_16px_rgba(0,0,0,0.6)] after:absolute after:bottom-[-8px] after:left-0 after:right-0 after:h-1 after:bg-gradient-to-r after:from-transparent after:via-black/20 after:to-transparent after:blur-sm"
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[11px] pb-[11px]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[18px] pb-[18px]">
         <div className="flex justify-between items-center h-16">
           {/* Brand */}
           <div className="flex items-center gap-4">
