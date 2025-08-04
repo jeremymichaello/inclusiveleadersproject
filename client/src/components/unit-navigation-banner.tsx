@@ -65,7 +65,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
   return (
     <div className="w-full bg-slate-900/90 border-b-2 border-slate-700/60 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 py-4 pt-[0px] pb-[0px] mt-[0px] mb-[0px] pl-[0px] pr-[0px]">
-        <div className="flex items-center justify-center gap-1 sm:gap-2 md:gap-4">
+        <div className="flex items-center justify-center gap-3 sm:gap-4 md:gap-6">
           {units.map((unit) => {
             const IconComponent = unit.icon;
             const isActive = currentUnitId === unit.id || location === `/unit/${unit.id}`;
@@ -74,7 +74,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
             return (
               <div
                 key={unit.id}
-                className="relative flex-1 min-w-0 h-[100px] sm:h-[120px] max-w-[200px]"
+                className="relative flex-1 min-w-0 h-[85px] sm:h-[102px] max-w-[170px]"
                 style={{ perspective: '1000px' }}
                 onMouseEnter={() => setFlippedCard(unit.id)}
                 onMouseLeave={() => setFlippedCard(null)}
