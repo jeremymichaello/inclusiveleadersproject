@@ -133,6 +133,23 @@ export default function Dashboard() {
       />
       {/* Unit Navigation Banner */}
       <UnitNavigationBanner />
+      
+      {/* Top Action Buttons */}
+      <div className="w-full px-4 py-2">
+        <div className="max-w-7xl mx-auto flex justify-end gap-2">
+          <button
+            onClick={() => leadershipProfile ? setShowRetakeConfirmation(true) : setIsAssessmentOpen(true)}
+            className="text-xs bg-blue-700 hover:bg-blue-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium"
+          >
+            {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
+          </button>
+          <Link href="/leadership-styles">
+            <button className="text-xs bg-purple-700 hover:bg-purple-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium">
+              Compare Styles
+            </button>
+          </Link>
+        </div>
+      </div>
       {/* Fixed Left Navigation Button */}
       <button 
         onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
@@ -203,20 +220,6 @@ export default function Dashboard() {
                             <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{animationDelay: '0.6s'}}></div>
                             <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" style={{animationDelay: '0.9s'}}></div>
                           </div>
-                          <span className="text-xs text-blue-200">Traits evolving continuously</span>
-                        </div>
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => leadershipProfile ? setShowRetakeConfirmation(true) : setIsAssessmentOpen(true)}
-                            className="text-xs bg-blue-700 hover:bg-blue-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium"
-                          >
-                            {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
-                          </button>
-                          <Link href="/leadership-styles">
-                            <button className="text-xs bg-purple-700 hover:bg-purple-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium">
-                              Compare Styles
-                            </button>
-                          </Link>
                         </div>
                       </div>
                     </div>
