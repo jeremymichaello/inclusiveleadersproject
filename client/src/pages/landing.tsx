@@ -88,7 +88,7 @@ Project`}</h1>
           <div className="flex justify-end" role="group" aria-label="Get started options">
             <button 
               onClick={handleEnter}
-              className="font-display text-2xl gradient-text shadow-xl hover:shadow-2xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all bg-transparent border-2 border-white/30 hover:border-white/50 rounded-lg inline-block"
+              className="font-display gradient-text shadow-xl hover:shadow-2xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all bg-transparent border-2 border-white/30 hover:border-white/50 rounded-lg inline-block text-[18px]"
               aria-describedby="enter-desc"
             >
               {isAuthenticated ? 'Continue to Dashboard' : 'Enter'}
