@@ -19,9 +19,10 @@ export function TooltipTerm({ children, content, className = "" }: TooltipTermPr
           side="top" 
           align="center" 
           sideOffset={8}
-          className="max-w-xs p-3 text-sm bg-slate-800 border border-slate-600 text-slate-100 z-50 shadow-xl"
+          className="max-w-sm p-3 text-sm bg-slate-800 border border-slate-600 text-slate-100 shadow-xl"
           avoidCollisions={true}
-          collisionPadding={20}
+          collisionPadding={24}
+          style={{ zIndex: 9999 }}
         >
           <p>{content}</p>
         </TooltipContent>

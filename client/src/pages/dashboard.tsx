@@ -192,12 +192,19 @@ export default function Dashboard() {
                             {leadershipProfile?.profileType || 'Discovering'}
                           </span>
                         </div>
-                        <button
-                          onClick={() => leadershipProfile ? setShowRetakeConfirmation(true) : setIsAssessmentOpen(true)}
-                          className="text-xs bg-blue-700 hover:bg-blue-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium"
-                        >
-                          {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
-                        </button>
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => leadershipProfile ? setShowRetakeConfirmation(true) : setIsAssessmentOpen(true)}
+                            className="text-xs bg-blue-700 hover:bg-blue-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium"
+                          >
+                            {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
+                          </button>
+                          <Link href="/leadership-styles">
+                            <button className="text-xs bg-purple-700 hover:bg-purple-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium">
+                              Compare Styles
+                            </button>
+                          </Link>
+                        </div>
                       </div>
                       
                       <div className="grid grid-cols-2 gap-3 mb-3">

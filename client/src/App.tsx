@@ -20,6 +20,7 @@ import RealTimeAnalytics from "@/pages/realtime-analytics";
 import TeamAnalytics from "@/pages/team-analytics";
 import Gamification from "@/pages/gamification";
 import NotFound from "@/pages/not-found";
+import LeadershipStylesComparison from "@/pages/leadership-styles-comparison";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -44,6 +45,7 @@ function Router() {
           <Route path="/realtime-analytics" component={RealTimeAnalytics} />
           <Route path="/team-analytics" component={TeamAnalytics} />
           <Route path="/gamification" component={Gamification} />
+          <Route path="/leadership-styles" component={LeadershipStylesComparison} />
         </>
       )}
       <Route component={NotFound} />
