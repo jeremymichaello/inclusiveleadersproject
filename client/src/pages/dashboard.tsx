@@ -150,7 +150,7 @@ export default function Dashboard() {
         <ChevronRight className="w-6 h-6 text-gold-leaf" />
       </button>
       {/* Main Leadership Journey Display */}
-      <main className="relative z-10 flex-1 flex flex-col justify-start min-h-0 pt-[75px] pb-[75px] pl-[1px] pr-[1px] ml-[0px] mr-[0px] mt-[-59px] mb-[-59px]">
+      <main className="relative z-10 flex-1 flex flex-col justify-center min-h-0 pt-[75px] pb-[75px] pl-[1px] pr-[1px] ml-[0px] mr-[0px] mt-[-59px] mb-[-59px]">
         <div className="max-w-3xl mx-auto px-2">
           
           {/* Central Journey Display */}
@@ -208,8 +208,8 @@ export default function Dashboard() {
                         </div>
                       </div>
                       
-                      <div className="grid grid-cols-2 gap-3 mb-3">
-                        <div className="bg-blue-900/60 rounded p-2">
+                      <div className="grid grid-cols-2 gap-3 mb-3 items-center">
+                        <div className="bg-blue-900/60 rounded p-2 flex flex-col justify-center min-h-[80px]">
                           <div className="text-xs text-blue-300 mb-1">
                             <TooltipTerm content="Your most natural and frequently used leadership approach when leading others">
                               Primary Style
@@ -220,7 +220,7 @@ export default function Dashboard() {
                             {(leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths.length : 0} core strengths identified
                           </div>
                         </div>
-                        <div className="bg-blue-900/60 rounded p-2">
+                        <div className="bg-blue-900/60 rounded p-2 flex flex-col justify-center min-h-[80px]">
                           <div className="text-xs text-blue-300 mb-1">
                             <TooltipTerm content="The variety of leadership styles you can adapt to based on different situations and team needs">
                               Contextual Range
@@ -263,8 +263,8 @@ export default function Dashboard() {
                         
                       </div>
                       
-                      <div className="grid grid-cols-2 gap-3 mb-3">
-                        <div className="bg-indigo-900/60 rounded p-2">
+                      <div className="grid grid-cols-2 gap-3 mb-3 items-center">
+                        <div className="bg-indigo-900/60 rounded p-2 flex flex-col justify-center min-h-[80px]">
                           <div className="text-xs text-purple-300 mb-1">
                             <TooltipTerm content="Specific leadership skills and competencies you're actively developing and improving">
                               Growth Areas
@@ -277,7 +277,7 @@ export default function Dashboard() {
                             {(leadershipProfile?.growthAreas && Array.isArray(leadershipProfile.growthAreas) && leadershipProfile.growthAreas.length > 0) ? leadershipProfile.growthAreas[0] : 'Communication clarity'}
                           </div>
                         </div>
-                        <div className="bg-indigo-900/60 rounded p-2">
+                        <div className="bg-indigo-900/60 rounded p-2 flex flex-col justify-center min-h-[80px]">
                           <div className="text-xs text-purple-300 mb-1">Last Updated</div>
                           <div className="text-sm font-bold text-purple-100">
                             {leadershipProfile?.updatedAt ? 
@@ -309,20 +309,20 @@ export default function Dashboard() {
                           <Compass className="w-3 h-3 text-blue-400" />
                           <span className="text-xs font-medium text-blue-200">Leadership Compass</span>
                         </div>
-                        <div className="grid grid-cols-2 gap-2 text-xs">
-                          <div className="flex items-center gap-2">
+                        <div className="grid grid-cols-2 gap-2 text-xs items-center">
+                          <div className="flex items-center gap-2 py-1">
                             <Star className="w-3 h-3 text-amber-400" />
                             <span className="text-blue-100">Vision-Driven: 85%</span>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 py-1">
                             <Users className="w-3 h-3 text-green-400" />
                             <span className="text-blue-100">People-Focused: 78%</span>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 py-1">
                             <Zap className="w-3 h-3 text-orange-400" />
                             <span className="text-blue-100">Action-Oriented: 82%</span>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 py-1">
                             <Brain className="w-3 h-3 text-purple-400" />
                             <span className="text-blue-100">Analytical: 73%</span>
                           </div>
@@ -353,7 +353,7 @@ export default function Dashboard() {
                     {/* Strengths with metrics */}
                     <div className="space-y-3">
                       {((leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths : ['Team building', 'Strategic thinking', 'Conflict resolution']).slice(0, 3).map((strength, index) => (
-                        <div key={index} className="bg-orange-800/30 rounded p-2">
+                        <div key={index} className="bg-orange-800/30 rounded p-2 flex flex-col justify-center min-h-[60px]">
                           <div className="flex items-center justify-between mb-1">
                             <TooltipTerm content={`${strength === 'Team building' ? 'Creating collaborative environments where team members work effectively together' : strength === 'Strategic thinking' ? 'Ability to see the big picture and plan for long-term organizational success' : strength === 'Conflict resolution' ? 'Skills in mediating disagreements and finding mutually beneficial solutions' : 'A key leadership capability that enhances your effectiveness'}`}>
                               <span className="text-xs text-orange-50 font-medium">✦ {strength}</span>
@@ -434,8 +434,8 @@ export default function Dashboard() {
                     </div>
                     
                     {/* Communication Metrics */}
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="text-center">
+                    <div className="grid grid-cols-2 gap-3 items-center">
+                      <div className="text-center flex flex-col justify-center min-h-[100px]">
                         <div className="relative w-16 h-16 mx-auto mb-2">
                           <svg className="w-full h-full transform -rotate-90" viewBox="0 0 64 64">
                             <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" className="text-purple-900/30" />
