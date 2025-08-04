@@ -786,12 +786,6 @@ export default function Dashboard() {
 
 
 
-            {(!teams || teams.length === 0) && (
-              <div className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center shadow-medium hover:shadow-elevated transition-all duration-200 whitespace-nowrap">
-                <div className="w-1 h-1 bg-gold-leaf rounded-full shadow-lg"></div>
-                <span className="text-xs gold-leaf-text font-bold ml-1">Individual</span>
-              </div>
-            )}
 
             <Link href="/analytics">
               <button className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap">
