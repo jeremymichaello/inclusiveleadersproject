@@ -64,7 +64,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
 
   return (
     <div className="w-full bg-slate-900/90 border-b-2 border-slate-700/60 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-4 py-4 pt-[0px] pb-[0px] mt-[4px] mb-[4px]">
+      <div className="max-w-7xl mx-auto px-4 py-4 pt-[0px] pb-[0px] mt-[0px] mb-[0px]">
         <div className="flex items-center justify-center gap-2 sm:gap-4">
           {units.map((unit) => {
             const IconComponent = unit.icon;
@@ -101,11 +101,11 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
                   <div className={`
                     absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-xl border-2
                     bg-gradient-to-br from-slate-800/90 to-slate-900/90 border-slate-600/50
-                    flex flex-col items-center justify-center text-center p-3
+                    flex flex-col items-center justify-between text-center p-3
                     shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] 
                     transform translate-y-[1px]
                   `}>
-                    <div className="text-xs text-slate-200 mb-2 leading-tight px-1">
+                    <div className="text-xs text-slate-200 leading-tight px-1">
                       {unit.definition}
                     </div>
                     <Link href={`/unit/${unit.id}`}>
