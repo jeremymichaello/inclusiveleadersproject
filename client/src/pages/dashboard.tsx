@@ -222,19 +222,19 @@ export default function Dashboard() {
                         </div>
                         <div className="bg-blue-900/60 rounded p-2 flex flex-col justify-center min-h-[80px]">
                           <div className="text-xs text-blue-300 mb-1">
-                            <TooltipTerm content="The variety of leadership styles you can adapt to based on different situations and team needs">
-                              Contextual Range
+                            <TooltipTerm content="Leadership traits are not fixed - they evolve as you encounter new challenges, learn from experiences, and develop deeper self-awareness">
+                              Adaptive Nature
                             </TooltipTerm>
                           </div>
                           <div className="flex items-center gap-1 mb-1">
-                            <div className="w-1 h-1 bg-blue-400 rounded-full"></div>
-                            <div className="w-1 h-1 bg-purple-400 rounded-full"></div>
-                            <div className="w-1 h-1 bg-teal-400 rounded-full"></div>
-                            <div className="w-1 h-1 bg-amber-400 rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse"></div>
+                            <div className="w-1 h-1 bg-purple-400 rounded-full opacity-70"></div>
+                            <div className="w-1.5 h-1.5 bg-teal-400 rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
+                            <div className="w-1 h-1 bg-amber-400 rounded-full opacity-70"></div>
                           </div>
                           <div className="text-xs text-blue-200">
-                            <TooltipTerm content="Your ability to adjust leadership style in multiple directions - from directive to collaborative, from big-picture to detail-oriented">
-                              Multi-directional adaptability
+                            <TooltipTerm content="Your leadership traits shift and grow as you adapt to new contexts, teams, and challenges - this evolution is a sign of effective leadership development">
+                              Traits evolve with context
                             </TooltipTerm>
                           </div>
                         </div>
