@@ -65,7 +65,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
   return (
     <div className="w-full bg-slate-900/90 border-b-2 border-slate-700/60 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 py-4 pt-[0px] pb-[0px] mt-[0px] mb-[0px] pl-[0px] pr-[0px]">
-        <div className="flex items-center justify-center gap-3 sm:gap-4 md:gap-6">
+        <div className="flex items-center justify-center gap-3 sm:gap-4 md:gap-6 mt-[0px] mb-[0px] pt-[3px] pb-[3px]">
           {units.map((unit) => {
             const IconComponent = unit.icon;
             const isActive = currentUnitId === unit.id || location === `/unit/${unit.id}`;
