@@ -64,7 +64,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
 
   return (
     <div className="w-full bg-slate-900/90 border-b-2 border-slate-700/60 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-4 py-4 mt-[-4px] mb-[-4px] pt-[5px] pb-[5px]">
+      <div className="max-w-7xl mx-auto px-4 py-4 pt-[0px] pb-[0px] mt-[0px] mb-[0px] pl-[0px] pr-[0px]">
         <div className="flex items-center justify-center gap-1 sm:gap-2 md:gap-4">
           {units.map((unit) => {
             const IconComponent = unit.icon;
