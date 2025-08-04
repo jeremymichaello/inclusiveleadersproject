@@ -25,7 +25,6 @@ const TeamAnalytics = lazy(() => import("@/pages/team-analytics"));
 const Gamification = lazy(() => import("@/pages/gamification"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 const LeadershipStylesComparison = lazy(() => import("@/pages/leadership-styles-comparison"));
-const LeadershipProfile = lazy(() => import("@/pages/leadership-profile"));
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -62,7 +61,6 @@ function Router() {
           <Route path="/team-analytics" component={TeamAnalytics} />
           <Route path="/gamification" component={Gamification} />
           <Route path="/leadership-styles" component={LeadershipStylesComparison} />
-          <Route path="/leadership-profile" component={LeadershipProfile} />
         </Suspense>
       )}
       <Suspense fallback={LoadingFallback}>
