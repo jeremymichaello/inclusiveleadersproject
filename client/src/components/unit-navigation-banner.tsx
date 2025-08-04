@@ -3,7 +3,7 @@
    ========================================================================== */
 
 import { Link, useLocation } from 'wouter';
-import { Compass, Sun, Users, Star, ArrowRight } from 'lucide-react';
+import { Compass, Sun, Users, Star, ArrowRight, User } from 'lucide-react';
 import { useState } from 'react';
 
 interface UnitBannerProps {
@@ -62,10 +62,78 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
     }
   ];
 
+  // Add leadership profile as a special navigation item
+  const leadershipProfileLink = {
+    id: 'leadership',
+    name: 'PROFILE',
+    description: 'Leadership',
+    definition: 'View and manage your leadership profile, track your evolution, and take assessments.',
+    color: '#3b82f6',
+    icon: User,
+    textColor: 'text-blue-400',
+    bgGradient: 'from-blue-500/30 to-blue-600/30',
+    borderColor: 'border-blue-400/50',
+    href: '/leadership-profile'
+  };
+
   return (
     <div className="w-full bg-slate-900/90 border-b-2 border-slate-700/60 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 py-4 pt-[0px] pb-[0px] mt-[0px] mb-[0px] pl-[0px] pr-[0px]">
         <div className="flex items-center justify-center gap-3 sm:gap-4 md:gap-6 mt-[0px] mb-[0px] pt-[3px] pb-[3px]">
+          {/* Leadership Profile Link */}
+          <div
+            className="relative flex-1 min-w-0 h-[70px] sm:h-[80px] max-w-[220px]"
+            style={{ perspective: '1000px' }}
+            onMouseEnter={() => setFlippedCard('leadership')}
+            onMouseLeave={() => setFlippedCard(null)}
+          >
+            <Link href={leadershipProfileLink.href}>
+              <button
+                type="button"
+                className={`
+                  relative w-full h-full transition-transform duration-500 cursor-pointer outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-xl
+                  ${flippedCard === 'leadership' ? 'rotate-y-180' : ''}
+                `}
+                style={{ transformStyle: 'preserve-3d', transform: flippedCard === 'leadership' ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+              >
+                {/* Front Side */}
+                <div
+                  className={`
+                    absolute inset-0 w-full h-full rounded-xl border-2 
+                    bg-gradient-to-br ${leadershipProfileLink.bgGradient} ${leadershipProfileLink.borderColor}
+                    flex flex-col items-center justify-center text-center p-2
+                    shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] 
+                    hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] 
+                    transition-all duration-200 transform translate-y-[1px]
+                    ${location === '/leadership-profile' ? 'ring-2 ring-white/30 shadow-[inset_0_4px_8px_rgba(0,0,0,0.8),inset_0_-4px_8px_rgba(255,255,255,0.2)]' : ''}
+                  `}
+                  style={{ backfaceVisibility: 'hidden' }}
+                >
+                  <User className={`w-5 h-5 sm:w-6 sm:h-6 ${leadershipProfileLink.textColor} mb-1`} />
+                  <div className={`font-bold text-xs sm:text-sm ${leadershipProfileLink.textColor} mb-1`}>{leadershipProfileLink.name}</div>
+                  <div className="text-[10px] sm:text-xs text-slate-300 opacity-80 leading-tight px-1 truncate max-w-full">{leadershipProfileLink.description}</div>
+                </div>
+
+                {/* Back Side */}
+                <div
+                  className={`
+                    absolute inset-0 w-full h-full rounded-xl border-2
+                    bg-gradient-to-br from-slate-800/90 to-slate-900/90 border-slate-600/50
+                    flex flex-col items-center justify-center text-center p-3
+                    shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] 
+                    transform translate-y-[1px]
+                  `}
+                  style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+                >
+                  <div className="text-xs text-slate-200 leading-tight px-1">
+                    {leadershipProfileLink.definition}
+                  </div>
+                </div>
+              </button>
+            </Link>
+          </div>
+
+          {/* Unit Links */}
           {units.map((unit) => {
             const IconComponent = unit.icon;
             const isActive = currentUnitId === unit.id || location === `/unit/${unit.id}`;
