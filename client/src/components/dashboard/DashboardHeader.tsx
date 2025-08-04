@@ -5,6 +5,7 @@
 import { Link } from 'wouter';
 import { Bell, Users, BookOpen, Eye, Share2, BarChart3, Brain, UserPlus, UserCheck } from 'lucide-react';
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import TeamCodeModal from '@/components/team-code-modal';
 import { User, Team } from '@/types/dashboard';
 
@@ -21,6 +22,20 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
   const userInitials = user?.firstName && user?.lastName 
     ? `${user.firstName[0]}${user.lastName[0]}`
     : user?.email?.[0]?.toUpperCase() || "U";
+    
+  // Fetch team members for the first team
+  const { data: teamMembers, isLoading: isLoadingMembers } = useQuery({
+    queryKey: ['/api/teams', teams?.[0]?.id, 'members'],
+    queryFn: async () => {
+      if (!teams?.[0]?.id) return [];
+      const response = await fetch(`/api/teams/${teams[0].id}/members`, {
+        credentials: 'include'
+      });
+      if (!response.ok) throw new Error('Failed to fetch team members');
+      return response.json();
+    },
+    enabled: !!teams?.[0]?.id,
+  });
 
   return (
     <nav 
@@ -50,15 +65,47 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
                     <span className="text-xs executive-text">Team {teams[0]?.code}</span>
                   </div>
                   <div className="flex -space-x-1">
-                    <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
-                      <span className="text-xs font-bold text-leather-dark">{userInitials}</span>
-                    </div>
-                    <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
-                      <span className="text-xs font-bold text-leather-dark">SJ</span>
-                    </div>
-                    <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center">
-                      <span className="text-xs font-bold text-leather-dark">MR</span>
-                    </div>
+                    {isLoadingMembers ? (
+                      // Loading state
+                      <>
+                        <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 bg-gradient-to-br from-gold-leaf/50 to-gold-leaf-dark/50 rounded-full border border-surface-primary shadow-sm animate-pulse" />
+                        <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 bg-gradient-to-br from-gold-leaf/50 to-gold-leaf-dark/50 rounded-full border border-surface-primary shadow-sm animate-pulse" />
+                      </>
+                    ) : teamMembers && teamMembers.length > 0 ? (
+                      // Display actual team members
+                      teamMembers.slice(0, 5).map((member: any, index: number) => {
+                        const memberInitials = member.user?.firstName && member.user?.lastName
+                          ? `${member.user.firstName[0]}${member.user.lastName[0]}`
+                          : member.user?.email?.[0]?.toUpperCase() || "?";
+                        const isCurrentUser = member.user?.id === user?.id;
+                        
+                        return (
+                          <div 
+                            key={member.id || index} 
+                            className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center relative group hover:z-10 transition-all hover:scale-110"
+                            title={`${member.user?.firstName || ''} ${member.user?.lastName || member.user?.email || ''}${isCurrentUser ? ' (You)' : ''}`}
+                          >
+                            <span className="text-xs font-bold text-leather-dark">{memberInitials}</span>
+                            {/* Online status indicator for current user */}
+                            {isCurrentUser && (
+                              <div className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-green-500 rounded-full border border-white animate-pulse"></div>
+                            )}
+                          </div>
+                        );
+                      })
+                    ) : (
+                      // Fallback to show current user if no team members
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 bg-gradient-to-br from-gold-leaf to-gold-leaf-dark rounded-full border border-surface-primary shadow-sm flex items-center justify-center relative">
+                        <span className="text-xs font-bold text-leather-dark">{userInitials}</span>
+                        <div className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-green-500 rounded-full border border-white animate-pulse"></div>
+                      </div>
+                    )}
+                    {/* Show +N indicator if more than 5 members */}
+                    {teamMembers && teamMembers.length > 5 && (
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 bg-gradient-to-br from-gray-600 to-gray-700 rounded-full border border-surface-primary shadow-sm flex items-center justify-center" title={`+${teamMembers.length - 5} more members`}>
+                        <span className="text-xs font-bold text-white">+{teamMembers.length - 5}</span>
+                      </div>
+                    )}
                   </div>
                 </div>
               ) : (
