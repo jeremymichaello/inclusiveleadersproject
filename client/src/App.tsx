@@ -11,6 +11,7 @@ import Landing from "@/pages/landing";
 import Signup from "@/pages/signup";
 
 // Lazy load all other pages for better performance
+const Page1 = lazy(() => import("@/pages/page-1"));
 const Dashboard = lazy(() => import("@/pages/dashboard"));
 const TeamSetup = lazy(() => import("@/pages/team-setup"));
 const Unit = lazy(() => import("@/pages/unit"));
@@ -54,6 +55,7 @@ function Router() {
       {isAuthenticated && (
         <Suspense fallback={LoadingFallback}>
           <Route path="/" component={Dashboard} />
+          <Route path="/page-1" component={Page1} />
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/team-setup" component={TeamSetup} />
           <Route path="/unit/:unitId" component={Unit} />
