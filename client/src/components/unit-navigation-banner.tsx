@@ -72,46 +72,58 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
             const isFlipped = flippedCard === unit.id;
             
             return (
-              <Link href={`/unit/${unit.id}`} key={unit.id}>
-                <div
-                  className="relative flex-1 h-[79.8px] sm:h-[95.8px] [perspective:1000px]"
-                  onMouseEnter={() => setFlippedCard(unit.id)}
-                  onMouseLeave={() => setFlippedCard(null)}
-                >
-                <div className={`
-                  relative w-full h-full transition-transform duration-500 [transform-style:preserve-3d] cursor-pointer
-                  ${isFlipped ? '[transform:rotateY(180deg)]' : ''}
-                `}>
-                  {/* Front Side */}
-                  <div className={`
-                    absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-xl border-2 
-                    bg-gradient-to-br ${unit.bgGradient} ${unit.borderColor}
-                    flex flex-col items-center justify-center text-center p-2
-                    shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] 
-                    hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] 
-                    transition-all duration-200 transform translate-y-[1px]
-                    ${isActive ? 'ring-2 ring-white/30 shadow-[inset_0_4px_8px_rgba(0,0,0,0.8),inset_0_-4px_8px_rgba(255,255,255,0.2)]' : ''}
-                  `}>
-                    <IconComponent className={`w-5 h-5 sm:w-6 sm:h-6 ${unit.textColor} mb-1`} />
-                    <div className={`font-bold text-xs sm:text-sm ${unit.textColor} mb-1`}>{unit.name}</div>
-                    <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">{unit.description}</div>
-                  </div>
-
-                  {/* Back Side */}
-                  <div className={`
-                    absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-xl border-2
-                    bg-gradient-to-br from-slate-800/90 to-slate-900/90 border-slate-600/50
-                    flex flex-col items-center justify-center text-center p-3
-                    shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] 
-                    transform translate-y-[1px]
-                  `}>
-                    <div className="text-xs text-slate-200 leading-tight px-1">
-                      {unit.definition}
+              <div
+                key={unit.id}
+                className="relative flex-1 h-[79.8px] sm:h-[95.8px]"
+                style={{ perspective: '1000px' }}
+                onMouseEnter={() => setFlippedCard(unit.id)}
+                onMouseLeave={() => setFlippedCard(null)}
+              >
+                <Link href={`/unit/${unit.id}`}>
+                  <button
+                    type="button"
+                    className={`
+                      relative w-full h-full transition-transform duration-500 cursor-pointer outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-xl
+                      ${isFlipped ? 'rotate-y-180' : ''}
+                    `}
+                    style={{ transformStyle: 'preserve-3d', transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+                  >
+                    {/* Front Side */}
+                    <div
+                      className={`
+                        absolute inset-0 w-full h-full rounded-xl border-2 
+                        bg-gradient-to-br ${unit.bgGradient} ${unit.borderColor}
+                        flex flex-col items-center justify-center text-center p-2
+                        shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] 
+                        hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] 
+                        transition-all duration-200 transform translate-y-[1px]
+                        ${isActive ? 'ring-2 ring-white/30 shadow-[inset_0_4px_8px_rgba(0,0,0,0.8),inset_0_-4px_8px_rgba(255,255,255,0.2)]' : ''}
+                      `}
+                      style={{ backfaceVisibility: 'hidden' }}
+                    >
+                      <IconComponent className={`w-5 h-5 sm:w-6 sm:h-6 ${unit.textColor} mb-1`} />
+                      <div className={`font-bold text-xs sm:text-sm ${unit.textColor} mb-1`}>{unit.name}</div>
+                      <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">{unit.description}</div>
                     </div>
-                  </div>
-                </div>
-                </div>
-              </Link>
+
+                    {/* Back Side */}
+                    <div
+                      className={`
+                        absolute inset-0 w-full h-full rounded-xl border-2
+                        bg-gradient-to-br from-slate-800/90 to-slate-900/90 border-slate-600/50
+                        flex flex-col items-center justify-center text-center p-3
+                        shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] 
+                        transform translate-y-[1px]
+                      `}
+                      style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+                    >
+                      <div className="text-xs text-slate-200 leading-tight px-1">
+                        {unit.definition}
+                      </div>
+                    </div>
+                  </button>
+                </Link>
+              </div>
             );
           })}
         </div>
