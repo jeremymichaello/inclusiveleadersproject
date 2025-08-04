@@ -32,7 +32,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
       <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8 py-6 sm:py-8 md:py-10 pt-[20px] pb-[20px]">
         <div className="flex justify-between items-center min-h-[60px] md:min-h-[80px]">
           {/* Brand - Always far left */}
-          <div className="flex items-center gap-2 md:gap-4 flex-shrink-0">
+          <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 mt-4">
             <img 
               src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
               alt="Leadership Star Logo" 
