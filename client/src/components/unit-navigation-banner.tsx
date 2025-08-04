@@ -74,7 +74,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
             return (
               <div
                 key={unit.id}
-                className="relative flex-1 h-20 sm:h-24 [perspective:1000px]"
+                className="relative flex-1 h-[79.9px] sm:h-[95.9px] [perspective:1000px]"
                 onMouseEnter={() => setFlippedCard(unit.id)}
                 onMouseLeave={() => setFlippedCard(null)}
               >
