@@ -785,61 +785,61 @@ export default function Dashboard() {
         </div>
       </main>
       {/* Window Sill - Primary Actions with Progress Stats, Status & Tools */}
-      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] before:absolute before:top-0 before:left-0 before:right-0 before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-40 mt-[0px] mb-[0px] pt-[8px] pb-[8px]">
-        <div className="max-w-3xl mx-auto px-2 pt-2 pb-1 ml-[188px] mr-[188px]">
-          <div className="flex items-center justify-start gap-2">
+      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-4 sm:border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] before:absolute before:top-0 before:left-0 before:right-0 before:h-1 sm:before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-40 pt-2 sm:pt-3 pb-2 sm:pb-3">
+        <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8">
+          <div className="flex items-center justify-evenly gap-1 sm:gap-2 flex-wrap">
             <button
               onClick={() => setShowJoinTeam(true)}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap"
+              className="luxury-card h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
             >
-              <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Join</span>
+              <span className="font-semibold text-xs sm:text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Join</span>
             </button>
             
             <button 
               onClick={() => window.location.href = "/api/logout"}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap"
+              className="luxury-card h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
             >
-              <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Logout</span>
+              <span className="font-semibold text-xs sm:text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors">Logout</span>
             </button>
             
             <Link href="/analytics">
-              <button className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap">
+              <button className="luxury-card h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0">
                 <BarChart3 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-                <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Analytics</span>
+                <span className="font-semibold text-xs sm:text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1 hidden sm:inline">Analytics</span>
               </button>
             </Link>
             
             <button 
               onClick={() => handleOpenModal('socialShare')}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap"
+              className="luxury-card h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
             >
               <Share2 className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-              <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Share</span>
+              <span className="font-semibold text-xs sm:text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1 hidden sm:inline">Share</span>
             </button>
             
             <button 
               onClick={() => handleOpenModal('sensoryLessons')}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap"
+              className="luxury-card h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
             >
               <Brain className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-              <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Mindfulness</span>
+              <span className="font-semibold text-xs sm:text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1 hidden sm:inline">Mindfulness</span>
             </button>
             
             <button 
               onClick={() => handleOpenModal('accessibility')}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap"
+              className="luxury-card h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
             >
               <Eye className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-              <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Accessibility</span>
+              <span className="font-semibold text-xs sm:text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1 hidden sm:inline">Accessibility</span>
             </button>
             
             <button 
               onClick={() => handleOpenModal('notifications')}
-              className="luxury-card h-8 px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group relative whitespace-nowrap"
+              className="luxury-card h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group relative whitespace-nowrap flex-shrink-0"
               title="Notifications"
             >
               <Bell className="w-3 h-3 text-gold-leaf group-hover:text-gold-leaf-light transition-colors" />
-              <span className="font-semibold text-xs gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1">Notifications</span>
+              <span className="font-semibold text-xs sm:text-sm gold-leaf-text group-hover:text-gold-leaf-light transition-colors ml-1 hidden sm:inline">Notifications</span>
               <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center border border-surface-primary shadow-lg">2</span>
             </button>
           </div>
