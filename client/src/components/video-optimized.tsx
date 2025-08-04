@@ -122,7 +122,7 @@ export default function VideoOptimized({
         onError={handleError}
         className="w-full h-full object-cover"
         style={{
-          filter: brightOverlay ? 'brightness(1.2) contrast(0.9)' : 'brightness(0.7) contrast(1.1)',
+          filter: 'none',
         }}
         aria-label="Background video"
       />
@@ -136,14 +136,6 @@ export default function VideoOptimized({
         </div>
       )}
       
-      {/* Video overlay - adjusted for theme */}
-      <div 
-        className={brightOverlay ? 
-          "absolute inset-0 bg-gradient-to-br from-white/70 via-blue-50/60 to-purple-50/70" :
-          "absolute inset-0 bg-gradient-to-br from-gray-900/30 via-gray-800/20 to-gray-900/40"
-        }
-        aria-hidden="true"
-      />
     </div>
   );
 }

@@ -22,8 +22,8 @@ export default function Landing() {
       >
         Skip to main content
       </a>
-      {/* Video Background with Light Overlay */}
-      <VideoBackground brightOverlay={true} />
+      {/* Video Background */}
+      <VideoBackground />
       {/* Video Controls for Accessibility */}
       <button
         onClick={() => {
