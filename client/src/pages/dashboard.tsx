@@ -134,22 +134,6 @@ export default function Dashboard() {
       {/* Unit Navigation Banner */}
       <UnitNavigationBanner />
       
-      {/* Top Action Buttons */}
-      <div className="w-full px-4 py-2">
-        <div className="max-w-7xl mx-auto flex justify-end gap-2">
-          <button
-            onClick={() => leadershipProfile ? setShowRetakeConfirmation(true) : setIsAssessmentOpen(true)}
-            className="text-xs bg-blue-700 hover:bg-blue-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium"
-          >
-            {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
-          </button>
-          <Link href="/leadership-styles">
-            <button className="text-xs bg-purple-700 hover:bg-purple-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium">
-              Compare Styles
-            </button>
-          </Link>
-        </div>
-      </div>
       {/* Fixed Left Navigation Button */}
       <button 
         onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
@@ -198,13 +182,28 @@ export default function Dashboard() {
                       <div className="space-y-4">
                     {/* Dynamic Leadership Introduction */}
                     <div className="rounded p-4 bg-gradient-to-br from-blue-950/90 to-indigo-950/90 border border-blue-800/60 shadow-lg pt-[4px] pb-[4px]">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center shadow-lg">
-                          <Compass className="w-6 h-6 text-white" />
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center shadow-lg">
+                            <Compass className="w-6 h-6 text-white" />
+                          </div>
+                          <div className="flex-1">
+                            <h2 className="text-lg font-bold text-blue-100 mb-1">Dynamic Leadership Traits</h2>
+                            <p className="text-xs text-blue-300">Leadership evolves with experience and context</p>
+                          </div>
                         </div>
-                        <div className="flex-1">
-                          <h2 className="text-lg font-bold text-blue-100 mb-1">Dynamic Leadership Traits</h2>
-                          <p className="text-xs text-blue-300">Leadership evolves with experience and context</p>
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => leadershipProfile ? setShowRetakeConfirmation(true) : setIsAssessmentOpen(true)}
+                            className="text-xs bg-blue-700 hover:bg-blue-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium"
+                          >
+                            {leadershipProfile ? 'Retake Assessment' : 'Take Assessment'}
+                          </button>
+                          <Link href="/leadership-styles">
+                            <button className="text-xs bg-purple-700 hover:bg-purple-600 text-white px-3 py-1 rounded-lg transition-colors duration-200 font-medium">
+                              Compare Styles
+                            </button>
+                          </Link>
                         </div>
                       </div>
                       
