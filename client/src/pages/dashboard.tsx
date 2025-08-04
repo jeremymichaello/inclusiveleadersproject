@@ -28,7 +28,7 @@ export default function Dashboard() {
   const [isSocialShareOpen, setIsSocialShareOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isSensoryLessonsOpen, setIsSensoryLessonsOpen] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
+
   const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
   const [showRetakeConfirmation, setShowRetakeConfirmation] = useState(false);
   const [showJoinTeam, setShowJoinTeam] = useState(false);
@@ -133,38 +133,16 @@ export default function Dashboard() {
       />
       {/* Unit Navigation Banner */}
       <UnitNavigationBanner />
-      {/* Fixed Left Navigation Button */}
-      <button 
-        onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
-        disabled={currentSlide === 0}
-        className="fixed left-4 top-1/2 transform -translate-y-1/2 bg-slate-800/60 border border-slate-600/40 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed z-50"
-      >
-        <ChevronLeft className="w-6 h-6 text-gold-leaf" />
-      </button>
-      {/* Fixed Right Navigation Button */}
-      <button 
-        onClick={() => setCurrentSlide(Math.min(7, currentSlide + 1))}
-        disabled={currentSlide === 7}
-        className="fixed right-4 top-1/2 transform -translate-y-1/2 bg-slate-800/60 border border-slate-600/40 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed z-50"
-      >
-        <ChevronRight className="w-6 h-6 text-gold-leaf" />
-      </button>
+
       {/* Main Leadership Journey Display */}
-      <main className="relative z-10 flex-1 flex flex-col min-h-0 px-4 mt-[9px] mb-[9px] pt-[18px] pb-[18px]">
-        <div className="max-w-4xl mx-auto">
+      <main className="relative z-10 flex-1 overflow-y-auto px-4 mt-[9px] mb-[9px] pt-[18px] pb-[18px]">
+        <div className="max-w-4xl mx-auto pb-32">
           
           {/* Central Journey Display */}
-          {/* Horizontal Slider Container */}
-          <div className="relative">
-            {/* Slides Container */}
-            <div className="overflow-hidden">
-              <div 
-                className="flex transition-all duration-700 ease-out"
-                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-              >
-                {/* Slide 0: Enhanced Leadership Overview */}
-                <div className="w-full flex-shrink-0 px-2">
-                  <ErrorBoundary>
+          <div className="space-y-6">
+            {/* Enhanced Leadership Overview */}
+            <div className="w-full">
+              <ErrorBoundary>
                     {isProfileLoading ? (
                       <DashboardLoadingSkeleton />
                     ) : profileError ? (
@@ -310,13 +288,13 @@ export default function Dashboard() {
                         </div>
                       </div>
                     )}
-                  </ErrorBoundary>
-                </div>
-                
-                {/* Slide 1: Evolution Tracking */}
-                <div className="w-full flex-shrink-0 px-2">
-                  <div className="rounded p-4 bg-indigo-950/80 border border-indigo-800/60 shadow-md h-full">
-                    <div className="flex items-center justify-between mb-3">
+              </ErrorBoundary>
+            </div>
+            
+            {/* Evolution Tracking */}
+            <div className="w-full">
+              <div className="rounded p-4 bg-indigo-950/80 border border-indigo-800/60 shadow-md">
+                <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <TrendingUp className="w-4 h-4 text-purple-400" />
                         <span className="text-sm font-semibold text-purple-200">
@@ -395,13 +373,13 @@ export default function Dashboard() {
                           <span className="text-blue-100">Analytical: 73%</span>
                         </div>
                       </div>
-                    </div>
-                  </div>
                 </div>
-                
-                {/* Slide 2: Primary Strengths */}
-                <div className="w-full flex-shrink-0 px-2">
-                  <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
+              </div>
+            </div>
+            
+            {/* Primary Strengths */}
+            <div className="w-full">
+              <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Target className="w-4 h-4 text-orange-400" />
@@ -474,12 +452,12 @@ export default function Dashboard() {
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-                
-                {/* Slide 3: Communication Style */}
-                <div className="w-full flex-shrink-0 px-2">
-                  <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
+              </div>
+            </div>
+            
+            {/* Communication Style */}
+            <div className="w-full">
+              <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Heart className="w-4 h-4 text-purple-400" />
@@ -564,12 +542,12 @@ export default function Dashboard() {
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-                
-                {/* Slide 4: Contextual Traits */}
-                <div className="w-full flex-shrink-0 px-2">
-                  <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
+              </div>
+            </div>
+            
+            {/* Contextual Traits */}
+            <div className="w-full">
+              <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Brain className="w-4 h-4 text-blue-400" />
@@ -645,12 +623,12 @@ export default function Dashboard() {
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-                
-                {/* Slide 5: Leadership Philosophy */}
-                <div className="w-full flex-shrink-0 px-2">
-                  <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md h-full">
+              </div>
+            </div>
+            
+            {/* Leadership Philosophy */}
+            <div className="w-full">
+              <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Lightbulb className="w-4 h-4 text-amber-400" />
@@ -733,12 +711,12 @@ export default function Dashboard() {
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-                
-                {/* Slide 6: Growth Areas & Stress Responses */}
-                <div className="w-full flex-shrink-0 px-2">
-                  <div className="grid grid-rows-2 gap-2 h-full">
+              </div>
+            </div>
+            
+            {/* Growth Areas & Stress Responses */}
+            <div className="w-full">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Growth Areas */}
                     <div className="rounded p-3 bg-slate-800/40 border border-slate-600/50 shadow-md">
                       <div className="flex items-center justify-between mb-2">
@@ -822,12 +800,12 @@ export default function Dashboard() {
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-                
-                {/* Slide 7: Page 1 - New Blank Page */}
-                <div className="w-full flex-shrink-0 px-2">
-                  <div className="rounded p-4 bg-gradient-to-br from-blue-950/80 to-purple-950/80 border border-blue-800/60 shadow-md h-full">
+              </div>
+            </div>
+            
+            {/* Page 1 - New Blank Page */}
+            <div className="w-full">
+              <div className="rounded p-4 bg-gradient-to-br from-blue-950/80 to-purple-950/80 border border-blue-800/60 shadow-md">
                     <div className="flex items-center justify-center h-full">
                       <div className="text-center">
                         <h2 className="text-2xl font-bold text-blue-100 mb-4">Page 1</h2>
@@ -846,30 +824,8 @@ export default function Dashboard() {
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
               </div>
             </div>
-            
-          </div>
-          
-          {/* Slide Indicators */}
-          <div className="flex justify-center items-center mt-6 space-x-2">
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((slideIndex) => (
-              <button
-                key={slideIndex}
-                onClick={() => setCurrentSlide(slideIndex)}
-                className={`transition-all duration-300 rounded-full ${
-                  currentSlide === slideIndex
-                    ? 'w-8 h-2 bg-gold-leaf shadow-lg shadow-gold-leaf/50'
-                    : 'w-2 h-2 bg-slate-400/70 border border-slate-300/50 hover:bg-gold-leaf/70 hover:border-gold-leaf/50 hover:scale-125'
-                } transform hover:shadow-md`}
-                aria-label={`Go to slide ${slideIndex + 1} of 8`}
-              />
-            ))}
-            <span className="ml-3 text-xs text-gold-leaf/70 font-medium">
-              {currentSlide + 1} of 8
-            </span>
           </div>
         </div>
       </main>
