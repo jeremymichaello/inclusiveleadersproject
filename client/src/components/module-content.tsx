@@ -3,10 +3,17 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Save } from "lucide-react";
+import { CheckCircle, Save, Download } from "lucide-react";
 import type { Module, UserProgress } from "@shared/schema";
 import MicroLearningObjectives from "@/components/micro-learning-objectives";
 import UnifiedBackground from "@/components/unified-background";
+import EducatorSpotlightCard from "@/components/educator-spotlight-card";
+import ProfessionalSpotlightCard from "@/components/professional-spotlight-card";
+import MeaningfulReadingsCard from "@/components/meaningful-readings-card";
+import InteractiveActivityCard from "@/components/interactive-activity-card";
+import ReflectionNotesCard from "@/components/reflection-notes-card";
+import { useToast } from "@/hooks/use-toast";
+import { getModuleContentData } from "../lib/module-content-data";
 
 interface ModuleContentProps {
   module: Module;
@@ -15,6 +22,8 @@ interface ModuleContentProps {
   onComplete: () => void;
   isCompleted: boolean;
   isSaving: boolean;
+  teamMembers?: { id: string; name: string }[];
+  currentUserId?: string;
 }
 
 export default function ModuleContent({ 
@@ -23,11 +32,16 @@ export default function ModuleContent({
   onSaveProgress, 
   onComplete, 
   isCompleted, 
-  isSaving 
+  isSaving,
+  teamMembers,
+  currentUserId
 }: ModuleContentProps) {
   const [reflections, setReflections] = useState((progress?.data as any)?.reflections || "");
   const [milestones, setMilestones] = useState<string[]>((progress?.data as any)?.milestones || []);
   const [newMilestone, setNewMilestone] = useState("");
+
+  const { toast } = useToast();
+  const moduleContent = getModuleContentData(module.id);
 
   const handleSave = () => {
     onSaveProgress({
@@ -35,6 +49,22 @@ export default function ModuleContent({
       milestones,
       timestamp: new Date().toISOString(),
     });
+  };
+
+  const handleExportPDF = async () => {
+    try {
+      // Placeholder for PDF export functionality
+      toast({
+        title: "PDF Export",
+        description: "PDF export functionality will be available soon.",
+      });
+    } catch (error) {
+      toast({
+        title: "Export Failed",
+        description: "Failed to export PDF. Please try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   const addMilestone = () => {
@@ -62,15 +92,36 @@ export default function ModuleContent({
 
   // Get module-specific content based on module ID
   const getModuleContent = () => {
-    // Handle all modules 1.1-4.8
+    // Handle all modules 1.1-4.8 with comprehensive template
     if (module.id.match(/^[1-4]\.[1-8]$/)) {
       const unitId = getUnitId(module.id);
       
       return (
         <div className="space-y-8">
+          {/* PDF Export Button */}
+          <div className="flex justify-end">
+            <Button
+              variant="outline"
+              onClick={handleExportPDF}
+              className="flex items-center gap-2"
+            >
+              <Download className="h-4 w-4" />
+              Export PDF
+            </Button>
+          </div>
+
           {/* Learning Objectives - Embedded for this module */}
           <MicroLearningObjectives moduleId={module.id} unitId={unitId} />
+
+          {/* Educator Spotlight */}
+          {moduleContent?.educator && (
+            <EducatorSpotlightCard 
+              educator={moduleContent.educator} 
+              moduleId={module.id} 
+            />
+          )}
           
+          {/* Module Overview Card */}
           <Card className="content-card border-orange-400/20">
             <CardHeader>
               <CardTitle className="font-serif text-2xl gradient-text">Module Overview</CardTitle>
@@ -82,68 +133,59 @@ export default function ModuleContent({
               <div className="bg-gray-800/50 p-4 rounded-lg">
                 <h4 className="font-semibold text-orange-400 mb-2">What You'll Learn</h4>
                 <ul className="space-y-2 text-gray-300">
-                  <li>• Core concepts and frameworks</li>
-                  <li>• Practical tools and techniques</li>
-                  <li>• Real-world applications</li>
-                  <li>• Team collaboration strategies</li>
+                  {moduleContent?.learningPoints?.map((point: string, index: number) => (
+                    <li key={index}>• {point}</li>
+                  )) || [
+                    <li key="1">• Core concepts and frameworks</li>,
+                    <li key="2">• Practical tools and techniques</li>,
+                    <li key="3">• Real-world applications</li>,
+                    <li key="4">• Team collaboration strategies</li>
+                  ]}
                 </ul>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="content-card border-orange-400/20">
-            <CardHeader>
-              <CardTitle className="font-serif text-2xl gradient-text">Interactive Activity</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-gray-300">
-                Engage with the content through this interactive exercise designed to deepen your understanding.
-              </p>
-              
-              <div className="space-y-3">
-                <div className="flex gap-3">
-                  <Input
-                    value={newMilestone}
-                    onChange={(e) => setNewMilestone(e.target.value)}
-                    placeholder="Add your insight or observation..."
-                    className="themed-input flex-1"
-                    onKeyPress={(e) => e.key === 'Enter' && addMilestone()}
-                  />
-                  <Button onClick={addMilestone} className="themed-btn">
-                    Add
-                  </Button>
-                </div>
+          {/* Professional Spotlight */}
+          {moduleContent?.professional && (
+            <ProfessionalSpotlightCard 
+              professional={moduleContent.professional} 
+              moduleId={module.id} 
+            />
+          )}
 
-                <div className="space-y-2">
-                  {milestones.map((milestone, index) => (
-                    <div key={index} className="flex items-center gap-3 p-3 bg-gray-800/50 rounded-lg">
-                      <span className="flex-1 text-gray-300">{milestone}</span>
-                      <button
-                        onClick={() => removeMilestone(index)}
-                        className="text-red-400 hover:text-red-300 text-sm"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          {/* Interactive Activity with Team Requirements */}
+          <InteractiveActivityCard
+            title="Interactive Activity"
+            description={moduleContent?.activityDescription || "Engage with the content through this interactive exercise designed to deepen your understanding."}
+            prompts={moduleContent?.activityPrompts || []}
+            milestones={milestones}
+            setMilestones={setMilestones}
+            teamMembers={teamMembers}
+            currentUserId={currentUserId}
+            onAddMilestone={addMilestone}
+            onRemoveMilestone={removeMilestone}
+            starCompassValues={moduleContent?.starCompassValues}
+          />
 
-          <Card className="content-card border-orange-400/20">
-            <CardHeader>
-              <CardTitle className="font-serif text-2xl gradient-text">Reflection & Notes</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Textarea
-                value={reflections}
-                onChange={(e) => setReflections(e.target.value)}
-                placeholder="What insights or questions emerged for you during this module?"
-                className="themed-input min-h-32"
-              />
-            </CardContent>
-          </Card>
+          {/* Meaningful Readings */}
+          {moduleContent?.readings && moduleContent.readings.length > 0 && (
+            <MeaningfulReadingsCard 
+              readings={moduleContent.readings} 
+              moduleId={module.id} 
+            />
+          )}
+
+          {/* Enhanced Reflection & Notes with Team Visibility */}
+          <ReflectionNotesCard
+            reflections={reflections}
+            setReflections={setReflections}
+            prompts={moduleContent?.reflectionPrompts || ["What insights or questions emerged for you during this module?"]}
+            currentUserId={currentUserId}
+            starCompassValues={moduleContent?.starCompassValues}
+            onSave={handleSave}
+            isSaving={isSaving}
+          />
         </div>
       );
     }

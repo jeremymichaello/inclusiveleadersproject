@@ -342,6 +342,45 @@ export const pollVotes = pgTable("poll_votes", {
   unique().on(table.pollId, table.userId, table.optionIndex),
 ]);
 
+// Team activity contributions table
+export const teamActivityContributions = pgTable("team_activity_contributions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }).notNull(),
+  moduleId: varchar("module_id").references(() => modules.id).notNull(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  contributions: jsonb("contributions").notNull().default(sql`'[]'::jsonb`), // Array of contribution strings
+  hasContributed: boolean("has_contributed").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  unique().on(table.teamId, table.moduleId, table.userId),
+]);
+
+// Shared team reflections table
+export const teamReflections = pgTable("team_reflections", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }).notNull(),
+  moduleId: varchar("module_id").references(() => modules.id).notNull(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  reflection: text("reflection").notNull(),
+  isVisible: boolean("is_visible").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  unique().on(table.teamId, table.moduleId, table.userId),
+]);
+
+// Module PDF exports table
+export const modulePDFExports = pgTable("module_pdf_exports", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  moduleId: varchar("module_id").references(() => modules.id).notNull(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  teamId: varchar("team_id").references(() => teams.id, { onDelete: "cascade" }),
+  exportData: jsonb("export_data").notNull(), // Contains all module content and user/team responses
+  fileUrl: varchar("file_url", { length: 500 }),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Peer recognition table with STAR Compass integration
 export const peerRecognitions = pgTable("peer_recognitions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -923,6 +962,32 @@ export const insertRitualTemplateSchema = createInsertSchema(ritualTemplates).om
   updatedAt: true,
   usageCount: true,
   averageRating: true,
+});
+
+// Types for team collaboration tables
+export type TeamActivityContribution = typeof teamActivityContributions.$inferSelect;
+export type InsertTeamActivityContribution = typeof teamActivityContributions.$inferInsert;
+export type TeamReflection = typeof teamReflections.$inferSelect;
+export type InsertTeamReflection = typeof teamReflections.$inferInsert;
+export type ModulePDFExport = typeof modulePDFExports.$inferSelect;
+export type InsertModulePDFExport = typeof modulePDFExports.$inferInsert;
+
+// Insert schemas for team collaboration features
+export const insertTeamActivityContributionSchema = createInsertSchema(teamActivityContributions).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertTeamReflectionSchema = createInsertSchema(teamReflections).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertModulePDFExportSchema = createInsertSchema(modulePDFExports).omit({
+  id: true,
+  createdAt: true,
 });
 
 // ===== PHASE 5: ADVANCED INNOVATION FEATURES =====

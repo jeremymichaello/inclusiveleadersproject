@@ -112,6 +112,16 @@ import {
   type InsertExtendedUserProfile,
   type OfflineDataSync,
   type InsertOfflineDataSync,
+  // Team collaboration types
+  type TeamActivityContribution,
+  type InsertTeamActivityContribution,
+  type TeamReflection,
+  type InsertTeamReflection,
+  type ModulePDFExport,
+  type InsertModulePDFExport,
+  teamActivityContributions,
+  teamReflections,
+  modulePDFExports,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, asc, count, inArray, gt, lt, isNull, notInArray, sql } from "drizzle-orm";
@@ -313,6 +323,14 @@ export interface IStorage {
   getPendingOfflineSync(userId: string): Promise<OfflineDataSync[]>;
   markOfflineSyncCompleted(syncId: string): Promise<OfflineDataSync>;
   markOfflineSyncFailed(syncId: string, error: string): Promise<OfflineDataSync>;
+  
+  // Team collaboration operations
+  upsertTeamActivityContribution(contribution: InsertTeamActivityContribution): Promise<TeamActivityContribution>;
+  getTeamActivityContributions(teamId: string, moduleId: string): Promise<TeamActivityContribution[]>;
+  upsertTeamReflection(reflection: InsertTeamReflection): Promise<TeamReflection>;
+  getTeamReflections(teamId: string, moduleId: string): Promise<TeamReflection[]>;
+  createModulePDFExport(pdfExport: InsertModulePDFExport): Promise<ModulePDFExport>;
+  getModulePDFExports(userId: string, moduleId: string): Promise<ModulePDFExport[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -2208,6 +2226,110 @@ export class DatabaseStorage implements IStorage {
       .where(eq(offlineDataSync.id, syncId))
       .returning();
     return result;
+  }
+
+  // Team collaboration operations
+  async upsertTeamActivityContribution(contribution: InsertTeamActivityContribution): Promise<TeamActivityContribution> {
+    const existingContribution = await db.select()
+      .from(teamActivityContributions)
+      .where(
+        and(
+          eq(teamActivityContributions.teamId, contribution.teamId),
+          eq(teamActivityContributions.moduleId, contribution.moduleId),
+          eq(teamActivityContributions.userId, contribution.userId)
+        )
+      )
+      .limit(1);
+
+    if (existingContribution.length > 0) {
+      const [updated] = await db.update(teamActivityContributions)
+        .set({
+          contributions: contribution.contributions,
+          hasContributed: contribution.hasContributed,
+          updatedAt: new Date(),
+        })
+        .where(eq(teamActivityContributions.id, existingContribution[0].id))
+        .returning();
+      return updated;
+    }
+
+    const [created] = await db.insert(teamActivityContributions)
+      .values(contribution)
+      .returning();
+    return created;
+  }
+
+  async getTeamActivityContributions(teamId: string, moduleId: string): Promise<TeamActivityContribution[]> {
+    return await db.select()
+      .from(teamActivityContributions)
+      .where(
+        and(
+          eq(teamActivityContributions.teamId, teamId),
+          eq(teamActivityContributions.moduleId, moduleId)
+        )
+      );
+  }
+
+  async upsertTeamReflection(reflection: InsertTeamReflection): Promise<TeamReflection> {
+    const existingReflection = await db.select()
+      .from(teamReflections)
+      .where(
+        and(
+          eq(teamReflections.teamId, reflection.teamId),
+          eq(teamReflections.moduleId, reflection.moduleId),
+          eq(teamReflections.userId, reflection.userId)
+        )
+      )
+      .limit(1);
+
+    if (existingReflection.length > 0) {
+      const [updated] = await db.update(teamReflections)
+        .set({
+          reflection: reflection.reflection,
+          isVisible: reflection.isVisible ?? true,
+          updatedAt: new Date(),
+        })
+        .where(eq(teamReflections.id, existingReflection[0].id))
+        .returning();
+      return updated;
+    }
+
+    const [created] = await db.insert(teamReflections)
+      .values(reflection)
+      .returning();
+    return created;
+  }
+
+  async getTeamReflections(teamId: string, moduleId: string): Promise<TeamReflection[]> {
+    return await db.select()
+      .from(teamReflections)
+      .where(
+        and(
+          eq(teamReflections.teamId, teamId),
+          eq(teamReflections.moduleId, moduleId),
+          eq(teamReflections.isVisible, true)
+        )
+      )
+      .orderBy(desc(teamReflections.updatedAt));
+  }
+
+  async createModulePDFExport(pdfExport: InsertModulePDFExport): Promise<ModulePDFExport> {
+    const [created] = await db.insert(modulePDFExports)
+      .values(pdfExport)
+      .returning();
+    return created;
+  }
+
+  async getModulePDFExports(userId: string, moduleId: string): Promise<ModulePDFExport[]> {
+    return await db.select()
+      .from(modulePDFExports)
+      .where(
+        and(
+          eq(modulePDFExports.userId, userId),
+          eq(modulePDFExports.moduleId, moduleId)
+        )
+      )
+      .orderBy(desc(modulePDFExports.createdAt));
   }
 }
 
