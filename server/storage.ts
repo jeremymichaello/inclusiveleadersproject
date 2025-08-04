@@ -1459,16 +1459,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getTeamRituals(teamId: string, includeInactive = false): Promise<TeamRitual[]> {
-    let query = db
-      .select()
-      .from(teamRituals)
-      .where(eq(teamRituals.teamId, teamId));
+    const conditions = [eq(teamRituals.teamId, teamId)];
     
     if (!includeInactive) {
-      query = query.where(eq(teamRituals.isActive, true));
+      conditions.push(eq(teamRituals.isActive, true));
     }
     
-    return await query.orderBy(desc(teamRituals.createdAt));
+    return await db
+      .select()
+      .from(teamRituals)
+      .where(and(...conditions))
+      .orderBy(desc(teamRituals.createdAt));
   }
 
   async getTeamRitualById(ritualId: string): Promise<TeamRitual | undefined> {
@@ -1513,14 +1514,14 @@ export class DatabaseStorage implements IStorage {
       whereConditions.push(eq(ritualSessions.ritualId, filters.ritualId));
     }
 
-    let query = db
+    const query = db
       .select()
       .from(ritualSessions)
       .where(and(...whereConditions))
       .orderBy(desc(ritualSessions.scheduledStart));
 
     if (filters?.limit) {
-      query = query.limit(filters.limit);
+      return await query.limit(filters.limit);
     }
 
     return await query;
@@ -1655,6 +1656,12 @@ export class DatabaseStorage implements IStorage {
   async getRitualAnalytics(teamId: string, filters?: { ritualId?: string; dateRange?: string }): Promise<any> {
     // This would contain complex analytics queries
     // For now, return basic session count and effectiveness scores
+    const conditions = [eq(ritualSessions.teamId, teamId)];
+    
+    if (filters?.ritualId) {
+      conditions.push(eq(ritualSessions.ritualId, filters.ritualId));
+    }
+
     let query = db
       .select({
         sessionCount: ritualSessions.id,
@@ -1662,11 +1669,7 @@ export class DatabaseStorage implements IStorage {
         completedSessions: ritualSessions.status
       })
       .from(ritualSessions)
-      .where(eq(ritualSessions.teamId, teamId));
-
-    if (filters?.ritualId) {
-      query = query.where(eq(ritualSessions.ritualId, filters.ritualId));
-    }
+      .where(and(...conditions));
 
     const results = await query;
     
@@ -1834,17 +1837,18 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getTimeCapsules(userId: string, filters?: { type?: string; isDelivered?: boolean }): Promise<TimeCapsule[]> {
-    let query = db.select().from(timeCapsules)
-      .where(eq(timeCapsules.userId, userId));
+    const conditions = [eq(timeCapsules.userId, userId)];
 
     if (filters?.type) {
-      query = query.where(eq(timeCapsules.type, filters.type));
+      conditions.push(eq(timeCapsules.type, filters.type));
     }
     if (filters?.isDelivered !== undefined) {
-      query = query.where(eq(timeCapsules.isDelivered, filters.isDelivered));
+      conditions.push(eq(timeCapsules.isDelivered, filters.isDelivered));
     }
 
-    return query.orderBy(desc(timeCapsules.createdAt));
+    return db.select().from(timeCapsules)
+      .where(and(...conditions))
+      .orderBy(desc(timeCapsules.createdAt));
   }
 
   async getScheduledTimeCapsules(): Promise<TimeCapsule[]> {
@@ -1882,14 +1886,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getLeadershipCanvases(userId: string, teamId?: string): Promise<LeadershipCanvas[]> {
-    let query = db.select().from(leadershipCanvases)
-      .where(eq(leadershipCanvases.userId, userId));
+    const conditions = [eq(leadershipCanvases.userId, userId)];
 
     if (teamId) {
-      query = query.where(eq(leadershipCanvases.teamId, teamId));
+      conditions.push(eq(leadershipCanvases.teamId, teamId));
     }
 
-    return query.orderBy(desc(leadershipCanvases.updatedAt));
+    return db.select().from(leadershipCanvases)
+      .where(and(...conditions))
+      .orderBy(desc(leadershipCanvases.updatedAt));
   }
 
   async getLeadershipCanvas(canvasId: string): Promise<LeadershipCanvas | undefined> {
@@ -1938,11 +1943,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getTeamInteractions(teamId: string, filters?: { timeframe?: string; interactionType?: string }): Promise<TeamInteraction[]> {
-    let query = db.select().from(teamInteractions)
-      .where(eq(teamInteractions.teamId, teamId));
+    const conditions = [eq(teamInteractions.teamId, teamId)];
 
     if (filters?.interactionType) {
-      query = query.where(eq(teamInteractions.interactionType, filters.interactionType));
+      conditions.push(eq(teamInteractions.interactionType, filters.interactionType));
     }
 
     if (filters?.timeframe) {
@@ -1958,10 +1962,12 @@ export class DatabaseStorage implements IStorage {
           timeframeDate.setMonth(timeframeDate.getMonth() - 1);
           break;
       }
-      query = query.where(gt(teamInteractions.timestamp, timeframeDate));
+      conditions.push(gt(teamInteractions.timestamp, timeframeDate));
     }
 
-    return query.orderBy(desc(teamInteractions.timestamp));
+    return db.select().from(teamInteractions)
+      .where(and(...conditions))
+      .orderBy(desc(teamInteractions.timestamp));
   }
 
   async analyzeTeamCommunicationPatterns(teamId: string): Promise<any> {
@@ -1996,17 +2002,17 @@ export class DatabaseStorage implements IStorage {
     };
 
     if (patterns.averageResponseTime > 60) {
-      frictionLevel.indicators.push('High response times detected');
+      (frictionLevel.indicators as string[]).push('High response times detected');
       frictionLevel.score += 20;
     }
 
     if (patterns.sentimentDistribution.negative > patterns.totalInteractions * 0.3) {
-      frictionLevel.indicators.push('High negative sentiment');
+      (frictionLevel.indicators as string[]).push('High negative sentiment');
       frictionLevel.score += 30;
     }
 
     if (patterns.averageEngagement < 5) {
-      frictionLevel.indicators.push('Low engagement levels');
+      (frictionLevel.indicators as string[]).push('Low engagement levels');
       frictionLevel.score += 25;
     }
 
@@ -2073,20 +2079,21 @@ export class DatabaseStorage implements IStorage {
 
   // Enhanced ROOTED System implementations
   async getRootedCards(filters?: { cardType?: string; category?: string; difficultyLevel?: number }): Promise<RootedCard[]> {
-    let query = db.select().from(rootedCards)
-      .where(eq(rootedCards.isActive, true));
+    const conditions = [eq(rootedCards.isActive, true)];
 
     if (filters?.cardType) {
-      query = query.where(eq(rootedCards.cardType, filters.cardType));
+      conditions.push(eq(rootedCards.cardType, filters.cardType));
     }
     if (filters?.category) {
-      query = query.where(eq(rootedCards.category, filters.category));
+      conditions.push(eq(rootedCards.category, filters.category));
     }
     if (filters?.difficultyLevel) {
-      query = query.where(eq(rootedCards.difficultyLevel, filters.difficultyLevel));
+      conditions.push(eq(rootedCards.difficultyLevel, filters.difficultyLevel));
     }
 
-    return query.orderBy(asc(rootedCards.createdAt));
+    return db.select().from(rootedCards)
+      .where(and(...conditions))
+      .orderBy(asc(rootedCards.createdAt));
   }
 
   async getRootedCard(cardId: string): Promise<RootedCard | undefined> {
@@ -2101,17 +2108,18 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserRootedSessions(userId: string, filters?: { sessionType?: string; completionStatus?: string }): Promise<UserRootedSession[]> {
-    let query = db.select().from(userRootedSessions)
-      .where(eq(userRootedSessions.userId, userId));
+    const conditions = [eq(userRootedSessions.userId, userId)];
 
     if (filters?.sessionType) {
-      query = query.where(eq(userRootedSessions.sessionType, filters.sessionType));
+      conditions.push(eq(userRootedSessions.sessionType, filters.sessionType));
     }
     if (filters?.completionStatus) {
-      query = query.where(eq(userRootedSessions.completionStatus, filters.completionStatus));
+      conditions.push(eq(userRootedSessions.completionStatus, filters.completionStatus));
     }
 
-    return query.orderBy(desc(userRootedSessions.createdAt));
+    return db.select().from(userRootedSessions)
+      .where(and(...conditions))
+      .orderBy(desc(userRootedSessions.createdAt));
   }
 
   async completeRootedSession(sessionId: string, insights: any, starCompassWorkflow: any): Promise<UserRootedSession> {
@@ -2134,14 +2142,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getLearningAnalytics(userId: string, analyticsType?: string): Promise<LearningAnalytics[]> {
-    let query = db.select().from(learningAnalytics)
-      .where(eq(learningAnalytics.userId, userId));
+    const conditions = [eq(learningAnalytics.userId, userId)];
 
     if (analyticsType) {
-      query = query.where(eq(learningAnalytics.analyticsType, analyticsType));
+      conditions.push(eq(learningAnalytics.analyticsType, analyticsType));
     }
 
-    return query.orderBy(desc(learningAnalytics.generatedAt));
+    return db.select().from(learningAnalytics)
+      .where(and(...conditions))
+      .orderBy(desc(learningAnalytics.generatedAt));
   }
 
   async getTeamLearningAnalytics(teamId: string): Promise<LearningAnalytics[]> {
@@ -2157,20 +2166,21 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getLearningRecommendations(userId: string, filters?: { priority?: string; recommendationType?: string }): Promise<LearningRecommendation[]> {
-    let query = db.select().from(learningRecommendations)
-      .where(and(
-        eq(learningRecommendations.userId, userId),
-        isNull(learningRecommendations.completedAt)
-      ));
+    const conditions = [
+      eq(learningRecommendations.userId, userId),
+      isNull(learningRecommendations.completedAt)
+    ];
 
     if (filters?.priority) {
-      query = query.where(eq(learningRecommendations.priority, filters.priority));
+      conditions.push(eq(learningRecommendations.priority, filters.priority));
     }
     if (filters?.recommendationType) {
-      query = query.where(eq(learningRecommendations.recommendationType, filters.recommendationType));
+      conditions.push(eq(learningRecommendations.recommendationType, filters.recommendationType));
     }
 
-    return query.orderBy(desc(learningRecommendations.createdAt));
+    return db.select().from(learningRecommendations)
+      .where(and(...conditions))
+      .orderBy(desc(learningRecommendations.createdAt));
   }
 
   async acceptLearningRecommendation(recommendationId: string): Promise<LearningRecommendation> {

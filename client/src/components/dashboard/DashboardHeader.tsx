@@ -70,7 +70,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
                       <>
                         <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 bg-gradient-to-br from-amber-300 to-amber-400 rounded-full border-2 border-amber-900 shadow-md animate-pulse" />
                         <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 bg-gradient-to-br from-amber-300 to-amber-400 rounded-full border-2 border-amber-900 shadow-md animate-pulse" />
-                      <>
+                      </>
                     ) : teamMembers && teamMembers.length > 0 ? (
                       // Display actual team members
                       teamMembers.slice(0, 5).map((member: any, index: number) => {
