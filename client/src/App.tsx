@@ -12,6 +12,7 @@ import Signup from "@/pages/signup";
 
 // Lazy load all other pages for better performance
 const Dashboard = lazy(() => import("@/pages/dashboard"));
+const TeamSetup = lazy(() => import("@/pages/team-setup"));
 const Unit = lazy(() => import("@/pages/unit"));
 const Module = lazy(() => import("@/pages/module"));
 const MyNotes = lazy(() => import("@/pages/my-notes"));
@@ -39,6 +40,11 @@ function Router() {
       {/* Public pages available for everyone */}
       <Route path="/" component={Landing} />
       <Route path="/signup" component={Signup} />
+      <Route path="/team-setup">
+        <Suspense fallback={LoadingFallback}>
+          <TeamSetup />
+        </Suspense>
+      </Route>
       
       {/* Protected routes only for authenticated users */}
       {!isLoading && isAuthenticated && (

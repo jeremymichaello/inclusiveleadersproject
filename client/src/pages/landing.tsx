@@ -1,34 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useLocation } from "wouter";
-import { useAuth } from "@/hooks/useAuth";
-import VideoBackground from "@/components/video-background";
-import AuthModal from "@/components/auth-modal";
-import TeamCodeModal from "@/components/team-code-modal";
+import PasswordEntryModal from "@/components/password-entry-modal";
 
 export default function Landing() {
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const [showTeamModal, setShowTeamModal] = useState(false);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [, setLocation] = useLocation();
-  const { isAuthenticated } = useAuth();
 
   const handleEnter = () => {
-    if (isAuthenticated) {
-      // If already authenticated, go directly to dashboard
-      setLocation('/dashboard');
-    } else {
-      // Go directly to authentication
-      window.location.href = '/api/login';
-    }
-  };
-
-  const handleJoinTeam = () => {
-    if (isAuthenticated) {
-      // If already authenticated, go directly to team setup
-      setLocation('/team-setup');
-    } else {
-      // If not authenticated, show team code modal
-      setShowTeamModal(true);
-    }
+    setShowPasswordModal(true);
   };
 
   return (
@@ -40,33 +19,8 @@ export default function Landing() {
       >
         Skip to main content
       </a>
-      {/* Video Background with Accessibility */}
-      <div 
-        role="img" 
-        aria-label="Professional leadership development background video showing modern office environments and collaborative workspaces"
-      >
-        <VideoBackground />
-      </div>
-      {/* Pause Video Button for Accessibility */}
-      <button
-        onClick={() => {
-          const video = document.querySelector('video');
-          if (video) {
-            if (video.paused) {
-              video.play();
-            } else {
-              video.pause();
-            }
-          }
-        }}
-        className="fixed top-4 right-4 z-20 p-2 bg-black bg-opacity-75 text-white rounded-full hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-white transition-all"
-        aria-label="Pause or play background video"
-        title="Pause/Play Video"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-        </svg>
-      </button>
+      {/* Light Background */}
+      <div className="fixed inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 -z-10" />
       {/* Main Content - All the way to the right */}
       <main 
         id="main-content"
@@ -88,28 +42,21 @@ Project`}</h1>
           <div className="flex justify-end" role="group" aria-label="Get started options">
             <button 
               onClick={handleEnter}
-              className="font-display gradient-text shadow-xl hover:shadow-2xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent transition-all bg-transparent border-2 border-white/30 hover:border-white/50 rounded-lg inline-block text-[18px]"
+              className="font-display bg-blue-600 hover:bg-blue-700 text-white shadow-xl hover:shadow-2xl px-8 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all rounded-lg inline-block text-[18px] font-semibold"
               aria-describedby="enter-desc"
             >
-              {isAuthenticated ? 'Continue to Dashboard' : 'Enter'}
+              Enter with Invite Code
             </button>
             <span id="enter-desc" className="sr-only">
-              {isAuthenticated 
-                ? 'Navigate to your personal dashboard to access leadership training'
-                : 'Create an account or sign in to start your leadership journey'
-              }
+              Enter your invite code to start your leadership journey
             </span>
           </div>
         </div>
       </main>
-      {/* Modals */}
-      <AuthModal 
-        isOpen={showAuthModal} 
-        onClose={() => setShowAuthModal(false)} 
-      />
-      <TeamCodeModal 
-        isOpen={showTeamModal} 
-        onClose={() => setShowTeamModal(false)} 
+      {/* Password Entry Modal */}
+      <PasswordEntryModal 
+        isOpen={showPasswordModal} 
+        onClose={() => setShowPasswordModal(false)} 
       />
       {/* WCAG Compliant Styling */}
       <style dangerouslySetInnerHTML={{
@@ -145,11 +92,9 @@ Project`}</h1>
             box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.5) !important;
           }
           
-          /* Ensure text contrast over video */
+          /* Ensure text contrast over light background */
           .gradient-text {
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 
-                         0 0 8px rgba(0, 0, 0, 0.6) !important;
-            filter: contrast(1.2) !important;
+            filter: contrast(1.1) !important;
           }
           
           /* Ensure clean full-screen layout for deployment */

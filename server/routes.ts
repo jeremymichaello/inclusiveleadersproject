@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth, isAuthenticated } from "./passwordAuth";
 import { 
   insertTeamSchema, 
   insertTeamMemberSchema, 
@@ -42,21 +42,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   await storage.initializeDefaultData();
 
   // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
+  // Auth routes are handled in passwordAuth.ts now
 
   // Team routes
   app.post('/api/teams', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const teamData = insertTeamSchema.parse({
         ...req.body,
         code: generateTeamCode(),
@@ -81,7 +72,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/teams/join', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { code } = req.body;
 
       if (!code) {
@@ -108,7 +99,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/teams/my', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const teams = await storage.getUserTeams(userId);
       res.json(teams);
     } catch (error) {
@@ -167,7 +158,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Progress routes
   app.get('/api/progress/user', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const progress = await storage.getAllUserProgress(userId);
       res.json(progress);
     } catch (error) {
@@ -178,7 +169,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/progress/user/:unitId', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { unitId } = req.params;
       const progress = await storage.getUserProgressByUnit(userId, unitId);
       res.json(progress);
@@ -190,7 +181,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/progress', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const progressData = insertUserProgressSchema.parse({
         ...req.body,
         userId,
@@ -225,7 +216,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Notes routes  
   app.get('/api/notes/all', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const notes = await storage.getAllUserNotes(userId);
       res.json(notes);
     } catch (error) {
@@ -237,7 +228,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Discussion routes
   app.post('/api/discussions', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const discussionData = insertDiscussionSchema.parse({
         ...req.body,
         userId,
@@ -265,7 +256,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/discussions/:discussionId/replies', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { discussionId } = req.params;
       const replyData = insertDiscussionReplySchema.parse({
         ...req.body,
@@ -294,7 +285,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/discussions/:discussionId/vote', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { discussionId } = req.params;
       const voteData = insertDiscussionVoteSchema.parse({
         ...req.body,
@@ -313,7 +304,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Poll routes
   app.post('/api/polls', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const pollData = insertPollSchema.parse({
         ...req.body,
         userId,
@@ -341,7 +332,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/polls/:pollId/vote', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { pollId } = req.params;
       const voteData = insertPollVoteSchema.parse({
         ...req.body,
@@ -360,7 +351,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Peer recognition routes
   app.post('/api/peer-recognition', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const recognitionData = insertPeerRecognitionSchema.parse({
         ...req.body,
         fromUserId: userId,
@@ -422,7 +413,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Leadership Profile routes
   app.get('/api/profile/leadership', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const profile = await storage.getLeadershipProfile(userId);
       res.json(profile);
     } catch (error) {
@@ -433,7 +424,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/profile/leadership', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const profileData = insertLeadershipProfileSchema.parse({
         ...req.body,
         userId,
@@ -460,7 +451,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.put('/api/profile/leadership', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const updates = req.body;
       const profile = await storage.updateLeadershipProfile(userId, updates);
       res.json(profile);
@@ -472,7 +463,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/profile/leadership/evolve', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { 
         moduleId, 
         moduleTitle, 
@@ -578,7 +569,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Assessment routes
   app.post('/api/assessments', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const assessmentData = insertAssessmentSchema.parse({
         ...req.body,
         assessorId: userId,
@@ -594,7 +585,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/assessments/received', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const assessments = await storage.getAssessmentsForUser(userId);
       res.json(assessments);
     } catch (error) {
@@ -605,7 +596,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/assessments/pending', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const assessments = await storage.getPendingAssessments(userId);
       res.json(assessments);
     } catch (error) {
@@ -629,7 +620,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // User Analytics routes
   app.get('/api/analytics/user', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const analytics = await storage.getUserAnalytics(userId);
       res.json(analytics);
     } catch (error) {
@@ -640,7 +631,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/analytics/login-streak', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const analytics = await storage.updateLoginStreak(userId);
       res.json(analytics);
     } catch (error) {
@@ -652,7 +643,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Advanced Analytics endpoints
   app.get('/api/analytics/progress-trends', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { timeRange = '30d' } = req.query;
       
       // Get user progress over time (mock data for now)
@@ -679,7 +670,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/analytics/learning-insights', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       
       // Generate personalized learning insights
       const insights = [
@@ -730,7 +721,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/analytics/unit-progress', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       
       // Get progress by unit (mock data for now)
       const unitProgress = [
@@ -749,7 +740,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/analytics/engagement-breakdown', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       
       // Get engagement breakdown (mock data)
       const engagement = [
@@ -798,7 +789,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/analytics/learning-path-recommendations', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       
       // Generate learning path recommendations
       const recommendations = [
@@ -841,7 +832,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ROOTED Reflection routes
   app.post('/api/reflections', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const reflectionData = insertReflectionEntrySchema.parse({
         ...req.body,
         userId,
@@ -857,7 +848,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/reflections/user', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { moduleId } = req.query;
       const reflections = await storage.getReflectionsByUser(userId, moduleId as string);
       res.json(reflections);
@@ -910,7 +901,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Team Ritual routes
   app.post('/api/team-rituals', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const ritualData = insertTeamRitualSchema.parse({
         ...req.body,
         createdBy: userId,
@@ -953,7 +944,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/team-rituals/:ritualId', isAuthenticated, async (req: any, res) => {
     try {
       const { ritualId } = req.params;
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       
       // Verify user has permission to edit this ritual
       const ritual = await storage.getTeamRitualById(ritualId);
@@ -981,7 +972,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete('/api/team-rituals/:ritualId', isAuthenticated, async (req: any, res) => {
     try {
       const { ritualId } = req.params;
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       
       // Verify user has permission to delete this ritual
       const ritual = await storage.getTeamRitualById(ritualId);
@@ -1008,7 +999,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Ritual Session routes
   app.post('/api/ritual-sessions', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const sessionData = insertRitualSessionSchema.parse({
         ...req.body,
         facilitatorId: userId,
@@ -1055,7 +1046,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/ritual-sessions/:sessionId/start', isAuthenticated, async (req: any, res) => {
     try {
       const { sessionId } = req.params;
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       
       const session = await storage.startRitualSession(sessionId, userId);
       res.json(session);
@@ -1068,7 +1059,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/ritual-sessions/:sessionId/complete', isAuthenticated, async (req: any, res) => {
     try {
       const { sessionId } = req.params;
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { effectivenessScore, qualityMetrics, facilitatorNotes, actionItems } = req.body;
       
       const session = await storage.completeRitualSession(sessionId, userId, {
@@ -1088,7 +1079,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/ritual-sessions/:sessionId/participants', isAuthenticated, async (req: any, res) => {
     try {
       const { sessionId } = req.params;
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const participantData = insertRitualParticipantSchema.parse({
         ...req.body,
         sessionId,
@@ -1117,7 +1108,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/ritual-participants/:participantId/feedback', isAuthenticated, async (req: any, res) => {
     try {
       const { participantId } = req.params;
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { participationLevel, contributionScore, personalEffectiveness, feedbackProvided, insights, followUpCommitments } = req.body;
       
       // Verify user can update this participant record
@@ -1303,7 +1294,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/ai/learning-optimization', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       // Mock learning path optimization - replace with actual AI optimization
       const optimization = {
         userId,
@@ -1659,7 +1650,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Gamification API routes
   app.get('/api/gamification/user-stats', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const stats = await storage.getUserGamificationStats(userId);
       res.json(stats);
     } catch (error) {
@@ -1670,7 +1661,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/gamification/team-stats', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const stats = await storage.getTeamGamificationStats(userId);
       res.json(stats);
     } catch (error) {
@@ -1681,7 +1672,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/gamification/badges', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const badges = await storage.getUserBadges(userId);
       res.json(badges);
     } catch (error) {
@@ -1692,7 +1683,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/gamification/streak-data', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const streakData = await storage.getUserStreakData(userId);
       res.json(streakData);
     } catch (error) {
@@ -1713,7 +1704,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/gamification/habits', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const habits = await storage.getUserHabits(userId);
       res.json(habits);
     } catch (error) {
@@ -1724,7 +1715,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/gamification/simulation-scenarios', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const scenarios = await storage.getSimulationScenarios(userId);
       res.json(scenarios);
     } catch (error) {
@@ -1735,7 +1726,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/gamification/simulation-results', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const results = await storage.getSimulationResults(userId);
       res.json(results);
     } catch (error) {
@@ -1746,7 +1737,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/gamification/active-simulation', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const activeSimulation = await storage.getActiveSimulation(userId);
       res.json(activeSimulation);
     } catch (error) {
@@ -1757,7 +1748,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/gamification/start-simulation', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { scenarioId } = req.body;
       const simulation = await storage.startSimulation(userId, scenarioId);
       res.json(simulation);
@@ -1769,7 +1760,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/gamification/submit-decision', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { simulationId, decisionId } = req.body;
       const result = await storage.submitSimulationDecision(userId, simulationId, decisionId);
       res.json(result);
@@ -1841,7 +1832,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Time Capsule System API endpoints
   app.post('/api/time-capsules', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const capsuleData = insertTimeCapsuleSchema.parse({
         ...req.body,
         userId,
@@ -1857,7 +1848,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/time-capsules', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { type, isDelivered } = req.query;
       
       const filters = {
@@ -1899,7 +1890,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Leadership Canvas Builder API endpoints
   app.post('/api/leadership-canvas', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const canvasData = insertLeadershipCanvasSchema.parse({
         ...req.body,
         userId,
@@ -1915,7 +1906,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/leadership-canvas', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { teamId } = req.query;
       const canvases = await storage.getLeadershipCanvases(userId, teamId as string);
       res.json(canvases);
@@ -1993,7 +1984,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/team-interactions', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const interactionData = insertTeamInteractionSchema.parse({
         ...req.body,
         fromUserId: userId,
@@ -2061,7 +2052,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Cultural Contexts API endpoints
   app.post('/api/cultural-context', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const contextData = insertCulturalContextSchema.parse({
         ...req.body,
         userId,
@@ -2077,7 +2068,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/cultural-context', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const context = await storage.getCulturalContext(userId);
       res.json(context);
     } catch (error) {
@@ -2088,7 +2079,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.put('/api/cultural-context', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const updates = req.body;
       const context = await storage.updateCulturalContext(userId, updates);
       res.json(context);
@@ -2143,7 +2134,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/rooted-sessions', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const sessionData = insertUserRootedSessionSchema.parse({
         ...req.body,
         userId,
@@ -2159,7 +2150,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/rooted-sessions', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { sessionType, completionStatus } = req.query;
       
       const filters = {
@@ -2190,7 +2181,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Learning Analytics API endpoints
   app.post('/api/learning-analytics', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const analyticsData = insertLearningAnalyticsSchema.parse({
         ...req.body,
         userId,
@@ -2206,7 +2197,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/learning-analytics', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { analyticsType } = req.query;
       const analytics = await storage.getLearningAnalytics(userId, analyticsType as string);
       res.json(analytics);
@@ -2230,7 +2221,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Smart Learning Recommendations API endpoints
   app.post('/api/learning-recommendations', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const recommendationData = insertLearningRecommendationSchema.parse({
         ...req.body,
         userId,
@@ -2246,7 +2237,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/learning-recommendations', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { priority, recommendationType } = req.query;
       
       const filters = {
@@ -2286,7 +2277,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/learning-recommendations/generate', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const recommendations = await storage.generateSmartRecommendations(userId);
       res.json(recommendations);
     } catch (error) {
@@ -2298,7 +2289,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Extended User Profile API endpoints
   app.get('/api/extended-profile', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const profile = await storage.getExtendedUserProfile(userId);
       res.json(profile);
     } catch (error) {
@@ -2309,7 +2300,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.put('/api/extended-profile', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const profileData = insertExtendedUserProfileSchema.parse(req.body);
       const profile = await storage.upsertExtendedUserProfile(userId, profileData);
       res.json(profile);
@@ -2322,7 +2313,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // PWA Offline Data Sync API endpoints
   app.post('/api/offline-sync', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const syncData = insertOfflineDataSyncSchema.parse({
         ...req.body,
         userId,
@@ -2338,7 +2329,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/offline-sync/pending', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const pendingSync = await storage.getPendingOfflineSync(userId);
       res.json(pendingSync);
     } catch (error) {
