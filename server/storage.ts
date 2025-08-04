@@ -568,15 +568,15 @@ export class DatabaseStorage implements IStorage {
 
     // Insert modules for each unit
     const moduleData = [
-      // North Unit modules
-      { unitId: "north", title: "Module 1.1: Foundational Identity", description: "Explore your core identity and values", order: 1 },
-      { unitId: "north", title: "Module 1.2: Narrative Memory", description: "Craft your collective story", order: 2 },
-      { unitId: "north", title: "Module 1.3: Contextual Embedding", description: "Understand your environmental context", order: 3 },
-      { unitId: "north", title: "Module 1.4: Purpose Activation", description: "Activate your core purpose", order: 4 },
-      { unitId: "north", title: "Module 1.5: Reflection Practice", description: "Develop reflective inquiry habits", order: 5 },
-      { unitId: "north", title: "Module 1.6: Wisdom Integration", description: "Integrate learnings into practice", order: 6 },
-      { unitId: "north", title: "Module 1.7: Identity Evolution", description: "Navigate identity development", order: 7 },
-      { unitId: "north", title: "Module 1.8: Future Self", description: "Envision your future leadership", order: 8 },
+      // North Unit modules - Based on detailed specification
+      { unitId: "north", title: "Module 1.1: Foundational Identity", description: "Discover Your Team DNA - Explore the heartbeat of your team by discovering the values that truly connect and inspire each member.", order: 1 },
+      { unitId: "north", title: "Module 1.2: Narrative Memory", description: "Craft Your Collective Story - Celebrate your team's journey by weaving individual experiences into a powerful, collective story that honors every voice.", order: 2 },
+      { unitId: "north", title: "Module 1.3: Contextual Embedding", description: "Navigate Your Environment - Empower your team to confidently navigate the complex world around you through environmental awareness.", order: 3 },
+      { unitId: "north", title: "Module 1.4: Purpose Activation", description: "Ignite Your Mission - Transform your team's shared dreams and ambitions into heartfelt, meaningful actions through inclusive engagement.", order: 4 },
+      { unitId: "north", title: "Module 1.5: Value Networks", description: "Master Your Connections - Unlock the power of meaningful connections by deeply appreciating and nurturing your relationships.", order: 5 },
+      { unitId: "north", title: "Module 1.6: Relational Dynamics", description: "Strengthen Your Bonds - Nurture a warm and supportive team environment by celebrating each person's unique strengths and communication style.", order: 6 },
+      { unitId: "north", title: "Module 1.7: Cognitive Resonance", description: "Align Your Mindset - Create clarity and harmony by uncovering and shifting thought patterns that might limit collective growth.", order: 7 },
+      { unitId: "north", title: "Module 1.8: Vision Realization", description: "Achieve Your Dreams - Dream boldly about your team's future and create inspiring pathways with heartfelt rituals that keep your purpose alive.", order: 8 },
 
       // East Unit modules  
       { unitId: "east", title: "Module 2.1: System Mapping", description: "Map organizational systems", order: 1 },

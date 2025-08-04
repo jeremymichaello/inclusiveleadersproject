@@ -13,6 +13,7 @@ import StarCompassAssessment from "@/components/leadership-assessment";
 import ErrorBoundary from "@/components/error-boundary";
 import DashboardLoadingSkeleton from "@/components/dashboard-loading-skeleton";
 import { TooltipTerm } from "@/components/tooltip-term";
+import UnitNavigationBanner from "@/components/unit-navigation-banner";
 
 import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
@@ -128,6 +129,9 @@ export default function Dashboard() {
         teams={teams}
         onOpenModal={handleOpenModal}
       />
+      
+      {/* Unit Navigation Banner */}
+      <UnitNavigationBanner />
       {/* Fixed Left Navigation Button */}
       <button 
         onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}

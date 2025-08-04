@@ -6,6 +6,7 @@ import { ArrowLeft, PlayCircle, CheckCircle } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import Starfield from "@/components/starfield";
+import UnitNavigationBanner from "@/components/unit-navigation-banner";
 
 export default function Unit() {
   const { unitId } = useParams();
@@ -77,6 +78,9 @@ export default function Unit() {
   return (
     <div className="relative min-h-screen">
       <Starfield />
+      
+      {/* Unit Navigation Banner */}
+      <UnitNavigationBanner currentUnitId={unitId} />
       
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
