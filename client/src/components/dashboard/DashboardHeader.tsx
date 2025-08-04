@@ -30,15 +30,15 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
       aria-label="Main navigation"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[16px] pb-[16px]">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-20">
           {/* Brand */}
           <div className="flex items-center gap-4">
             <img 
               src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
               alt="Leadership Star Logo" 
-              className="h-16 w-auto rounded-lg shadow-lg object-cover"
+              className="h-20 w-auto rounded-lg shadow-lg object-cover"
             />
-            <h2 className="font-display text-xl gold-leaf-text">Inclusive Leaders Project</h2>
+            <h2 className="font-display text-2xl font-bold gold-leaf-text">Inclusive Leaders Project</h2>
           </div>
           
           <div className="flex items-center space-x-4">
