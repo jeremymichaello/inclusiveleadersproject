@@ -8,7 +8,7 @@ import { Link } from "wouter";
 import { ArrowLeft, Star, Users, Brain, Target, Compass, Lightbulb, Shield, Zap } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import Starfield from "@/components/starfield";
-import UnitNavigationBanner from "@/components/unit-navigation-banner";
+
 
 export default function LeadershipStylesComparison() {
   const { user, isLoading } = useAuth();
@@ -203,9 +203,6 @@ export default function LeadershipStylesComparison() {
   return (
     <div className="relative min-h-screen">
       <Starfield />
-      
-      {/* Unit Navigation Banner */}
-      <UnitNavigationBanner />
       
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
