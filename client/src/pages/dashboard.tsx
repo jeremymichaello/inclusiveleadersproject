@@ -183,14 +183,9 @@ export default function Dashboard() {
                     {/* Dynamic Leadership Introduction */}
                     <div className="rounded p-4 bg-gradient-to-br from-blue-950/90 to-indigo-950/90 border border-blue-800/60 shadow-lg pt-[4px] pb-[4px]">
                       <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center shadow-lg">
-                            <Compass className="w-6 h-6 text-white" />
-                          </div>
-                          <div className="flex-1">
-                            <h2 className="text-lg font-bold text-blue-100 mb-1">Dynamic Leadership Traits</h2>
-                            <p className="text-xs text-blue-300">Leadership evolves with experience and context</p>
-                          </div>
+                        <div>
+                          <h2 className="text-lg font-bold text-blue-100 mb-1">Dynamic Leadership Traits</h2>
+                          <p className="text-xs text-blue-300">Leadership evolves with experience and context</p>
                         </div>
                         <div className="flex gap-2">
                           <button
