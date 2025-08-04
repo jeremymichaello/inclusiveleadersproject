@@ -150,8 +150,8 @@ export default function Dashboard() {
         <ChevronRight className="w-6 h-6 text-gold-leaf" />
       </button>
       {/* Main Leadership Journey Display */}
-      <main className="relative z-10 flex-1 flex flex-col justify-center min-h-0 pt-[75px] pb-[75px] pl-[1px] pr-[1px] ml-[0px] mr-[0px] mt-[-59px] mb-[-59px]">
-        <div className="max-w-3xl mx-auto px-2">
+      <main className="relative z-10 flex-1 flex flex-col justify-center min-h-0 pt-[20px] pb-[20px] px-4">
+        <div className="max-w-4xl mx-auto">
           
           {/* Central Journey Display */}
           {/* Horizontal Slider Container */}
@@ -197,41 +197,15 @@ export default function Dashboard() {
                         </p>
                       </div>
                       
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="flex items-center gap-1">
-                          <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
-                          <div className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-pulse" style={{animationDelay: '0.3s'}}></div>
-                          <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{animationDelay: '0.6s'}}></div>
-                          <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" style={{animationDelay: '0.9s'}}></div>
-                        </div>
-                        <span className="text-xs text-blue-200">Traits evolving continuously</span>
-                      </div>
-                    </div>
-
-                    {/* Leadership Archetype Profile */}
-                    <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md">
                       <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-md">
-                            {leadershipProfile?.profileType === 'Visionary' ? <Star className="w-5 h-5 text-white" /> :
-                             leadershipProfile?.profileType === 'Collaborator' ? <Users className="w-5 h-5 text-white" /> :
-                             leadershipProfile?.profileType === 'Strategist' ? <Brain className="w-5 h-5 text-white" /> :
-                             leadershipProfile?.profileType === 'Executor' ? <Target className="w-5 h-5 text-white" /> :
-                             <Compass className="w-5 h-5 text-white" />}
+                        <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1">
+                            <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+                            <div className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-pulse" style={{animationDelay: '0.3s'}}></div>
+                            <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{animationDelay: '0.6s'}}></div>
+                            <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" style={{animationDelay: '0.9s'}}></div>
                           </div>
-                          <div>
-                            <span className="text-sm font-semibold text-blue-200">
-                              <TooltipTerm content="Your primary leadership archetype - the foundational pattern that shapes your approach to leading others">
-                                Your Leadership Archetype
-                              </TooltipTerm>
-                            </span>
-                            <div className="flex items-center gap-2 mt-1">
-                              <span className="text-lg font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive Leader'}</span>
-                              <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
-                                Primary
-                              </span>
-                            </div>
-                          </div>
+                          <span className="text-xs text-blue-200">Traits evolving continuously</span>
                         </div>
                         <div className="flex gap-2">
                           <button
@@ -247,8 +221,34 @@ export default function Dashboard() {
                           </Link>
                         </div>
                       </div>
+                    </div>
+
+                    {/* Leadership Archetype Profile */}
+                    <div className="rounded p-4 bg-blue-950/80 border border-blue-800/60 shadow-md">
+                      <div className="flex items-center gap-4 mb-3">
+                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-md">
+                          {leadershipProfile?.profileType === 'Visionary' ? <Star className="w-5 h-5 text-white" /> :
+                           leadershipProfile?.profileType === 'Collaborator' ? <Users className="w-5 h-5 text-white" /> :
+                           leadershipProfile?.profileType === 'Strategist' ? <Brain className="w-5 h-5 text-white" /> :
+                           leadershipProfile?.profileType === 'Executor' ? <Target className="w-5 h-5 text-white" /> :
+                           <Compass className="w-5 h-5 text-white" />}
+                        </div>
+                        <div className="flex-1">
+                          <span className="text-sm font-semibold text-blue-200">
+                            <TooltipTerm content="Your primary leadership archetype - the foundational pattern that shapes your approach to leading others">
+                              Your Leadership Archetype
+                            </TooltipTerm>
+                          </span>
+                          <div className="flex items-center gap-2 mt-1">
+                            <span className="text-lg font-bold text-blue-100">{leadershipProfile?.profileType || 'Adaptive Leader'}</span>
+                            <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-semibold">
+                              Primary
+                            </span>
+                          </div>
+                        </div>
+                      </div>
                       
-                      <div className="grid grid-cols-2 gap-3 mb-3 items-center">
+                      <div className="grid grid-cols-2 gap-4 mb-3 items-center">
                         <div className="bg-blue-900/60 rounded p-2 flex flex-col justify-center min-h-[80px]">
                           <div className="text-xs text-blue-300 mb-1">
                             <TooltipTerm content="Your most natural and frequently used leadership approach when leading others">
@@ -297,7 +297,7 @@ export default function Dashboard() {
                       </div>
                       
                       {/* Core Capabilities */}
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-2 gap-4">
                         <div className="bg-blue-900/40 rounded p-2">
                           <div className="text-xs text-blue-300 mb-1">Core Strengths</div>
                           <div className="text-sm font-bold text-blue-100">
