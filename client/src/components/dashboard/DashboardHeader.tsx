@@ -29,7 +29,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[12px] pb-[12px]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[11px] pb-[11px]">
         <div className="flex justify-between items-center h-16">
           {/* Brand */}
           <div className="flex items-center gap-4">
