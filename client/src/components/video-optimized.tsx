@@ -12,6 +12,7 @@ interface VideoOptimizedProps {
   onLoadStart?: () => void;
   onLoadedData?: () => void;
   onError?: () => void;
+  brightOverlay?: boolean;
 }
 
 export default function VideoOptimized({
@@ -25,7 +26,8 @@ export default function VideoOptimized({
   preload = "metadata",
   onLoadStart,
   onLoadedData,
-  onError
+  onError,
+  brightOverlay = false
 }: VideoOptimizedProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -120,7 +122,7 @@ export default function VideoOptimized({
         onError={handleError}
         className="w-full h-full object-cover"
         style={{
-          filter: 'brightness(0.7) contrast(1.1)',
+          filter: brightOverlay ? 'brightness(1.2) contrast(0.9)' : 'brightness(0.7) contrast(1.1)',
         }}
         aria-label="Background video"
       />
@@ -134,9 +136,12 @@ export default function VideoOptimized({
         </div>
       )}
       
-      {/* Video overlay - made more transparent for starfield visibility */}
+      {/* Video overlay - adjusted for theme */}
       <div 
-        className="absolute inset-0 bg-gradient-to-br from-gray-900/30 via-gray-800/20 to-gray-900/40"
+        className={brightOverlay ? 
+          "absolute inset-0 bg-gradient-to-br from-white/70 via-blue-50/60 to-purple-50/70" :
+          "absolute inset-0 bg-gradient-to-br from-gray-900/30 via-gray-800/20 to-gray-900/40"
+        }
         aria-hidden="true"
       />
     </div>

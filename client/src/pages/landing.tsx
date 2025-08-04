@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import PasswordEntryModal from "@/components/password-entry-modal";
+import VideoBackground from "@/components/video-background";
+import { Pause, Play } from "lucide-react";
 
 export default function Landing() {
   const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [isVideoPaused, setIsVideoPaused] = useState(false);
   const [, setLocation] = useLocation();
 
   const handleEnter = () => {
@@ -19,8 +22,28 @@ export default function Landing() {
       >
         Skip to main content
       </a>
-      {/* Light Background */}
-      <div className="fixed inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 -z-10" />
+      {/* Video Background with Light Overlay */}
+      <VideoBackground brightOverlay={true} />
+      {/* Video Controls for Accessibility */}
+      <button
+        onClick={() => {
+          const video = document.querySelector('video');
+          if (video) {
+            if (isVideoPaused) {
+              video.play();
+              setIsVideoPaused(false);
+            } else {
+              video.pause();
+              setIsVideoPaused(true);
+            }
+          }
+        }}
+        className="fixed bottom-4 left-4 z-20 p-3 bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:bg-white/90 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        aria-label={isVideoPaused ? "Play background video" : "Pause background video"}
+      >
+        {isVideoPaused ? <Play className="h-5 w-5 text-gray-700" /> : <Pause className="h-5 w-5 text-gray-700" />}
+      </button>
+      
       {/* Main Content - All the way to the right */}
       <main 
         id="main-content"
