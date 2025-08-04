@@ -197,30 +197,35 @@ export default function Dashboard() {
                             </div>
                             
                             {/* Archetype Description */}
-                            <div className="bg-blue-900/40 rounded-lg p-3 mb-3">
-                              <p className="text-xs text-blue-100 leading-relaxed">
-                                {leadershipProfile?.profileType === 'Visionary' ? 
-                                  'As a Visionary leader, you excel at seeing the big picture and inspiring others toward compelling futures. You naturally think strategically, communicate purpose effectively, and mobilize teams around shared goals.' :
-                                 leadershipProfile?.profileType === 'Collaborator' ? 
-                                  'As a Collaborator, you thrive on building consensus and leveraging collective intelligence. You excel at facilitating teamwork, managing diverse perspectives, and creating inclusive environments where everyone contributes.' :
-                                 leadershipProfile?.profileType === 'Strategist' ? 
-                                  'As a Strategist, you bring analytical depth and systematic thinking to leadership challenges. You excel at breaking down complex problems, developing robust plans, and optimizing processes for maximum effectiveness.' :
-                                 leadershipProfile?.profileType === 'Executor' ? 
-                                  'As an Executor, you excel at turning vision into reality through disciplined action. You bring focus, accountability, and results-oriented thinking that drives consistent progress toward goals.' :
-                                  'Your adaptive leadership style allows you to fluidly shift between different approaches based on situational needs. This flexibility is a significant strength in today\'s dynamic environments.'
-                                }
-                              </p>
-                            </div>
-                            
-                            {/* Leadership Range */}
-                            <div className="bg-blue-900/40 rounded p-3">
-                              <div className="text-xs text-blue-300 mb-2">Leadership Range</div>
-                              <div className="flex items-center gap-1 mb-1">
-                                <div className="w-1.5 h-1.5 bg-blue-400 rounded-full"></div>
-                                <div className="w-1.5 h-1.5 bg-purple-400 rounded-full"></div>
-                                <div className="w-1.5 h-1.5 bg-teal-400 rounded-full"></div>
+                            <div className="bg-blue-900/40 rounded-lg p-4 mb-3">
+                              <div className="space-y-3">
+                                <p className="text-xs text-blue-100 leading-relaxed">
+                                  {leadershipProfile?.profileType === 'Visionary' ? 
+                                    'As a Visionary leader, you excel at seeing the big picture and inspiring others toward compelling futures. You naturally think strategically, communicate purpose effectively, and mobilize teams around shared goals. Your strength lies in articulating compelling visions that motivate others to achieve extraordinary results.' :
+                                   leadershipProfile?.profileType === 'Collaborator' ? 
+                                    'As a Collaborator, you thrive on building consensus and leveraging collective intelligence. You excel at facilitating teamwork, managing diverse perspectives, and creating inclusive environments where everyone contributes. Your collaborative approach transforms individual talents into collective excellence.' :
+                                   leadershipProfile?.profileType === 'Strategist' ? 
+                                    'As a Strategist, you bring analytical depth and systematic thinking to leadership challenges. You excel at breaking down complex problems, developing robust plans, and optimizing processes for maximum effectiveness. Your strategic mindset enables you to navigate uncertainty with clarity and precision.' :
+                                   leadershipProfile?.profileType === 'Executor' ? 
+                                    'As an Executor, you excel at turning vision into reality through disciplined action. You bring focus, accountability, and results-oriented thinking that drives consistent progress toward goals. Your execution excellence ensures that great ideas become tangible outcomes.' :
+                                    'Your adaptive leadership style allows you to fluidly shift between different approaches based on situational needs. This flexibility is a significant strength in today\'s dynamic environments, enabling you to meet diverse challenges with appropriate responses.'
+                                  }
+                                </p>
+                                <div className="border-t border-blue-800/50 pt-2">
+                                  <p className="text-xs text-blue-200 leading-relaxed italic">
+                                    {leadershipProfile?.profileType === 'Visionary' ? 
+                                      'Your visionary approach is particularly effective in transformation initiatives, strategic planning, and inspiring organizational change. You naturally see possibilities others might miss.' :
+                                     leadershipProfile?.profileType === 'Collaborator' ? 
+                                      'Your collaborative strengths shine in cross-functional projects, conflict resolution, and building high-performing teams. You create environments where innovation flourishes through diverse perspectives.' :
+                                     leadershipProfile?.profileType === 'Strategist' ? 
+                                      'Your strategic capabilities are invaluable in complex problem-solving, risk management, and long-term planning. You excel at identifying patterns and creating systematic solutions.' :
+                                     leadershipProfile?.profileType === 'Executor' ? 
+                                      'Your execution strengths are crucial in implementation phases, operational excellence, and delivering consistent results. You transform plans into measurable achievements.' :
+                                      'Your adaptive nature makes you effective across various leadership contexts, from crisis management to growth initiatives. You adjust your approach to match what each situation demands.'
+                                    }
+                                  </p>
+                                </div>
                               </div>
-                              <div className="text-xs text-blue-200">Multi-contextual adaptability</div>
                             </div>
                           </div>
                         </div>
