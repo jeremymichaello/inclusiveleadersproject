@@ -212,24 +212,15 @@ export default function Dashboard() {
                               </p>
                             </div>
                             
-                            {/* Core Capabilities */}
-                            <div className="grid grid-cols-1 gap-3">
-                              <div className="bg-blue-900/40 rounded p-2">
-                                <div className="text-xs text-blue-300 mb-1">Core Strengths</div>
-                                <div className="text-sm font-bold text-blue-100">
-                                  {(leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths.length : 3}
-                                </div>
-                                <div className="text-xs text-blue-200 mt-1">Identified capabilities</div>
+                            {/* Leadership Range */}
+                            <div className="bg-blue-900/40 rounded p-3">
+                              <div className="text-xs text-blue-300 mb-2">Leadership Range</div>
+                              <div className="flex items-center gap-1 mb-1">
+                                <div className="w-1.5 h-1.5 bg-blue-400 rounded-full"></div>
+                                <div className="w-1.5 h-1.5 bg-purple-400 rounded-full"></div>
+                                <div className="w-1.5 h-1.5 bg-teal-400 rounded-full"></div>
                               </div>
-                              <div className="bg-blue-900/40 rounded p-2">
-                                <div className="text-xs text-blue-300 mb-1">Leadership Range</div>
-                                <div className="flex items-center gap-1 mb-1">
-                                  <div className="w-1.5 h-1.5 bg-blue-400 rounded-full"></div>
-                                  <div className="w-1.5 h-1.5 bg-purple-400 rounded-full"></div>
-                                  <div className="w-1.5 h-1.5 bg-teal-400 rounded-full"></div>
-                                </div>
-                                <div className="text-xs text-blue-200">Multi-contextual adaptability</div>
-                              </div>
+                              <div className="text-xs text-blue-200">Multi-contextual adaptability</div>
                             </div>
                           </div>
                         </div>
@@ -261,15 +252,54 @@ export default function Dashboard() {
                               <p className="text-xs text-blue-100 leading-relaxed text-center italic">"Leadership traits are not fixed characteristics but dynamic capabilities that grow, shift, and adapt as you encounter new challenges, gain experience, and develop deeper self-awareness. Your leadership identity evolves through every interaction, decision, and reflection. Feel free to retake the leadership assessment as many times as you'd like to reflect on your current mindset or your growth over time!</p>
                             </div>
                             
-                            <div className="flex items-center justify-between mb-3">
-                              <div className="flex items-center gap-2">
-                                <div className="flex items-center gap-1">
-                                  <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
-                                  <div className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-pulse" style={{animationDelay: '0.3s'}}></div>
-                                  <div className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" style={{animationDelay: '0.6s'}}></div>
-                                  <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" style={{animationDelay: '0.9s'}}></div>
-                                </div>
+                            {/* Strengths - Badge System */}
+                            <div className="bg-blue-900/40 rounded-lg p-3">
+                              <div className="flex items-center justify-between mb-3">
+                                <h3 className="text-sm font-semibold text-blue-200">
+                                  <TooltipTerm content="Leadership strengths you've unlocked through assessment and growth">
+                                    Strengths
+                                  </TooltipTerm>
+                                </h3>
+                                <span className="text-xs text-blue-300">
+                                  {leadershipProfile ? 
+                                    `${(leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? leadershipProfile.strengths.length : 3} unlocked` :
+                                    'Take assessment to unlock'
+                                  }
+                                </span>
                               </div>
+                              
+                              {leadershipProfile ? (
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                  {((leadershipProfile?.strengths && Array.isArray(leadershipProfile.strengths)) ? 
+                                    leadershipProfile.strengths : 
+                                    ['Team Building', 'Strategic Thinking', 'Communication']
+                                  ).slice(0, 6).map((strength, index) => (
+                                    <div key={index} className="bg-gradient-to-br from-blue-600/30 to-purple-600/30 border border-blue-400/30 rounded-lg p-2 text-center hover:border-blue-400/50 transition-colors">
+                                      <div className="w-6 h-6 mx-auto mb-1 rounded-full bg-gradient-to-br from-blue-400 to-purple-400 flex items-center justify-center shadow-sm">
+                                        <span className="text-xs font-bold text-white">✦</span>
+                                      </div>
+                                      <div className="text-[10px] font-medium text-blue-100 leading-tight">
+                                        {strength}
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <div className="text-center py-4">
+                                  <div className="flex items-center justify-center gap-2 mb-2">
+                                    <div className="w-6 h-6 rounded-full bg-slate-600/50 border border-slate-500/50 flex items-center justify-center">
+                                      <span className="text-xs text-slate-400">?</span>
+                                    </div>
+                                    <div className="w-6 h-6 rounded-full bg-slate-600/50 border border-slate-500/50 flex items-center justify-center">
+                                      <span className="text-xs text-slate-400">?</span>
+                                    </div>
+                                    <div className="w-6 h-6 rounded-full bg-slate-600/50 border border-slate-500/50 flex items-center justify-center">
+                                      <span className="text-xs text-slate-400">?</span>
+                                    </div>
+                                  </div>
+                                  <p className="text-xs text-blue-300">Complete assessment to unlock your initial strength badges</p>
+                                </div>
+                              )}
                             </div>
                           </div>
                         </div>
