@@ -8,7 +8,7 @@ interface TimeBasedBackground {
   moonPosition: { x: number; y: number };
 }
 
-type BackgroundTheme = 'pastoral' | 'dynamic' | 'enhanced';
+type BackgroundTheme = 'pastoral' | 'dynamic' | 'enhanced' | 'professional';
 
 interface UnifiedBackgroundProps {
   theme?: BackgroundTheme;
@@ -100,6 +100,15 @@ export default function UnifiedBackground({
   
   // Define color schemes for different times and themes
   const getSkyColors = () => {
+    if (theme === 'professional') {
+      // Clean, professional static gradient
+      return {
+        top: "rgba(51, 65, 85, 0.95)",        // Slate 600
+        middle: "rgba(71, 85, 105, 0.9)",     // Slate 500  
+        bottom: "rgba(100, 116, 139, 0.85)"   // Slate 400
+      };
+    }
+    
     if (theme === 'pastoral') {
       return {
         top: "rgba(135, 206, 235, 0.95)",     /* Sky blue top */
@@ -150,7 +159,7 @@ export default function UnifiedBackground({
   const skyColors = getSkyColors();
 
   const renderStars = () => {
-    if (!showStars || !(!isDaytime) || theme === 'pastoral') return null;
+    if (!showStars || !(!isDaytime) || theme === 'pastoral' || theme === 'professional') return null;
 
     if (theme === 'enhanced') {
       return (
@@ -240,6 +249,9 @@ export default function UnifiedBackground({
   };
 
   const renderSun = () => {
+    // Don't render sun for professional theme
+    if (theme === 'professional') return null;
+    
     if (theme === 'enhanced') {
       return (
         <div 
@@ -329,6 +341,9 @@ export default function UnifiedBackground({
   };
 
   const renderMoon = () => {
+    // Don't render moon for professional theme
+    if (theme === 'professional') return null;
+    
     if (theme === 'enhanced') {
       return (
         <div 
@@ -401,7 +416,7 @@ export default function UnifiedBackground({
   };
 
   const renderClouds = () => {
-    if (!showClouds) return null;
+    if (!showClouds || theme === 'professional') return null;
 
     const cloudOpacity = theme === 'pastoral' ? 'opacity-60' : (isDaytime ? 'opacity-90' : 'opacity-30');
     const animationStyle = theme === 'enhanced' ? 'float 6s ease-in-out infinite' : undefined;
@@ -463,7 +478,7 @@ export default function UnifiedBackground({
   };
 
   const renderGround = () => {
-    if (!showGroundElements) return null;
+    if (!showGroundElements || theme === 'professional') return null;
 
     return (
       <div className="absolute bottom-0 left-0 right-0 h-1/3">

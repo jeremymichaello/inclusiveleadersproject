@@ -13,6 +13,16 @@ import NoteTaking from "@/components/note-taking";
 import ModulePreview from "@/components/module-preview";
 import AchievementBadge from "@/components/achievement-badge";
 
+// Simple static background for professional modules
+function SimpleBackground() {
+  return (
+    <div className="fixed inset-0 z-0">
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent" />
+    </div>
+  );
+}
+
 export default function Module() {
   const { moduleId } = useParams();
   const { user, isLoading } = useAuth();
@@ -141,9 +151,12 @@ export default function Module() {
   const currentProgress = progress?.find(p => p.moduleId === moduleId);
   const isCompleted = currentProgress?.completed || false;
 
+  // Check if this is a professional module (1.1 to 4.8)
+  const isProfessionalModule = module?.id?.match(/^[1-4]\.[1-8]$/);
+
   return (
     <div className="relative min-h-screen">
-      <VideoBackground />
+      {isProfessionalModule ? <SimpleBackground /> : <VideoBackground />}
       
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
@@ -215,7 +228,7 @@ export default function Module() {
           {/* Note Taking */}
           <NoteTaking 
             moduleId={module.id}
-            userId={user.id}
+            userId={user?.id || ''}
           />
 
           {/* Achievement Badges */}

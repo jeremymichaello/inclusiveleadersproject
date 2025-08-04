@@ -332,23 +332,29 @@ export default function ModuleContent({
 
   // Determine background theme based on module content
   const getBackgroundTheme = () => {
+    // For modules 1.1-4.8, use clean professional theme
+    if (module.id.match(/^[1-4]\.[1-8]$/)) {
+      return 'professional';
+    }
     if (module.id === "north-2" || module.id.includes('pastoral')) {
       return 'pastoral';
-    }
-    if (module.id.match(/^[1-4]\.[1-4]$/)) {
-      return 'enhanced';
     }
     return 'dynamic';
   };
 
+  // Check if this is a professional module (1.1-4.8)
+  const isProfessionalModule = module.id.match(/^[1-4]\.[1-8]$/);
+
   return (
     <>
-      {/* Unified Background */}
-      <UnifiedBackground 
-        theme={getBackgroundTheme()}
-        showPastoralElements={module.id === "north-2" || module.id.includes('pastoral')}
-        opacity={0.95}
-      />
+      {/* Only show unified background for non-professional modules */}
+      {!isProfessionalModule && (
+        <UnifiedBackground 
+          theme={getBackgroundTheme()}
+          showPastoralElements={module.id === "north-2" || module.id.includes('pastoral')}
+          opacity={0.95}
+        />
+      )}
       
       <div className="space-y-8 relative z-30">
         {getModuleContent()}
