@@ -65,7 +65,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
   return (
     <div className="w-full bg-slate-900/90 border-b-2 border-slate-700/60 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 py-4 mt-[-4px] mb-[-4px] pt-[5px] pb-[5px]">
-        <div className="flex items-center justify-center gap-2 sm:gap-4">
+        <div className="flex items-center justify-center gap-1 sm:gap-2 md:gap-4">
           {units.map((unit) => {
             const IconComponent = unit.icon;
             const isActive = currentUnitId === unit.id || location === `/unit/${unit.id}`;
@@ -74,7 +74,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
             return (
               <div
                 key={unit.id}
-                className="relative flex-1 h-[79.8px] sm:h-[95.8px]"
+                className="relative flex-1 min-w-0 h-[79.8px] sm:h-[95.8px] max-w-[200px]"
                 style={{ perspective: '1000px' }}
                 onMouseEnter={() => setFlippedCard(unit.id)}
                 onMouseLeave={() => setFlippedCard(null)}
@@ -103,7 +103,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
                     >
                       <IconComponent className={`w-5 h-5 sm:w-6 sm:h-6 ${unit.textColor} mb-1`} />
                       <div className={`font-bold text-xs sm:text-sm ${unit.textColor} mb-1`}>{unit.name}</div>
-                      <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">{unit.description}</div>
+                      <div className="text-[10px] sm:text-xs text-slate-300 opacity-80 leading-tight px-1 truncate max-w-full">{unit.description}</div>
                     </div>
 
                     {/* Back Side */}
