@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, Save } from "lucide-react";
 import type { Module, UserProgress } from "@shared/schema";
 import MicroLearningObjectives from "@/components/micro-learning-objectives";
+import UnifiedBackground from "@/components/unified-background";
 
 interface ModuleContentProps {
   module: Module;
@@ -329,9 +330,28 @@ export default function ModuleContent({
     );
   };
 
+  // Determine background theme based on module content
+  const getBackgroundTheme = () => {
+    if (module.id === "north-2" || module.id.includes('pastoral')) {
+      return 'pastoral';
+    }
+    if (module.id.match(/^[1-4]\.[1-4]$/)) {
+      return 'enhanced';
+    }
+    return 'dynamic';
+  };
+
   return (
-    <div className="space-y-8">
-      {getModuleContent()}
+    <>
+      {/* Unified Background */}
+      <UnifiedBackground 
+        theme={getBackgroundTheme()}
+        showPastoralElements={module.id === "north-2" || module.id.includes('pastoral')}
+        opacity={0.95}
+      />
+      
+      <div className="space-y-8 relative z-30">
+        {getModuleContent()}
 
       {/* Action Buttons */}
       <div className="flex gap-4 justify-center sticky bottom-4">
