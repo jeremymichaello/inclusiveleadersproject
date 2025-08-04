@@ -143,8 +143,8 @@ export default function Dashboard() {
       </button>
       {/* Fixed Right Navigation Button */}
       <button 
-        onClick={() => setCurrentSlide(Math.min(6, currentSlide + 1))}
-        disabled={currentSlide === 6}
+        onClick={() => setCurrentSlide(Math.min(7, currentSlide + 1))}
+        disabled={currentSlide === 7}
         className="fixed right-4 top-1/2 transform -translate-y-1/2 bg-slate-800/60 border border-slate-600/40 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed z-50"
       >
         <ChevronRight className="w-6 h-6 text-gold-leaf" />
@@ -824,6 +824,30 @@ export default function Dashboard() {
                     </div>
                   </div>
                 </div>
+                
+                {/* Slide 7: Page 1 - New Blank Page */}
+                <div className="w-full flex-shrink-0 px-2">
+                  <div className="rounded p-4 bg-gradient-to-br from-blue-950/80 to-purple-950/80 border border-blue-800/60 shadow-md h-full">
+                    <div className="flex items-center justify-center h-full">
+                      <div className="text-center">
+                        <h2 className="text-2xl font-bold text-blue-100 mb-4">Page 1</h2>
+                        <p className="text-lg text-blue-300 mb-6">This is your new blank page, ready for content.</p>
+                        <div className="bg-blue-900/40 rounded-lg p-4">
+                          <p className="text-sm text-blue-200">
+                            This page can be customized with any content you need. You can add:
+                          </p>
+                          <ul className="text-sm text-blue-200 mt-2 space-y-1">
+                            <li>• Custom forms or input fields</li>
+                            <li>• Data visualizations</li>
+                            <li>• Interactive components</li>
+                            <li>• Team collaboration tools</li>
+                            <li>• Learning resources</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             
@@ -831,7 +855,7 @@ export default function Dashboard() {
           
           {/* Slide Indicators */}
           <div className="flex justify-center items-center mt-6 space-x-2">
-            {[0, 1, 2, 3, 4, 5].map((slideIndex) => (
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((slideIndex) => (
               <button
                 key={slideIndex}
                 onClick={() => setCurrentSlide(slideIndex)}
@@ -840,11 +864,11 @@ export default function Dashboard() {
                     ? 'w-8 h-2 bg-gold-leaf shadow-lg shadow-gold-leaf/50'
                     : 'w-2 h-2 bg-slate-400/70 border border-slate-300/50 hover:bg-gold-leaf/70 hover:border-gold-leaf/50 hover:scale-125'
                 } transform hover:shadow-md`}
-                aria-label={`Go to slide ${slideIndex + 1} of 7`}
+                aria-label={`Go to slide ${slideIndex + 1} of 8`}
               />
             ))}
             <span className="ml-3 text-xs text-gold-leaf/70 font-medium">
-              {currentSlide + 1} of 7
+              {currentSlide + 1} of 8
             </span>
           </div>
         </div>
