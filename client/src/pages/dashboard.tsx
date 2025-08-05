@@ -102,7 +102,7 @@ export default function Dashboard() {
             alt="INCLUSIVE"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(6rem, 12vw, 15rem)',
+              height: 'clamp(8rem, 16vw, 20rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
           />
@@ -111,7 +111,7 @@ export default function Dashboard() {
             alt="LEADERS"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(6rem, 12vw, 15rem)',
+              height: 'clamp(8rem, 16vw, 20rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)',
               transform: 'scale(1.2)'
             }}
@@ -121,7 +121,7 @@ export default function Dashboard() {
             alt="PROJECT"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(6rem, 12vw, 15rem)',
+              height: 'clamp(8rem, 16vw, 20rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
           />
