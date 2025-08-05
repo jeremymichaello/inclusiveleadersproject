@@ -139,7 +139,7 @@ export default function Dashboard() {
                paddingLeft: 'clamp(0.5rem, 2vw, 1rem)',
                paddingRight: 'clamp(0.5rem, 2vw, 1rem)',
                paddingBottom: 'clamp(2rem, 4vw, 4rem)',
-               paddingTop: 'calc(clamp(3rem, 10vw, 5rem) + 0.75in)'
+               paddingTop: 'calc(clamp(3rem, 10vw, 5rem) + 1.25in)'
              }}>
           <div className="relative mx-auto aspect-square"
                style={{ 
