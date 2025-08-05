@@ -4,7 +4,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
-import { Unit, UserProgress } from '@shared/schema';
+import { Unit, UserProgress, Module } from '@shared/schema';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 // Authentication utilities removed
@@ -48,10 +48,23 @@ export const useUnitsData = () => {
     }
   });
 
+  // Fetch all modules to calculate totals
+  const {
+    data: allModules = [],
+    isLoading: modulesLoading
+  } = useQuery<Module[]>({
+    queryKey: ['/api/modules'],
+    enabled: !authLoading,
+    retry: false,
+    meta: {
+      onError: handleAuthError
+    }
+  });
+
   // Calculate progress statistics with memoization
   const progressStats = useMemo(() => {
     const completedModules = userProgress.filter(p => p.completed).length;
-    const totalModules = units.reduce((total, unit) => total + (unit.modules?.length || 0), 0);
+    const totalModules = allModules.length;
     
     return {
       totalModules,
@@ -60,7 +73,7 @@ export const useUnitsData = () => {
         ? Math.round((completedModules / totalModules) * 100)
         : 0
     };
-  }, [units, userProgress]);
+  }, [allModules, userProgress]);
 
   return {
     // User data
@@ -74,9 +87,10 @@ export const useUnitsData = () => {
     progressStats,
     
     // Loading states
-    isLoading: authLoading || unitsLoading || progressLoading,
+    isLoading: authLoading || unitsLoading || progressLoading || modulesLoading,
     unitsLoading,
     progressLoading,
+    modulesLoading,
     
     // Error states
     unitsError,
