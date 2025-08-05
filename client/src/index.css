@@ -2218,3 +2218,47 @@ html[style*="font-size: 32px"] .text-xs { font-size: 1.125rem !important; }
 .star-rays {
   animation: gentle-rotate 120s linear infinite;
 }
+
+/* ==========================================================================
+   ORNATE VICTORIAN TITLE STYLING - Dashboard Header
+   ========================================================================== */
+
+/* Enhanced Victorian ornate styling for dashboard title */
+.ornate-title-images {
+  animation: gentle-glow 4s ease-in-out infinite alternate;
+}
+
+.ornate-title-images img {
+  max-width: 100%;
+  height: auto;
+  transition: all 0.3s ease;
+}
+
+@keyframes gentle-glow {
+  0% {
+    filter: drop-shadow(0 4px 12px rgba(218,165,32,0.3)) brightness(1.05);
+  }
+  100% {
+    filter: drop-shadow(0 6px 16px rgba(218,165,32,0.5)) brightness(1.15);
+  }
+}
+
+/* Responsive title image sizing for dashboard */
+@media (max-width: 768px) {
+  .ornate-title-images img {
+    height: 60px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ornate-title-images img {
+    height: 50px !important;
+  }
+}
+
+/* Accessibility: Reduce motion for ornate titles */
+@media (prefers-reduced-motion: reduce) {
+  .ornate-title-images {
+    animation: none !important;
+  }
+}

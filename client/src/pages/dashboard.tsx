@@ -19,6 +19,9 @@ import northNameplate from '@assets/image_1754357215697.png';
 import eastNameplate from '@assets/image_1754358300549.png';
 import southNameplate from '@assets/image_1754358352193.png';
 import westNameplate from '@assets/image_1754358209430.png';
+import inclusiveTitle from "@assets/image_1754386892618.png";
+import leadersTitle from "@assets/image_1754386907341.png";
+import projectTitle from "@assets/image_1754386946787.png";
 
 import TeamCodeModal from "@/components/team-code-modal";
 
@@ -125,6 +128,35 @@ export default function Dashboard() {
       {/* Book Cover Container */}
       <div className="book-cover-container flex flex-col flex-1 overflow-hidden">
 
+        {/* Ornate Victorian Title - Top Center */}
+        <div className="flex justify-center items-center pt-8 pb-4 z-30">
+          <div className="ornate-title-images flex flex-col items-center gap-1">
+            <img 
+              src={inclusiveTitle}
+              alt="INCLUSIVE"
+              className="h-[80px] w-auto object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)] brightness-110"
+              style={{
+                filter: 'drop-shadow(0 4px 12px rgba(218,165,32,0.4)) brightness(1.1) contrast(1.05)'
+              }}
+            />
+            <img 
+              src={leadersTitle}
+              alt="LEADERS"
+              className="h-[80px] w-auto object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)] brightness-110"
+              style={{
+                filter: 'drop-shadow(0 4px 12px rgba(218,165,32,0.4)) brightness(1.1) contrast(1.05)'
+              }}
+            />
+            <img 
+              src={projectTitle}
+              alt="PROJECT"
+              className="h-[80px] w-auto object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)] brightness-110"
+              style={{
+                filter: 'drop-shadow(0 4px 12px rgba(218,165,32,0.4)) brightness(1.1) contrast(1.05)'
+              }}
+            />
+          </div>
+        </div>
 
         {/* Main Content Area with Hero Star */}
         <div className="flex-1 flex items-center justify-center relative z-10 pb-16 pt-4">
