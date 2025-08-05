@@ -102,7 +102,7 @@ export default function Dashboard() {
             alt="INCLUSIVE"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(8rem, 16vw, 20rem)',
+              height: 'clamp(10rem, 20vw, 25rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
           />
@@ -111,7 +111,7 @@ export default function Dashboard() {
             alt="LEADERS"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(8rem, 16vw, 20rem)',
+              height: 'clamp(10rem, 20vw, 25rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)',
               transform: 'scale(1.2)'
             }}
@@ -121,7 +121,7 @@ export default function Dashboard() {
             alt="PROJECT"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(8rem, 16vw, 20rem)',
+              height: 'clamp(10rem, 20vw, 25rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
           />
@@ -131,9 +131,9 @@ export default function Dashboard() {
         <div className="flex-1 flex items-center justify-center relative z-10 px-4 pb-16 pt-20">
           <div className="relative mx-auto aspect-square"
                style={{ 
-                 width: 'clamp(250px, 50vw, 600px)',
-                 height: 'clamp(250px, 50vw, 600px)',
-                 maxHeight: 'calc(100vh - 200px)'
+                 width: 'clamp(350px, 70vw, 800px)',
+                 height: 'clamp(350px, 70vw, 800px)',
+                 maxHeight: 'calc(100vh - 180px)'
                }}>
             {/* Center - Compass Rose Star */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
