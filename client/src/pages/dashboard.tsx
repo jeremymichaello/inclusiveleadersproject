@@ -10,7 +10,7 @@ import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import LeadershipAssessment from "@/components/leadership-assessment";
-import compassRoseImage from '@assets/generated_images/ornate_brass_compass_rose_b7c8d9e0.png';
+import compassRoseImage from '@assets/generated_images/golden_compass_rose_transparent_136330f8.png';
 import northNameplate from '@assets/image_1754357215697.png';
 import eastNameplate from '@assets/generated_images/EAST_golden_nameplate_e80b66c0.png';
 import southNameplate from '@assets/generated_images/SOUTH_golden_nameplate_1b170e05.png';
