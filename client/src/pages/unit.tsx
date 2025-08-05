@@ -107,7 +107,7 @@ export default function Unit() {
       </div>
 
       {/* Modules List */}
-      <div className="relative z-10 pb-12 px-4">
+      <div className="relative z-10 pb-32 px-4">
         <div className="max-w-4xl mx-auto">
           <div className="space-y-4">
             {modules.map((module, index) => {
@@ -189,6 +189,53 @@ export default function Unit() {
                 </div>
               );
             })}
+          </div>
+          
+          {/* Add extra content for scrolling demonstration */}
+          <div className="mt-16 p-8 rounded-lg"
+               style={{ 
+                 backgroundColor: 'rgba(255, 248, 230, 0.7)',
+                 border: '2px solid #8B4513',
+                 boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
+               }}>
+            <h2 style={{ 
+              fontFamily: 'Playfair Display, serif',
+              fontSize: '2rem',
+              fontWeight: 700,
+              color: '#5D2E0F',
+              marginBottom: '1rem'
+            }}>About This Unit</h2>
+            <p style={{ 
+              fontFamily: 'serif',
+              fontSize: '1rem',
+              color: '#8B4513',
+              lineHeight: '1.8',
+              marginBottom: '1rem'
+            }}>
+              This comprehensive learning unit is designed to provide you with deep insights and practical knowledge 
+              in leadership development. Each module builds upon the previous one, creating a cohesive learning journey 
+              that will transform your understanding and approach to inclusive leadership.
+            </p>
+            <p style={{ 
+              fontFamily: 'serif',
+              fontSize: '1rem',
+              color: '#8B4513',
+              lineHeight: '1.8',
+              marginBottom: '1rem'
+            }}>
+              Through interactive exercises, real-world case studies, and reflective practices, you'll develop 
+              the skills necessary to lead with empathy, understanding, and effectiveness in diverse environments.
+            </p>
+            <p style={{ 
+              fontFamily: 'serif',
+              fontSize: '1rem',
+              color: '#8B4513',
+              lineHeight: '1.8'
+            }}>
+              Take your time with each module, engage with the content deeply, and don't hesitate to revisit 
+              completed modules to reinforce your learning. The journey to inclusive leadership is ongoing, 
+              and these modules are your companions along the way.
+            </p>
           </div>
         </div>
       </div>

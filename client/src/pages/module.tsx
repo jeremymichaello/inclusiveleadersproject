@@ -204,7 +204,7 @@ export default function Module() {
       </div>
 
       {/* Module Content */}
-      <div className="relative z-10 pb-12 px-4">
+      <div className="relative z-10 pb-32 px-4">
         <div className="max-w-4xl mx-auto">
           {/* Public access enabled - show full content */}
           {module && (
@@ -270,6 +270,47 @@ export default function Module() {
             ]}
             showAll={true}
           />
+          
+          {/* Additional Learning Resources */}
+          <div className="mt-16 p-8 rounded-lg"
+               style={{ 
+                 backgroundColor: 'rgba(255, 248, 230, 0.7)',
+                 border: '2px solid #8B4513',
+                 boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
+               }}>
+            <h2 style={{ 
+              fontFamily: 'Playfair Display, serif',
+              fontSize: '2rem',
+              fontWeight: 700,
+              color: '#5D2E0F',
+              marginBottom: '1rem'
+            }}>Learning Resources</h2>
+            <p style={{ 
+              fontFamily: 'serif',
+              fontSize: '1rem',
+              color: '#8B4513',
+              lineHeight: '1.8',
+              marginBottom: '1rem'
+            }}>
+              Enhance your learning experience with these supplementary resources designed to deepen your understanding 
+              of the module content. Each resource has been carefully selected to provide additional perspectives and 
+              practical applications of the concepts covered.
+            </p>
+            <ul style={{ 
+              fontFamily: 'serif',
+              fontSize: '1rem',
+              color: '#8B4513',
+              lineHeight: '1.8',
+              paddingLeft: '2rem',
+              listStyle: 'disc'
+            }}>
+              <li>Recommended readings and articles</li>
+              <li>Video tutorials and demonstrations</li>
+              <li>Interactive exercises and simulations</li>
+              <li>Case studies from real organizations</li>
+              <li>Discussion forums with peer learners</li>
+            </ul>
+          </div>
         </div>
       </div>
 
