@@ -48,11 +48,6 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
         <div className="flex justify-between items-center min-h-[40px] md:min-h-[50px]">
           {/* Brand - Always far left */}
           <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 mt-4">
-            <img 
-              src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
-              alt="Leadership Star Logo" 
-              className="h-12 sm:h-16 md:h-20 w-auto rounded-lg shadow-lg object-cover flex-shrink-0"
-            />
             <h2 className="font-display text-sm sm:text-lg md:text-2xl font-bold gold-leaf-text whitespace-nowrap">Inclusive Leaders Project</h2>
           </div>
           
