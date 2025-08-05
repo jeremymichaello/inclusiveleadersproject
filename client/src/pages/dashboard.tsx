@@ -17,6 +17,7 @@ import southNameplate from '@assets/image_1754358352193.png';
 import westNameplate from '@assets/image_1754358209430.png';
 
 import UnitNavigationSection from "@/components/unit-navigation-section";
+import CompassParticles from "@/components/compass-particles";
 
 import TeamCodeModal from "@/components/team-code-modal";
 
@@ -116,6 +117,9 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-800 via-slate-900 to-slate-800 flex flex-col">
+      {/* Subtle Compass Particle Animation */}
+      <CompassParticles />
+      
       {/* Professional Navigation Header with Star Logo */}
       <DashboardHeader 
         user={user}
