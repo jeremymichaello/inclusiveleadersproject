@@ -120,7 +120,6 @@ export default function Dashboard() {
       {/* Leather Book Spine and Binding */}
       <div className="leather-book-spine-left"></div>
       <div className="leather-book-spine-right"></div>
-      
       {/* Main Book Page Container */}
       <div className="leather-book-page flex flex-col h-full overflow-hidden relative"
            style={{
@@ -251,7 +250,7 @@ export default function Dashboard() {
                   <img 
                     src={westNameplate} 
                     alt="WEST - Repair, Restore, Rejoice" 
-                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                    className="absolute inset-0 w-full h-full object-contain rounded-lg pl-[0px] pr-[0px] ml-[237px] mr-[237px] mt-[24px] mb-[24px]"
                     style={{
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
