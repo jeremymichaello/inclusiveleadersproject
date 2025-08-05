@@ -28,6 +28,7 @@ import inclusiveLeadersProject from "@assets/a307f0ca-50ff-4d64-bdab-c36a25e9155
 import inclusiveTitle from "@assets/4a81c16c-2bdd-48da-9562-45273c273ae2_1754410220326.png";
 import leadersTitle from "@assets/cd6964de-7ce8-450f-9dd4-e37f56292ac8_1754410940528.png";
 import projectTitle from "@assets/9e025418-fd45-4254-93d6-644c94e11f31_1754411444135.png";
+import ilpLogo from "@assets/f2f6f786-5951-498b-9cff-6b9c401c2f54_1754412505409.png";
 
 import mindfulnessText from "@assets/c65f32f1-8c1c-4004-8492-76fcd9cfce2c_1754394971052.png";
 import northPlate from "@assets/image_1754395008335.png";
@@ -136,6 +137,23 @@ export default function Dashboard() {
                   backgroundColor: 'transparent'
                 }}
               />
+            </div>
+
+            {/* ILP Logo in Center - Clickable Link to Help */}
+            <div className="absolute inset-0 flex items-center justify-center z-20">
+              <Link href="/help">
+                <button className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-full p-2">
+                  <img 
+                    src={ilpLogo}
+                    alt="ILP - Click for help and guidance" 
+                    className="w-24 h-24 object-contain"
+                    style={{
+                      filter: 'drop-shadow(0 4px 8px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
 
             {/* NORTH Plate - Positioned above the star */}

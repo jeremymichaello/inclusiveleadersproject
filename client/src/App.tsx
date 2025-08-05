@@ -25,6 +25,7 @@ const TeamAnalytics = lazy(() => import("@/pages/team-analytics"));
 const Gamification = lazy(() => import("@/pages/gamification"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 const LeadershipStylesComparison = lazy(() => import("@/pages/leadership-styles-comparison"));
+const Help = lazy(() => import("@/pages/help"));
 
 function Router() {
   // Authentication completely removed - all routes are public
@@ -59,6 +60,7 @@ function Router() {
         <Route path="/team-analytics" component={TeamAnalytics} />
         <Route path="/gamification" component={Gamification} />
         <Route path="/leadership-styles-comparison" component={LeadershipStylesComparison} />
+        <Route path="/help" component={Help} />
       </Suspense>
       
       {/* 404 Not Found Route */}
