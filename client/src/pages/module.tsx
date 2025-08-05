@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import VideoBackground from "@/components/video-background";
 import ModuleContent from "@/components/module-content";
-import { UserProgress } from '@shared/schema';
+import { Module, UserProgress } from '@shared/schema';
 import NoteTaking from "@/components/note-taking";
 import ModulePreview from "@/components/module-preview";
 import AchievementBadge from "@/components/achievement-badge";
@@ -33,7 +33,7 @@ export default function Module() {
   const [startTime] = useState(Date.now());
   const [showAuthModal, setShowAuthModal] = useState(false);
 
-  const { data: module } = useQuery<any>({
+  const { data: module } = useQuery<Module>({
     queryKey: ["/api/modules", moduleId],
     retry: false,
   });
@@ -182,10 +182,10 @@ export default function Module() {
               {/* Show preview for unauthenticated users */}
               <ModulePreview 
                 module={{
-                  id: module.id,
-                  title: module.title,
-                  description: module.description,
-                  duration: module.estimatedDuration || 60,
+                  id: module?.id || '',
+                  title: module?.title || '',
+                  description: module?.description || '',
+                  duration: module?.estimatedDuration || 60,
                   objectives: [
                     "Develop deeper awareness of personal leadership style",
                     "Practice inclusive communication techniques",
@@ -217,10 +217,10 @@ export default function Module() {
               {!currentProgress && (
                 <ModulePreview 
                   module={{
-                    id: module.id,
-                    title: module.title,
-                    description: module.description,
-                    duration: module.estimatedDuration || 60,
+                    id: module?.id || '',
+                    title: module?.title || '',
+                    description: module?.description || '',
+                    duration: module?.estimatedDuration || 60,
                     objectives: [
                       "Develop deeper awareness of personal leadership style",
                       "Practice inclusive communication techniques",
