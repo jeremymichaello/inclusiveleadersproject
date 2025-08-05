@@ -25,6 +25,7 @@ import projectTitle from "@assets/image_1754386946787.png";
 import mindfulnessImage from "@assets/image_1754392074888.png";
 import leadershipImage1 from "@assets/image_1754392100977.png";
 import accessibilityImage from "@assets/image_1754392860432.png";
+import accessibilityText from "@assets/b1bb67ef-1c7e-486e-ac05-258dd9ebca82_1754394040623.png";
 
 
 import TeamCodeModal from "@/components/team-code-modal";
@@ -239,6 +240,26 @@ export default function Dashboard() {
             </div>
           </div>
           
+          {/* WEST - ACCESSIBILITY - Positioned at the left edge */}
+          <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-30">
+            <div className="w-48 h-16">
+              <button
+                onClick={() => handleOpenModal('accessibility')}
+                type="button"
+                className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
+              >
+                <img 
+                  src={accessibilityText}
+                  alt="ACCESSIBILITY" 
+                  className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                  style={{
+                    filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                    backgroundColor: 'transparent'
+                  }}
+                />
+              </button>
+            </div>
+          </div>
           
         </div>
       
