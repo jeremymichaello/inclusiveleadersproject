@@ -224,7 +224,9 @@ export default function Dashboard() {
                         alt="SSD Compass Rose" 
                         className="w-[600px] h-[600px] object-contain"
                         style={{
-                          filter: 'drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 80px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 120px rgba(255, 215, 0, 0.2))'
+                          filter: 'drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 80px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 120px rgba(255, 215, 0, 0.2)) brightness(1.1) contrast(1.2)',
+                          backgroundColor: 'transparent',
+                          mixBlendMode: 'screen'
                         }}
                       />
                     </div>
