@@ -238,7 +238,7 @@ export default function Dashboard() {
             <div className="absolute transform -translate-y-1/2 z-20"
                  style={{ 
                    top: 'calc(50% + 0.5in)',
-                   right: 'clamp(-3rem, -10%, -2rem)' 
+                   right: 'calc(clamp(-3rem, -10%, -2rem) - 1in)' 
                  }}>
               <Link href="/unit/east">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
