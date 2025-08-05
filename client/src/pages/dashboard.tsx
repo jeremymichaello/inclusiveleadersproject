@@ -130,7 +130,7 @@ export default function Dashboard() {
         
         {/* Ornate Victorian Title - Compact Header */}
         <div className="leather-title-section flex justify-center items-center py-3 z-30">
-          <div className="ornate-title-images-compact flex flex-col items-center gap-0">
+          <div className="ornate-title-images-compact flex flex-row items-center gap-2">
             <img 
               src={inclusiveTitle}
               alt="INCLUSIVE"

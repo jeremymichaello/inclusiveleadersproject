@@ -2361,6 +2361,10 @@ html[style*="font-size: 32px"] .text-xs { font-size: 1.125rem !important; }
     height: 35px !important;
   }
   
+  .ornate-title-images-compact {
+    gap: 4px;
+  }
+  
   .leather-book-spine-left,
   .leather-book-spine-right {
     width: 10px;
@@ -2374,6 +2378,12 @@ html[style*="font-size: 32px"] .text-xs { font-size: 1.125rem !important; }
   
   .title-image-cropped {
     height: 28px !important;
+  }
+  
+  .ornate-title-images-compact {
+    gap: 2px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
   
   .leather-book-spine-left,
