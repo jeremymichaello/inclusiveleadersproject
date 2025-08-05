@@ -239,7 +239,8 @@ export default function Dashboard() {
                 className="h-48 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
-                  filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
+                  filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)',
+                  transform: 'scale(1.2)'
                 }}
               />
             </button>
