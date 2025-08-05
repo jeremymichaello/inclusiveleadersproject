@@ -274,7 +274,10 @@ export default function Dashboard() {
                 src={mindfulnessImage} 
                 alt="Mindfulness" 
                 className="h-8 object-contain"
-                style={{ backgroundColor: 'transparent' }}
+                style={{ 
+                  backgroundColor: 'transparent',
+                  filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                }}
               />
             </button>
             
@@ -284,7 +287,10 @@ export default function Dashboard() {
                   src={leadershipImage1} 
                   alt="Leadership Assessment" 
                   className="h-8 object-contain"
-                  style={{ backgroundColor: 'transparent' }}
+                  style={{ 
+                    backgroundColor: 'transparent',
+                    filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                  }}
                 />
               </button>
             </Link>
@@ -297,7 +303,10 @@ export default function Dashboard() {
                 src={accessibilityImage} 
                 alt="Accessibility" 
                 className="h-8 object-contain"
-                style={{ backgroundColor: 'transparent' }}
+                style={{ 
+                  backgroundColor: 'transparent',
+                  filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                }}
               />
             </button>
           </div>

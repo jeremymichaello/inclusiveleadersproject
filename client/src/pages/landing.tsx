@@ -66,13 +66,19 @@ export default function Landing() {
                 src={inclusiveTitle} 
                 alt="Inclusive" 
                 className="h-20 object-contain"
-                style={{ backgroundColor: 'transparent' }}
+                style={{ 
+                  backgroundColor: 'transparent',
+                  filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                }}
               />
               <img 
                 src={leadersTitle} 
                 alt="Leaders" 
                 className="h-20 object-contain"
-                style={{ backgroundColor: 'transparent' }}
+                style={{ 
+                  backgroundColor: 'transparent',
+                  filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                }}
               />
             </div>
             <div className="flex justify-center">
@@ -80,7 +86,10 @@ export default function Landing() {
                 src={projectTitle} 
                 alt="Project" 
                 className="h-20 object-contain"
-                style={{ backgroundColor: 'transparent' }}
+                style={{ 
+                  backgroundColor: 'transparent',
+                  filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                }}
               />
             </div>
           </div>
