@@ -7,8 +7,8 @@ export default function VictorianScrollbar() {
   const [isScrolling, setIsScrolling] = useState(false);
   const [location] = useLocation();
   
-  // Only show on unit and module pages
-  const isUnitPage = location.startsWith('/unit/');
+  // Only show on module pages (removed from unit pages)
+  const isUnitPage = false; // Disabled for unit pages
   const isModulePage = location.startsWith('/module/');
   
   useEffect(() => {

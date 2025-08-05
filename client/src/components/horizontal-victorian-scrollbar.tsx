@@ -5,9 +5,10 @@ import victorianPenImage from '@assets/880e3004-4063-4484-99c5-aa99c451504f_1754
 interface HorizontalVictorianScrollbarProps {
   totalModules: number;
   currentModule?: number;
+  onModuleChange?: (index: number) => void;
 }
 
-export default function HorizontalVictorianScrollbar({ totalModules, currentModule = 0 }: HorizontalVictorianScrollbarProps) {
+export default function HorizontalVictorianScrollbar({ totalModules, currentModule = 0, onModuleChange }: HorizontalVictorianScrollbarProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolling, setIsScrolling] = useState(false);
   const [location] = useLocation();
@@ -18,60 +19,29 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   useEffect(() => {
     if (!isUnitPage) return;
     
-    let scrollTimeout: NodeJS.Timeout;
-    
-    const handleScroll = () => {
-      const windowWidth = window.innerWidth;
-      const documentWidth = document.documentElement.scrollWidth;
-      const scrollLeft = window.scrollX || document.documentElement.scrollLeft;
-      
-      const maxScroll = documentWidth - windowWidth;
-      const progress = maxScroll > 0 ? (scrollLeft / maxScroll) * 100 : 0;
-      
-      setScrollProgress(Math.min(100, Math.max(0, progress)));
-      setIsScrolling(true);
-      
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        setIsScrolling(false);
-      }, 150);
-    };
-    
-    // Listen to scroll events
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    document.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial calculation
-    
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      document.removeEventListener('scroll', handleScroll);
-      clearTimeout(scrollTimeout);
-    };
-  }, [isUnitPage]);
+    // Set progress based on current module
+    const progress = totalModules > 0 ? (currentModule / (totalModules - 1)) * 100 : 0;
+    setScrollProgress(Math.min(100, Math.max(0, progress)));
+  }, [isUnitPage, currentModule, totalModules]);
   
   if (!isUnitPage) {
     return null;
   }
   
   const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!onModuleChange) return;
+    
     const rect = e.currentTarget.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
     const percentage = (clickX / rect.width) * 100;
     
-    const documentWidth = document.documentElement.scrollWidth;
-    const windowWidth = window.innerWidth;
-    const maxScroll = documentWidth - windowWidth;
-    const targetScroll = (percentage / 100) * maxScroll;
-    
-    window.scrollTo({
-      left: targetScroll,
-      behavior: 'smooth'
-    });
+    // Calculate which module index to jump to
+    const targetModule = Math.round((percentage / 100) * (totalModules - 1));
+    onModuleChange(targetModule);
   };
   
-  // Calculate which module section we're in
-  const moduleProgress = (scrollProgress / 100) * totalModules;
-  const currentModuleIndex = Math.floor(moduleProgress);
+  // Use the provided currentModule prop instead of calculating
+  const currentModuleIndex = currentModule;
   
   return (
     <div 
@@ -98,18 +68,21 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
         {Array.from({ length: totalModules }, (_, i) => (
           <div
             key={i}
-            className="flex-1 border-r border-brown-300/30 h-full flex items-center justify-center"
+            className="flex-1 border-r border-brown-300/30 h-full flex items-center justify-center cursor-pointer hover:bg-amber-100/30 transition-all"
             style={{
-              borderColor: i === totalModules - 1 ? 'transparent' : 'rgba(139, 69, 19, 0.3)'
+              borderColor: i === totalModules - 1 ? 'transparent' : 'rgba(139, 69, 19, 0.3)',
+              backgroundColor: i === currentModuleIndex ? 'rgba(255, 215, 0, 0.2)' : 'transparent'
             }}
+            onClick={() => onModuleChange && onModuleChange(i)}
           >
             <span
               style={{
                 fontFamily: '"Playfair Display", serif',
-                fontSize: '10px',
+                fontSize: '12px',
                 fontWeight: 600,
-                color: 'rgba(93, 46, 15, 0.6)',
-                letterSpacing: '1px'
+                color: i === currentModuleIndex ? '#FFD700' : 'rgba(93, 46, 15, 0.6)',
+                letterSpacing: '1px',
+                textShadow: i === currentModuleIndex ? '0 0 4px rgba(255, 215, 0, 0.5)' : 'none'
               }}
             >
               1.{i + 1}

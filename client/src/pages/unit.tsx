@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState, useRef } from "react";
 // Authentication removed - public access enabled
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
@@ -14,6 +14,8 @@ export default function Unit() {
   const { unitId } = useParams();
   // Public access enabled - no authentication required
   const { toast } = useToast();
+  const [currentModuleIndex, setCurrentModuleIndex] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const { data: modules = [] } = useQuery<Module[]>({
     queryKey: ["/api/units", unitId, "modules"],
@@ -38,9 +40,21 @@ export default function Unit() {
   const unit = getUnitInfo(unitId || "");
   const progressMap = new Map(userProgress.map(p => [p.moduleId, p]));
   const completedCount = userProgress.filter(p => p.completed).length;
+  
+  // Handle horizontal scroll for module navigation
+  const handleScroll = (index: number) => {
+    setCurrentModuleIndex(index);
+    if (containerRef.current) {
+      const moduleWidth = window.innerWidth;
+      containerRef.current.scrollTo({
+        left: moduleWidth * index,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   return (
-    <div className="relative min-h-screen"
+    <div className="relative h-screen overflow-hidden flex flex-col"
          style={{
            backgroundImage: `url(${parchmentBackground})`,
            backgroundSize: 'cover',
@@ -107,142 +121,148 @@ export default function Unit() {
         </div>
       </div>
 
-      {/* Modules List */}
-      <div className="relative z-10 pb-32 px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="space-y-4">
-            {modules.map((module, index) => {
-              const progress = progressMap.get(module.id);
-              const isCompleted = progress?.completed || false;
-              const isLocked = false; // Public access - no modules are locked
+      {/* Horizontal Module Pages Container */}
+      <div 
+        ref={containerRef}
+        className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+        style={{
+          height: 'calc(100vh - 300px)',
+          scrollBehavior: 'smooth'
+        }}
+        onScroll={(e) => {
+          const scrollLeft = e.currentTarget.scrollLeft;
+          const moduleWidth = e.currentTarget.offsetWidth;
+          const newIndex = Math.round(scrollLeft / moduleWidth);
+          setCurrentModuleIndex(newIndex);
+        }}
+      >
+        {modules.map((module, index) => {
+          const progress = progressMap.get(module.id);
+          const isCompleted = progress?.completed || false;
+          const isLocked = false; // Public access - no modules are locked  
+          const isActive = index === currentModuleIndex;
 
-              return (
-                <div key={module.id} className="p-6 rounded-lg"
-                     style={{ 
-                       backgroundColor: 'rgba(255, 248, 230, 0.8)',
-                       border: '2px solid #8B4513',
-                       boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)'
-                     }}>
-                  <div className="flex items-center gap-4">
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center`}
+          return (
+            <div
+              key={module.id}
+              className="min-w-full snap-center flex items-center justify-center p-8"
+              style={{
+                perspective: '1000px'
+              }}
+            >
+              <div
+                className={`relative transition-all duration-1000 transform-gpu`}
+                style={{
+                  width: '90%',
+                  maxWidth: '700px',
+                  height: '60vh',
+                  transformStyle: 'preserve-3d',
+                  transform: isActive 
+                    ? 'rotateY(0deg) scale(1)' 
+                    : index < currentModuleIndex 
+                      ? 'rotateY(-25deg) scale(0.9) translateX(-50px)' 
+                      : 'rotateY(25deg) scale(0.9) translateX(50px)',
+                  opacity: isActive ? 1 : 0.6
+                }}
+              >
+                {/* Module Card */}
+                <div
+                  className="absolute inset-0 backface-hidden rounded-lg p-8 flex flex-col"
+                  style={{
+                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                    border: '3px solid #8B4513',
+                    boxShadow: isActive ? '0 12px 32px rgba(139, 69, 19, 0.5)' : '0 6px 16px rgba(139, 69, 19, 0.3)',
+                    backfaceVisibility: 'hidden'
+                  }}
+                >
+                  {/* Module Header */}
+                  <div className="flex items-center justify-between mb-6">
+                    <div className={`w-16 h-16 rounded-full flex items-center justify-center`}
                          style={{
                            backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
-                           border: '2px solid #5D2E0F'
+                           border: '3px solid #5D2E0F'
                          }}>
                       {isCompleted ? (
-                        <CheckCircle className="h-6 w-6" style={{ color: '#FFF8E6' }} />
-                      ) : isLocked ? (
-                        <div className="w-3 h-3 bg-gray-400 rounded-full" />
+                        <CheckCircle className="h-8 w-8" style={{ color: '#FFF8E6' }} />
                       ) : (
-                        <PlayCircle className="h-6 w-6" style={{ color: '#FFF8E6' }} />
+                        <PlayCircle className="h-8 w-8" style={{ color: '#FFF8E6' }} />
                       )}
                     </div>
-
-                    <div className="flex-1">
-                      <h3 style={{ 
-                        fontFamily: 'Playfair Display, serif',
-                        fontSize: '1.25rem',
-                        fontWeight: 700,
-                        color: '#5D2E0F',
-                        marginBottom: '0.25rem'
-                      }}>{module.title}</h3>
-                      <p style={{ 
-                        fontFamily: 'serif',
-                        fontSize: '0.875rem',
-                        color: '#8B4513',
-                        fontStyle: 'italic',
-                        marginBottom: '0.5rem'
-                      }}>{module.description}</p>
-                      <div className="flex items-center gap-4" style={{ fontSize: '0.75rem', color: '#8B4513' }}>
-                        <span>Duration: {module.estimatedDuration || 60} min</span>
-                        {progress?.timeSpent && (
-                          <span>Time spent: {progress.timeSpent} min</span>
-                        )}
+                    <span style={{
+                      fontFamily: 'Playfair Display, serif',
+                      fontSize: '1.5rem',
+                      fontWeight: 700,
+                      color: '#5D2E0F'
+                    }}>
+                      Module 1.{index + 1}
+                    </span>
+                  </div>
+                  
+                  {/* Module Content */}
+                  <div className="flex-1 flex flex-col justify-center">
+                    <h2 style={{ 
+                      fontFamily: 'Playfair Display, serif',
+                      fontSize: '2rem',
+                      fontWeight: 700,
+                      color: '#5D2E0F',
+                      marginBottom: '1rem',
+                      textAlign: 'center'
+                    }}>{module.title}</h2>
+                    
+                    <p style={{ 
+                      fontFamily: 'serif',
+                      fontSize: '1.125rem',
+                      color: '#8B4513',
+                      fontStyle: 'italic',
+                      marginBottom: '2rem',
+                      textAlign: 'center',
+                      lineHeight: '1.8'
+                    }}>{module.description}</p>
+                    
+                    <div className="space-y-2 mb-4">
+                      <div className="flex justify-between" style={{ fontSize: '1rem', color: '#8B4513' }}>
+                        <span style={{ fontWeight: 600 }}>Duration:</span>
+                        <span>{module.estimatedDuration || 60} minutes</span>
                       </div>
-                    </div>
-
-                    <div>
-                      {isLocked ? (
-                        <button disabled className="px-4 py-2 rounded-lg cursor-not-allowed"
-                                style={{ 
-                                  backgroundColor: '#D3D3D3',
-                                  color: '#808080',
-                                  fontFamily: 'serif'
-                                }}>
-                          Locked
-                        </button>
-                      ) : (
-                        <Link href={`/module/${module.id}`}>
-                          <button className="px-4 py-2 rounded-lg font-medium transition-all hover:scale-105"
-                                  style={{ 
-                                    backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
-                                    color: '#FFF8E6',
-                                    fontFamily: 'Playfair Display, serif',
-                                    border: '2px solid #5D2E0F',
-                                    boxShadow: '0 2px 4px rgba(93, 46, 15, 0.3)'
-                                  }}>
-                            {isCompleted ? 'Review' : progress ? 'Continue' : 'Start'}
-                          </button>
-                        </Link>
+                      {progress?.timeSpent && (
+                        <div className="flex justify-between" style={{ fontSize: '1rem', color: '#8B4513' }}>
+                          <span style={{ fontWeight: 600 }}>Time spent:</span>
+                          <span>{progress.timeSpent} minutes</span>
+                        </div>
                       )}
                     </div>
                   </div>
+                  
+                  {/* Module Action Button */}
+                  <div className="flex justify-center mt-6">
+                    <Link href={`/module/${module.id}`}>
+                      <button className="px-8 py-3 rounded-lg font-medium transition-all hover:scale-105"
+                              style={{ 
+                                backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
+                                color: '#FFF8E6',
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.25rem',
+                                border: '3px solid #5D2E0F',
+                                boxShadow: '0 4px 8px rgba(93, 46, 15, 0.4)'
+                              }}>
+                        {isCompleted ? 'Review Module' : progress ? 'Continue Learning' : 'Start Module'}
+                      </button>
+                    </Link>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
-          
-          {/* Add extra content for scrolling demonstration */}
-          <div className="mt-16 p-8 rounded-lg"
-               style={{ 
-                 backgroundColor: 'rgba(255, 248, 230, 0.7)',
-                 border: '2px solid #8B4513',
-                 boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
-               }}>
-            <h2 style={{ 
-              fontFamily: 'Playfair Display, serif',
-              fontSize: '2rem',
-              fontWeight: 700,
-              color: '#5D2E0F',
-              marginBottom: '1rem'
-            }}>About This Unit</h2>
-            <p style={{ 
-              fontFamily: 'serif',
-              fontSize: '1rem',
-              color: '#8B4513',
-              lineHeight: '1.8',
-              marginBottom: '1rem'
-            }}>
-              This comprehensive learning unit is designed to provide you with deep insights and practical knowledge 
-              in leadership development. Each module builds upon the previous one, creating a cohesive learning journey 
-              that will transform your understanding and approach to inclusive leadership.
-            </p>
-            <p style={{ 
-              fontFamily: 'serif',
-              fontSize: '1rem',
-              color: '#8B4513',
-              lineHeight: '1.8',
-              marginBottom: '1rem'
-            }}>
-              Through interactive exercises, real-world case studies, and reflective practices, you'll develop 
-              the skills necessary to lead with empathy, understanding, and effectiveness in diverse environments.
-            </p>
-            <p style={{ 
-              fontFamily: 'serif',
-              fontSize: '1rem',
-              color: '#8B4513',
-              lineHeight: '1.8'
-            }}>
-              Take your time with each module, engage with the content deeply, and don't hesitate to revisit 
-              completed modules to reinforce your learning. The journey to inclusive leadership is ongoing, 
-              and these modules are your companions along the way.
-            </p>
-          </div>
-        </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
+
       
       {/* Horizontal Victorian Scrollbar */}
-      <HorizontalVictorianScrollbar totalModules={modules.length} />
+      <HorizontalVictorianScrollbar 
+        totalModules={modules.length} 
+        currentModule={currentModuleIndex}
+        onModuleChange={handleScroll}
+      />
     </div>
   );
 }

@@ -6,6 +6,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Hide Native Scrollbar for Horizontal Scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+
 /* Viewport optimization - ensure content fits within browser window */
 html, body {
   height: 100vh;
