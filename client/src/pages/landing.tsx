@@ -44,16 +44,15 @@ export default function Landing() {
         {isVideoPaused ? <Play className="h-5 w-5 text-gray-700" /> : <Pause className="h-5 w-5 text-gray-700" />}
       </button>
       
-      {/* Main Content - All the way to the right */}
+      {/* Main Content - Centered and moved down */}
       <main 
         id="main-content"
-        className="fixed top-4 right-4 z-10"
+        className="fixed top-[144px] left-1/2 transform -translate-x-1/2 z-10"
         role="main"
       >
-        <div className="text-right motion-safe:fade-in">
-          {/* Hero Title with proper heading hierarchy - Far Right Position */}
-          <h1 className="font-display gradient-text mb-6 tracking-tight focus:outline-none text-[90px] whitespace-pre-line" tabIndex={-1}>{`Inclusive
-Leaders 
+        <div className="text-center motion-safe:fade-in">
+          {/* Hero Title with proper heading hierarchy - Centered Position */}
+          <h1 className="font-display gradient-text mb-6 tracking-tight focus:outline-none text-[90px] whitespace-pre-line" tabIndex={-1}>{`Inclusive Leaders
 Project`}</h1>
           
           {/* Descriptive text for screen readers */}
@@ -61,8 +60,8 @@ Project`}</h1>
             Welcome to The Inclusive Leader's Project. A comprehensive platform for developing inclusive leadership skills through interactive modules and team collaboration.
           </p>
           
-          {/* CTA Section with improved accessibility - Tight wrapped button */}
-          <div className="flex justify-end gap-4" role="group" aria-label="Get started options">
+          {/* CTA Section with improved accessibility - Centered button */}
+          <div className="flex justify-center gap-4" role="group" aria-label="Get started options">
             <Link href="/unit/north">
               <button 
                 className="font-display bg-gray-600 hover:bg-gray-700 text-white shadow-xl hover:shadow-2xl px-8 py-4 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-all rounded-lg inline-block text-[18px] font-semibold"

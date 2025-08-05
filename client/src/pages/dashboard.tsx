@@ -264,23 +264,9 @@ export default function Dashboard() {
         <div className="leather-bottom-navigation absolute bottom-0 left-0 right-0 z-50 py-2">
           <div className="w-full px-6">
             <div className="flex items-center justify-center gap-4 flex-wrap">
-              <button
-                onClick={() => setShowJoinTeam(true)}
-                className="leather-nav-link text-sm font-medium"
-              >
-                Join
-              </button>
-              
-              <button 
-                onClick={() => window.location.href = "/api/logout"}
-                className="leather-nav-link text-sm font-medium"
-              >
-                Logout
-              </button>
-              
               <Link href="/analytics">
                 <span className="leather-nav-link text-sm font-medium cursor-pointer">
-                  Analytics
+                  Leadership Assessment
                 </span>
               </Link>
               
