@@ -161,7 +161,7 @@ export default function Dashboard() {
             </div>
 
             {/* ILP Logo in Center - Glowing Medallion */}
-            <div className="absolute inset-0 flex items-center justify-center z-20">
+            <div className="absolute inset-0 flex flex-col items-center justify-center z-20">
               <Link href="/help">
                 <button className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-full relative"
                         style={{ padding: 'clamp(0.25rem, 0.5vw, 0.5rem)' }}>
@@ -186,14 +186,29 @@ export default function Dashboard() {
                     alt="ILP - Click for help and guidance" 
                     className="object-contain relative z-10"
                     style={{
-                      width: 'clamp(2.5rem, 10vw, 6rem)',
-                      height: 'clamp(2.5rem, 10vw, 6rem)',
+                      width: 'clamp(2.5125rem, 10.05vw, 6.03rem)',
+                      height: 'clamp(2.5125rem, 10.05vw, 6.03rem)',
                       filter: 'drop-shadow(0 4px 8px rgba(139,69,19,0.8)) drop-shadow(0 0 12px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
                     }}
                   />
                 </button>
               </Link>
+              
+              {/* Start Here Button */}
+              <div className="mt-4">
+                <Link href="/help">
+                  <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-lg relative bg-gradient-to-br from-amber-600 to-amber-800 text-white px-4 py-2 shadow-lg"
+                          style={{ 
+                            fontSize: 'clamp(0.75rem, 2.5vw, 1rem)',
+                            fontWeight: '600',
+                            textShadow: '0 1px 2px rgba(0,0,0,0.8)',
+                            backdropFilter: 'blur(4px)'
+                          }}>
+                    Start Here
+                  </button>
+                </Link>
+              </div>
             </div>
 
             {/* NORTH Plate - Glowing */}
