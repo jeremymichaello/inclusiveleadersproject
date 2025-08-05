@@ -10,7 +10,7 @@ import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import LeadershipAssessment from "@/components/leadership-assessment";
-import compassRoseImage from '@assets/generated_images/golden_compass_rose_star_073b7df2.png';
+import compassRoseImage from '@assets/generated_images/golden_compass_rose_transparent_136330f8.png';
 
 import UnitNavigationSection from "@/components/unit-navigation-section";
 
@@ -121,8 +121,8 @@ export default function Dashboard() {
 
 
       {/* Main Leadership Journey Display */}
-      <main className="relative z-10 flex-1 overflow-y-auto px-4 mt-[9px] mb-[9px] pt-[18px] pb-[18px]">
-        <div className="max-w-4xl mx-auto pb-32">
+      <main className="relative z-10 flex-1 overflow-y-auto px-4 pt-20 pb-20">
+        <div className="max-w-4xl mx-auto">
           
           {/* Central Journey Display */}
           <div className="space-y-6">
@@ -176,10 +176,16 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-amber-700 via-amber-600 to-yellow-700 border-amber-800 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),inset_0_-2px_4px_rgba(0,0,0,0.5),0_6px_10px_rgba(0,0,0,0.5),0_2px_4px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.15),inset_0_-3px_6px_rgba(0,0,0,0.6),0_8px_14px_rgba(0,0,0,0.6),0_3px_6px_rgba(0,0,0,0.4)] transition-all duration-200 before:absolute before:inset-[1px] before:rounded-lg before:bg-gradient-to-t before:from-transparent before:via-amber-500/20 before:to-amber-400/30 before:pointer-events-none">
-                              <Compass className="w-4 h-4 text-amber-100 mb-1 relative z-10" />
-                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10">NORTH</div>
-                              <div className="text-xs text-amber-200 opacity-90 leading-tight px-1 relative z-10">Sense</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 border-amber-900 flex flex-col items-center justify-center text-center p-2 overflow-hidden
+                              bg-gradient-to-b from-amber-700 via-amber-600 to-amber-700
+                              shadow-[inset_0_4px_8px_rgba(0,0,0,0.6),inset_0_-4px_8px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1),0_2px_4px_rgba(0,0,0,0.8)]
+                              hover:shadow-[inset_0_6px_12px_rgba(0,0,0,0.7),inset_0_-6px_12px_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(255,255,255,0.15),0_2px_4px_rgba(0,0,0,0.9)]
+                              transition-all duration-200
+                              before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-amber-500/10 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700
+                              after:absolute after:inset-[2px] after:rounded-md after:bg-gradient-to-b after:from-amber-600/50 after:via-transparent after:to-amber-800/50 after:pointer-events-none">
+                              <Compass className="w-4 h-4 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
+                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">NORTH</div>
+                              <div className="text-xs text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Sense</div>
                             </div>
                           </button>
                         </Link>
@@ -197,10 +203,16 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-amber-700 via-amber-600 to-yellow-700 border-amber-800 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),inset_0_-2px_4px_rgba(0,0,0,0.5),0_6px_10px_rgba(0,0,0,0.5),0_2px_4px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.15),inset_0_-3px_6px_rgba(0,0,0,0.6),0_8px_14px_rgba(0,0,0,0.6),0_3px_6px_rgba(0,0,0,0.4)] transition-all duration-200 before:absolute before:inset-[1px] before:rounded-lg before:bg-gradient-to-t before:from-transparent before:via-amber-500/20 before:to-amber-400/30 before:pointer-events-none">
-                              <Star className="w-4 h-4 text-amber-100 mb-1 relative z-10" />
-                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10">WEST</div>
-                              <div className="text-xs text-amber-200 opacity-90 leading-tight px-1 relative z-10">Repair, Restore, Rejoice</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 border-amber-900 flex flex-col items-center justify-center text-center p-2 overflow-hidden
+                              bg-gradient-to-b from-amber-700 via-amber-600 to-amber-700
+                              shadow-[inset_0_4px_8px_rgba(0,0,0,0.6),inset_0_-4px_8px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1),0_2px_4px_rgba(0,0,0,0.8)]
+                              hover:shadow-[inset_0_6px_12px_rgba(0,0,0,0.7),inset_0_-6px_12px_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(255,255,255,0.15),0_2px_4px_rgba(0,0,0,0.9)]
+                              transition-all duration-200
+                              before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-amber-500/10 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700
+                              after:absolute after:inset-[2px] after:rounded-md after:bg-gradient-to-b after:from-amber-600/50 after:via-transparent after:to-amber-800/50 after:pointer-events-none">
+                              <Star className="w-4 h-4 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
+                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">WEST</div>
+                              <div className="text-xs text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Repair, Restore, Rejoice</div>
                             </div>
                           </button>
                         </Link>
@@ -230,10 +242,16 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-amber-700 via-amber-600 to-yellow-700 border-amber-800 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),inset_0_-2px_4px_rgba(0,0,0,0.5),0_6px_10px_rgba(0,0,0,0.5),0_2px_4px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.15),inset_0_-3px_6px_rgba(0,0,0,0.6),0_8px_14px_rgba(0,0,0,0.6),0_3px_6px_rgba(0,0,0,0.4)] transition-all duration-200 before:absolute before:inset-[1px] before:rounded-lg before:bg-gradient-to-t before:from-transparent before:via-amber-500/20 before:to-amber-400/30 before:pointer-events-none">
-                              <Sun className="w-4 h-4 text-amber-100 mb-1 relative z-10" />
-                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10">EAST</div>
-                              <div className="text-xs text-amber-200 opacity-90 leading-tight px-1 relative z-10">Track</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 border-amber-900 flex flex-col items-center justify-center text-center p-2 overflow-hidden
+                              bg-gradient-to-b from-amber-700 via-amber-600 to-amber-700
+                              shadow-[inset_0_4px_8px_rgba(0,0,0,0.6),inset_0_-4px_8px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1),0_2px_4px_rgba(0,0,0,0.8)]
+                              hover:shadow-[inset_0_6px_12px_rgba(0,0,0,0.7),inset_0_-6px_12px_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(255,255,255,0.15),0_2px_4px_rgba(0,0,0,0.9)]
+                              transition-all duration-200
+                              before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-amber-500/10 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700
+                              after:absolute after:inset-[2px] after:rounded-md after:bg-gradient-to-b after:from-amber-600/50 after:via-transparent after:to-amber-800/50 after:pointer-events-none">
+                              <Sun className="w-4 h-4 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
+                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">EAST</div>
+                              <div className="text-xs text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Track</div>
                             </div>
                           </button>
                         </Link>
@@ -251,10 +269,16 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-amber-700 via-amber-600 to-yellow-700 border-amber-800 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),inset_0_-2px_4px_rgba(0,0,0,0.5),0_6px_10px_rgba(0,0,0,0.5),0_2px_4px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.15),inset_0_-3px_6px_rgba(0,0,0,0.6),0_8px_14px_rgba(0,0,0,0.6),0_3px_6px_rgba(0,0,0,0.4)] transition-all duration-200 before:absolute before:inset-[1px] before:rounded-lg before:bg-gradient-to-t before:from-transparent before:via-amber-500/20 before:to-amber-400/30 before:pointer-events-none">
-                              <Users className="w-4 h-4 text-amber-100 mb-1 relative z-10" />
-                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10">SOUTH</div>
-                              <div className="text-xs text-amber-200 opacity-90 leading-tight px-1 relative z-10">Align</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 border-amber-900 flex flex-col items-center justify-center text-center p-2 overflow-hidden
+                              bg-gradient-to-b from-amber-700 via-amber-600 to-amber-700
+                              shadow-[inset_0_4px_8px_rgba(0,0,0,0.6),inset_0_-4px_8px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1),0_2px_4px_rgba(0,0,0,0.8)]
+                              hover:shadow-[inset_0_6px_12px_rgba(0,0,0,0.7),inset_0_-6px_12px_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(255,255,255,0.15),0_2px_4px_rgba(0,0,0,0.9)]
+                              transition-all duration-200
+                              before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-amber-500/10 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700
+                              after:absolute after:inset-[2px] after:rounded-md after:bg-gradient-to-b after:from-amber-600/50 after:via-transparent after:to-amber-800/50 after:pointer-events-none">
+                              <Users className="w-4 h-4 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
+                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">SOUTH</div>
+                              <div className="text-xs text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Align</div>
                             </div>
                           </button>
                         </Link>
@@ -286,7 +310,7 @@ export default function Dashboard() {
         </div>
       </main>
       {/* Window Sill - Primary Actions with Progress Stats, Status & Tools */}
-      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-4 sm:border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] before:absolute before:top-0 before:left-0 before:right-0 before:h-1 sm:before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-40 sm:pt-3 sm:pb-3 pt-[23px] pb-[23px]">
+      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-amber-100 to-amber-200 border-t-4 sm:border-t-8 border-amber-900 shadow-[0_-6px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(139,69,19,0.2),inset_0_-1px_0_rgba(255,255,255,0.4)] before:absolute before:top-0 before:left-0 before:right-0 before:h-1 sm:before:h-2 before:bg-gradient-to-b before:from-amber-700 before:to-amber-800 before:shadow-[0_-4px_8px_rgba(0,0,0,0.4)] z-50 sm:pt-3 sm:pb-3 pt-[23px] pb-[23px]">
         <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8">
           <div className="flex items-center justify-evenly gap-1 sm:gap-2 flex-wrap">
             <button
