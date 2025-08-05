@@ -139,7 +139,7 @@ export default function Dashboard() {
                paddingLeft: 'clamp(0.5rem, 2vw, 1rem)',
                paddingRight: 'clamp(0.5rem, 2vw, 1rem)',
                paddingBottom: 'clamp(2rem, 4vw, 4rem)',
-               paddingTop: 'calc(clamp(3rem, 10vw, 5rem) + 1.25in)'
+               paddingTop: 'calc(clamp(3rem, 10vw, 5rem) + 0.25in)'
              }}>
           <div className="relative mx-auto aspect-square"
                style={{ 
@@ -150,7 +150,7 @@ export default function Dashboard() {
                }}>
             {/* Center - Compass Rose Star */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
-                 style={{ transform: 'translateY(0.5in)' }}>
+                 style={{ transform: 'translateY(-0.5in)' }}>
               <img 
                 src={compassRoseImage} 
                 alt="SSD Compass Rose" 
@@ -163,7 +163,7 @@ export default function Dashboard() {
 
             {/* ILP Logo in Center - Glowing Medallion */}
             <div className="absolute inset-0 flex items-center justify-center z-20"
-                 style={{ transform: 'translateY(0.5in)' }}>
+                 style={{ transform: 'translateY(-0.5in)' }}>
               <Link href="/help">
                 <button className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-full relative"
                         style={{ padding: 'clamp(0.25rem, 0.5vw, 0.5rem)' }}>
@@ -200,7 +200,7 @@ export default function Dashboard() {
 
             {/* NORTH Plate - Glowing */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
-                 style={{ top: 'calc(clamp(-3rem, -10%, -2rem) + 0.5in)' }}>
+                 style={{ top: 'calc(clamp(-3rem, -10%, -2rem) - 0.5in)' }}>
               <Link href="/unit/north">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
                   {/* Glowing background layers */}
@@ -237,7 +237,7 @@ export default function Dashboard() {
             {/* EAST Plate - Glowing */}
             <div className="absolute transform -translate-y-1/2 z-20"
                  style={{ 
-                   top: 'calc(50% + 0.5in)',
+                   top: 'calc(50% - 0.5in)',
                    right: 'clamp(-0.5rem, calc(-3rem - 1in), calc(-2rem - 1in))' 
                  }}>
               <Link href="/unit/east">
@@ -275,7 +275,7 @@ export default function Dashboard() {
 
             {/* SOUTH Plate - Glowing */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
-                 style={{ bottom: 'calc(clamp(-3rem, -10%, -2rem) - 0.5in)' }}>
+                 style={{ bottom: 'calc(clamp(-3rem, -10%, -2rem) + 0.5in)' }}>
               <Link href="/unit/south">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
                   {/* Glowing background layers */}
@@ -312,7 +312,7 @@ export default function Dashboard() {
             {/* WEST Plate - Glowing */}
             <div className="absolute transform -translate-y-1/2 z-20"
                  style={{ 
-                   top: 'calc(50% + 0.5in)',
+                   top: 'calc(50% - 0.5in)',
                    left: 'clamp(-0.5rem, calc(-3rem - 1in), calc(-2rem - 1in))' 
                  }}>
               <Link href="/unit/west">
