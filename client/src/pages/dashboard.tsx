@@ -38,7 +38,6 @@ import westPlate from "@assets/image_1754395035321.png";
 
 
 import TeamCodeModal from "@/components/team-code-modal";
-import { SparkleEffect } from "@/components/SparkleEffect";
 
 import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
@@ -197,160 +196,148 @@ export default function Dashboard() {
               </Link>
             </div>
 
-            {/* NORTH Plate - Glowing with Sparks */}
+            {/* NORTH Plate - Glowing */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
                  style={{ top: 'clamp(-3rem, -10%, -2rem)' }}>
-              <div className="relative">
-                <SparkleEffect sparkCount={4} sparkColor="rgba(255, 200, 50, 1)" />
-                <Link href="/unit/north">
-                  <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
-                    {/* Glowing background layers */}
-                    <div className="absolute inset-0 rounded animate-pulse"
-                         style={{
-                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
-                           filter: 'blur(6px)',
-                           transform: 'scale(1.4)'
-                         }}
-                    />
-                    <div className="absolute inset-0 rounded"
-                         style={{
-                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
-                           filter: 'blur(3px)',
-                           transform: 'scale(1.2)',
-                           animation: 'pulse 2.5s ease-in-out infinite alternate'
-                         }}
-                    />
-                    <img 
-                      src={northPlate} 
-                      alt="NORTH - Sense" 
-                      className="w-auto object-contain relative z-10"
-                      style={{
-                        height: 'clamp(3rem, 12vw, 7rem)',
-                        maxWidth: '25vw',
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
-                  </button>
-                </Link>
-              </div>
+              <Link href="/unit/north">
+                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
+                  {/* Glowing background layers */}
+                  <div className="absolute inset-0 rounded animate-pulse"
+                       style={{
+                         background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
+                         filter: 'blur(6px)',
+                         transform: 'scale(1.4)'
+                       }}
+                  />
+                  <div className="absolute inset-0 rounded"
+                       style={{
+                         background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
+                         filter: 'blur(3px)',
+                         transform: 'scale(1.2)',
+                         animation: 'pulse 2.5s ease-in-out infinite alternate'
+                       }}
+                  />
+                  <img 
+                    src={northPlate} 
+                    alt="NORTH - Sense" 
+                    className="w-auto object-contain relative z-10"
+                    style={{
+                      height: 'clamp(3rem, 12vw, 7rem)',
+                      maxWidth: '25vw',
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
 
-            {/* EAST Plate - Glowing with Sparks */}
+            {/* EAST Plate - Glowing */}
             <div className="absolute top-1/2 transform -translate-y-1/2 z-20"
                  style={{ right: 'clamp(-3rem, -10%, -2rem)' }}>
-              <div className="relative">
-                <SparkleEffect sparkCount={4} sparkColor="rgba(255, 180, 30, 1)" />
-                <Link href="/unit/east">
-                  <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
-                    {/* Glowing background layers */}
-                    <div className="absolute inset-0 rounded animate-pulse"
-                         style={{
-                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
-                           filter: 'blur(6px)',
-                           transform: 'scale(1.4)'
-                         }}
-                    />
-                    <div className="absolute inset-0 rounded"
-                         style={{
-                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
-                           filter: 'blur(3px)',
-                           transform: 'scale(1.2)',
-                           animation: 'pulse 2.5s ease-in-out infinite alternate'
-                         }}
-                    />
-                    <img 
-                      src={eastPlate} 
-                      alt="EAST - Track" 
-                      className="w-auto object-contain relative z-10"
-                      style={{
-                        height: 'clamp(3rem, 12vw, 7rem)',
-                        maxWidth: '25vw',
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
-                  </button>
-                </Link>
-              </div>
+              <Link href="/unit/east">
+                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
+                  {/* Glowing background layers */}
+                  <div className="absolute inset-0 rounded animate-pulse"
+                       style={{
+                         background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
+                         filter: 'blur(6px)',
+                         transform: 'scale(1.4)'
+                       }}
+                  />
+                  <div className="absolute inset-0 rounded"
+                       style={{
+                         background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
+                         filter: 'blur(3px)',
+                         transform: 'scale(1.2)',
+                         animation: 'pulse 2.5s ease-in-out infinite alternate'
+                       }}
+                  />
+                  <img 
+                    src={eastPlate} 
+                    alt="EAST - Track" 
+                    className="w-auto object-contain relative z-10"
+                    style={{
+                      height: 'clamp(3rem, 12vw, 7rem)',
+                      maxWidth: '25vw',
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
 
-            {/* SOUTH Plate - Glowing with Sparks */}
+            {/* SOUTH Plate - Glowing */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
                  style={{ bottom: 'clamp(-3rem, -10%, -2rem)' }}>
-              <div className="relative">
-                <SparkleEffect sparkCount={4} sparkColor="rgba(255, 220, 80, 1)" />
-                <Link href="/unit/south">
-                  <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
-                    {/* Glowing background layers */}
-                    <div className="absolute inset-0 rounded animate-pulse"
-                         style={{
-                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
-                           filter: 'blur(6px)',
-                           transform: 'scale(1.4)'
-                         }}
-                    />
-                    <div className="absolute inset-0 rounded"
-                         style={{
-                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
-                           filter: 'blur(3px)',
-                           transform: 'scale(1.2)',
-                           animation: 'pulse 2.5s ease-in-out infinite alternate'
-                         }}
-                    />
-                    <img 
-                      src={southPlate} 
-                      alt="SOUTH - Align" 
-                      className="w-auto object-contain relative z-10"
-                      style={{
-                        height: 'clamp(3rem, 12vw, 7rem)',
-                        maxWidth: '25vw',
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
-                  </button>
-                </Link>
-              </div>
+              <Link href="/unit/south">
+                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
+                  {/* Glowing background layers */}
+                  <div className="absolute inset-0 rounded animate-pulse"
+                       style={{
+                         background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
+                         filter: 'blur(6px)',
+                         transform: 'scale(1.4)'
+                       }}
+                  />
+                  <div className="absolute inset-0 rounded"
+                       style={{
+                         background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
+                         filter: 'blur(3px)',
+                         transform: 'scale(1.2)',
+                         animation: 'pulse 2.5s ease-in-out infinite alternate'
+                       }}
+                  />
+                  <img 
+                    src={southPlate} 
+                    alt="SOUTH - Align" 
+                    className="w-auto object-contain relative z-10"
+                    style={{
+                      height: 'clamp(3rem, 12vw, 7rem)',
+                      maxWidth: '25vw',
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
 
-            {/* WEST Plate - Glowing with Sparks */}
+            {/* WEST Plate - Glowing */}
             <div className="absolute top-1/2 transform -translate-y-1/2 z-20"
                  style={{ left: 'clamp(-3rem, -10%, -2rem)' }}>
-              <div className="relative">
-                <SparkleEffect sparkCount={4} sparkColor="rgba(255, 160, 20, 1)" />
-                <Link href="/unit/west">
-                  <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
-                    {/* Glowing background layers */}
-                    <div className="absolute inset-0 rounded animate-pulse"
-                         style={{
-                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
-                           filter: 'blur(6px)',
-                           transform: 'scale(1.4)'
-                         }}
-                    />
-                    <div className="absolute inset-0 rounded"
-                         style={{
-                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
-                           filter: 'blur(3px)',
-                           transform: 'scale(1.2)',
-                           animation: 'pulse 2.5s ease-in-out infinite alternate'
-                         }}
-                    />
-                    <img 
-                      src={westPlate} 
-                      alt="WEST - Repair, Restore, Rejoice" 
-                      className="w-auto object-contain relative z-10"
-                      style={{
-                        height: 'clamp(3rem, 12vw, 7rem)',
-                        maxWidth: '25vw',
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
-                  </button>
-                </Link>
-              </div>
+              <Link href="/unit/west">
+                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
+                  {/* Glowing background layers */}
+                  <div className="absolute inset-0 rounded animate-pulse"
+                       style={{
+                         background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
+                         filter: 'blur(6px)',
+                         transform: 'scale(1.4)'
+                       }}
+                  />
+                  <div className="absolute inset-0 rounded"
+                       style={{
+                         background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
+                         filter: 'blur(3px)',
+                         transform: 'scale(1.2)',
+                         animation: 'pulse 2.5s ease-in-out infinite alternate'
+                       }}
+                  />
+                  <img 
+                    src={westPlate} 
+                    alt="WEST - Repair, Restore, Rejoice" 
+                    className="w-auto object-contain relative z-10"
+                    style={{
+                      height: 'clamp(3rem, 12vw, 7rem)',
+                      maxWidth: '25vw',
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
           </div>
           
