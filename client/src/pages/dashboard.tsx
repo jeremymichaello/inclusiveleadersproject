@@ -106,14 +106,14 @@ export default function Dashboard() {
         </div>
 
         {/* Main Content Area with Compass - Optimized for viewport */}
-        <div className="flex-1 flex items-center justify-center relative z-10 px-4 pb-4 pt-16">
-          <div className="relative w-full max-w-lg mx-auto aspect-square max-h-[calc(100vh-140px)]">
+        <div className="flex-1 flex items-center justify-center relative z-10 px-4 pb-16 pt-20">
+          <div className="relative w-full max-w-2xl mx-auto aspect-square max-h-[calc(100vh-200px)]">
             {/* Center - Compass Rose Star */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
               <img 
                 src={compassRoseImage} 
                 alt="SSD Compass Rose" 
-                className="w-full h-full max-w-96 max-h-96 object-contain"
+                className="w-full h-full max-w-[460px] max-h-[460px] object-contain"
                 style={{
                   backgroundColor: 'transparent'
                 }}
@@ -127,7 +127,7 @@ export default function Dashboard() {
                   <img 
                     src={northPlate} 
                     alt="NORTH - Sense" 
-                    className="h-24 w-auto object-contain"
+                    className="h-[115px] w-auto object-contain"
                     style={{
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
@@ -144,7 +144,7 @@ export default function Dashboard() {
                   <img 
                     src={eastPlate} 
                     alt="EAST - Track" 
-                    className="h-24 w-auto object-contain"
+                    className="h-[115px] w-auto object-contain"
                     style={{
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
@@ -161,7 +161,7 @@ export default function Dashboard() {
                   <img 
                     src={southPlate} 
                     alt="SOUTH - Align" 
-                    className="h-24 w-auto object-contain"
+                    className="h-[115px] w-auto object-contain"
                     style={{
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
@@ -178,7 +178,7 @@ export default function Dashboard() {
                   <img 
                     src={westPlate} 
                     alt="WEST - Repair, Restore, Rejoice" 
-                    className="h-24 w-auto object-contain"
+                    className="h-[115px] w-auto object-contain"
                     style={{
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
