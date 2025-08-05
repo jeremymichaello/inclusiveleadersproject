@@ -67,13 +67,13 @@ export default function VictorianScrollbar() {
   
   return (
     <div 
-      className="fixed right-6 top-24 bottom-24 w-6 z-[9999]"
+      className="fixed right-8 top-24 bottom-24 w-10 z-[9999]"
       onClick={handleTrackClick}
       style={{
         cursor: 'pointer',
-        backgroundColor: 'rgba(139, 69, 19, 0.3)',
+        backgroundColor: 'rgba(255, 248, 230, 0.8)',
         borderRadius: '8px',
-        border: '3px solid rgba(139, 69, 19, 0.6)',
+        border: '3px solid rgba(139, 69, 19, 0.8)',
         boxShadow: '0 6px 12px rgba(0, 0, 0, 0.5)'
       }}
     >
@@ -87,63 +87,310 @@ export default function VictorianScrollbar() {
       
       {/* Calligraphy Text Along Track */}
       <div 
-        className="absolute inset-0 flex flex-col justify-between items-center py-4"
+        className="absolute inset-0 flex flex-col justify-center items-center"
         style={{
-          writingMode: 'vertical-rl',
-          textOrientation: 'mixed',
+          writingMode: 'vertical-lr',
+          textOrientation: 'upright',
           pointerEvents: 'none'
         }}
       >
-        <span 
-          style={{
-            fontFamily: '"Playfair Display", serif',
-            fontSize: '14px',
-            fontWeight: 600,
-            color: 'rgba(93, 46, 15, 0.7)',
-            letterSpacing: '3px',
-            textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
-            transform: 'rotate(180deg)'
-          }}
-        >
-          INCLUSIVE
-        </span>
-        <span 
-          style={{
-            fontFamily: '"Playfair Display", serif',
-            fontSize: '14px',
-            fontWeight: 600,
-            color: 'rgba(93, 46, 15, 0.7)',
-            letterSpacing: '3px',
-            textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
-            transform: 'rotate(180deg)'
-          }}
-        >
-          LEADERS
-        </span>
-        <span 
-          style={{
-            fontFamily: '"Playfair Display", serif',
-            fontSize: '14px',
-            fontWeight: 600,
-            color: 'rgba(93, 46, 15, 0.7)',
-            letterSpacing: '3px',
-            textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
-            transform: 'rotate(180deg)'
-          }}
-        >
-          PROJECT
-        </span>
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '8px'
+        }}>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            I
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            N
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            C
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            L
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            U
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            S
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            I
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            V
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            E
+          </span>
+          <span style={{ height: '20px' }} />
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            L
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            E
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            A
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            D
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            E
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            R
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            S
+          </span>
+          <span style={{ height: '20px' }} />
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            P
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            R
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            O
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            J
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            E
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            C
+          </span>
+          <span 
+            style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'rgba(93, 46, 15, 0.8)',
+              letterSpacing: '1px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)'
+            }}
+          >
+            T
+          </span>
+        </div>
       </div>
       
       {/* Scroll Thumb - Ornate Golden Fountain Pen */}
       <div 
-        className="absolute -left-8 transition-all duration-300"
+        className="absolute -left-10 transition-all duration-300"
         style={{
           top: `${scrollProgress}%`,
           transform: 'translateY(-50%) rotate(90deg)',
-          width: '80px',
-          height: '100px',
-          pointerEvents: 'none'
+          width: '100px',
+          height: '120px',
+          pointerEvents: 'none',
+          zIndex: 10
         }}
       >
         {/* Using the ornate pen image */}
