@@ -11,6 +11,10 @@ import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import LeadershipAssessment from "@/components/leadership-assessment";
 import compassRoseImage from '@assets/generated_images/golden_compass_rose_transparent_136330f8.png';
+import northNameplate from '@assets/generated_images/north_golden_nameplate_011836dd.png';
+import eastNameplate from '@assets/generated_images/east_golden_nameplate_0c2872a3.png';
+import southNameplate from '@assets/generated_images/south_golden_nameplate_85d96834.png';
+import westNameplate from '@assets/generated_images/west_golden_nameplate_f06ce844.png';
 
 import UnitNavigationSection from "@/components/unit-navigation-section";
 
@@ -174,19 +178,14 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-4 border-yellow-600 flex flex-col items-center justify-center text-center p-2 overflow-hidden
-                              bg-gradient-to-br from-yellow-400 via-amber-500 via-yellow-500 via-amber-600 to-yellow-700
-                              shadow-[inset_0_6px_12px_rgba(0,0,0,0.7),inset_0_-6px_12px_rgba(0,0,0,0.9),inset_2px_2px_6px_rgba(255,255,255,0.3),inset_-2px_-2px_6px_rgba(0,0,0,0.5),0_4px_8px_rgba(0,0,0,0.8)]
-                              hover:shadow-[inset_0_8px_16px_rgba(0,0,0,0.8),inset_0_-8px_16px_rgba(0,0,0,1),inset_3px_3px_8px_rgba(255,255,255,0.4),inset_-3px_-3px_8px_rgba(0,0,0,0.6),0_6px_12px_rgba(0,0,0,0.9)]
-                              transition-all duration-300
-                              before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-yellow-300/20 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-1000
-                              after:absolute after:inset-[3px] after:rounded-md after:bg-gradient-to-br after:from-yellow-300/30 after:via-transparent after:via-amber-500/20 after:to-yellow-800/40 after:pointer-events-none
-                              [background-image:radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.2)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,rgba(0,0,0,0.1)_0%,transparent_50%),linear-gradient(45deg,rgba(255,215,0,0.1)_0%,transparent_25%,rgba(255,215,0,0.1)_50%,transparent_75%)]
-                              [background-size:100px_100px,150px_150px,50px_50px]">
-                              <Compass className="w-6 h-6 text-yellow-100 mb-1 relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] filter brightness-110" />
-                              <div className="font-bold text-lg text-yellow-100 mb-1 relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] tracking-wider">NORTH</div>
-                              <div className="text-sm text-yellow-200 leading-tight px-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.7)] font-medium">Sense</div>
-                            </div>
+                            <img 
+                              src={northNameplate} 
+                              alt="NORTH - Sense" 
+                              className="absolute inset-0 w-full h-full object-cover rounded-lg"
+                              style={{
+                                filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                              }}
+                            />
                           </button>
                         </Link>
                       </div>
@@ -203,19 +202,14 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-4 border-yellow-600 flex flex-col items-center justify-center text-center p-2 overflow-hidden
-                              bg-gradient-to-br from-yellow-400 via-amber-500 via-yellow-500 via-amber-600 to-yellow-700
-                              shadow-[inset_0_6px_12px_rgba(0,0,0,0.7),inset_0_-6px_12px_rgba(0,0,0,0.9),inset_2px_2px_6px_rgba(255,255,255,0.3),inset_-2px_-2px_6px_rgba(0,0,0,0.5),0_4px_8px_rgba(0,0,0,0.8)]
-                              hover:shadow-[inset_0_8px_16px_rgba(0,0,0,0.8),inset_0_-8px_16px_rgba(0,0,0,1),inset_3px_3px_8px_rgba(255,255,255,0.4),inset_-3px_-3px_8px_rgba(0,0,0,0.6),0_6px_12px_rgba(0,0,0,0.9)]
-                              transition-all duration-300
-                              before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-yellow-300/20 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-1000
-                              after:absolute after:inset-[3px] after:rounded-md after:bg-gradient-to-br after:from-yellow-300/30 after:via-transparent after:via-amber-500/20 after:to-yellow-800/40 after:pointer-events-none
-                              [background-image:radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.2)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,rgba(0,0,0,0.1)_0%,transparent_50%),linear-gradient(45deg,rgba(255,215,0,0.1)_0%,transparent_25%,rgba(255,215,0,0.1)_50%,transparent_75%)]
-                              [background-size:100px_100px,150px_150px,50px_50px]">
-                              <Star className="w-6 h-6 text-yellow-100 mb-1 relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] filter brightness-110" />
-                              <div className="font-bold text-lg text-yellow-100 mb-1 relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] tracking-wider">WEST</div>
-                              <div className="text-sm text-yellow-200 leading-tight px-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.7)] font-medium">Repair, Restore, Rejoice</div>
-                            </div>
+                            <img 
+                              src={westNameplate} 
+                              alt="WEST - Repair, Restore, Rejoice" 
+                              className="absolute inset-0 w-full h-full object-cover rounded-lg"
+                              style={{
+                                filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                              }}
+                            />
                           </button>
                         </Link>
                       </div>
@@ -230,7 +224,7 @@ export default function Dashboard() {
                         style={{
                           filter: 'drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 80px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 120px rgba(255, 215, 0, 0.2)) brightness(1.1) contrast(1.2)',
                           backgroundColor: 'transparent',
-                          mixBlendMode: 'screen'
+                          isolation: 'isolate'
                         }}
                       />
                     </div>
@@ -246,19 +240,14 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-4 border-yellow-600 flex flex-col items-center justify-center text-center p-2 overflow-hidden
-                              bg-gradient-to-br from-yellow-400 via-amber-500 via-yellow-500 via-amber-600 to-yellow-700
-                              shadow-[inset_0_6px_12px_rgba(0,0,0,0.7),inset_0_-6px_12px_rgba(0,0,0,0.9),inset_2px_2px_6px_rgba(255,255,255,0.3),inset_-2px_-2px_6px_rgba(0,0,0,0.5),0_4px_8px_rgba(0,0,0,0.8)]
-                              hover:shadow-[inset_0_8px_16px_rgba(0,0,0,0.8),inset_0_-8px_16px_rgba(0,0,0,1),inset_3px_3px_8px_rgba(255,255,255,0.4),inset_-3px_-3px_8px_rgba(0,0,0,0.6),0_6px_12px_rgba(0,0,0,0.9)]
-                              transition-all duration-300
-                              before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-yellow-300/20 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-1000
-                              after:absolute after:inset-[3px] after:rounded-md after:bg-gradient-to-br after:from-yellow-300/30 after:via-transparent after:via-amber-500/20 after:to-yellow-800/40 after:pointer-events-none
-                              [background-image:radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.2)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,rgba(0,0,0,0.1)_0%,transparent_50%),linear-gradient(45deg,rgba(255,215,0,0.1)_0%,transparent_25%,rgba(255,215,0,0.1)_50%,transparent_75%)]
-                              [background-size:100px_100px,150px_150px,50px_50px]">
-                              <Sun className="w-6 h-6 text-yellow-100 mb-1 relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] filter brightness-110" />
-                              <div className="font-bold text-lg text-yellow-100 mb-1 relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] tracking-wider">EAST</div>
-                              <div className="text-sm text-yellow-200 leading-tight px-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.7)] font-medium">Track</div>
-                            </div>
+                            <img 
+                              src={eastNameplate} 
+                              alt="EAST - Track" 
+                              className="absolute inset-0 w-full h-full object-cover rounded-lg"
+                              style={{
+                                filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                              }}
+                            />
                           </button>
                         </Link>
                       </div>
@@ -275,19 +264,14 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-4 border-yellow-600 flex flex-col items-center justify-center text-center p-2 overflow-hidden
-                              bg-gradient-to-br from-yellow-400 via-amber-500 via-yellow-500 via-amber-600 to-yellow-700
-                              shadow-[inset_0_6px_12px_rgba(0,0,0,0.7),inset_0_-6px_12px_rgba(0,0,0,0.9),inset_2px_2px_6px_rgba(255,255,255,0.3),inset_-2px_-2px_6px_rgba(0,0,0,0.5),0_4px_8px_rgba(0,0,0,0.8)]
-                              hover:shadow-[inset_0_8px_16px_rgba(0,0,0,0.8),inset_0_-8px_16px_rgba(0,0,0,1),inset_3px_3px_8px_rgba(255,255,255,0.4),inset_-3px_-3px_8px_rgba(0,0,0,0.6),0_6px_12px_rgba(0,0,0,0.9)]
-                              transition-all duration-300
-                              before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-yellow-300/20 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-1000
-                              after:absolute after:inset-[3px] after:rounded-md after:bg-gradient-to-br after:from-yellow-300/30 after:via-transparent after:via-amber-500/20 after:to-yellow-800/40 after:pointer-events-none
-                              [background-image:radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.2)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,rgba(0,0,0,0.1)_0%,transparent_50%),linear-gradient(45deg,rgba(255,215,0,0.1)_0%,transparent_25%,rgba(255,215,0,0.1)_50%,transparent_75%)]
-                              [background-size:100px_100px,150px_150px,50px_50px]">
-                              <Users className="w-6 h-6 text-yellow-100 mb-1 relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] filter brightness-110" />
-                              <div className="font-bold text-lg text-yellow-100 mb-1 relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] tracking-wider">SOUTH</div>
-                              <div className="text-sm text-yellow-200 leading-tight px-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.7)] font-medium">Align</div>
-                            </div>
+                            <img 
+                              src={southNameplate} 
+                              alt="SOUTH - Align" 
+                              className="absolute inset-0 w-full h-full object-cover rounded-lg"
+                              style={{
+                                filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                              }}
+                            />
                           </button>
                         </Link>
                       </div>
