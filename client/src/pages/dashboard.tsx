@@ -18,6 +18,10 @@ import northNameplate from '@assets/image_1754357215697.png';
 import eastNameplate from '@assets/image_1754358300549.png';
 import southNameplate from '@assets/image_1754358352193.png';
 import westNameplate from '@assets/image_1754358209430.png';
+import leatherTexture from '@assets/image_1754388545134.png';
+import inclusiveTitle from "@assets/image_1754386892618.png";
+import leadersTitle from "@assets/image_1754386907341.png";
+import projectTitle from "@assets/image_1754386946787.png";
 
 
 import TeamCodeModal from "@/components/team-code-modal";
@@ -115,9 +119,41 @@ export default function Dashboard() {
       <div className="leather-book-spine-right"></div>
       
       {/* Main Book Page Container */}
-      <div className="leather-book-page flex flex-col h-full overflow-hidden relative">
+      <div className="leather-book-page flex flex-col h-full overflow-hidden relative"
+           style={{
+             background: `
+               linear-gradient(rgba(20, 15, 10, 0.4), rgba(20, 15, 10, 0.4)),
+               url(${leatherTexture}) center center / cover no-repeat
+             `
+           }}>
         
-
+        {/* Title Images Overlay */}
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-center gap-6 sm:gap-4 z-20">
+          <img 
+            src={inclusiveTitle}
+            alt="INCLUSIVE"
+            className="h-[35px] sm:h-[28px] xs:h-[22px] w-auto object-contain"
+            style={{
+              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
+            }}
+          />
+          <img 
+            src={leadersTitle}
+            alt="LEADERS"
+            className="h-[35px] sm:h-[28px] xs:h-[22px] w-auto object-contain"
+            style={{
+              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
+            }}
+          />
+          <img 
+            src={projectTitle}
+            alt="PROJECT"
+            className="h-[35px] sm:h-[28px] xs:h-[22px] w-auto object-contain"
+            style={{
+              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
+            }}
+          />
+        </div>
 
         {/* Main Content Area with Compass - Optimized for viewport */}
         <div className="flex-1 flex items-center justify-center relative z-10 px-4 pb-4 pt-16">

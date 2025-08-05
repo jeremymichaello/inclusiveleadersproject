@@ -2283,11 +2283,6 @@ html[style*="font-size: 32px"] .text-xs { font-size: 1.125rem !important; }
 
 /* Main book page with authentic leather texture */
 .leather-book-page {
-  background: 
-    /* Darkening overlay to match title image backgrounds */
-    linear-gradient(rgba(20, 15, 10, 0.4), rgba(20, 15, 10, 0.4)),
-    /* Authentic leather texture */
-    url('/attached_assets/image_1754388545134.png') center center / cover no-repeat;
   margin: 8px 20px 8px 20px;
   border: 2px solid var(--leather-border);
   border-radius: 4px;
@@ -2315,25 +2310,7 @@ html[style*="font-size: 32px"] .text-xs { font-size: 1.125rem !important; }
   opacity: 0.8;
 }
 
-/* Title images integrated into leather background - resized to show full metal lettering */
-.leather-book-page::after {
-  content: '';
-  position: absolute;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 600px;
-  height: 60px;
-  background: 
-    url('/attached_assets/image_1754386892618.png') no-repeat left center / auto 35px,
-    url('/attached_assets/image_1754386907341.png') no-repeat center center / auto 35px,
-    url('/attached_assets/image_1754386946787.png') no-repeat right center / auto 35px;
-  filter: drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1);
-  opacity: 0.95;
-  pointer-events: none;
-  z-index: 1;
-}
+
 
 /* Title section with leather backing */
 .leather-title-section {
@@ -2378,13 +2355,7 @@ html[style*="font-size: 32px"] .text-xs { font-size: 1.125rem !important; }
     margin: 5px 15px;
   }
   
-  .leather-book-page::after {
-    height: 50px;
-    background: 
-      url('/attached_assets/image_1754386892618.png') no-repeat left center / auto 28px,
-      url('/attached_assets/image_1754386907341.png') no-repeat center center / auto 28px,
-      url('/attached_assets/image_1754386946787.png') no-repeat right center / auto 28px;
-  }
+
   
   .leather-book-spine-left,
   .leather-book-spine-right {
@@ -2397,14 +2368,7 @@ html[style*="font-size: 32px"] .text-xs { font-size: 1.125rem !important; }
     margin: 3px 10px;
   }
   
-  .leather-book-page::after {
-    height: 40px;
-    top: 10px;
-    background: 
-      url('/attached_assets/image_1754386892618.png') no-repeat left center / auto 22px,
-      url('/attached_assets/image_1754386907341.png') no-repeat center center / auto 22px,
-      url('/attached_assets/image_1754386946787.png') no-repeat right center / auto 22px;
-  }
+
   
   .leather-book-spine-left,
   .leather-book-spine-right {
