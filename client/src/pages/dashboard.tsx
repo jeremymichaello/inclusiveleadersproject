@@ -196,7 +196,7 @@ export default function Dashboard() {
             </div>
             
             {/* EAST - Positioned at the tip of the east star point */}
-            <div className="absolute right-[8%] top-1/2 transform -translate-y-1/2 z-20">
+            <div className="absolute right-[2%] top-1/2 transform -translate-y-1/2 z-20">
               <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
                 <Link href="/unit/east">
                   <button
