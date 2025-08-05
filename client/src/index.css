@@ -2563,6 +2563,26 @@ body {
   }
 }
 
+@keyframes drip {
+  0% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(10px);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
 .victorian-quill-active {
   animation: quill-bounce 0.6s ease-in-out;
 }

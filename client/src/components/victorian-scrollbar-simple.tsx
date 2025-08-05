@@ -18,10 +18,19 @@ export default function VictorianScrollbar() {
     const handleScroll = () => {
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
-      const scrollTop = window.scrollY;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      
+      console.log('Scroll Debug:', {
+        windowHeight,
+        documentHeight,
+        scrollTop,
+        scrollable: documentHeight > windowHeight
+      });
       
       const maxScroll = documentHeight - windowHeight;
       const progress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
+      
+      console.log('Progress:', progress);
       
       setScrollProgress(Math.min(100, Math.max(0, progress)));
       setIsScrolling(true);
@@ -32,11 +41,14 @@ export default function VictorianScrollbar() {
       }, 150);
     };
     
-    window.addEventListener('scroll', handleScroll);
+    // Listen to both window and document scroll events
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll(); // Initial calculation
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('scroll', handleScroll);
       clearTimeout(scrollTimeout);
     };
   }, [isUnitPage, isModulePage]);
@@ -81,49 +93,90 @@ export default function VictorianScrollbar() {
         }}
       />
       
-      {/* Scroll Thumb - Victorian Quill */}
+      {/* Scroll Thumb - Elegant Quill Feather */}
       <div 
-        className="absolute left-0 right-0 transition-all duration-300"
+        className="absolute -left-4 transition-all duration-300"
         style={{
           top: `${scrollProgress}%`,
           transform: 'translateY(-50%)',
-          height: '60px',
+          width: '40px',
+          height: '80px',
+          pointerEvents: 'none'
         }}
       >
-        {/* Quill Body */}
-        <div 
-          className={`w-full h-full rounded transition-all duration-300 ${
+        {/* Quill Feather Shape */}
+        <svg 
+          viewBox="0 0 40 80" 
+          className={`w-full h-full transition-transform duration-300 ${
             isScrolling ? 'scale-110' : 'scale-100'
           }`}
-          style={{
-            background: 'linear-gradient(to bottom, #8B4513, #654321)',
-            boxShadow: isScrolling 
-              ? '0 0 20px rgba(255, 191, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.4)' 
-              : '0 2px 4px rgba(0, 0, 0, 0.3)',
-          }}
         >
-          {/* Quill Tip */}
-          <div 
-            className="absolute bottom-0 left-1/2 w-1 h-3"
-            style={{
-              transform: 'translateX(-50%)',
-              background: 'linear-gradient(to bottom, #654321, #000)',
-              borderRadius: '0 0 50% 50%'
-            }}
+          {/* Feather Body */}
+          <path
+            d="M 20 5 Q 15 20, 18 40 T 20 75"
+            stroke="#8B4513"
+            strokeWidth="2"
+            fill="none"
           />
           
-          {/* Ink Drop Effect when scrolling */}
-          {isScrolling && (
-            <div 
-              className="absolute top-full left-1/2 w-2 h-2 rounded-full"
-              style={{
-                transform: 'translateX(-50%)',
-                background: 'radial-gradient(circle, rgba(139, 69, 19, 0.8), transparent)',
-                animation: 'drip 0.5s ease-out'
-              }}
-            />
-          )}
-        </div>
+          {/* Feather Barbs */}
+          <path
+            d="M 20 10 L 10 15 M 20 10 L 30 15 
+               M 20 20 L 8 25 M 20 20 L 32 25
+               M 20 30 L 10 35 M 20 30 L 30 35"
+            stroke="#A0522D"
+            strokeWidth="1"
+            opacity="0.7"
+          />
+          
+          {/* Quill Shaft */}
+          <rect
+            x="19"
+            y="40"
+            width="2"
+            height="35"
+            fill="url(#quillGradient)"
+          />
+          
+          {/* Gradient Definition */}
+          <defs>
+            <linearGradient id="quillGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#8B4513" />
+              <stop offset="100%" stopColor="#2C1810" />
+            </linearGradient>
+          </defs>
+          
+          {/* Quill Tip */}
+          <polygon
+            points="20,75 19,78 21,78"
+            fill="#000"
+          />
+        </svg>
+        
+        {/* Ink Drop Effect when scrolling */}
+        {isScrolling && (
+          <div 
+            className="absolute left-1/2 w-1 h-1 rounded-full"
+            style={{
+              bottom: '-5px',
+              transform: 'translateX(-50%)',
+              background: 'rgba(0, 0, 0, 0.8)',
+              animation: 'drip 0.5s ease-out infinite'
+            }}
+          />
+        )}
+        
+        {/* Golden Glow when scrolling */}
+        {isScrolling && (
+          <div 
+            className="absolute inset-0 rounded-full"
+            style={{
+              background: 'radial-gradient(circle, rgba(255, 191, 0, 0.3), transparent)',
+              filter: 'blur(10px)',
+              animation: 'pulse 1s ease-in-out infinite'
+            }}
+          />
+        )}
       </div>
       
       {/* Progress Fill */}
