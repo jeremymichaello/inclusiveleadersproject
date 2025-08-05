@@ -134,11 +134,35 @@ export default function Dashboard() {
             
             {/* Page 1 - SSD STAR Compass Layout */}
             <div className="w-full">
-              <div className="rounded-lg p-8 bg-gradient-to-br from-slate-900/90 to-slate-800/90 border border-slate-600/50 shadow-xl">
-                <h2 className="text-3xl font-bold text-center text-white mb-8">SSD STAR Leadership Compass</h2>
+              <div className="relative rounded-lg p-8 overflow-hidden border border-slate-600/50 shadow-xl">
+                {/* Starry Night Background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
+                  {/* Static Stars */}
+                  <div className="absolute inset-0">
+                    <div className="absolute top-[10%] left-[15%] w-1 h-1 bg-white rounded-full opacity-70 animate-twinkle"></div>
+                    <div className="absolute top-[20%] left-[80%] w-1 h-1 bg-white rounded-full opacity-60 animate-twinkle animation-delay-1000"></div>
+                    <div className="absolute top-[35%] left-[25%] w-0.5 h-0.5 bg-white rounded-full opacity-80 animate-twinkle animation-delay-2000"></div>
+                    <div className="absolute top-[15%] left-[60%] w-1.5 h-1.5 bg-white rounded-full opacity-50 animate-twinkle animation-delay-500"></div>
+                    <div className="absolute top-[70%] left-[85%] w-0.5 h-0.5 bg-white rounded-full opacity-70 animate-twinkle animation-delay-1500"></div>
+                    <div className="absolute top-[80%] left-[20%] w-1 h-1 bg-white rounded-full opacity-60 animate-twinkle animation-delay-2500"></div>
+                    <div className="absolute top-[50%] left-[90%] w-0.5 h-0.5 bg-white rounded-full opacity-80 animate-twinkle"></div>
+                    <div className="absolute top-[60%] left-[40%] w-1 h-1 bg-white rounded-full opacity-50 animate-twinkle animation-delay-1000"></div>
+                    <div className="absolute top-[25%] left-[50%] w-0.5 h-0.5 bg-white rounded-full opacity-70 animate-twinkle animation-delay-2000"></div>
+                    <div className="absolute top-[85%] left-[70%] w-1 h-1 bg-white rounded-full opacity-60 animate-twinkle animation-delay-500"></div>
+                    <div className="absolute top-[45%] left-[10%] w-0.5 h-0.5 bg-white rounded-full opacity-80 animate-twinkle animation-delay-1500"></div>
+                    <div className="absolute top-[90%] left-[50%] w-1 h-1 bg-white rounded-full opacity-50 animate-twinkle animation-delay-2500"></div>
+                  </div>
+                  {/* Shooting Stars */}
+                  <div className="absolute top-[20%] left-[10%] w-[2px] h-[2px] bg-white rounded-full animate-shooting-star"></div>
+                  <div className="absolute top-[40%] right-[20%] w-[2px] h-[2px] bg-white rounded-full animate-shooting-star animation-delay-3000"></div>
+                </div>
                 
-                {/* Compass Layout Container */}
-                <div className="relative w-full max-w-4xl mx-auto">
+                {/* Content */}
+                <div className="relative z-10">
+                  <h2 className="text-3xl font-bold text-center text-white mb-8">SSD STAR Leadership Compass</h2>
+                  
+                  {/* Compass Layout Container */}
+                  <div className="relative w-full max-w-4xl mx-auto">
                   {/* Compass Grid Layout with STAR in center */}
                   <div className="relative grid grid-cols-3 grid-rows-3 gap-4 w-full max-w-3xl mx-auto min-h-[600px] items-center">
                     {/* Empty Top Left */}
@@ -152,10 +176,10 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-yellow-600 via-yellow-500 to-amber-600 border-yellow-400 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3),inset_0_-2px_4px_rgba(0,0,0,0.3),0_4px_8px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.4),inset_0_-3px_6px_rgba(0,0,0,0.4),0_6px_12px_rgba(0,0,0,0.5)] transition-all duration-200">
-                              <Compass className="w-4 h-4 text-slate-900 mb-1" />
-                              <div className="font-bold text-sm text-slate-900 mb-1">NORTH</div>
-                              <div className="text-xs text-slate-800 opacity-90 leading-tight px-1">Sense</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-amber-700 via-amber-600 to-yellow-700 border-amber-800 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),inset_0_-2px_4px_rgba(0,0,0,0.5),0_6px_10px_rgba(0,0,0,0.5),0_2px_4px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.15),inset_0_-3px_6px_rgba(0,0,0,0.6),0_8px_14px_rgba(0,0,0,0.6),0_3px_6px_rgba(0,0,0,0.4)] transition-all duration-200 before:absolute before:inset-[1px] before:rounded-lg before:bg-gradient-to-t before:from-transparent before:via-amber-500/20 before:to-amber-400/30 before:pointer-events-none">
+                              <Compass className="w-4 h-4 text-amber-100 mb-1 relative z-10" />
+                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10">NORTH</div>
+                              <div className="text-xs text-amber-200 opacity-90 leading-tight px-1 relative z-10">Sense</div>
                             </div>
                           </button>
                         </Link>
@@ -173,10 +197,10 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-yellow-600 via-yellow-500 to-amber-600 border-yellow-400 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3),inset_0_-2px_4px_rgba(0,0,0,0.3),0_4px_8px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.4),inset_0_-3px_6px_rgba(0,0,0,0.4),0_6px_12px_rgba(0,0,0,0.5)] transition-all duration-200">
-                              <Star className="w-4 h-4 text-slate-900 mb-1" />
-                              <div className="font-bold text-sm text-slate-900 mb-1">WEST</div>
-                              <div className="text-xs text-slate-800 opacity-90 leading-tight px-1">Repair, Restore, Rejoice</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-amber-700 via-amber-600 to-yellow-700 border-amber-800 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),inset_0_-2px_4px_rgba(0,0,0,0.5),0_6px_10px_rgba(0,0,0,0.5),0_2px_4px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.15),inset_0_-3px_6px_rgba(0,0,0,0.6),0_8px_14px_rgba(0,0,0,0.6),0_3px_6px_rgba(0,0,0,0.4)] transition-all duration-200 before:absolute before:inset-[1px] before:rounded-lg before:bg-gradient-to-t before:from-transparent before:via-amber-500/20 before:to-amber-400/30 before:pointer-events-none">
+                              <Star className="w-4 h-4 text-amber-100 mb-1 relative z-10" />
+                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10">WEST</div>
+                              <div className="text-xs text-amber-200 opacity-90 leading-tight px-1 relative z-10">Repair, Restore, Rejoice</div>
                             </div>
                           </button>
                         </Link>
@@ -206,10 +230,10 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-yellow-600 via-yellow-500 to-amber-600 border-yellow-400 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3),inset_0_-2px_4px_rgba(0,0,0,0.3),0_4px_8px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.4),inset_0_-3px_6px_rgba(0,0,0,0.4),0_6px_12px_rgba(0,0,0,0.5)] transition-all duration-200">
-                              <Sun className="w-4 h-4 text-slate-900 mb-1" />
-                              <div className="font-bold text-sm text-slate-900 mb-1">EAST</div>
-                              <div className="text-xs text-slate-800 opacity-90 leading-tight px-1">Track</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-amber-700 via-amber-600 to-yellow-700 border-amber-800 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),inset_0_-2px_4px_rgba(0,0,0,0.5),0_6px_10px_rgba(0,0,0,0.5),0_2px_4px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.15),inset_0_-3px_6px_rgba(0,0,0,0.6),0_8px_14px_rgba(0,0,0,0.6),0_3px_6px_rgba(0,0,0,0.4)] transition-all duration-200 before:absolute before:inset-[1px] before:rounded-lg before:bg-gradient-to-t before:from-transparent before:via-amber-500/20 before:to-amber-400/30 before:pointer-events-none">
+                              <Sun className="w-4 h-4 text-amber-100 mb-1 relative z-10" />
+                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10">EAST</div>
+                              <div className="text-xs text-amber-200 opacity-90 leading-tight px-1 relative z-10">Track</div>
                             </div>
                           </button>
                         </Link>
@@ -227,10 +251,10 @@ export default function Dashboard() {
                             type="button"
                             className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-yellow-600 via-yellow-500 to-amber-600 border-yellow-400 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3),inset_0_-2px_4px_rgba(0,0,0,0.3),0_4px_8px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.4),inset_0_-3px_6px_rgba(0,0,0,0.4),0_6px_12px_rgba(0,0,0,0.5)] transition-all duration-200">
-                              <Users className="w-4 h-4 text-slate-900 mb-1" />
-                              <div className="font-bold text-sm text-slate-900 mb-1">SOUTH</div>
-                              <div className="text-xs text-slate-800 opacity-90 leading-tight px-1">Align</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-amber-700 via-amber-600 to-yellow-700 border-amber-800 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),inset_0_-2px_4px_rgba(0,0,0,0.5),0_6px_10px_rgba(0,0,0,0.5),0_2px_4px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.15),inset_0_-3px_6px_rgba(0,0,0,0.6),0_8px_14px_rgba(0,0,0,0.6),0_3px_6px_rgba(0,0,0,0.4)] transition-all duration-200 before:absolute before:inset-[1px] before:rounded-lg before:bg-gradient-to-t before:from-transparent before:via-amber-500/20 before:to-amber-400/30 before:pointer-events-none">
+                              <Users className="w-4 h-4 text-amber-100 mb-1 relative z-10" />
+                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10">SOUTH</div>
+                              <div className="text-xs text-amber-200 opacity-90 leading-tight px-1 relative z-10">Align</div>
                             </div>
                           </button>
                         </Link>
@@ -253,6 +277,7 @@ export default function Dashboard() {
                   </div>
                   <div className="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4">
                     <div className="text-xs font-bold text-slate-400">E</div>
+                  </div>
                   </div>
                 </div>
               </div>
