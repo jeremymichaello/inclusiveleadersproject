@@ -10,7 +10,7 @@ import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import LeadershipAssessment from "@/components/leadership-assessment";
-import goldenStarImage from '@assets/generated_images/golden_leadership_star_c35e01eb.png';
+import compassRoseImage from '@assets/generated_images/golden_compass_rose_star_073b7df2.png';
 
 import UnitNavigationSection from "@/components/unit-navigation-section";
 
@@ -140,22 +140,22 @@ export default function Dashboard() {
                 {/* Compass Layout Container */}
                 <div className="relative w-full max-w-4xl mx-auto">
                   {/* Compass Grid Layout with STAR in center */}
-                  <div className="grid grid-cols-3 grid-rows-3 gap-4 w-full max-w-3xl mx-auto min-h-[600px] items-center">
+                  <div className="relative grid grid-cols-3 grid-rows-3 gap-4 w-full max-w-3xl mx-auto min-h-[600px] items-center">
                     {/* Empty Top Left */}
                     <div></div>
                     
                     {/* NORTH - Top Center */}
-                    <div className="flex items-center justify-center">
+                    <div className="flex items-center justify-center z-20">
                       <div className="w-48 h-20">
                         <Link href="/unit/north">
                           <button
                             type="button"
-                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-xl hover:scale-105 hover:shadow-lg"
+                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-xl border-2 bg-gradient-to-br from-orange-500/30 to-orange-600/30 border-orange-400/50 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] transition-all duration-200 transform translate-y-[1px]">
-                              <Compass className="w-4 h-4 text-orange-400 mb-1" />
-                              <div className="font-bold text-sm text-orange-400 mb-1">NORTH</div>
-                              <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">Sense</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-yellow-600 via-yellow-500 to-amber-600 border-yellow-400 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3),inset_0_-2px_4px_rgba(0,0,0,0.3),0_4px_8px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.4),inset_0_-3px_6px_rgba(0,0,0,0.4),0_6px_12px_rgba(0,0,0,0.5)] transition-all duration-200">
+                              <Compass className="w-4 h-4 text-slate-900 mb-1" />
+                              <div className="font-bold text-sm text-slate-900 mb-1">NORTH</div>
+                              <div className="text-xs text-slate-800 opacity-90 leading-tight px-1">Sense</div>
                             </div>
                           </button>
                         </Link>
@@ -166,48 +166,50 @@ export default function Dashboard() {
                     <div></div>
                     
                     {/* WEST - Middle Left */}
-                    <div className="flex items-center justify-center">
+                    <div className="flex items-center justify-center z-20">
                       <div className="w-48 h-20">
                         <Link href="/unit/west">
                           <button
                             type="button"
-                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-xl hover:scale-105 hover:shadow-lg"
+                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-xl border-2 bg-gradient-to-br from-purple-500/30 to-purple-600/30 border-purple-400/50 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] transition-all duration-200 transform translate-y-[1px]">
-                              <Star className="w-4 h-4 text-purple-400 mb-1" />
-                              <div className="font-bold text-sm text-purple-400 mb-1">WEST</div>
-                              <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">Repair, Restore, Rejoice</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-yellow-600 via-yellow-500 to-amber-600 border-yellow-400 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3),inset_0_-2px_4px_rgba(0,0,0,0.3),0_4px_8px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.4),inset_0_-3px_6px_rgba(0,0,0,0.4),0_6px_12px_rgba(0,0,0,0.5)] transition-all duration-200">
+                              <Star className="w-4 h-4 text-slate-900 mb-1" />
+                              <div className="font-bold text-sm text-slate-900 mb-1">WEST</div>
+                              <div className="text-xs text-slate-800 opacity-90 leading-tight px-1">Repair, Restore, Rejoice</div>
                             </div>
                           </button>
                         </Link>
                       </div>
                     </div>
                     
-                    {/* Center - STAR Image */}
-                    <div className="flex items-center justify-center">
-                      <div className="relative">
-                        <img 
-                          src={goldenStarImage} 
-                          alt="SSD STAR" 
-                          className="w-48 h-48 object-contain rounded-lg shadow-2xl"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/10 rounded-lg pointer-events-none"></div>
-                        <div className="absolute inset-0 rounded-lg shadow-[0_0_40px_rgba(255,215,0,0.3)] pointer-events-none"></div>
-                      </div>
+                    {/* Center - Compass Rose Star */}
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                      <img 
+                        src={compassRoseImage} 
+                        alt="SSD Compass Rose" 
+                        className="w-[500px] h-[500px] object-contain"
+                        style={{
+                          filter: 'drop-shadow(0 0 30px rgba(255, 215, 0, 0.5)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.3))'
+                        }}
+                      />
                     </div>
                     
+                    {/* Center - Empty for grid */}
+                    <div></div>
+                    
                     {/* EAST - Middle Right */}
-                    <div className="flex items-center justify-center">
+                    <div className="flex items-center justify-center z-20">
                       <div className="w-48 h-20">
                         <Link href="/unit/east">
                           <button
                             type="button"
-                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-xl hover:scale-105 hover:shadow-lg"
+                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-xl border-2 bg-gradient-to-br from-green-500/30 to-green-600/30 border-green-400/50 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] transition-all duration-200 transform translate-y-[1px]">
-                              <Sun className="w-4 h-4 text-green-400 mb-1" />
-                              <div className="font-bold text-sm text-green-400 mb-1">EAST</div>
-                              <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">Track</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-yellow-600 via-yellow-500 to-amber-600 border-yellow-400 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3),inset_0_-2px_4px_rgba(0,0,0,0.3),0_4px_8px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.4),inset_0_-3px_6px_rgba(0,0,0,0.4),0_6px_12px_rgba(0,0,0,0.5)] transition-all duration-200">
+                              <Sun className="w-4 h-4 text-slate-900 mb-1" />
+                              <div className="font-bold text-sm text-slate-900 mb-1">EAST</div>
+                              <div className="text-xs text-slate-800 opacity-90 leading-tight px-1">Track</div>
                             </div>
                           </button>
                         </Link>
@@ -218,17 +220,17 @@ export default function Dashboard() {
                     <div></div>
                     
                     {/* SOUTH - Bottom Center */}
-                    <div className="flex items-center justify-center">
+                    <div className="flex items-center justify-center z-20">
                       <div className="w-48 h-20">
                         <Link href="/unit/south">
                           <button
                             type="button"
-                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-xl hover:scale-105 hover:shadow-lg"
+                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
                           >
-                            <div className="absolute inset-0 w-full h-full rounded-xl border-2 bg-gradient-to-br from-orange-500/30 to-red-600/30 border-orange-400/50 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_-2px_4px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.8)] hover:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),inset_0_-3px_6px_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.9)] transition-all duration-200 transform translate-y-[1px]">
-                              <Users className="w-4 h-4 text-orange-400 mb-1" />
-                              <div className="font-bold text-sm text-orange-400 mb-1">SOUTH</div>
-                              <div className="text-xs text-slate-300 opacity-80 leading-tight px-1">Align</div>
+                            <div className="absolute inset-0 w-full h-full rounded-lg border-2 bg-gradient-to-br from-yellow-600 via-yellow-500 to-amber-600 border-yellow-400 flex flex-col items-center justify-center text-center p-2 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3),inset_0_-2px_4px_rgba(0,0,0,0.3),0_4px_8px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.4),inset_0_-3px_6px_rgba(0,0,0,0.4),0_6px_12px_rgba(0,0,0,0.5)] transition-all duration-200">
+                              <Users className="w-4 h-4 text-slate-900 mb-1" />
+                              <div className="font-bold text-sm text-slate-900 mb-1">SOUTH</div>
+                              <div className="text-xs text-slate-800 opacity-90 leading-tight px-1">Align</div>
                             </div>
                           </button>
                         </Link>
