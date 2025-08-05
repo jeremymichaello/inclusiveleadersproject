@@ -24,7 +24,7 @@ import leadersTitle from "@assets/image_1754386907341.png";
 import projectTitle from "@assets/image_1754386946787.png";
 import mindfulnessImage from "@assets/image_1754392074888.png";
 import leadershipImage1 from "@assets/image_1754392100977.png";
-import leadershipImage2 from "@assets/image_1754392122380.png";
+import accessibilityImage from "@assets/image_1754392860432.png";
 
 
 import TeamCodeModal from "@/components/team-code-modal";
@@ -294,7 +294,7 @@ export default function Dashboard() {
               className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded"
             >
               <img 
-                src={leadershipImage2} 
+                src={accessibilityImage} 
                 alt="Accessibility" 
                 className="h-8 object-contain"
                 style={{ backgroundColor: 'transparent' }}
