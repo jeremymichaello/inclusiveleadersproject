@@ -207,14 +207,14 @@ export default function Dashboard() {
                     {/* Glowing background layers */}
                     <div className="absolute inset-0 rounded animate-pulse"
                          style={{
-                           background: 'radial-gradient(ellipse, rgba(255,105,180,0.4) 0%, rgba(220,20,60,0.2) 50%, transparent 70%)',
+                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
                            filter: 'blur(6px)',
                            transform: 'scale(1.4)'
                          }}
                     />
                     <div className="absolute inset-0 rounded"
                          style={{
-                           background: 'radial-gradient(ellipse, rgba(255,105,180,0.6) 0%, rgba(220,20,60,0.3) 40%, transparent 60%)',
+                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
                            filter: 'blur(3px)',
                            transform: 'scale(1.2)',
                            animation: 'pulse 2.5s ease-in-out infinite alternate'
@@ -227,7 +227,7 @@ export default function Dashboard() {
                       style={{
                         height: 'clamp(3rem, 12vw, 7rem)',
                         maxWidth: '25vw',
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,105,180,0.8)) brightness(1.1) contrast(1.05)',
+                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
                         backgroundColor: 'transparent'
                       }}
                     />
@@ -246,14 +246,14 @@ export default function Dashboard() {
                     {/* Glowing background layers */}
                     <div className="absolute inset-0 rounded animate-pulse"
                          style={{
-                           background: 'radial-gradient(ellipse, rgba(255,105,180,0.4) 0%, rgba(220,20,60,0.2) 50%, transparent 70%)',
+                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
                            filter: 'blur(6px)',
                            transform: 'scale(1.4)'
                          }}
                     />
                     <div className="absolute inset-0 rounded"
                          style={{
-                           background: 'radial-gradient(ellipse, rgba(255,105,180,0.6) 0%, rgba(220,20,60,0.3) 40%, transparent 60%)',
+                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
                            filter: 'blur(3px)',
                            transform: 'scale(1.2)',
                            animation: 'pulse 2.5s ease-in-out infinite alternate'
@@ -266,7 +266,7 @@ export default function Dashboard() {
                       style={{
                         height: 'clamp(3rem, 12vw, 7rem)',
                         maxWidth: '25vw',
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,105,180,0.8)) brightness(1.1) contrast(1.05)',
+                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
                         backgroundColor: 'transparent'
                       }}
                     />
@@ -285,14 +285,14 @@ export default function Dashboard() {
                     {/* Glowing background layers */}
                     <div className="absolute inset-0 rounded animate-pulse"
                          style={{
-                           background: 'radial-gradient(ellipse, rgba(255,105,180,0.4) 0%, rgba(220,20,60,0.2) 50%, transparent 70%)',
+                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
                            filter: 'blur(6px)',
                            transform: 'scale(1.4)'
                          }}
                     />
                     <div className="absolute inset-0 rounded"
                          style={{
-                           background: 'radial-gradient(ellipse, rgba(255,105,180,0.6) 0%, rgba(220,20,60,0.3) 40%, transparent 60%)',
+                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
                            filter: 'blur(3px)',
                            transform: 'scale(1.2)',
                            animation: 'pulse 2.5s ease-in-out infinite alternate'
@@ -305,7 +305,7 @@ export default function Dashboard() {
                       style={{
                         height: 'clamp(3rem, 12vw, 7rem)',
                         maxWidth: '25vw',
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,105,180,0.8)) brightness(1.1) contrast(1.05)',
+                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
                         backgroundColor: 'transparent'
                       }}
                     />
@@ -324,14 +324,14 @@ export default function Dashboard() {
                     {/* Glowing background layers */}
                     <div className="absolute inset-0 rounded animate-pulse"
                          style={{
-                           background: 'radial-gradient(ellipse, rgba(255,105,180,0.4) 0%, rgba(220,20,60,0.2) 50%, transparent 70%)',
+                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
                            filter: 'blur(6px)',
                            transform: 'scale(1.4)'
                          }}
                     />
                     <div className="absolute inset-0 rounded"
                          style={{
-                           background: 'radial-gradient(ellipse, rgba(255,105,180,0.6) 0%, rgba(220,20,60,0.3) 40%, transparent 60%)',
+                           background: 'radial-gradient(ellipse, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
                            filter: 'blur(3px)',
                            transform: 'scale(1.2)',
                            animation: 'pulse 2.5s ease-in-out infinite alternate'
@@ -344,7 +344,7 @@ export default function Dashboard() {
                       style={{
                         height: 'clamp(3rem, 12vw, 7rem)',
                         maxWidth: '25vw',
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,105,180,0.8)) brightness(1.1) contrast(1.05)',
+                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
                         backgroundColor: 'transparent'
                       }}
                     />
