@@ -6,6 +6,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Viewport optimization - ensure content fits within browser window */
+html, body {
+  height: 100vh;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
 /* ==========================================================================
    CSS CUSTOM PROPERTIES - Design System Variables
    ========================================================================== */

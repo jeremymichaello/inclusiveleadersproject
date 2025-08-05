@@ -117,24 +117,24 @@ export default function Dashboard() {
 
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#1a0f08' }}>
+    <div className="h-screen max-h-screen overflow-hidden flex flex-col" style={{ backgroundColor: '#1a0f08' }}>
       {/* Leather Book Side Panels */}
       <div className="leather-book-left"></div>
       <div className="leather-book-right"></div>
       
       {/* Book Cover Container */}
-      <div className="book-cover-container flex flex-col">
+      <div className="book-cover-container flex flex-col flex-1 overflow-hidden">
 
 
         {/* Main Content Area with Hero Star */}
-        <div className="flex-1 flex items-center justify-center min-h-[700px] relative z-10">
-          <div className="relative w-full max-w-4xl mx-auto">
+        <div className="flex-1 flex items-center justify-center relative z-10 pb-16 pt-4">
+          <div className="relative w-full max-w-2xl mx-auto px-4 aspect-square max-h-[calc(100vh-8rem)]">
             {/* Center - Compass Rose Star */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
               <img 
                 src={compassRoseImage} 
                 alt="SSD Compass Rose" 
-                className="w-[600px] h-[600px] object-contain"
+                className="w-full h-full max-w-96 max-h-96 object-contain"
                 style={{
                   backgroundColor: 'transparent'
                 }}
@@ -142,8 +142,8 @@ export default function Dashboard() {
             </div>
             
             {/* NORTH - Positioned at the tip of the north star point */}
-            <div className="absolute top-[5%] left-1/2 transform -translate-x-1/2 z-20">
-              <div className="w-52 h-24">
+            <div className="absolute top-[8%] left-1/2 transform -translate-x-1/2 z-20">
+              <div className="w-36 sm:w-40 md:w-48 h-16 sm:h-18 md:h-20">
                 <Link href="/unit/north">
                   <button
                     type="button"
@@ -164,8 +164,8 @@ export default function Dashboard() {
             </div>
             
             {/* EAST - Positioned at the tip of the east star point */}
-            <div className="absolute right-[5%] top-1/2 transform -translate-y-1/2 z-20">
-              <div className="w-52 h-24">
+            <div className="absolute right-[8%] top-1/2 transform -translate-y-1/2 z-20">
+              <div className="w-36 sm:w-40 md:w-48 h-16 sm:h-18 md:h-20">
                 <Link href="/unit/east">
                   <button
                     type="button"
@@ -186,8 +186,8 @@ export default function Dashboard() {
             </div>
             
             {/* SOUTH - Positioned at the tip of the south star point */}
-            <div className="absolute bottom-[5%] left-1/2 transform -translate-x-1/2 z-20">
-              <div className="w-52 h-24">
+            <div className="absolute bottom-[8%] left-1/2 transform -translate-x-1/2 z-20">
+              <div className="w-36 sm:w-40 md:w-48 h-16 sm:h-18 md:h-20">
                 <Link href="/unit/south">
                   <button
                     type="button"
@@ -208,8 +208,8 @@ export default function Dashboard() {
             </div>
             
             {/* WEST - Positioned at the tip of the west star point */}
-            <div className="absolute left-[5%] top-1/2 transform -translate-y-1/2 z-20">
-              <div className="w-52 h-24">
+            <div className="absolute left-[8%] top-1/2 transform -translate-y-1/2 z-20">
+              <div className="w-36 sm:w-40 md:w-48 h-16 sm:h-18 md:h-20">
                 <Link href="/unit/west">
                   <button
                     type="button"
@@ -232,9 +232,9 @@ export default function Dashboard() {
         </div>
       
       {/* Leather Book Bottom Navigation */}
-      <div className="fixed bottom-0 left-0 right-0 leather-book-bottom z-50 py-4">
-        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
-          <div className="flex items-center justify-evenly gap-1 sm:gap-2 flex-wrap">
+      <div className="fixed bottom-0 left-0 right-0 leather-book-bottom z-50 py-2">
+        <div className="w-full px-4 sm:px-6 md:px-8">
+          <div className="flex items-center justify-evenly gap-1 flex-wrap">
             <button
               onClick={() => setShowJoinTeam(true)}
               className="leather-button h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
@@ -313,10 +313,10 @@ export default function Dashboard() {
       />
       {/* Notifications Panel */}
       {isNotificationsOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-start justify-end p-4">
-          <div className="w-full max-w-md bg-gray-900 border border-gray-700 rounded-lg mt-16 mr-4">
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-start justify-end p-2">
+          <div className="w-full max-w-sm bg-gray-900 border border-gray-700 rounded-lg mt-4 mr-2">
+            <div className="p-4">
+              <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-bold text-gold-leaf">Notifications</h2>
                 <button 
                   onClick={() => setIsNotificationsOpen(false)}
@@ -351,7 +351,7 @@ export default function Dashboard() {
                 </div>
               </div>
               
-              <div className="mt-6 pt-4 border-t border-gray-700">
+              <div className="mt-4 pt-3 border-t border-gray-700">
                 <button className="w-full text-center text-sm text-orange-400 hover:text-orange-300 transition-colors rounded-lg px-4 py-2 hover:bg-gray-800 whitespace-nowrap">
                   View All Notifications
                 </button>
@@ -362,8 +362,8 @@ export default function Dashboard() {
       )}
       {/* Leadership Assessment Modal */}
       {isAssessmentOpen && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 rounded-lg w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl border border-gold-leaf/20">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
+          <div className="bg-slate-900 rounded-lg w-full max-w-3xl max-h-[95vh] overflow-auto shadow-2xl border border-gold-leaf/20">
             <LeadershipAssessment
               onComplete={() => {
                 setIsAssessmentOpen(false);
@@ -381,10 +381,10 @@ export default function Dashboard() {
       )}
       {/* Retake Confirmation Dialog */}
       {showRetakeConfirmation && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 rounded-lg p-6 w-full max-w-md shadow-2xl border border-gold-leaf/20">
-            <h3 className="text-lg font-semibold text-gold-leaf mb-3">Retake Leadership Assessment?</h3>
-            <p className="text-sm text-gray-300 mb-6">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
+          <div className="bg-slate-900 rounded-lg p-4 w-full max-w-sm shadow-2xl border border-gold-leaf/20">
+            <h3 className="text-base font-semibold text-gold-leaf mb-2">Retake Leadership Assessment?</h3>
+            <p className="text-sm text-gray-300 mb-4">
               Taking the assessment again will update your current leadership profile. Your previous results will be saved in your assessment history.
             </p>
             <div className="flex gap-3 justify-end">
