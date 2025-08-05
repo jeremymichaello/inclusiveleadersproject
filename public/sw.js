@@ -186,72 +186,7 @@ self.addEventListener('sync', (event) => {
   }
 });
 
-// Push notification handler
-self.addEventListener('push', (event) => {
-  console.log('[SW] Push notification received');
-  
-  const options = {
-    body: 'You have new insights available!',
-    icon: '/icons/icon-192x192.png',
-    badge: '/icons/badge-72x72.png',
-    tag: 'inclusive-leadership-notification',
-    requireInteraction: true,
-    actions: [
-      {
-        action: 'view',
-        title: 'View Dashboard',
-        icon: '/icons/dashboard-icon.png'
-      },
-      {
-        action: 'dismiss',
-        title: 'Dismiss'
-      }
-    ]
-  };
 
-  if (event.data) {
-    const data = event.data.json();
-    options.body = data.body || options.body;
-    options.tag = data.tag || options.tag;
-    
-    if (data.type === 'time-capsule') {
-      options.body = `Time Capsule Delivered: ${data.title}`;
-      options.actions[0].action = 'view-capsule';
-      options.actions[0].title = 'Open Time Capsule';
-    } else if (data.type === 'team-insight') {
-      options.body = `New Team Insight: ${data.message}`;
-      options.actions[0].action = 'view-team';
-      options.actions[0].title = 'View Team Dashboard';
-    }
-  }
-
-  event.waitUntil(
-    self.registration.showNotification('Inclusive Leadership', options)
-  );
-});
-
-// Notification click handler
-self.addEventListener('notificationclick', (event) => {
-  console.log('[SW] Notification clicked:', event.action);
-  event.notification.close();
-
-  const urlToOpen = getUrlForAction(event.action, event.notification.tag);
-  
-  event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true })
-      .then((clientList) => {
-        // Check if app is already open
-        for (const client of clientList) {
-          if (client.url.includes(self.location.origin)) {
-            client.navigate(urlToOpen);
-            return client.focus();
-          }
-        }
-        // Open new window if app not open
-        return clients.openWindow(urlToOpen);
-      })
-  );
-});
 
 // Background sync functions
 async function syncTimeCapsules() {
@@ -360,17 +295,7 @@ async function syncCanvasUpdates() {
 }
 
 // Helper functions for notification actions
-function getUrlForAction(action, tag) {
-  switch (action) {
-    case 'view-capsule':
-      return '/time-capsule';
-    case 'view-team':
-      return '/team-dynamics';
-    case 'view':
-    default:
-      return '/';
-  }
-}
+
 
 // IndexedDB helpers for offline storage
 async function getPendingData(store) {

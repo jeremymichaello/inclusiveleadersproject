@@ -48,20 +48,8 @@ export interface ProgressData {
   totalTimeSpent: number;
 }
 
-export interface NotificationItem {
-  id: string;
-  type: 'team_update' | 'discussion' | 'achievement' | 'reminder';
-  title: string;
-  message: string;
-  timestamp: string;
-  read: boolean;
-  metadata?: Record<string, any>;
-}
-
 export interface ModalState {
   accessibility: boolean;
-  socialShare: boolean;
-  notifications: boolean;
   sensoryLessons: boolean;
   microObjectives: boolean;
 }

@@ -6,6 +6,17 @@ The Inclusive Leader's Project is a professional development web application des
 
 The application is built as a full-stack solution using React with TypeScript for the frontend, Express.js for the backend, and PostgreSQL for data persistence. It features a module-based learning structure organized into four thematic units (North, East, South, West), each containing multiple educational modules with interactive content, progress tracking, and team collaboration features.
 
+## Recent Changes
+
+### August 5, 2025
+- **Removed Share and Notification Features**: Eliminated social media sharing functionality and notification system from the application at user request
+  - Removed Share button and Social Media Share component from bottom navigation
+  - Removed Notifications button and notification panel from dashboard
+  - Removed push notification handlers from service worker
+  - Removed leadership canvas sharing API endpoint and storage method
+  - Cleaned up notification-related types and schema references
+  - Updated delivery methods in time capsules to exclude 'notification' option
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.

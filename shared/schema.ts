@@ -1005,7 +1005,7 @@ export const timeCapsules = pgTable("time_capsules", {
   scheduledFor: timestamp("scheduled_for").notNull(),
   deliveredAt: timestamp("delivered_at"),
   isDelivered: boolean("is_delivered").default(false),
-  deliveryMethod: varchar("delivery_method", { length: 50 }).default("platform"), // 'platform', 'email', 'notification'
+  deliveryMethod: varchar("delivery_method", { length: 50 }).default("platform"), // 'platform', 'email'
   attachments: jsonb("attachments"), // Store file references, images, etc.
   goalData: jsonb("goal_data"), // For goal tracking - targets, progress, milestones
   celebrationData: jsonb("celebration_data"), // For milestone celebrations

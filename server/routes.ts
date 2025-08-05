@@ -1942,17 +1942,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put('/api/leadership-canvas/:canvasId/share', isAuthenticated, async (req, res) => {
-    try {
-      const { canvasId } = req.params;
-      const { teamId } = req.body;
-      const canvas = await storage.shareLeadershipCanvas(canvasId, teamId);
-      res.json(canvas);
-    } catch (error) {
-      console.error("Error sharing leadership canvas:", error);
-      res.status(500).json({ message: "Failed to share leadership canvas" });
-    }
-  });
+
 
   // Predictive Team Dynamics API endpoints
   app.post('/api/team-dynamics/analyze/:teamId', isAuthenticated, async (req, res) => {

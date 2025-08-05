@@ -280,7 +280,7 @@ export interface IStorage {
   getLeadershipCanvases(userId: string, teamId?: string): Promise<LeadershipCanvas[]>;
   getLeadershipCanvas(canvasId: string): Promise<LeadershipCanvas | undefined>;
   updateLeadershipCanvas(canvasId: string, updates: Partial<LeadershipCanvas>): Promise<LeadershipCanvas>;
-  shareLeadershipCanvas(canvasId: string, teamId: string): Promise<LeadershipCanvas>;
+
   
   // Predictive Team Dynamics operations
   createTeamDynamicsAnalysis(analysis: InsertTeamDynamicsAnalysis): Promise<TeamDynamicsAnalysis>;
@@ -1911,18 +1911,7 @@ export class DatabaseStorage implements IStorage {
     return result;
   }
 
-  async shareLeadershipCanvas(canvasId: string, teamId: string): Promise<LeadershipCanvas> {
-    const [result] = await db.update(leadershipCanvases)
-      .set({ 
-        teamId, 
-        isSharedWithTeam: true, 
-        sharedAt: new Date(),
-        updatedAt: new Date()
-      })
-      .where(eq(leadershipCanvases.id, canvasId))
-      .returning();
-    return result;
-  }
+
 
   // Predictive Team Dynamics implementations
   async createTeamDynamicsAnalysis(analysis: InsertTeamDynamicsAnalysis): Promise<TeamDynamicsAnalysis> {
