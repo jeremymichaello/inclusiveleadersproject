@@ -98,7 +98,7 @@ export default function Dashboard() {
         {/* Title Images - Fully Responsive Scaling */}
         <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center z-20"
              style={{ 
-               top: 'calc(clamp(0.5rem, 2vw, 1rem) + 0.5in)',
+               top: 'calc(clamp(0.5rem, 2vw, 1rem) + 0.75in)',
                gap: 'clamp(0.25rem, 1vw, 1rem)' 
              }}>
           <img 
@@ -139,7 +139,7 @@ export default function Dashboard() {
                paddingLeft: 'clamp(0.5rem, 2vw, 1rem)',
                paddingRight: 'clamp(0.5rem, 2vw, 1rem)',
                paddingBottom: 'clamp(2rem, 4vw, 4rem)',
-               paddingTop: 'calc(clamp(3rem, 10vw, 5rem) + 0.5in)'
+               paddingTop: 'calc(clamp(3rem, 10vw, 5rem) + 0.75in)'
              }}>
           <div className="relative mx-auto aspect-square"
                style={{ 
