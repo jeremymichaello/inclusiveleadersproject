@@ -149,7 +149,8 @@ export default function Dashboard() {
                  maxHeight: '600px'
                }}>
             {/* Center - Compass Rose Star */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
+                 style={{ transform: 'translateY(0.5in)' }}>
               <img 
                 src={compassRoseImage} 
                 alt="SSD Compass Rose" 
