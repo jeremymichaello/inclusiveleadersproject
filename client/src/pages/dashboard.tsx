@@ -272,11 +272,11 @@ export default function Dashboard() {
             >
               <img 
                 src={mindfulnessImage} 
-                alt="Mindfulness" 
+                alt="Mindfulness - Open mindfulness and sensory regulation lessons" 
                 className="h-8 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
-                  filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                  filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
                 }}
               />
             </button>
@@ -285,11 +285,11 @@ export default function Dashboard() {
               <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                 <img 
                   src={leadershipImage1} 
-                  alt="Leadership Assessment" 
+                  alt="Leadership - Take or retake the leadership assessment to discover your profile" 
                   className="h-8 object-contain"
                   style={{ 
                     backgroundColor: 'transparent',
-                    filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                    filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
                   }}
                 />
               </button>
@@ -301,11 +301,11 @@ export default function Dashboard() {
             >
               <img 
                 src={accessibilityImage} 
-                alt="Accessibility" 
+                alt="Accessibility - Open accessibility options and settings" 
                 className="h-8 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
-                  filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                  filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
                 }}
               />
             </button>

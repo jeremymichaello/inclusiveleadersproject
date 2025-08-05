@@ -64,31 +64,31 @@ export default function Landing() {
             <div className="flex justify-center items-center gap-4 mb-2">
               <img 
                 src={inclusiveTitle} 
-                alt="Inclusive" 
+                alt="Inclusive - Part of the Inclusive Leaders Project title" 
                 className="h-20 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
-                  filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                  filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
                 }}
               />
               <img 
                 src={leadersTitle} 
-                alt="Leaders" 
+                alt="Leaders - Part of the Inclusive Leaders Project title" 
                 className="h-20 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
-                  filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                  filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
                 }}
               />
             </div>
             <div className="flex justify-center">
               <img 
                 src={projectTitle} 
-                alt="Project" 
+                alt="Project - Completing the Inclusive Leaders Project title" 
                 className="h-20 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
-                  filter: 'sepia(20%) saturate(80%) hue-rotate(20deg) brightness(1.2) contrast(0.9)'
+                  filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
                 }}
               />
             </div>
