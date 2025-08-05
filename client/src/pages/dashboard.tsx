@@ -142,7 +142,7 @@ export default function Dashboard() {
           <img 
             src={inclusiveLeadersProject}
             alt="INCLUSIVE LEADERS PROJECT"
-            className="h-[60px] sm:h-[50px] xs:h-[40px] w-auto object-contain"
+            className="h-[180px] sm:h-[150px] xs:h-[120px] w-auto object-contain"
             style={{
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
@@ -247,7 +247,7 @@ export default function Dashboard() {
               <img 
                 src={mindfulnessText} 
                 alt="MINDFULNESS - Open mindfulness and sensory regulation lessons" 
-                className="h-8 object-contain"
+                className="h-24 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
                   filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
@@ -260,7 +260,7 @@ export default function Dashboard() {
                 <img 
                   src={leadershipText} 
                   alt="LEADERSHIP - Take or retake the leadership assessment to discover your profile" 
-                  className="h-8 object-contain"
+                  className="h-24 object-contain"
                   style={{ 
                     backgroundColor: 'transparent',
                     filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
@@ -276,7 +276,7 @@ export default function Dashboard() {
               <img 
                 src={accessibilityText}
                 alt="ACCESSIBILITY - Open accessibility options and settings" 
-                className="h-8 object-contain"
+                className="h-24 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
                   filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
