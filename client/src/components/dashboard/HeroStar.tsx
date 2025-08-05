@@ -31,7 +31,7 @@ const HeroStar = memo(function HeroStar() {
         </div>
         
         {/* NORTH - Positioned at the tip of the north star point */}
-        <div className="absolute top-[1%] left-1/2 transform -translate-x-1/2 z-20">
+        <div className="fixed top-2 left-1/2 transform -translate-x-1/2 z-20">
           <div className="w-44 h-16">
             <Link href="/unit/north">
               <button
@@ -53,7 +53,7 @@ const HeroStar = memo(function HeroStar() {
         </div>
         
         {/* EAST - Positioned at the tip of the east star point */}
-        <div className="absolute right-[1%] top-1/2 transform -translate-y-1/2 z-20">
+        <div className="fixed right-2 top-1/2 transform -translate-y-1/2 z-20">
           <div className="w-40 h-16">
             <Link href="/unit/east">
               <button
@@ -75,7 +75,7 @@ const HeroStar = memo(function HeroStar() {
         </div>
         
         {/* SOUTH - Positioned at the tip of the south star point */}
-        <div className="absolute bottom-[1%] left-1/2 transform -translate-x-1/2 z-20">
+        <div className="fixed bottom-2 left-1/2 transform -translate-x-1/2 z-20">
           <div className="w-44 h-16">
             <Link href="/unit/south">
               <button
@@ -97,7 +97,7 @@ const HeroStar = memo(function HeroStar() {
         </div>
         
         {/* WEST - Positioned at the tip of the west star point */}
-        <div className="absolute left-[1%] top-1/2 transform -translate-y-1/2 z-20">
+        <div className="fixed left-2 top-1/2 transform -translate-y-1/2 z-20">
           <div className="w-40 h-16">
             <Link href="/unit/west">
               <button
