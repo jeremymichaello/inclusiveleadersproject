@@ -161,19 +161,35 @@ export default function Dashboard() {
               />
             </div>
 
-            {/* ILP Logo in Center - Proportional Scaling */}
+            {/* ILP Logo in Center - Glowing Medallion */}
             <div className="absolute inset-0 flex items-center justify-center z-20">
               <Link href="/help">
-                <button className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-full"
+                <button className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-full relative"
                         style={{ padding: 'clamp(0.25rem, 0.5vw, 0.5rem)' }}>
+                  {/* Glowing background layers */}
+                  <div className="absolute inset-0 rounded-full animate-pulse"
+                       style={{
+                         background: 'radial-gradient(circle, rgba(255,215,0,0.4) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
+                         filter: 'blur(8px)',
+                         transform: 'scale(1.5)'
+                       }}
+                  />
+                  <div className="absolute inset-0 rounded-full"
+                       style={{
+                         background: 'radial-gradient(circle, rgba(255,215,0,0.6) 0%, rgba(255,165,0,0.3) 40%, transparent 60%)',
+                         filter: 'blur(4px)',
+                         transform: 'scale(1.2)',
+                         animation: 'pulse 2s ease-in-out infinite alternate'
+                       }}
+                  />
                   <img 
                     src={ilpLogo}
                     alt="ILP - Click for help and guidance" 
-                    className="object-contain"
+                    className="object-contain relative z-10"
                     style={{
                       width: 'clamp(2.5rem, 10vw, 6rem)',
                       height: 'clamp(2.5rem, 10vw, 6rem)',
-                      filter: 'drop-shadow(0 4px 8px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      filter: 'drop-shadow(0 4px 8px rgba(139,69,19,0.8)) drop-shadow(0 0 12px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
                     }}
                   />
