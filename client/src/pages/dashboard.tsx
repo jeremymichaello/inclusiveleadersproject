@@ -28,6 +28,7 @@ import accessibilityImage from "@assets/image_1754392860432.png";
 import accessibilityText from "@assets/b1bb67ef-1c7e-486e-ac05-258dd9ebca82_1754394040623.png";
 import inclusiveLeadersProject from "@assets/a307f0ca-50ff-4d64-bdab-c36a25e91552_1754394443508.png";
 import leadershipText from "@assets/715f4d13-d0d3-4ef3-8740-a9a03452850e_1754394858509.png";
+import mindfulnessText from "@assets/c65f32f1-8c1c-4004-8492-76fcd9cfce2c_1754394971052.png";
 
 
 import TeamCodeModal from "@/components/team-code-modal";
@@ -172,12 +173,12 @@ export default function Dashboard() {
               className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded"
             >
               <img 
-                src={mindfulnessImage} 
-                alt="Mindfulness - Open mindfulness and sensory regulation lessons" 
+                src={mindfulnessText} 
+                alt="MINDFULNESS - Open mindfulness and sensory regulation lessons" 
                 className="h-8 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
-                  filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
+                  filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
                 }}
               />
             </button>
