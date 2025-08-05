@@ -26,6 +26,7 @@ import mindfulnessImage from "@assets/image_1754392074888.png";
 import leadershipImage1 from "@assets/image_1754392100977.png";
 import accessibilityImage from "@assets/image_1754392860432.png";
 import accessibilityText from "@assets/b1bb67ef-1c7e-486e-ac05-258dd9ebca82_1754394040623.png";
+import inclusiveLeadersProject from "@assets/a307f0ca-50ff-4d64-bdab-c36a25e91552_1754394443508.png";
 
 
 import TeamCodeModal from "@/components/team-code-modal";
@@ -130,28 +131,12 @@ export default function Dashboard() {
              `
            }}>
         
-        {/* Title Images Overlay */}
-        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-center gap-6 sm:gap-4 z-20">
+        {/* Title Image Overlay */}
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-center z-20">
           <img 
-            src={inclusiveTitle}
-            alt="INCLUSIVE"
-            className="h-[35px] sm:h-[28px] xs:h-[22px] w-auto object-contain"
-            style={{
-              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
-            }}
-          />
-          <img 
-            src={leadersTitle}
-            alt="LEADERS"
-            className="h-[35px] sm:h-[28px] xs:h-[22px] w-auto object-contain"
-            style={{
-              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
-            }}
-          />
-          <img 
-            src={projectTitle}
-            alt="PROJECT"
-            className="h-[35px] sm:h-[28px] xs:h-[22px] w-auto object-contain"
+            src={inclusiveLeadersProject}
+            alt="INCLUSIVE LEADERS PROJECT"
+            className="h-[60px] sm:h-[50px] xs:h-[40px] w-auto object-contain"
             style={{
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
