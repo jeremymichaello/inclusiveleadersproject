@@ -11,7 +11,7 @@ import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import LeadershipAssessment from "@/components/leadership-assessment";
 import compassRoseImage from '@assets/generated_images/golden_compass_rose_transparent_136330f8.png';
-import northNameplate from '@assets/generated_images/north_golden_nameplate_011836dd.png';
+import northNameplate from '@assets/generated_images/NORTH_golden_nameplate_0718df2d.png';
 import eastNameplate from '@assets/generated_images/EAST_golden_nameplate_e80b66c0.png';
 import southNameplate from '@assets/generated_images/SOUTH_golden_nameplate_1b170e05.png';
 import westNameplate from '@assets/generated_images/WEST_golden_nameplate_75a64bdf.png';
