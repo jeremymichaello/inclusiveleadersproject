@@ -9,8 +9,8 @@ export default function Landing() {
       {/* Video Background */}
       <VideoBackground />
       
-      {/* ENTER Button - Top Right Corner */}
-      <div className="fixed top-4 right-4 z-30">
+      {/* ENTER Button - Moved down and left, doubled size */}
+      <div className="fixed top-16 right-16 z-30">
         <Link href="/dashboard">
           <button
             type="button"
@@ -20,7 +20,7 @@ export default function Landing() {
             <img 
               src={enterStarImage} 
               alt="ENTER" 
-              className="w-20 h-20 object-contain"
+              className="w-40 h-40 object-contain"
               style={{
                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
                 backgroundColor: 'transparent'
