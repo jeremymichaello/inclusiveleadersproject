@@ -114,15 +114,21 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-800 via-slate-900 to-slate-800 flex flex-col">
-      {/* Subtle Compass Particle Animation */}
-      <CompassParticles />
+      {/* Leather Book Side Panels */}
+      <div className="leather-book-left"></div>
+      <div className="leather-book-right"></div>
       
-      {/* Professional Navigation Header with Star Logo */}
-      <DashboardHeader 
-        user={user}
-        teams={teams}
-        onOpenModal={handleOpenModal}
-      />
+      {/* Book Cover Container */}
+      <div className="book-cover-container flex flex-col">
+        {/* Subtle Compass Particle Animation */}
+        <CompassParticles />
+        
+        {/* Professional Navigation Header with Star Logo */}
+        <DashboardHeader 
+          user={user}
+          teams={teams}
+          onOpenModal={handleOpenModal}
+        />
 
 
       {/* Main Leadership Journey Display */}

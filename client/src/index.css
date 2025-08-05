@@ -573,6 +573,94 @@
     0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
+/* Leather Book Side Panels */
+.leather-book-left, .leather-book-right {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  background: linear-gradient(180deg, #2d1810 0%, #3e221a 25%, #4a2b20 50%, #3e221a 75%, #2d1810 100%);
+  border: 4px solid #d4af37;
+  box-shadow: 
+    inset 0 0 20px rgba(212, 175, 55, 0.3),
+    inset 0 0 40px rgba(139, 69, 19, 0.6),
+    0 8px 24px rgba(0, 0, 0, 0.6);
+  z-index: 40;
+}
+
+.leather-book-left {
+  left: 0;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+}
+
+.leather-book-right {
+  right: 0;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+}
+
+.leather-book-left::before, .leather-book-right::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(212, 175, 55, 0.6) 10%, 
+    rgba(212, 175, 55, 0.8) 50%, 
+    rgba(212, 175, 55, 0.6) 90%, 
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+.leather-book-left::before {
+  right: 2px;
+}
+
+.leather-book-right::before {
+  left: 2px;
+}
+
+.leather-book-left::after, .leather-book-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      rgba(139, 69, 19, 0.1) 1px,
+      transparent 2px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      rgba(101, 67, 33, 0.08) 1px,
+      transparent 2px,
+      transparent 24px
+    );
+  pointer-events: none;
+}
+
+/* Book Cover Container */
+.book-cover-container {
+  position: relative;
+  min-height: 100vh;
+  margin: 0 20px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+  border-left: 4px solid #d4af37;
+  border-right: 4px solid #d4af37;
+  box-shadow: 
+    inset 0 0 40px rgba(0, 0, 0, 0.8),
+    inset 0 0 80px rgba(139, 69, 19, 0.3);
+}
+
 .font-body {
   font-family: 'Inter', -apple-system, sans-serif;
   font-weight: 400;
