@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
+import victorianPenImage from '@assets/6476602a-5b9c-47b9-b8b6-e128789613fe_1754435857195.png';
 
 export default function VictorianScrollbar() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -84,87 +85,68 @@ export default function VictorianScrollbar() {
         }}
       />
       
-      {/* Scroll Thumb - Elegant Quill Feather */}
+      {/* Scroll Thumb - Ornate Golden Fountain Pen */}
       <div 
-        className="absolute -left-4 transition-all duration-300"
+        className="absolute -left-6 transition-all duration-300"
         style={{
           top: `${scrollProgress}%`,
           transform: 'translateY(-50%)',
-          width: '40px',
-          height: '80px',
+          width: '50px',
+          height: '120px',
           pointerEvents: 'none'
         }}
       >
-        {/* Quill Feather Shape */}
-        <svg 
-          viewBox="0 0 40 80" 
-          className={`w-full h-full transition-transform duration-300 ${
+        {/* Using the ornate pen image */}
+        <img 
+          src={victorianPenImage}
+          alt="Victorian Fountain Pen"
+          className={`w-full h-full object-contain transition-transform duration-300 ${
             isScrolling ? 'scale-110' : 'scale-100'
           }`}
-        >
-          {/* Feather Body */}
-          <path
-            d="M 20 5 Q 15 20, 18 40 T 20 75"
-            stroke="#8B4513"
-            strokeWidth="2"
-            fill="none"
-          />
-          
-          {/* Feather Barbs */}
-          <path
-            d="M 20 10 L 10 15 M 20 10 L 30 15 
-               M 20 20 L 8 25 M 20 20 L 32 25
-               M 20 30 L 10 35 M 20 30 L 30 35"
-            stroke="#A0522D"
-            strokeWidth="1"
-            opacity="0.7"
-          />
-          
-          {/* Quill Shaft */}
-          <rect
-            x="19"
-            y="40"
-            width="2"
-            height="35"
-            fill="url(#quillGradient)"
-          />
-          
-          {/* Gradient Definition */}
-          <defs>
-            <linearGradient id="quillGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#8B4513" />
-              <stop offset="100%" stopColor="#2C1810" />
-            </linearGradient>
-          </defs>
-          
-          {/* Quill Tip */}
-          <polygon
-            points="20,75 19,78 21,78"
-            fill="#000"
-          />
-        </svg>
+          style={{
+            filter: isScrolling 
+              ? 'drop-shadow(0 0 10px rgba(255, 191, 0, 0.8))' 
+              : 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4))',
+            transform: isScrolling ? 'rotate(-5deg)' : 'rotate(0deg)'
+          }}
+        />
         
-        {/* Ink Drop Effect when scrolling */}
+        {/* Ink Drop Effect when scrolling down */}
         {isScrolling && (
-          <div 
-            className="absolute left-1/2 w-1 h-1 rounded-full"
-            style={{
-              bottom: '-5px',
-              transform: 'translateX(-50%)',
-              background: 'rgba(0, 0, 0, 0.8)',
-              animation: 'drip 0.5s ease-out infinite'
-            }}
-          />
+          <>
+            <div 
+              className="absolute w-2 h-2 rounded-full"
+              style={{
+                bottom: '10px',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                background: 'radial-gradient(circle, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4))',
+                animation: 'drip 0.6s ease-out infinite'
+              }}
+            />
+            <div 
+              className="absolute w-1 h-4"
+              style={{
+                bottom: '5px',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                background: 'linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent)',
+                animation: 'drip 0.6s ease-out infinite',
+                animationDelay: '0.2s'
+              }}
+            />
+          </>
         )}
         
         {/* Golden Glow when scrolling */}
         {isScrolling && (
           <div 
-            className="absolute inset-0 rounded-full"
+            className="absolute inset-0"
             style={{
-              background: 'radial-gradient(circle, rgba(255, 191, 0, 0.3), transparent)',
-              filter: 'blur(10px)',
-              animation: 'pulse 1s ease-in-out infinite'
+              background: 'radial-gradient(circle at center, rgba(255, 191, 0, 0.4), transparent)',
+              filter: 'blur(15px)',
+              animation: 'pulse 1s ease-in-out infinite',
+              pointerEvents: 'none'
             }}
           />
         )}
