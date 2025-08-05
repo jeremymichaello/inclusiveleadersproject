@@ -167,15 +167,15 @@ export default function Dashboard() {
                   type="button"
                   className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
                 >
-                  <img 
-                    src={northNameplate} 
-                    alt="NORTH - Sense" 
-                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                  <span 
+                    className="absolute inset-0 flex items-center justify-center text-amber-700 font-bold text-lg tracking-wider"
                     style={{
-                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                      backgroundColor: 'transparent'
+                      textShadow: '2px 2px 4px rgba(139,69,19,0.8)',
+                      fontFamily: 'serif'
                     }}
-                  />
+                  >
+                    NORTH
+                  </span>
                 </button>
               </Link>
             </div>
@@ -189,15 +189,15 @@ export default function Dashboard() {
                   type="button"
                   className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
                 >
-                  <img 
-                    src={eastNameplate} 
-                    alt="EAST - Track" 
-                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                  <span 
+                    className="absolute inset-0 flex items-center justify-center text-amber-700 font-bold text-lg tracking-wider"
                     style={{
-                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                      backgroundColor: 'transparent'
+                      textShadow: '2px 2px 4px rgba(139,69,19,0.8)',
+                      fontFamily: 'serif'
                     }}
-                  />
+                  >
+                    EAST
+                  </span>
                 </button>
               </Link>
             </div>
@@ -211,15 +211,15 @@ export default function Dashboard() {
                   type="button"
                   className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
                 >
-                  <img 
-                    src={southNameplate} 
-                    alt="SOUTH - Align" 
-                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                  <span 
+                    className="absolute inset-0 flex items-center justify-center text-amber-700 font-bold text-lg tracking-wider"
                     style={{
-                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                      backgroundColor: 'transparent'
+                      textShadow: '2px 2px 4px rgba(139,69,19,0.8)',
+                      fontFamily: 'serif'
                     }}
-                  />
+                  >
+                    SOUTH
+                  </span>
                 </button>
               </Link>
             </div>
@@ -233,15 +233,15 @@ export default function Dashboard() {
                   type="button"
                   className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
                 >
-                  <img 
-                    src={westNameplate} 
-                    alt="WEST - Repair, Restore, Rejoice" 
-                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                  <span 
+                    className="absolute inset-0 flex items-center justify-center text-amber-700 font-bold text-lg tracking-wider"
                     style={{
-                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                      backgroundColor: 'transparent'
+                      textShadow: '2px 2px 4px rgba(139,69,19,0.8)',
+                      fontFamily: 'serif'
                     }}
-                  />
+                  >
+                    WEST
+                  </span>
                 </button>
               </Link>
             </div>
