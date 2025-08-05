@@ -18,9 +18,7 @@ import northNameplate from '@assets/image_1754357215697.png';
 import eastNameplate from '@assets/image_1754358300549.png';
 import southNameplate from '@assets/image_1754358352193.png';
 import westNameplate from '@assets/image_1754358209430.png';
-import inclusiveTitle from "@assets/image_1754386892618.png";
-import leadersTitle from "@assets/image_1754386907341.png";
-import projectTitle from "@assets/image_1754386946787.png";
+
 
 import TeamCodeModal from "@/components/team-code-modal";
 
@@ -119,42 +117,11 @@ export default function Dashboard() {
       {/* Main Book Page Container */}
       <div className="leather-book-page flex flex-col h-full overflow-hidden relative">
         
-        {/* Ornate Victorian Title - Compact Header */}
-        <div className="leather-title-section flex justify-center items-center py-3 z-30">
-          <div className="ornate-title-images-compact flex flex-row items-center gap-2">
-            <img 
-              src={inclusiveTitle}
-              alt="INCLUSIVE"
-              className="title-image-cropped h-[45px] w-auto object-contain"
-              style={{
-                filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)',
-                clipPath: 'inset(15% 5% 15% 5%)'
-              }}
-            />
-            <img 
-              src={leadersTitle}
-              alt="LEADERS"
-              className="title-image-cropped h-[45px] w-auto object-contain"
-              style={{
-                filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)',
-                clipPath: 'inset(15% 5% 15% 5%)'
-              }}
-            />
-            <img 
-              src={projectTitle}
-              alt="PROJECT"
-              className="title-image-cropped h-[45px] w-auto object-contain"
-              style={{
-                filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)',
-                clipPath: 'inset(15% 5% 15% 5%)'
-              }}
-            />
-          </div>
-        </div>
+
 
         {/* Main Content Area with Compass - Optimized for viewport */}
-        <div className="flex-1 flex items-center justify-center relative z-10 px-4 pb-4">
-          <div className="relative w-full max-w-lg mx-auto aspect-square max-h-[calc(100vh-200px)]">
+        <div className="flex-1 flex items-center justify-center relative z-10 px-4 pb-4 pt-20">
+          <div className="relative w-full max-w-lg mx-auto aspect-square max-h-[calc(100vh-160px)]">
             {/* Center - Compass Rose Star */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
               <img 
