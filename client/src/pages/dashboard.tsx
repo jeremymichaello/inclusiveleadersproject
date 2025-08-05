@@ -99,7 +99,7 @@ export default function Dashboard() {
           <img 
             src={inclusiveTitle}
             alt="INCLUSIVE"
-            className="h-24 w-auto object-contain"
+            className="h-48 w-auto object-contain"
             style={{
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
@@ -107,7 +107,7 @@ export default function Dashboard() {
           <img 
             src={leadersTitle}
             alt="LEADERS"
-            className="h-24 w-auto object-contain"
+            className="h-48 w-auto object-contain"
             style={{
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
@@ -115,7 +115,7 @@ export default function Dashboard() {
           <img 
             src={projectTitle}
             alt="PROJECT"
-            className="h-24 w-auto object-contain"
+            className="h-48 w-auto object-contain"
             style={{
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
