@@ -3,6 +3,9 @@ import { useLocation } from "wouter";
 import PasswordEntryModal from "@/components/password-entry-modal";
 import VideoBackground from "@/components/video-background";
 import { Pause, Play } from "lucide-react";
+import inclusiveTitle from "@assets/image_1754386892618.png";
+import leadersTitle from "@assets/image_1754386907341.png";
+import projectTitle from "@assets/image_1754386946787.png";
 
 export default function Landing() {
   const [showPasswordModal, setShowPasswordModal] = useState(false);
@@ -51,10 +54,36 @@ export default function Landing() {
         role="main"
       >
         <div className="text-right motion-safe:fade-in">
-          {/* Hero Title with proper heading hierarchy - Far Right Position */}
-          <h1 className="font-display gradient-text mb-6 tracking-tight focus:outline-none text-[90px] whitespace-pre-line" tabIndex={-1}>{`Inclusive
-Leaders 
-Project`}</h1>
+          {/* Hero Title with ornate Victorian-style images - Far Right Position */}
+          <div className="mb-6 focus:outline-none" tabIndex={-1} role="img" aria-label="Inclusive Leaders Project">
+            <h1 className="sr-only">Inclusive Leaders Project</h1>
+            <div className="ornate-title-images flex flex-col items-end gap-2">
+              <img 
+                src={inclusiveTitle}
+                alt="INCLUSIVE"
+                className="h-[100px] w-auto object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)] brightness-110"
+                style={{
+                  filter: 'drop-shadow(0 4px 12px rgba(218,165,32,0.4)) brightness(1.1) contrast(1.05)'
+                }}
+              />
+              <img 
+                src={leadersTitle}
+                alt="LEADERS"
+                className="h-[100px] w-auto object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)] brightness-110"
+                style={{
+                  filter: 'drop-shadow(0 4px 12px rgba(218,165,32,0.4)) brightness(1.1) contrast(1.05)'
+                }}
+              />
+              <img 
+                src={projectTitle}
+                alt="PROJECT"
+                className="h-[100px] w-auto object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)] brightness-110"
+                style={{
+                  filter: 'drop-shadow(0 4px 12px rgba(218,165,32,0.4)) brightness(1.1) contrast(1.05)'
+                }}
+              />
+            </div>
+          </div>
           
           {/* Descriptive text for screen readers */}
           <p className="sr-only">
@@ -169,8 +198,18 @@ Project`}</h1>
             white-space: normal !important;
           }
           
-          /* Responsive text sizing */
+          /* Responsive title image sizing */
+          .ornate-title-images img {
+            max-width: 100%;
+            height: auto;
+            transition: all 0.3s ease;
+          }
+          
           @media (max-width: 768px) {
+            .ornate-title-images img {
+              height: 80px !important;
+            }
+            
             .font-display.text-hero {
               font-size: 3rem !important;
               line-height: 1.1 !important;
@@ -178,6 +217,10 @@ Project`}</h1>
           }
           
           @media (max-width: 480px) {
+            .ornate-title-images img {
+              height: 60px !important;
+            }
+            
             .font-display.text-hero {
               font-size: 2.5rem !important;
             }
@@ -185,6 +228,20 @@ Project`}</h1>
             .flex.flex-col.sm\\:flex-row {
               flex-direction: column !important;
               gap: 1rem !important;
+            }
+          }
+          
+          /* Enhanced Victorian ornate styling */
+          .ornate-title-images {
+            animation: gentle-glow 4s ease-in-out infinite alternate;
+          }
+          
+          @keyframes gentle-glow {
+            0% {
+              filter: drop-shadow(0 4px 12px rgba(218,165,32,0.3)) brightness(1.05);
+            }
+            100% {
+              filter: drop-shadow(0 6px 16px rgba(218,165,32,0.5)) brightness(1.15);
             }
           }
           
