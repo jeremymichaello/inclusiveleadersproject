@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
-import victorianPenImage from '@assets/6476602a-5b9c-47b9-b8b6-e128789613fe_1754435857195.png';
+import victorianPenImage from '@assets/880e3004-4063-4484-99c5-aa99c451504f_1754436004483.png';
 
 export default function VictorianScrollbar() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -137,12 +137,12 @@ export default function VictorianScrollbar() {
       
       {/* Scroll Thumb - Ornate Golden Fountain Pen */}
       <div 
-        className="absolute -left-6 transition-all duration-300"
+        className="absolute -left-8 transition-all duration-300"
         style={{
           top: `${scrollProgress}%`,
-          transform: 'translateY(-50%)',
-          width: '50px',
-          height: '120px',
+          transform: 'translateY(-50%) rotate(90deg)',
+          width: '80px',
+          height: '100px',
           pointerEvents: 'none'
         }}
       >
@@ -155,9 +155,8 @@ export default function VictorianScrollbar() {
           }`}
           style={{
             filter: isScrolling 
-              ? 'drop-shadow(0 0 10px rgba(255, 191, 0, 0.8))' 
-              : 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4))',
-            transform: isScrolling ? 'rotate(-5deg)' : 'rotate(0deg)'
+              ? 'drop-shadow(0 0 15px rgba(255, 191, 0, 0.9))' 
+              : 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5))'
           }}
         />
         
