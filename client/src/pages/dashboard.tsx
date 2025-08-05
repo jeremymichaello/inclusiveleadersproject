@@ -28,7 +28,7 @@ import inclusiveLeadersProject from "@assets/a307f0ca-50ff-4d64-bdab-c36a25e9155
 import inclusiveTitle from "@assets/4a81c16c-2bdd-48da-9562-45273c273ae2_1754410220326.png";
 import leadersTitle from "@assets/cd6964de-7ce8-450f-9dd4-e37f56292ac8_1754410940528.png";
 import projectTitle from "@assets/9e025418-fd45-4254-93d6-644c94e11f31_1754411444135.png";
-import ilpLogo from "@assets/f2f6f786-5951-498b-9cff-6b9c401c2f54_1754412505409.png";
+import ilpLogo from "@assets/0e4e55e8-5a75-4756-b9ab-d000f5b7ff9b_1754412669526.png";
 
 import mindfulnessText from "@assets/c65f32f1-8c1c-4004-8492-76fcd9cfce2c_1754394971052.png";
 import northPlate from "@assets/image_1754395008335.png";
