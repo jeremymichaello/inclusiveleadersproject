@@ -14,7 +14,7 @@ import compassRoseImage from '@assets/generated_images/golden_compass_rose_trans
 import northNameplate from '@assets/image_1754357215697.png';
 import eastNameplate from '@assets/generated_images/EAST_golden_nameplate_e80b66c0.png';
 import southNameplate from '@assets/generated_images/SOUTH_golden_nameplate_1b170e05.png';
-import westNameplate from '@assets/generated_images/WEST_golden_nameplate_75a64bdf.png';
+import westNameplate from '@assets/image_1754358209430.png';
 
 import UnitNavigationSection from "@/components/unit-navigation-section";
 
