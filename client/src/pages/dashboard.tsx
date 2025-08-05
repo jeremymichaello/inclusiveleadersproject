@@ -121,7 +121,7 @@ export default function Dashboard() {
             </div>
 
             {/* NORTH Plate - Positioned above the star */}
-            <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20">
+            <div className="absolute -top-14 left-1/2 transform -translate-x-1/2 z-20">
               <Link href="/unit/north">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
@@ -138,7 +138,7 @@ export default function Dashboard() {
             </div>
 
             {/* EAST Plate - Positioned to the right of the star */}
-            <div className="absolute top-1/2 -right-24 transform -translate-y-1/2 z-20">
+            <div className="absolute top-1/2 -right-26 transform -translate-y-1/2 z-20">
               <Link href="/unit/east">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
@@ -155,7 +155,7 @@ export default function Dashboard() {
             </div>
 
             {/* SOUTH Plate - Positioned below the star */}
-            <div className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 z-20">
+            <div className="absolute -bottom-14 left-1/2 transform -translate-x-1/2 z-20">
               <Link href="/unit/south">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
@@ -172,7 +172,7 @@ export default function Dashboard() {
             </div>
 
             {/* WEST Plate - Positioned to the left of the star */}
-            <div className="absolute top-1/2 -left-24 transform -translate-y-1/2 z-20">
+            <div className="absolute top-1/2 -left-26 transform -translate-y-1/2 z-20">
               <Link href="/unit/west">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
