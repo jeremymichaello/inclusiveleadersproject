@@ -2220,45 +2220,268 @@ html[style*="font-size: 32px"] .text-xs { font-size: 1.125rem !important; }
 }
 
 /* ==========================================================================
-   ORNATE VICTORIAN TITLE STYLING - Dashboard Header
+   LEATHER-BOUND BOOK DESIGN SYSTEM - Victorian Aesthetic
    ========================================================================== */
 
-/* Enhanced Victorian ornate styling for dashboard title */
-.ornate-title-images {
-  animation: gentle-glow 4s ease-in-out infinite alternate;
+/* Leather color palette extracted from title images */
+:root {
+  --leather-dark: #2D1810;       /* Deep rich brown from image backgrounds */
+  --leather-medium: #4A2F1F;     /* Medium brown leather tone */
+  --leather-light: #8B4513;      /* Lighter leather accent */
+  --leather-gold: #DAA520;       /* Gold ornate details */
+  --leather-text: #F4E4BC;       /* Cream text on leather */
+  --leather-border: #5D3A2A;     /* Leather border tone */
+  --parchment: #FDF6E3;          /* Book page color */
+  --ink: #2C1810;                /* Ink color for text */
 }
 
-.ornate-title-images img {
-  max-width: 100%;
-  height: auto;
+/* Main leather book container */
+.leather-book-container {
+  background: 
+    /* Book texture overlay */
+    radial-gradient(circle at 20% 30%, rgba(139, 69, 19, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(45, 24, 16, 0.3) 0%, transparent 50%),
+    /* Leather base gradient */
+    linear-gradient(135deg, 
+      var(--leather-dark) 0%, 
+      var(--leather-medium) 25%,
+      var(--leather-dark) 50%,
+      var(--leather-medium) 75%,
+      var(--leather-dark) 100%
+    );
+  border: 3px solid var(--leather-border);
+  box-shadow: 
+    inset 0 0 20px rgba(0,0,0,0.5),
+    0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* Leather book spines */
+.leather-book-spine-left,
+.leather-book-spine-right {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 15px;
+  background: linear-gradient(180deg, 
+    var(--leather-dark) 0%,
+    var(--leather-medium) 50%,
+    var(--leather-dark) 100%
+  );
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.6);
+  z-index: 5;
+}
+
+.leather-book-spine-left {
+  left: 0;
+  border-right: 2px solid var(--leather-border);
+}
+
+.leather-book-spine-right {
+  right: 0;
+  border-left: 2px solid var(--leather-border);
+}
+
+/* Main book page with parchment texture */
+.leather-book-page {
+  background: 
+    /* Parchment texture */
+    radial-gradient(circle at 30% 20%, rgba(244, 228, 188, 0.1) 0%, transparent 30%),
+    radial-gradient(circle at 70% 80%, rgba(218, 165, 32, 0.05) 0%, transparent 40%),
+    /* Base parchment color */
+    var(--parchment);
+  margin: 8px 20px 8px 20px;
+  border: 2px solid var(--leather-border);
+  border-radius: 4px;
+  box-shadow: 
+    inset 0 0 15px rgba(139, 69, 19, 0.1),
+    0 4px 12px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+/* Book page aging effect */
+.leather-book-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 10% 10%, rgba(139, 69, 19, 0.08) 0%, transparent 25%),
+    radial-gradient(circle at 90% 90%, rgba(139, 69, 19, 0.05) 0%, transparent 30%),
+    radial-gradient(circle at 50% 20%, rgba(218, 165, 32, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+/* Title section with leather backing */
+.leather-title-section {
+  background: 
+    linear-gradient(135deg, 
+      rgba(45, 24, 16, 0.15) 0%,
+      rgba(74, 47, 31, 0.1) 50%,
+      rgba(45, 24, 16, 0.15) 100%
+    );
+  border-bottom: 1px solid var(--leather-border);
+  margin: 0 -2px;
+  position: relative;
+}
+
+/* Compact ornate title styling */
+.ornate-title-images-compact {
+  animation: subtle-leather-glow 6s ease-in-out infinite alternate;
+}
+
+.title-image-cropped {
   transition: all 0.3s ease;
+  margin: -5px 0;
 }
 
-@keyframes gentle-glow {
+@keyframes subtle-leather-glow {
   0% {
-    filter: drop-shadow(0 4px 12px rgba(218,165,32,0.3)) brightness(1.05);
+    filter: drop-shadow(0 2px 6px rgba(139,69,19,0.4)) brightness(1.05);
   }
   100% {
-    filter: drop-shadow(0 6px 16px rgba(218,165,32,0.5)) brightness(1.15);
+    filter: drop-shadow(0 3px 8px rgba(139,69,19,0.6)) brightness(1.1);
   }
 }
 
-/* Responsive title image sizing for dashboard */
+/* Responsive leather book design */
 @media (max-width: 768px) {
-  .ornate-title-images img {
-    height: 60px !important;
+  .leather-book-container {
+    margin: 0;
+    border: 2px solid var(--leather-border);
+  }
+  
+  .leather-book-page {
+    margin: 5px 15px;
+  }
+  
+  .title-image-cropped {
+    height: 35px !important;
+  }
+  
+  .leather-book-spine-left,
+  .leather-book-spine-right {
+    width: 10px;
   }
 }
 
 @media (max-width: 480px) {
-  .ornate-title-images img {
-    height: 50px !important;
+  .leather-book-page {
+    margin: 3px 10px;
+  }
+  
+  .title-image-cropped {
+    height: 28px !important;
+  }
+  
+  .leather-book-spine-left,
+  .leather-book-spine-right {
+    width: 8px;
   }
 }
 
-/* Accessibility: Reduce motion for ornate titles */
+/* Leather navigation buttons */
+.leather-navigation-button {
+  background: 
+    radial-gradient(ellipse at 30% 30%, rgba(218, 165, 32, 0.15) 0%, transparent 50%),
+    linear-gradient(135deg, 
+      rgba(139, 69, 19, 0.2) 0%,
+      rgba(74, 47, 31, 0.15) 50%,
+      rgba(139, 69, 19, 0.2) 100%
+    );
+  border: 1px solid var(--leather-border);
+  box-shadow: 
+    inset 0 1px 0 rgba(218, 165, 32, 0.3),
+    0 2px 4px rgba(139, 69, 19, 0.4);
+}
+
+.leather-navigation-button:hover {
+  background: 
+    radial-gradient(ellipse at 30% 30%, rgba(218, 165, 32, 0.25) 0%, transparent 50%),
+    linear-gradient(135deg, 
+      rgba(139, 69, 19, 0.3) 0%,
+      rgba(74, 47, 31, 0.25) 50%,
+      rgba(139, 69, 19, 0.3) 100%
+    );
+}
+
+/* Bottom navigation leather styling */
+.leather-bottom-navigation {
+  background: 
+    linear-gradient(180deg, 
+      transparent 0%,
+      rgba(45, 24, 16, 0.8) 30%,
+      rgba(74, 47, 31, 0.9) 100%
+    );
+  border-top: 1px solid var(--leather-border);
+  margin: 0 20px 8px 20px;
+  border-radius: 0 0 4px 4px;
+}
+
+.leather-nav-link {
+  color: var(--leather-text);
+  transition: all 0.3s ease;
+  padding: 4px 8px;
+  border-radius: 3px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.leather-nav-link:hover {
+  color: var(--leather-gold);
+  background: rgba(139, 69, 19, 0.2);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+}
+
+/* Compass sizing optimization for leather book */
+.leather-book-page .relative.w-full.max-w-lg {
+  max-width: 400px;
+}
+
+/* Responsive adjustments for leather navigation */
+@media (max-width: 768px) {
+  .leather-navigation-button {
+    border-width: 1px;
+  }
+  
+  .leather-bottom-navigation {
+    margin: 0 15px 5px 15px;
+    padding: 4px 0;
+  }
+  
+  .leather-nav-link {
+    font-size: 0.75rem;
+    padding: 3px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .leather-bottom-navigation {
+    margin: 0 10px 3px 10px;
+  }
+  
+  .leather-nav-link {
+    font-size: 0.7rem;
+    padding: 2px 4px;
+  }
+}
+
+/* Accessibility: Reduce motion for leather effects */
 @media (prefers-reduced-motion: reduce) {
-  .ornate-title-images {
+  .ornate-title-images-compact {
     animation: none !important;
+  }
+  
+  .title-image-cropped {
+    transition: none !important;
+  }
+  
+  .leather-navigation-button {
+    transition: none !important;
+  }
+  
+  .leather-nav-link {
+    transition: none !important;
   }
 }
