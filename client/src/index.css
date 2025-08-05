@@ -427,6 +427,152 @@
   pointer-events: none;
 }
 
+/* Leather Book Header */
+.leather-book-header {
+  position: relative;
+  min-height: 80px;
+  background: linear-gradient(135deg, #2d1810 0%, #3e221a 25%, #4a2b20 50%, #3e221a 75%, #2d1810 100%);
+  border: 4px solid #d4af37;
+  border-radius: 8px;
+  margin: 8px;
+  box-shadow: 
+    inset 0 0 20px rgba(212, 175, 55, 0.3),
+    inset 0 0 40px rgba(139, 69, 19, 0.6),
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.leather-book-header::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 2px solid #d4af37;
+  border-radius: 4px;
+  box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.2);
+  pointer-events: none;
+}
+
+.leather-book-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      rgba(139, 69, 19, 0.1) 1px,
+      transparent 2px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      rgba(101, 67, 33, 0.08) 1px,
+      transparent 2px,
+      transparent 20px
+    );
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* Leather Book Bottom */
+.leather-book-bottom {
+  position: relative;
+  background: linear-gradient(135deg, #2d1810 0%, #3e221a 25%, #4a2b20 50%, #3e221a 75%, #2d1810 100%);
+  border: 4px solid #d4af37;
+  border-radius: 8px;
+  margin: 8px;
+  box-shadow: 
+    inset 0 0 20px rgba(212, 175, 55, 0.3),
+    inset 0 0 40px rgba(139, 69, 19, 0.6),
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.leather-book-bottom::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 2px solid #d4af37;
+  border-radius: 4px;
+  box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.2);
+  pointer-events: none;
+}
+
+.leather-book-bottom::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      rgba(139, 69, 19, 0.1) 1px,
+      transparent 2px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      rgba(101, 67, 33, 0.08) 1px,
+      transparent 2px,
+      transparent 20px
+    );
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* Leather Book Button */
+.leather-button {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(139, 69, 19, 0.3) 50%, rgba(212, 175, 55, 0.2) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  backdrop-filter: blur(8px);
+  box-shadow: 
+    inset 0 1px 0 rgba(212, 175, 55, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.leather-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(139, 69, 19, 0.1) 1px,
+      transparent 2px,
+      transparent 8px
+    );
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.leather-button:hover {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(139, 69, 19, 0.4) 50%, rgba(212, 175, 55, 0.3) 100%);
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 
+    inset 0 1px 0 rgba(212, 175, 55, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
 .font-body {
   font-family: 'Inter', -apple-system, sans-serif;
   font-weight: 400;
