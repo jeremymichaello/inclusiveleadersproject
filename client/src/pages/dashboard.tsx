@@ -113,16 +113,13 @@ export default function Dashboard() {
 
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-800 via-slate-900 to-slate-800 flex flex-col">
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#1a0f08' }}>
       {/* Leather Book Side Panels */}
       <div className="leather-book-left"></div>
       <div className="leather-book-right"></div>
       
       {/* Book Cover Container */}
       <div className="book-cover-container flex flex-col">
-        {/* Subtle Compass Particle Animation */}
-        <CompassParticles />
-        
         {/* Professional Navigation Header with Star Logo */}
         <DashboardHeader 
           user={user}
@@ -141,29 +138,7 @@ export default function Dashboard() {
 
             {/* Page 1 - Compass Layout */}
             <div className="w-full flex items-center justify-center min-h-[calc(100vh-200px)]">
-              <div className="relative rounded-lg p-12 overflow-hidden border-2 border-slate-700/70 shadow-2xl bg-slate-900/50 backdrop-blur-sm max-w-5xl w-full">
-                {/* Starry Night Background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 rounded-lg">
-                  {/* Static Stars */}
-                  <div className="absolute inset-0">
-                    <div className="absolute top-[10%] left-[15%] w-1 h-1 bg-white rounded-full opacity-70 animate-twinkle"></div>
-                    <div className="absolute top-[20%] left-[80%] w-1 h-1 bg-white rounded-full opacity-60 animate-twinkle animation-delay-1000"></div>
-                    <div className="absolute top-[35%] left-[25%] w-0.5 h-0.5 bg-white rounded-full opacity-80 animate-twinkle animation-delay-2000"></div>
-                    <div className="absolute top-[15%] left-[60%] w-1.5 h-1.5 bg-white rounded-full opacity-50 animate-twinkle animation-delay-500"></div>
-                    <div className="absolute top-[70%] left-[85%] w-0.5 h-0.5 bg-white rounded-full opacity-70 animate-twinkle animation-delay-1500"></div>
-                    <div className="absolute top-[80%] left-[20%] w-1 h-1 bg-white rounded-full opacity-60 animate-twinkle animation-delay-2500"></div>
-                    <div className="absolute top-[50%] left-[90%] w-0.5 h-0.5 bg-white rounded-full opacity-80 animate-twinkle"></div>
-                    <div className="absolute top-[60%] left-[40%] w-1 h-1 bg-white rounded-full opacity-50 animate-twinkle animation-delay-1000"></div>
-                    <div className="absolute top-[25%] left-[50%] w-0.5 h-0.5 bg-white rounded-full opacity-70 animate-twinkle animation-delay-2000"></div>
-                    <div className="absolute top-[85%] left-[70%] w-1 h-1 bg-white rounded-full opacity-60 animate-twinkle animation-delay-500"></div>
-                    <div className="absolute top-[45%] left-[10%] w-0.5 h-0.5 bg-white rounded-full opacity-80 animate-twinkle animation-delay-1500"></div>
-                    <div className="absolute top-[90%] left-[50%] w-1 h-1 bg-white rounded-full opacity-50 animate-twinkle animation-delay-2500"></div>
-                  </div>
-                  {/* Shooting Stars */}
-                  <div className="absolute top-[20%] left-[10%] w-[2px] h-[2px] bg-white rounded-full animate-shooting-star"></div>
-                  <div className="absolute top-[40%] right-[20%] w-[2px] h-[2px] bg-white rounded-full animate-shooting-star animation-delay-3000"></div>
-                </div>
-                
+              <div className="relative rounded-lg p-12 overflow-hidden max-w-5xl w-full">
                 {/* Content - Integrated HeroStar Component */}
                 <HeroStar />
               </div>
