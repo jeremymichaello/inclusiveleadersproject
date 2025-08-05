@@ -427,14 +427,7 @@
   pointer-events: none;
 }
 
-/* Leather Book Header */
-.leather-book-header {
-  position: relative;
-  min-height: 80px;
-  background: transparent;
-  border-bottom: 2px solid rgba(212, 175, 55, 0.3);
-  padding: 0 20px;
-}
+
 
 
 

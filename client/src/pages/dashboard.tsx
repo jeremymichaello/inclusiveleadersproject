@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import AccessibilityMenu from "@/components/accessibility-menu";
 import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
-import DashboardHeader from "@/components/dashboard/DashboardHeader";
+
 import LeadershipAssessment from "@/components/leadership-assessment";
 
 
@@ -124,12 +124,7 @@ export default function Dashboard() {
       
       {/* Book Cover Container */}
       <div className="book-cover-container flex flex-col">
-        {/* Professional Navigation Header with Star Logo */}
-        <DashboardHeader 
-          user={user}
-          teams={teams}
-          onOpenModal={handleOpenModal}
-        />
+
 
         {/* Main Content Area with Hero Star */}
         <div className="flex-1 flex items-center justify-center min-h-[700px] relative z-10">
