@@ -70,6 +70,18 @@ html, body {
   }
 }
 
+@keyframes coinFlip {
+  0%, 95% {
+    transform: rotateY(0deg);
+  }
+  97.5% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
 /* Animation utilities */
 .animate-twinkle {
   animation: twinkle 3s ease-in-out infinite;
