@@ -98,7 +98,7 @@ export default function Dashboard() {
         {/* Title Images - Fully Responsive Scaling */}
         <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center z-20"
              style={{ 
-               top: 'clamp(0.5rem, 2vw, 1rem)',
+               top: 'calc(clamp(0.5rem, 2vw, 1rem) + 0.5in)',
                gap: 'clamp(0.25rem, 1vw, 1rem)' 
              }}>
           <img 
@@ -139,7 +139,7 @@ export default function Dashboard() {
                paddingLeft: 'clamp(0.5rem, 2vw, 1rem)',
                paddingRight: 'clamp(0.5rem, 2vw, 1rem)',
                paddingBottom: 'clamp(2rem, 4vw, 4rem)',
-               paddingTop: 'clamp(3rem, 10vw, 5rem)'
+               paddingTop: 'calc(clamp(3rem, 10vw, 5rem) + 0.5in)'
              }}>
           <div className="relative mx-auto aspect-square"
                style={{ 
@@ -198,7 +198,7 @@ export default function Dashboard() {
 
             {/* NORTH Plate - Glowing */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
-                 style={{ top: 'clamp(-3rem, -10%, -2rem)' }}>
+                 style={{ top: 'calc(clamp(-3rem, -10%, -2rem) + 0.5in)' }}>
               <Link href="/unit/north">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
                   {/* Glowing background layers */}
@@ -233,8 +233,11 @@ export default function Dashboard() {
             </div>
 
             {/* EAST Plate - Glowing */}
-            <div className="absolute top-1/2 transform -translate-y-1/2 z-20"
-                 style={{ right: 'clamp(-3rem, -10%, -2rem)' }}>
+            <div className="absolute transform -translate-y-1/2 z-20"
+                 style={{ 
+                   top: 'calc(50% + 0.5in)',
+                   right: 'clamp(-3rem, -10%, -2rem)' 
+                 }}>
               <Link href="/unit/east">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
                   {/* Glowing background layers */}
@@ -270,7 +273,7 @@ export default function Dashboard() {
 
             {/* SOUTH Plate - Glowing */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
-                 style={{ bottom: 'clamp(-3rem, -10%, -2rem)' }}>
+                 style={{ bottom: 'calc(clamp(-3rem, -10%, -2rem) - 0.5in)' }}>
               <Link href="/unit/south">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
                   {/* Glowing background layers */}
@@ -305,8 +308,11 @@ export default function Dashboard() {
             </div>
 
             {/* WEST Plate - Glowing */}
-            <div className="absolute top-1/2 transform -translate-y-1/2 z-20"
-                 style={{ left: 'clamp(-3rem, -10%, -2rem)' }}>
+            <div className="absolute transform -translate-y-1/2 z-20"
+                 style={{ 
+                   top: 'calc(50% + 0.5in)',
+                   left: 'clamp(-3rem, -10%, -2rem)' 
+                 }}>
               <Link href="/unit/west">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
                   {/* Glowing background layers */}
