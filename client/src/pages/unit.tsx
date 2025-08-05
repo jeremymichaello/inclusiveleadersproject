@@ -7,6 +7,7 @@ import { ArrowLeft, PlayCircle, CheckCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Module, UserProgress } from '@shared/schema';
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
+import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scrollbar';
 
 
 export default function Unit() {
@@ -239,6 +240,9 @@ export default function Unit() {
           </div>
         </div>
       </div>
+      
+      {/* Horizontal Victorian Scrollbar */}
+      <HorizontalVictorianScrollbar totalModules={modules.length} />
     </div>
   );
 }
