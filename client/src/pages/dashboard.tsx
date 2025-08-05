@@ -95,14 +95,16 @@ export default function Dashboard() {
              `
            }}>
         
-        {/* Title Images - CSS Viewport Scaled */}
-        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-center gap-4 z-20">
+        {/* Title Images - Enhanced Viewport Scaling */}
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-center z-20"
+             style={{ gap: 'clamp(0.5rem, 2vw, 1rem)' }}>
           <img 
             src={inclusiveTitle}
             alt="INCLUSIVE"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(10rem, 20vw, 25rem)',
+              height: 'clamp(4rem, 15vw, 30rem)',
+              width: 'auto',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
           />
@@ -111,7 +113,8 @@ export default function Dashboard() {
             alt="LEADERS"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(10rem, 20vw, 25rem)',
+              height: 'clamp(4rem, 15vw, 30rem)',
+              width: 'auto',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)',
               transform: 'scale(1.2)'
             }}
@@ -121,19 +124,21 @@ export default function Dashboard() {
             alt="PROJECT"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(10rem, 20vw, 25rem)',
+              height: 'clamp(4rem, 15vw, 30rem)',
+              width: 'auto',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
           />
         </div>
 
-        {/* Main Content Area with Compass - CSS Viewport Scaled */}
+        {/* Main Content Area with Compass - Enhanced Viewport Scaling */}
         <div className="flex-1 flex items-center justify-center relative z-10 px-4 pb-16 pt-20">
           <div className="relative mx-auto aspect-square"
                style={{ 
-                 width: 'clamp(350px, 70vw, 800px)',
-                 height: 'clamp(350px, 70vw, 800px)',
-                 maxHeight: 'calc(100vh - 180px)'
+                 width: 'clamp(280px, 60vw, 900px)',
+                 height: 'clamp(280px, 60vw, 900px)',
+                 maxWidth: '90vw',
+                 maxHeight: 'calc(100vh - 160px)'
                }}>
             {/* Center - Compass Rose Star */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
