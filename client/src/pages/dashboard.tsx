@@ -138,20 +138,8 @@ export default function Dashboard() {
                 
                 {/* Compass Layout Container */}
                 <div className="relative w-full max-w-4xl mx-auto">
-                  {/* Central STAR Image */}
-                  <div className="flex justify-center mb-8">
-                    <div className="relative">
-                      <img 
-                        src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
-                        alt="SSD STAR" 
-                        className="w-80 h-80 object-contain rounded-lg shadow-2xl border-4 border-gold-leaf/30"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/20 rounded-lg"></div>
-                    </div>
-                  </div>
-
-                  {/* Compass Grid Layout */}
-                  <div className="grid grid-cols-3 grid-rows-3 gap-4 w-full max-w-3xl mx-auto min-h-[400px]">
+                  {/* Compass Grid Layout with STAR in center */}
+                  <div className="grid grid-cols-3 grid-rows-3 gap-4 w-full max-w-3xl mx-auto min-h-[600px] items-center">
                     {/* Empty Top Left */}
                     <div></div>
                     
@@ -194,8 +182,17 @@ export default function Dashboard() {
                       </div>
                     </div>
                     
-                    {/* Center - Empty (STAR image is above) */}
-                    <div></div>
+                    {/* Center - STAR Image */}
+                    <div className="flex items-center justify-center">
+                      <div className="relative">
+                        <img 
+                          src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
+                          alt="SSD STAR" 
+                          className="w-48 h-48 object-contain rounded-lg shadow-2xl border-4 border-gold-leaf/30"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/20 rounded-lg"></div>
+                      </div>
+                    </div>
                     
                     {/* EAST - Middle Right */}
                     <div className="flex items-center justify-center">
