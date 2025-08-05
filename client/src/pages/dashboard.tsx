@@ -120,8 +120,8 @@ export default function Dashboard() {
 
 
         {/* Main Content Area with Compass - Optimized for viewport */}
-        <div className="flex-1 flex items-center justify-center relative z-10 px-4 pb-4 pt-20">
-          <div className="relative w-full max-w-lg mx-auto aspect-square max-h-[calc(100vh-160px)]">
+        <div className="flex-1 flex items-center justify-center relative z-10 px-4 pb-4 pt-16">
+          <div className="relative w-full max-w-lg mx-auto aspect-square max-h-[calc(100vh-140px)]">
             {/* Center - Compass Rose Star */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
               <img 
