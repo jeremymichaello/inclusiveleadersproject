@@ -95,43 +95,7 @@ export default function Dashboard() {
              `
            }}>
         
-        {/* Title Images - Fully Responsive Scaling */}
-        <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center z-20"
-             style={{ 
-               top: 'calc(clamp(0.5rem, 2vw, 1rem) + 0.75in)',
-               gap: 'clamp(0.25rem, 1vw, 1rem)' 
-             }}>
-          <img 
-            src={inclusiveTitle}
-            alt="INCLUSIVE"
-            className="w-auto object-contain"
-            style={{
-              height: 'clamp(3rem, 12vw, 16rem)',
-              maxWidth: '30vw',
-              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
-            }}
-          />
-          <img 
-            src={leadersTitle}
-            alt="LEADERS"
-            className="w-auto object-contain"
-            style={{
-              height: 'clamp(3.6rem, 14.4vw, 19.2rem)',
-              maxWidth: '36vw',
-              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
-            }}
-          />
-          <img 
-            src={projectTitle}
-            alt="PROJECT"
-            className="w-auto object-contain"
-            style={{
-              height: 'clamp(3rem, 12vw, 16rem)',
-              maxWidth: '30vw',
-              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
-            }}
-          />
-        </div>
+
 
         {/* Main Content Area with Compass - Fully Responsive */}
         <div className="flex-1 flex items-center justify-center relative z-10"
