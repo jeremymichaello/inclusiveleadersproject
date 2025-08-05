@@ -539,6 +539,15 @@ export default function TeamDiscussions({ moduleId, teamId }: TeamDiscussionsPro
                         className="bg-gray-700 border-gray-600 text-gray-300"
                         onKeyPress={(e) => e.key === 'Enter' && handleCreateReply()}
                       />
+                      <a 
+                        href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center w-10 h-10 bg-gray-700 hover:bg-gray-600 rounded-md border border-gray-600 transition-colors"
+                        title="View Star Image"
+                      >
+                        ⭐
+                      </a>
                       <Button
                         onClick={handleCreateReply}
                         disabled={createReplyMutation.isPending}
