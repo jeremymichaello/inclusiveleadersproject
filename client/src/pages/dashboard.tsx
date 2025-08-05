@@ -38,6 +38,7 @@ import westPlate from "@assets/image_1754395035321.png";
 
 
 import TeamCodeModal from "@/components/team-code-modal";
+import { SparkleEffect } from "@/components/SparkleEffect";
 
 import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
@@ -180,84 +181,96 @@ export default function Dashboard() {
               </Link>
             </div>
 
-            {/* NORTH Plate - Proportional */}
+            {/* NORTH Plate - Proportional with Sparks */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
                  style={{ top: 'clamp(-3rem, -10%, -2rem)' }}>
-              <Link href="/unit/north">
-                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
-                  <img 
-                    src={northPlate} 
-                    alt="NORTH - Sense" 
-                    className="w-auto object-contain"
-                    style={{
-                      height: 'clamp(3rem, 12vw, 7rem)',
-                      maxWidth: '25vw',
-                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                      backgroundColor: 'transparent'
-                    }}
-                  />
-                </button>
-              </Link>
+              <div className="relative">
+                <SparkleEffect sparkCount={4} sparkColor="rgba(255, 200, 50, 1)" />
+                <Link href="/unit/north">
+                  <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
+                    <img 
+                      src={northPlate} 
+                      alt="NORTH - Sense" 
+                      className="w-auto object-contain"
+                      style={{
+                        height: 'clamp(3rem, 12vw, 7rem)',
+                        maxWidth: '25vw',
+                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                        backgroundColor: 'transparent'
+                      }}
+                    />
+                  </button>
+                </Link>
+              </div>
             </div>
 
-            {/* EAST Plate - Proportional */}
+            {/* EAST Plate - Proportional with Sparks */}
             <div className="absolute top-1/2 transform -translate-y-1/2 z-20"
                  style={{ right: 'clamp(-3rem, -10%, -2rem)' }}>
-              <Link href="/unit/east">
-                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
-                  <img 
-                    src={eastPlate} 
-                    alt="EAST - Track" 
-                    className="w-auto object-contain"
-                    style={{
-                      height: 'clamp(3rem, 12vw, 7rem)',
-                      maxWidth: '25vw',
-                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                      backgroundColor: 'transparent'
-                    }}
-                  />
-                </button>
-              </Link>
+              <div className="relative">
+                <SparkleEffect sparkCount={4} sparkColor="rgba(255, 180, 30, 1)" />
+                <Link href="/unit/east">
+                  <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
+                    <img 
+                      src={eastPlate} 
+                      alt="EAST - Track" 
+                      className="w-auto object-contain"
+                      style={{
+                        height: 'clamp(3rem, 12vw, 7rem)',
+                        maxWidth: '25vw',
+                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                        backgroundColor: 'transparent'
+                      }}
+                    />
+                  </button>
+                </Link>
+              </div>
             </div>
 
-            {/* SOUTH Plate - Proportional */}
+            {/* SOUTH Plate - Proportional with Sparks */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
                  style={{ bottom: 'clamp(-3rem, -10%, -2rem)' }}>
-              <Link href="/unit/south">
-                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
-                  <img 
-                    src={southPlate} 
-                    alt="SOUTH - Align" 
-                    className="w-auto object-contain"
-                    style={{
-                      height: 'clamp(3rem, 12vw, 7rem)',
-                      maxWidth: '25vw',
-                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                      backgroundColor: 'transparent'
-                    }}
-                  />
-                </button>
-              </Link>
+              <div className="relative">
+                <SparkleEffect sparkCount={4} sparkColor="rgba(255, 220, 80, 1)" />
+                <Link href="/unit/south">
+                  <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
+                    <img 
+                      src={southPlate} 
+                      alt="SOUTH - Align" 
+                      className="w-auto object-contain"
+                      style={{
+                        height: 'clamp(3rem, 12vw, 7rem)',
+                        maxWidth: '25vw',
+                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                        backgroundColor: 'transparent'
+                      }}
+                    />
+                  </button>
+                </Link>
+              </div>
             </div>
 
-            {/* WEST Plate - Proportional */}
+            {/* WEST Plate - Proportional with Sparks */}
             <div className="absolute top-1/2 transform -translate-y-1/2 z-20"
                  style={{ left: 'clamp(-3rem, -10%, -2rem)' }}>
-              <Link href="/unit/west">
-                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
-                  <img 
-                    src={westPlate} 
-                    alt="WEST - Repair, Restore, Rejoice" 
-                    className="w-auto object-contain"
-                    style={{
-                      height: 'clamp(3rem, 12vw, 7rem)',
-                      maxWidth: '25vw',
-                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                      backgroundColor: 'transparent'
-                    }}
-                  />
-                </button>
-              </Link>
+              <div className="relative">
+                <SparkleEffect sparkCount={4} sparkColor="rgba(255, 160, 20, 1)" />
+                <Link href="/unit/west">
+                  <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
+                    <img 
+                      src={westPlate} 
+                      alt="WEST - Repair, Restore, Rejoice" 
+                      className="w-auto object-contain"
+                      style={{
+                        height: 'clamp(3rem, 12vw, 7rem)',
+                        maxWidth: '25vw',
+                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                        backgroundColor: 'transparent'
+                      }}
+                    />
+                  </button>
+                </Link>
+              </div>
             </div>
           </div>
           
