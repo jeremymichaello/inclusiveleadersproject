@@ -20,7 +20,7 @@ export default function Landing() {
             <img 
               src={enterStarImage} 
               alt="ENTER" 
-              className="w-40 h-40 object-contain"
+              className="w-80 h-80 object-contain"
               style={{
                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
                 backgroundColor: 'transparent'
