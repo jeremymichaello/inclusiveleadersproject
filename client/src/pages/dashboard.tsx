@@ -200,7 +200,7 @@ export default function Dashboard() {
 
             {/* NORTH Plate - Glowing */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
-                 style={{ top: 'calc(clamp(-3rem, -10%, -2rem) - 0.5in)' }}>
+                 style={{ top: 'clamp(-3rem, -10%, -2rem)' }}>
               <Link href="/unit/north">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
                   {/* Glowing background layers */}
