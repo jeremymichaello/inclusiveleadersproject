@@ -9,6 +9,7 @@ export default function VictorianScrollbar({ className = '' }: VictorianScrollba
   const [isScrolling, setIsScrolling] = useState(false);
   const [scrollDirection, setScrollDirection] = useState<'up' | 'down' | null>(null);
   const [lastScrollTop, setLastScrollTop] = useState(0);
+  const [inkDrops, setInkDrops] = useState<Array<{ id: number; y: number }>>([]);
 
   const updateScrollProgress = useCallback(() => {
     const windowHeight = window.innerHeight;
@@ -18,9 +19,15 @@ export default function VictorianScrollbar({ className = '' }: VictorianScrollba
     const maxScroll = documentHeight - windowHeight;
     const progress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
     
-    // Determine scroll direction
+    // Determine scroll direction and add ink drops when scrolling down
     if (scrollTop > lastScrollTop) {
       setScrollDirection('down');
+      // Add ink drop when scrolling down
+      const newDrop = {
+        id: Date.now(),
+        y: progress
+      };
+      setInkDrops(prev => [...prev.slice(-5), newDrop]); // Keep only last 5 drops
     } else if (scrollTop < lastScrollTop) {
       setScrollDirection('up');
     }
@@ -57,9 +64,20 @@ export default function VictorianScrollbar({ className = '' }: VictorianScrollba
     };
   }, [updateScrollProgress]);
 
-  // Don't show on landing or dashboard pages
+  // Clean up old ink drops
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setInkDrops(prev => prev.filter(drop => Date.now() - drop.id < 2000));
+    }, 500);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Only show on unit landing pages and module pages
   const currentPath = window.location.pathname;
-  if (currentPath === '/' || currentPath === '/dashboard') {
+  const isUnitPage = /^\/unit\/[^/]+$/.test(currentPath);
+  const isModulePage = /^\/module\/[^/]+$/.test(currentPath);
+  
+  if (!isUnitPage && !isModulePage) {
     return null;
   }
 
@@ -198,18 +216,21 @@ export default function VictorianScrollbar({ className = '' }: VictorianScrollba
                   <div 
                     className="absolute -inset-2 bg-amber-400/20 rounded-full blur-sm victorian-glow"
                   />
-                  {/* Ink Trail Effect */}
-                  <div 
-                    className="absolute w-0.5 bg-gradient-to-b from-transparent via-amber-600/40 to-transparent rounded-full"
-                    style={{
-                      height: scrollDirection === 'down' ? '20px' : '15px',
-                      left: '50%',
-                      top: scrollDirection === 'down' ? '100%' : '-15px',
-                      transform: 'translateX(-50%)',
-                      opacity: 0.6,
-                      transition: 'all 0.3s ease-out'
-                    }}
-                  />
+                  {/* Ink Squirt Effect - only when scrolling down */}
+                  {scrollDirection === 'down' && (
+                    <div 
+                      className="absolute bg-gradient-to-b from-amber-900/60 via-amber-800/40 to-transparent"
+                      style={{
+                        width: '3px',
+                        height: '30px',
+                        left: '50%',
+                        top: '100%',
+                        transform: 'translateX(-50%)',
+                        borderRadius: '0 0 50% 50%',
+                        animation: 'ink-drip 0.5s ease-out forwards',
+                      }}
+                    />
+                  )}
                 </>
               )}
             </div>
@@ -232,21 +253,21 @@ export default function VictorianScrollbar({ className = '' }: VictorianScrollba
         <div className="absolute -right-1 bottom-8">
           <div className="w-1 h-1 bg-amber-600/60 rounded-full" />
         </div>
+        
+        {/* Ink Drops along the track */}
+        {inkDrops.map(drop => (
+          <div
+            key={drop.id}
+            className="absolute w-2 h-2 bg-amber-900/60 rounded-full"
+            style={{
+              top: `${10 + (drop.y * 0.8)}%`,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              animation: 'fade-out 2s ease-out forwards',
+            }}
+          />
+        ))}
       </div>
-      
-      {/* Scroll Percentage Display */}
-      {isScrolling && (
-        <div 
-          className="absolute -left-16 bg-amber-900/90 text-amber-100 px-2 py-1 rounded-md text-xs font-serif border border-amber-600/40 shadow-lg"
-          style={{
-            top: `${Math.min(90, Math.max(10, scrollProgress))}%`,
-            transform: 'translateY(-50%)',
-            fontFamily: 'Playfair Display, serif'
-          }}
-        >
-          {Math.round(scrollProgress)}%
-        </div>
-      )}
     </div>
   );
 }
