@@ -138,7 +138,7 @@ export default function Dashboard() {
             </div>
 
             {/* EAST Plate - Positioned to the right of the star */}
-            <div className="absolute top-1/2 -right-28 transform -translate-y-1/2 z-20">
+            <div className="absolute top-1/2 -right-38 transform -translate-y-1/2 z-20">
               <Link href="/unit/east">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
@@ -172,7 +172,7 @@ export default function Dashboard() {
             </div>
 
             {/* WEST Plate - Positioned to the left of the star */}
-            <div className="absolute top-1/2 -left-28 transform -translate-y-1/2 z-20">
+            <div className="absolute top-1/2 -left-38 transform -translate-y-1/2 z-20">
               <Link href="/unit/west">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
