@@ -173,7 +173,7 @@ export default function Dashboard() {
       </main>
       {/* Leather Book Bottom Navigation */}
       <div className="fixed bottom-0 left-0 right-0 leather-book-bottom z-50 py-4">
-        <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8">
+        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
           <div className="flex items-center justify-evenly gap-1 sm:gap-2 flex-wrap">
             <button
               onClick={() => setShowJoinTeam(true)}
@@ -338,11 +338,12 @@ export default function Dashboard() {
           </div>
         </div>
       )}
-      {/* Team Code Modal for Join functionality */}
-      <TeamCodeModal 
-        isOpen={showJoinTeam} 
-        onClose={() => setShowJoinTeam(false)}
-      />
+        {/* Team Code Modal for Join functionality */}
+        <TeamCodeModal 
+          isOpen={showJoinTeam} 
+          onClose={() => setShowJoinTeam(false)}
+        />
+      </div>
     </div>
   );
 }

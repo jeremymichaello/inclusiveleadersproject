@@ -44,7 +44,7 @@ export default function DashboardHeader({ user, teams, onOpenModal }: DashboardH
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8 py-2 sm:py-3 md:py-4">
+      <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 py-2 sm:py-3 md:py-4">
         <div className="flex justify-end items-center min-h-[40px] md:min-h-[50px]">
           {/* Team Icons - Always far right */}
           <div className="flex items-center justify-end flex-shrink-0">
