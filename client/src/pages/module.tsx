@@ -14,14 +14,18 @@ import ModulePreview from "@/components/module-preview";
 import AchievementBadge from "@/components/achievement-badge";
 // Authentication modal removed - no longer needed
 import { Button } from "@/components/ui/button";
+import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 
-// Simple static background for professional modules
-function SimpleBackground() {
+// Parchment background for all modules
+function ParchmentBackground() {
   return (
-    <div className="fixed inset-0 z-0">
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" />
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent" />
-    </div>
+    <div className="fixed inset-0 z-0"
+         style={{
+           backgroundImage: `url(${parchmentBackground})`,
+           backgroundSize: 'cover',
+           backgroundPosition: 'center',
+           backgroundAttachment: 'fixed'
+         }} />
   );
 }
 
@@ -98,11 +102,35 @@ export default function Module() {
 
   if (!module) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-white mb-4">Module not found</h2>
+      <div className="min-h-screen flex items-center justify-center"
+           style={{
+             backgroundImage: `url(${parchmentBackground})`,
+             backgroundSize: 'cover',
+             backgroundPosition: 'center',
+             backgroundAttachment: 'fixed'
+           }}>
+        <div className="text-center p-8 rounded-lg"
+             style={{ 
+               backgroundColor: 'rgba(255, 248, 230, 0.9)',
+               border: '2px solid #8B4513',
+               boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
+             }}>
+          <h2 style={{ 
+            fontFamily: 'Playfair Display, serif',
+            fontSize: '2rem',
+            fontWeight: 700,
+            color: '#5D2E0F',
+            marginBottom: '1rem'
+          }}>Module not found</h2>
           <Link href="/">
-            <button className="themed-btn px-6 py-3 rounded-lg">Back to Dashboard</button>
+            <button className="px-6 py-3 rounded-lg transition-all hover:scale-105"
+                    style={{ 
+                      backgroundColor: '#8B4513',
+                      color: '#FFF8E6',
+                      fontFamily: 'Playfair Display, serif',
+                      border: '2px solid #5D2E0F',
+                      boxShadow: '0 2px 4px rgba(93, 46, 15, 0.3)'
+                    }}>Back to Dashboard</button>
           </Link>
         </div>
       </div>
@@ -117,37 +145,57 @@ export default function Module() {
 
   return (
     <div className="relative min-h-screen">
-      {isProfessionalModule ? <SimpleBackground /> : <VideoBackground />}
+      <ParchmentBackground />
       
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
         <div className="max-w-4xl mx-auto">
           <Link href={`/unit/${module.unitId}`}>
-            <button className="flex items-center gap-2 text-gray-300 hover:text-orange-400 transition-colors mb-8">
+            <button className="flex items-center gap-2 text-amber-900 hover:text-amber-700 transition-colors mb-8"
+                    style={{ fontFamily: 'Playfair Display, serif', fontWeight: 600 }}>
               <ArrowLeft className="h-5 w-5" />
               Back to Unit
             </button>
           </Link>
 
-          <div className="content-card p-8 text-center mb-8">
-            <h1 className="font-serif text-4xl font-bold gradient-text mb-2">{module.title}</h1>
-            <p className="text-xl text-gray-300 mb-4">{module.description}</p>
+          <div className="p-8 text-center mb-8 rounded-lg"
+               style={{ 
+                 backgroundColor: 'rgba(255, 248, 230, 0.7)',
+                 border: '2px solid #8B4513',
+                 boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
+               }}>
+            <h1 style={{ 
+              fontFamily: 'Playfair Display, serif',
+              fontSize: '3rem',
+              fontWeight: 700,
+              color: '#5D2E0F',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
+              letterSpacing: '0.05em',
+              marginBottom: '0.5rem'
+            }}>{module.title}</h1>
+            <p style={{ 
+              fontFamily: 'Playfair Display, serif',
+              fontSize: '1.25rem',
+              fontStyle: 'italic',
+              color: '#8B4513',
+              marginBottom: '1rem'
+            }}>{module.description}</p>
             
-            <div className="flex justify-center gap-8 text-sm">
+            <div className="flex justify-center gap-8">
               <div>
-                <span className="text-gray-400">Duration: </span>
-                <span className="text-orange-400">{module.estimatedDuration || 60} min</span>
+                <span style={{ fontFamily: 'serif', color: '#8B4513' }}>Duration: </span>
+                <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>{module.estimatedDuration || 60} min</span>
               </div>
               {currentProgress?.timeSpent && (
                 <div>
-                  <span className="text-gray-400">Time spent: </span>
-                  <span className="text-orange-400">{currentProgress.timeSpent} min</span>
+                  <span style={{ fontFamily: 'serif', color: '#8B4513' }}>Time spent: </span>
+                  <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>{currentProgress.timeSpent} min</span>
                 </div>
               )}
               {isCompleted && (
                 <div className="flex items-center gap-1">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-green-500">Completed</span>
+                  <CheckCircle className="h-4 w-4" style={{ color: '#2ECC40' }} />
+                  <span style={{ fontFamily: 'serif', color: '#2ECC40', fontWeight: 600 }}>Completed</span>
                 </div>
               )}
             </div>

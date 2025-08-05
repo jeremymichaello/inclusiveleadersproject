@@ -9,6 +9,22 @@ The application is built as a full-stack solution using React with TypeScript fo
 ## Recent Changes
 
 ### August 5, 2025
+- **Module and Unit Pages - Parchment Theme**: Added beautiful parchment background with calligraphy styling
+  - Applied parchment background image to all Unit and Module landing pages
+  - Implemented elegant calligraphy-style typography using Playfair Display serif font
+  - Color scheme: Deep brown (#5D2E0F) for headings, saddle brown (#8B4513) for text
+  - Semi-transparent cream overlays (rgba(255, 248, 230, 0.7-0.9)) for readability
+  - Decorative borders and shadow effects for authentic manuscript appearance
+  - Module cards feature warm color palette with ivory backgrounds
+  - All text styled with serif fonts and appropriate letter spacing for calligraphy effect
+  - **Important**: Main dashboard and landing page styling remain unchanged
+
+- **Compass Element Fine-Tuning**: Made final positioning adjustments
+  - West plate: Moved down additional 0.1 inches for visual balance
+  - East plate: Moved down additional 0.1 inches to match west plate
+  - All other elements maintain their locked positions
+  - Positions remain fixed with responsive scaling only
+
 - **Simplified Landing Page**: Removed all interactive elements and navigation from landing page at user request
   - Removed all compass rose nameplate images and navigation buttons
   - Removed all directional unit links (North, East, South, West)

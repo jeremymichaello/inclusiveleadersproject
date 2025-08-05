@@ -5,8 +5,8 @@ import { Link, useParams } from "wouter";
 import { ArrowLeft, PlayCircle, CheckCircle } from "lucide-react";
 // Auth utilities removed - no longer needed
 import { useToast } from "@/hooks/use-toast";
-import Starfield from "@/components/starfield";
 import { Module, UserProgress } from '@shared/schema';
+import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 
 
 export default function Unit() {
@@ -39,35 +39,67 @@ export default function Unit() {
   const completedCount = userProgress.filter(p => p.completed).length;
 
   return (
-    <div className="relative min-h-screen">
-      <Starfield />
+    <div className="relative min-h-screen"
+         style={{
+           backgroundImage: `url(${parchmentBackground})`,
+           backgroundSize: 'cover',
+           backgroundPosition: 'center',
+           backgroundAttachment: 'fixed'
+         }}>
       
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
         <div className="max-w-4xl mx-auto">
           <Link href="/">
-            <button className="flex items-center gap-2 text-gray-300 hover:text-orange-400 transition-colors mb-8">
+            <button className="flex items-center gap-2 text-amber-900 hover:text-amber-700 transition-colors mb-8"
+                    style={{ fontFamily: 'Playfair Display, serif', fontWeight: 600 }}>
               <ArrowLeft className="h-5 w-5" />
               Back to Dashboard
             </button>
           </Link>
 
-          <div className="content-card p-8 text-center mb-8">
+          <div className="p-8 text-center mb-8 rounded-lg"
+               style={{ 
+                 backgroundColor: 'rgba(255, 248, 230, 0.7)',
+                 border: '2px solid #8B4513',
+                 boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
+               }}>
             <div className={`w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center`} 
-                 style={{ background: `linear-gradient(to br, ${unit.color}, ${unit.color}88)` }}>
-              <div className="text-3xl text-gray-900 font-bold">{unit.name[0]}</div>
+                 style={{ 
+                   background: `linear-gradient(to br, ${unit.color}, ${unit.color}88)`,
+                   border: '3px solid #8B4513'
+                 }}>
+              <div className="text-3xl font-bold"
+                   style={{ 
+                     fontFamily: 'Playfair Display, serif',
+                     color: '#FFF8E6',
+                     textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+                   }}>{unit.name[0]}</div>
             </div>
-            <h1 className="font-serif text-4xl font-bold gradient-text mb-2">{unit.name}</h1>
-            <p className={`text-xl ${unit.textColor} font-medium mb-4`}>{unit.description}</p>
+            <h1 style={{ 
+              fontFamily: 'Playfair Display, serif',
+              fontSize: '3rem',
+              fontWeight: 700,
+              color: '#5D2E0F',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
+              letterSpacing: '0.05em'
+            }}>{unit.name}</h1>
+            <p style={{ 
+              fontFamily: 'Playfair Display, serif',
+              fontSize: '1.5rem',
+              fontStyle: 'italic',
+              color: '#8B4513',
+              marginBottom: '1rem'
+            }}>{unit.description}</p>
             
             <div className="flex justify-center gap-8 text-sm">
               <div>
-                <span className="text-gray-400">Progress: </span>
-                <span className={unit.textColor}>{completedCount}/8 modules</span>
+                <span style={{ fontFamily: 'serif', color: '#8B4513' }}>Progress: </span>
+                <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>{completedCount}/8 modules</span>
               </div>
               <div>
-                <span className="text-gray-400">Estimated: </span>
-                <span className={unit.textColor}>8 hours</span>
+                <span style={{ fontFamily: 'serif', color: '#8B4513' }}>Estimated: </span>
+                <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>8 hours</span>
               </div>
             </div>
           </div>
@@ -84,24 +116,43 @@ export default function Unit() {
               const isLocked = false; // Public access - no modules are locked
 
               return (
-                <div key={module.id} className="content-card p-6">
+                <div key={module.id} className="p-6 rounded-lg"
+                     style={{ 
+                       backgroundColor: 'rgba(255, 248, 230, 0.8)',
+                       border: '2px solid #8B4513',
+                       boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)'
+                     }}>
                   <div className="flex items-center gap-4">
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                      isCompleted ? 'bg-green-500' : isLocked ? 'bg-gray-600' : unit.textColor.replace('text-', 'bg-')
-                    }`}>
+                    <div className={`w-12 h-12 rounded-full flex items-center justify-center`}
+                         style={{
+                           backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
+                           border: '2px solid #5D2E0F'
+                         }}>
                       {isCompleted ? (
-                        <CheckCircle className="h-6 w-6 text-white" />
+                        <CheckCircle className="h-6 w-6" style={{ color: '#FFF8E6' }} />
                       ) : isLocked ? (
                         <div className="w-3 h-3 bg-gray-400 rounded-full" />
                       ) : (
-                        <PlayCircle className="h-6 w-6 text-gray-900" />
+                        <PlayCircle className="h-6 w-6" style={{ color: '#FFF8E6' }} />
                       )}
                     </div>
 
                     <div className="flex-1">
-                      <h3 className="font-serif text-xl font-bold text-white mb-1">{module.title}</h3>
-                      <p className="text-gray-300 text-sm mb-2">{module.description}</p>
-                      <div className="flex items-center gap-4 text-xs text-gray-400">
+                      <h3 style={{ 
+                        fontFamily: 'Playfair Display, serif',
+                        fontSize: '1.25rem',
+                        fontWeight: 700,
+                        color: '#5D2E0F',
+                        marginBottom: '0.25rem'
+                      }}>{module.title}</h3>
+                      <p style={{ 
+                        fontFamily: 'serif',
+                        fontSize: '0.875rem',
+                        color: '#8B4513',
+                        fontStyle: 'italic',
+                        marginBottom: '0.5rem'
+                      }}>{module.description}</p>
+                      <div className="flex items-center gap-4" style={{ fontSize: '0.75rem', color: '#8B4513' }}>
                         <span>Duration: {module.estimatedDuration || 60} min</span>
                         {progress?.timeSpent && (
                           <span>Time spent: {progress.timeSpent} min</span>
@@ -111,16 +162,24 @@ export default function Unit() {
 
                     <div>
                       {isLocked ? (
-                        <button disabled className="px-4 py-2 bg-gray-600 text-gray-400 rounded-lg cursor-not-allowed">
+                        <button disabled className="px-4 py-2 rounded-lg cursor-not-allowed"
+                                style={{ 
+                                  backgroundColor: '#D3D3D3',
+                                  color: '#808080',
+                                  fontFamily: 'serif'
+                                }}>
                           Locked
                         </button>
                       ) : (
                         <Link href={`/module/${module.id}`}>
-                          <button className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                            isCompleted 
-                              ? 'bg-green-600 text-white hover:bg-green-700'
-                              : 'themed-btn'
-                          }`}>
+                          <button className="px-4 py-2 rounded-lg font-medium transition-all hover:scale-105"
+                                  style={{ 
+                                    backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
+                                    color: '#FFF8E6',
+                                    fontFamily: 'Playfair Display, serif',
+                                    border: '2px solid #5D2E0F',
+                                    boxShadow: '0 2px 4px rgba(93, 46, 15, 0.3)'
+                                  }}>
                             {isCompleted ? 'Review' : progress ? 'Continue' : 'Start'}
                           </button>
                         </Link>
