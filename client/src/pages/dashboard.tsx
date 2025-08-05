@@ -181,9 +181,11 @@ export default function Dashboard() {
                             <img 
                               src={northNameplate} 
                               alt="NORTH - Sense" 
-                              className="absolute inset-0 w-full h-full object-cover rounded-lg"
+                              className="absolute inset-0 w-full h-full object-contain rounded-lg"
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                                backgroundColor: 'transparent',
+                                mixBlendMode: 'multiply'
                               }}
                             />
                           </button>
@@ -205,9 +207,11 @@ export default function Dashboard() {
                             <img 
                               src={westNameplate} 
                               alt="WEST - Repair, Restore, Rejoice" 
-                              className="absolute inset-0 w-full h-full object-cover rounded-lg"
+                              className="absolute inset-0 w-full h-full object-contain rounded-lg"
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                                backgroundColor: 'transparent',
+                                mixBlendMode: 'multiply'
                               }}
                             />
                           </button>
@@ -243,9 +247,11 @@ export default function Dashboard() {
                             <img 
                               src={eastNameplate} 
                               alt="EAST - Track" 
-                              className="absolute inset-0 w-full h-full object-cover rounded-lg"
+                              className="absolute inset-0 w-full h-full object-contain rounded-lg"
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                                backgroundColor: 'transparent',
+                                mixBlendMode: 'multiply'
                               }}
                             />
                           </button>
@@ -267,9 +273,11 @@ export default function Dashboard() {
                             <img 
                               src={southNameplate} 
                               alt="SOUTH - Align" 
-                              className="absolute inset-0 w-full h-full object-cover rounded-lg"
+                              className="absolute inset-0 w-full h-full object-contain rounded-lg"
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                                backgroundColor: 'transparent',
+                                mixBlendMode: 'multiply'
                               }}
                             />
                           </button>
