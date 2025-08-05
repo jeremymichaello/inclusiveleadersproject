@@ -240,24 +240,25 @@ export default function Dashboard() {
             </div>
           </div>
           
-          {/* WEST - ACCESSIBILITY - Positioned at the left edge */}
+          {/* WEST - Positioned at the left edge */}
           <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-30">
-            <div className="w-48 h-16">
-              <button
-                onClick={() => handleOpenModal('accessibility')}
-                type="button"
-                className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
-              >
-                <img 
-                  src={accessibilityText}
-                  alt="ACCESSIBILITY" 
-                  className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                  style={{
-                    filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                    backgroundColor: 'transparent'
-                  }}
-                />
-              </button>
+            <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
+              <Link href="/unit/west">
+                <button
+                  type="button"
+                  className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
+                >
+                  <img 
+                    src={westNameplate} 
+                    alt="WEST - Repair, Restore, Rejoice" 
+                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                    style={{
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
           </div>
           
@@ -300,12 +301,12 @@ export default function Dashboard() {
               className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded"
             >
               <img 
-                src={accessibilityImage} 
-                alt="Accessibility - Open accessibility options and settings" 
+                src={accessibilityText}
+                alt="ACCESSIBILITY - Open accessibility options and settings" 
                 className="h-8 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
-                  filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
+                  filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
                 }}
               />
             </button>
