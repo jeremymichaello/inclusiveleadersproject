@@ -29,6 +29,10 @@ import accessibilityText from "@assets/b1bb67ef-1c7e-486e-ac05-258dd9ebca82_1754
 import inclusiveLeadersProject from "@assets/a307f0ca-50ff-4d64-bdab-c36a25e91552_1754394443508.png";
 import leadershipText from "@assets/715f4d13-d0d3-4ef3-8740-a9a03452850e_1754394858509.png";
 import mindfulnessText from "@assets/c65f32f1-8c1c-4004-8492-76fcd9cfce2c_1754394971052.png";
+import northPlate from "@assets/image_1754395008335.png";
+import eastPlate from "@assets/image_1754395017749.png";
+import southPlate from "@assets/image_1754395023243.png";
+import westPlate from "@assets/image_1754395035321.png";
 
 
 import TeamCodeModal from "@/components/team-code-modal";
@@ -158,6 +162,74 @@ export default function Dashboard() {
                   backgroundColor: 'transparent'
                 }}
               />
+            </div>
+
+            {/* NORTH Plate - Positioned above the star */}
+            <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20">
+              <Link href="/unit/north">
+                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
+                  <img 
+                    src={northPlate} 
+                    alt="NORTH - Sense" 
+                    className="h-16 w-auto object-contain"
+                    style={{
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
+            </div>
+
+            {/* EAST Plate - Positioned to the right of the star */}
+            <div className="absolute top-1/2 -right-12 transform -translate-y-1/2 z-20">
+              <Link href="/unit/east">
+                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
+                  <img 
+                    src={eastPlate} 
+                    alt="EAST - Track" 
+                    className="h-16 w-auto object-contain"
+                    style={{
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
+            </div>
+
+            {/* SOUTH Plate - Positioned below the star */}
+            <div className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 z-20">
+              <Link href="/unit/south">
+                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
+                  <img 
+                    src={southPlate} 
+                    alt="SOUTH - Align" 
+                    className="h-16 w-auto object-contain"
+                    style={{
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
+            </div>
+
+            {/* WEST Plate - Positioned to the left of the star */}
+            <div className="absolute top-1/2 -left-12 transform -translate-y-1/2 z-20">
+              <Link href="/unit/west">
+                <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
+                  <img 
+                    src={westPlate} 
+                    alt="WEST - Repair, Restore, Rejoice" 
+                    className="h-16 w-auto object-contain"
+                    style={{
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
           </div>
           
