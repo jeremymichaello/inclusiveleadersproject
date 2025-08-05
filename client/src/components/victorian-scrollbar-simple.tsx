@@ -85,6 +85,56 @@ export default function VictorianScrollbar() {
         }}
       />
       
+      {/* Calligraphy Text Along Track */}
+      <div 
+        className="absolute inset-0 flex flex-col justify-between items-center py-4"
+        style={{
+          writingMode: 'vertical-rl',
+          textOrientation: 'mixed',
+          pointerEvents: 'none'
+        }}
+      >
+        <span 
+          style={{
+            fontFamily: '"Playfair Display", serif',
+            fontSize: '14px',
+            fontWeight: 600,
+            color: 'rgba(93, 46, 15, 0.7)',
+            letterSpacing: '3px',
+            textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
+            transform: 'rotate(180deg)'
+          }}
+        >
+          INCLUSIVE
+        </span>
+        <span 
+          style={{
+            fontFamily: '"Playfair Display", serif',
+            fontSize: '14px',
+            fontWeight: 600,
+            color: 'rgba(93, 46, 15, 0.7)',
+            letterSpacing: '3px',
+            textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
+            transform: 'rotate(180deg)'
+          }}
+        >
+          LEADERS
+        </span>
+        <span 
+          style={{
+            fontFamily: '"Playfair Display", serif',
+            fontSize: '14px',
+            fontWeight: 600,
+            color: 'rgba(93, 46, 15, 0.7)',
+            letterSpacing: '3px',
+            textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
+            transform: 'rotate(180deg)'
+          }}
+        >
+          PROJECT
+        </span>
+      </div>
+      
       {/* Scroll Thumb - Ornate Golden Fountain Pen */}
       <div 
         className="absolute -left-6 transition-all duration-300"
