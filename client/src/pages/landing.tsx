@@ -22,8 +22,8 @@ export default function Landing() {
               alt="ENTER" 
               className="object-contain"
               style={{
-                width: '319.36px',
-                height: '319.36px',
+                width: '318.31px',
+                height: '318.31px',
                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
                 backgroundColor: 'transparent'
               }}
