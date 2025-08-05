@@ -13,7 +13,7 @@ import LeadershipAssessment from "@/components/leadership-assessment";
 import compassRoseImage from '@assets/generated_images/golden_compass_rose_transparent_136330f8.png';
 import northNameplate from '@assets/image_1754357215697.png';
 import eastNameplate from '@assets/image_1754358300549.png';
-import southNameplate from '@assets/generated_images/SOUTH_golden_nameplate_1b170e05.png';
+import southNameplate from '@assets/image_1754358352193.png';
 import westNameplate from '@assets/image_1754358209430.png';
 
 import UnitNavigationSection from "@/components/unit-navigation-section";
