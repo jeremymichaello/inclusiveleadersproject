@@ -131,7 +131,7 @@ export default function Dashboard() {
               <img 
                 src={compassRoseImage} 
                 alt="SSD Compass Rose" 
-                className="w-full h-full max-w-[460px] max-h-[460px] object-contain"
+                className="w-full h-full max-w-[552px] max-h-[552px] object-contain"
                 style={{
                   backgroundColor: 'transparent'
                 }}
