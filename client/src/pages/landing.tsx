@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import PasswordEntryModal from "@/components/password-entry-modal";
 import VideoBackground from "@/components/video-background";
 import { Pause, Play } from "lucide-react";
@@ -62,7 +62,15 @@ Project`}</h1>
           </p>
           
           {/* CTA Section with improved accessibility - Tight wrapped button */}
-          <div className="flex justify-end" role="group" aria-label="Get started options">
+          <div className="flex justify-end gap-4" role="group" aria-label="Get started options">
+            <Link href="/unit/north">
+              <button 
+                className="font-display bg-gray-600 hover:bg-gray-700 text-white shadow-xl hover:shadow-2xl px-8 py-4 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-all rounded-lg inline-block text-[18px] font-semibold"
+                aria-describedby="explore-desc"
+              >
+                Explore Modules
+              </button>
+            </Link>
             <button 
               onClick={handleEnter}
               className="font-display bg-blue-600 hover:bg-blue-700 text-white shadow-xl hover:shadow-2xl px-8 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all rounded-lg inline-block text-[18px] font-semibold"
@@ -70,6 +78,9 @@ Project`}</h1>
             >
               Enter with Invite Code
             </button>
+            <span id="explore-desc" className="sr-only">
+              Explore available modules without signing in
+            </span>
             <span id="enter-desc" className="sr-only">
               Enter your invite code to start your leadership journey
             </span>

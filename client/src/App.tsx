@@ -42,22 +42,21 @@ function Router() {
 
   return (
     <Switch>
-      {/* Public pages available only for non-authenticated users */}
-      {!isAuthenticated && (
-        <>
-          <Route path="/" component={Landing} />
-          <Route path="/signup" component={Signup} />
-        </>
-      )}
+      {/* Public routes - available to everyone */}
+      <Route path="/" component={isAuthenticated ? Dashboard : Landing} />
+      <Route path="/signup" component={Signup} />
+      
+      {/* Semi-public routes - viewable by all, but require auth for interaction */}
+      <Suspense fallback={LoadingFallback}>
+        <Route path="/unit/:unitId" component={Unit} />
+        <Route path="/module/:moduleId" component={Module} />
+      </Suspense>
       
       {/* Protected routes only for authenticated users */}
       {isAuthenticated && (
         <Suspense fallback={LoadingFallback}>
-          <Route path="/" component={Dashboard} />
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/team-setup" component={TeamSetup} />
-          <Route path="/unit/:unitId" component={Unit} />
-          <Route path="/module/:moduleId" component={Module} />
           <Route path="/my-notes" component={MyNotes} />
           <Route path="/team" component={Team} />
           <Route path="/analytics" component={Analytics} />

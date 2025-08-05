@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, CheckCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle, Lock } from "lucide-react";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -12,6 +12,8 @@ import { UserProgress } from '@shared/schema';
 import NoteTaking from "@/components/note-taking";
 import ModulePreview from "@/components/module-preview";
 import AchievementBadge from "@/components/achievement-badge";
+import ModuleAuthModal from "@/components/module-auth-modal";
+import { Button } from "@/components/ui/button";
 
 // Simple static background for professional modules
 function SimpleBackground() {
@@ -25,10 +27,11 @@ function SimpleBackground() {
 
 export default function Module() {
   const { moduleId } = useParams();
-  const { user, isLoading } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [startTime] = useState(Date.now());
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const { data: module } = useQuery<any>({
     queryKey: ["/api/modules", moduleId],
@@ -37,19 +40,12 @@ export default function Module() {
 
   const { data: progress } = useQuery<UserProgress[]>({
     queryKey: ["/api/progress/user", module?.unitId],
-    enabled: !!module,
+    enabled: !!module && isAuthenticated,
     retry: false,
     meta: {
       onError: (error: Error) => {
         if (isUnauthorizedError(error)) {
-          toast({
-            title: "Unauthorized",
-            description: "You are logged out. Logging in again...",
-            variant: "destructive",
-          });
-          setTimeout(() => {
-            window.location.href = "/api/login";
-          }, 500);
+          // Don't show error for unauthenticated users
           return;
         }
       }
@@ -58,7 +54,10 @@ export default function Module() {
 
   const updateProgressMutation = useMutation({
     mutationFn: async (data: { moduleId: string; completed: boolean; timeSpent: number; data?: Record<string, unknown> }) => {
-      return await apiRequest("POST", "/api/progress", data);
+      return await apiRequest("/api/progress", {
+        method: "POST",
+        body: JSON.stringify(data),
+      });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/progress/user", module?.unitId] });
@@ -87,20 +86,7 @@ export default function Module() {
     },
   });
 
-  // Redirect to home if not authenticated
-  useEffect(() => {
-    if (!isLoading && !user) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [user, isLoading, toast]);
+  // No longer redirect - allow unauthenticated viewing
 
   const handleComplete = () => {
     if (!moduleId) return;
@@ -127,13 +113,7 @@ export default function Module() {
     });
   };
 
-  if (isLoading || !user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-400"></div>
-      </div>
-    );
-  }
+  // Don't show loading for unauthenticated users viewing modules
 
   if (!module) {
     return (
@@ -197,39 +177,79 @@ export default function Module() {
       {/* Module Content */}
       <div className="relative z-10 pb-12 px-4">
         <div className="max-w-4xl mx-auto">
-          {/* Module Preview (only show if not started) */}
-          {!currentProgress && (
-            <ModulePreview 
-              module={{
-                id: module.id,
-                title: module.title,
-                description: module.description,
-                duration: module.estimatedDuration || 60,
-                objectives: [
-                  "Develop deeper awareness of personal leadership style",
-                  "Practice inclusive communication techniques",
-                  "Build skills for collaborative decision-making"
-                ],
-                difficulty: 'intermediate' as const,
-                collaborativeActivity: true
-              }}
-            />
+          {!isAuthenticated ? (
+            <>
+              {/* Show preview for unauthenticated users */}
+              <ModulePreview 
+                module={{
+                  id: module.id,
+                  title: module.title,
+                  description: module.description,
+                  duration: module.estimatedDuration || 60,
+                  objectives: [
+                    "Develop deeper awareness of personal leadership style",
+                    "Practice inclusive communication techniques",
+                    "Build skills for collaborative decision-making"
+                  ],
+                  difficulty: 'intermediate' as const,
+                  collaborativeActivity: true
+                }}
+              />
+              
+              {/* Sign in prompt */}
+              <div className="content-card p-8 text-center mt-6">
+                <Lock className="h-12 w-12 text-orange-400 mx-auto mb-4" />
+                <h3 className="text-2xl font-bold text-white mb-3">Sign In to Access Full Module</h3>
+                <p className="text-gray-300 mb-6">
+                  To access the complete module content, interactive activities, and track your progress, please sign in with your invite code.
+                </p>
+                <Button
+                  onClick={() => setShowAuthModal(true)}
+                  className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 text-lg"
+                >
+                  Sign In to Continue
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Show full content for authenticated users */}
+              {!currentProgress && (
+                <ModulePreview 
+                  module={{
+                    id: module.id,
+                    title: module.title,
+                    description: module.description,
+                    duration: module.estimatedDuration || 60,
+                    objectives: [
+                      "Develop deeper awareness of personal leadership style",
+                      "Practice inclusive communication techniques",
+                      "Build skills for collaborative decision-making"
+                    ],
+                    difficulty: 'intermediate' as const,
+                    collaborativeActivity: true
+                  }}
+                />
+              )}
+
+              <ModuleContent 
+                module={module}
+                progress={currentProgress}
+                onSaveProgress={handleSaveProgress}
+                onComplete={handleComplete}
+                isCompleted={isCompleted}
+                isSaving={updateProgressMutation.isPending}
+              />
+
+              {/* Note Taking */}
+              {user?.id && (
+                <NoteTaking 
+                  moduleId={module.id}
+                  userId={user.id}
+                />
+              )}
+            </>
           )}
-
-          <ModuleContent 
-            module={module}
-            progress={currentProgress}
-            onSaveProgress={handleSaveProgress}
-            onComplete={handleComplete}
-            isCompleted={isCompleted}
-            isSaving={updateProgressMutation.isPending}
-          />
-
-          {/* Note Taking */}
-          <NoteTaking 
-            moduleId={module.id}
-            userId={user?.id || ''}
-          />
 
           {/* Achievement Badges */}
           <AchievementBadge 
@@ -258,6 +278,13 @@ export default function Module() {
           />
         </div>
       </div>
+      
+      {/* Authentication Modal */}
+      <ModuleAuthModal 
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+        moduleName={module.title}
+      />
     </div>
   );
 }

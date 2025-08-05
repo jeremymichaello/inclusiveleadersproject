@@ -17,6 +17,14 @@ The application is built as a full-stack solution using React with TypeScript fo
   - Cleaned up notification-related types and schema references
   - Updated delivery methods in time capsules to exclude 'notification' option
 
+- **Modified Authentication Flow**: Changed authentication to occur at module level instead of landing page
+  - Users can now browse modules without authentication
+  - Authentication is required only when starting a module
+  - Added ModuleAuthModal component for in-module authentication
+  - Updated routing to allow unauthenticated access to unit and module pages
+  - Modified Unit and Module pages to handle both authenticated and unauthenticated states
+  - Added "Explore Modules" button to landing page for browsing without login
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
