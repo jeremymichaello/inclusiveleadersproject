@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import PasswordEntryModal from "@/components/password-entry-modal";
 import VideoBackground from "@/components/video-background";
 import { Pause, Play } from "lucide-react";
 import compassRoseImage from '@assets/image_1754383520211.png';
@@ -8,18 +7,13 @@ import northNameplate from '@assets/image_1754357215697.png';
 import eastNameplate from '@assets/image_1754358300549.png';
 import southNameplate from '@assets/image_1754358352193.png';
 import westNameplate from '@assets/image_1754358209430.png';
-import inclusiveTitle from "@assets/image_1754386892618.png";
-import leadersTitle from "@assets/image_1754386907341.png";
-import projectTitle from "@assets/image_1754386946787.png";
+
 
 export default function Landing() {
-  const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [isVideoPaused, setIsVideoPaused] = useState(false);
   const [, setLocation] = useLocation();
 
-  const handleEnter = () => {
-    setShowPasswordModal(true);
-  };
+  
 
   return (
     <div className="relative min-h-screen">
@@ -52,50 +46,17 @@ export default function Landing() {
         {isVideoPaused ? <Play className="h-5 w-5 text-gray-700" /> : <Pause className="h-5 w-5 text-gray-700" />}
       </button>
       
-      {/* Main Content - Centered and moved down */}
+      {/* Main Content - Centered on compass rose */}
       <main 
         id="main-content"
-        className="fixed top-[144px] left-1/2 transform -translate-x-1/2 z-10"
+        className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10"
         role="main"
       >
         <div className="text-center motion-safe:fade-in">
-          {/* Hero Title Images - Inclusive Leaders on one line, Project below */}
-          <div className="mb-6">
-            <div className="flex justify-center items-center gap-4 mb-2">
-              <img 
-                src={inclusiveTitle} 
-                alt="Inclusive - Part of the Inclusive Leaders Project title" 
-                className="h-20 object-contain"
-                style={{ 
-                  backgroundColor: 'transparent',
-                  filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
-                }}
-              />
-              <img 
-                src={leadersTitle} 
-                alt="Leaders - Part of the Inclusive Leaders Project title" 
-                className="h-20 object-contain"
-                style={{ 
-                  backgroundColor: 'transparent',
-                  filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
-                }}
-              />
-            </div>
-            <div className="flex justify-center">
-              <img 
-                src={projectTitle} 
-                alt="Project - Completing the Inclusive Leaders Project title" 
-                className="h-20 object-contain"
-                style={{ 
-                  backgroundColor: 'transparent',
-                  filter: 'sepia(25%) saturate(75%) hue-rotate(25deg) brightness(1.3) contrast(0.85)'
-                }}
-              />
-            </div>
-          </div>
+          
           
           {/* Compass Rose and Navigation */}
-          <div className="relative w-full max-w-4xl mx-auto mb-8">
+          <div className="relative w-full max-w-4xl mx-auto">
             {/* Center - Compass Rose Star */}
             <div className="flex items-center justify-center">
               <img 
@@ -203,37 +164,10 @@ export default function Landing() {
             Welcome to The Inclusive Leader's Project. A comprehensive platform for developing inclusive leadership skills through interactive modules and team collaboration.
           </p>
           
-          {/* CTA Section with improved accessibility - Centered button */}
-          <div className="flex justify-center gap-4" role="group" aria-label="Get started options">
-            <Link href="/unit/north">
-              <button 
-                className="font-display bg-gray-600 hover:bg-gray-700 text-white shadow-xl hover:shadow-2xl px-8 py-4 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-all rounded-lg inline-block text-[18px] font-semibold"
-                aria-describedby="explore-desc"
-              >
-                Explore Modules
-              </button>
-            </Link>
-            <button 
-              onClick={handleEnter}
-              className="font-display bg-blue-600 hover:bg-blue-700 text-white shadow-xl hover:shadow-2xl px-8 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all rounded-lg inline-block text-[18px] font-semibold"
-              aria-describedby="enter-desc"
-            >
-              Enter with Invite Code
-            </button>
-            <span id="explore-desc" className="sr-only">
-              Explore available modules without signing in
-            </span>
-            <span id="enter-desc" className="sr-only">
-              Enter your invite code to start your leadership journey
-            </span>
-          </div>
+          
         </div>
       </main>
-      {/* Password Entry Modal */}
-      <PasswordEntryModal 
-        isOpen={showPasswordModal} 
-        onClose={() => setShowPasswordModal(false)} 
-      />
+      
       {/* WCAG Compliant Styling */}
       <style dangerouslySetInnerHTML={{
         __html: `
