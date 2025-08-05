@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Starfield from "@/components/starfield";
+import ErrorBoundary from "@/components/error-boundary";
 // Eager load critical pages
 import Landing from "@/pages/landing";
 import Signup from "@/pages/signup";
@@ -99,15 +100,16 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        {/* Skip Navigation Links */}
-        <div className="sr-only">
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-          <a href="#navigation" className="skip-link">
-            Skip to navigation
-          </a>
-        </div>
+        <ErrorBoundary>
+          {/* Skip Navigation Links */}
+          <div className="sr-only">
+            <a href="#main-content" className="skip-link">
+              Skip to main content
+            </a>
+            <a href="#navigation" className="skip-link">
+              Skip to navigation
+            </a>
+          </div>
         
         {/* Color Blind Support SVG Filters */}
         <svg style={{ position: 'absolute', width: 0, height: 0 }} aria-hidden="true">
@@ -155,6 +157,7 @@ function App() {
         </div>
         
         <Toaster />
+        </ErrorBoundary>
       </TooltipProvider>
     </QueryClientProvider>
   );
