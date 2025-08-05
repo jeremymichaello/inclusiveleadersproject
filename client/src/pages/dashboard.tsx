@@ -22,6 +22,9 @@ import leatherTexture from '@assets/image_1754388545134.png';
 import inclusiveTitle from "@assets/image_1754386892618.png";
 import leadersTitle from "@assets/image_1754386907341.png";
 import projectTitle from "@assets/image_1754386946787.png";
+import mindfulnessImage from "@assets/image_1754392074888.png";
+import leadershipImage1 from "@assets/image_1754392100977.png";
+import leadershipImage2 from "@assets/image_1754392122380.png";
 
 
 import TeamCodeModal from "@/components/team-code-modal";
@@ -260,30 +263,43 @@ export default function Dashboard() {
           </div>
         </div>
       
-        {/* Bottom Navigation - Leather Book Style */}
-        <div className="leather-bottom-navigation absolute bottom-0 left-0 right-0 z-50 py-2">
-          <div className="w-full px-6">
-            <div className="flex items-center justify-center gap-4 flex-wrap">
-              <Link href="/analytics">
-                <span className="leather-nav-link text-sm font-medium cursor-pointer">
-                  Leadership Assessment
-                </span>
-              </Link>
-              
-              <button 
-                onClick={() => handleOpenModal('sensoryLessons')}
-                className="leather-nav-link text-sm font-medium"
-              >
-                Mindfulness
+        {/* Bottom Navigation - Image-based Links */}
+        <div className="absolute bottom-4 left-0 right-0 z-50">
+          <div className="flex items-center justify-center gap-8 px-6">
+            <button 
+              onClick={() => handleOpenModal('sensoryLessons')}
+              className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded"
+            >
+              <img 
+                src={mindfulnessImage} 
+                alt="Mindfulness" 
+                className="h-8 object-contain"
+                style={{ backgroundColor: 'transparent' }}
+              />
+            </button>
+            
+            <Link href="/analytics">
+              <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
+                <img 
+                  src={leadershipImage1} 
+                  alt="Leadership Assessment" 
+                  className="h-8 object-contain"
+                  style={{ backgroundColor: 'transparent' }}
+                />
               </button>
-              
-              <button 
-                onClick={() => handleOpenModal('accessibility')}
-                className="leather-nav-link text-sm font-medium"
-              >
-                Accessibility
-              </button>
-            </div>
+            </Link>
+            
+            <button 
+              onClick={() => handleOpenModal('accessibility')}
+              className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded"
+            >
+              <img 
+                src={leadershipImage2} 
+                alt="Accessibility" 
+                className="h-8 object-contain"
+                style={{ backgroundColor: 'transparent' }}
+              />
+            </button>
           </div>
         </div>
       {/* Accessibility Menu */}
