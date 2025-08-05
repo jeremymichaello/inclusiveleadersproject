@@ -168,14 +168,23 @@ export default function Dashboard() {
                   </h2>
                   
                   {/* Compass Layout Container */}
-                  <div className="relative w-full max-w-4xl mx-auto">
-                  {/* Compass Grid Layout with STAR in center */}
-                  <div className="relative grid grid-cols-3 grid-rows-3 gap-8 w-full max-w-4xl mx-auto min-h-[700px] items-center place-items-center">
-                    {/* Empty Top Left */}
-                    <div></div>
+                  <div className="relative w-full max-w-4xl mx-auto min-h-[700px]">
+                    {/* Center - Compass Rose Star */}
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                      <img 
+                        src={compassRoseImage} 
+                        alt="SSD Compass Rose" 
+                        className="w-[600px] h-[600px] object-contain"
+                        style={{
+                          filter: 'drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 80px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 120px rgba(255, 215, 0, 0.2)) brightness(1.1) contrast(1.2)',
+                          backgroundColor: 'transparent',
+                          isolation: 'isolate'
+                        }}
+                      />
+                    </div>
                     
-                    {/* NORTH - Top Center */}
-                    <div className="flex items-center justify-center z-20">
+                    {/* NORTH - Positioned over top star point */}
+                    <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-20">
                       <div className="w-52 h-24">
                         <Link href="/unit/north">
                           <button
@@ -196,50 +205,8 @@ export default function Dashboard() {
                       </div>
                     </div>
                     
-                    {/* Empty Top Right */}
-                    <div></div>
-                    
-                    {/* WEST - Middle Left */}
-                    <div className="flex items-center justify-center z-20">
-                      <div className="w-52 h-24">
-                        <Link href="/unit/west">
-                          <button
-                            type="button"
-                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
-                          >
-                            <img 
-                              src={westNameplate} 
-                              alt="WEST - Repair, Restore, Rejoice" 
-                              className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                              style={{
-                                filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
-                                backgroundColor: 'transparent'
-                              }}
-                            />
-                          </button>
-                        </Link>
-                      </div>
-                    </div>
-                    
-                    {/* Center - Compass Rose Star */}
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                      <img 
-                        src={compassRoseImage} 
-                        alt="SSD Compass Rose" 
-                        className="w-[600px] h-[600px] object-contain"
-                        style={{
-                          filter: 'drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 80px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 120px rgba(255, 215, 0, 0.2)) brightness(1.1) contrast(1.2)',
-                          backgroundColor: 'transparent',
-                          isolation: 'isolate'
-                        }}
-                      />
-                    </div>
-                    
-                    {/* Center - Empty for grid */}
-                    <div></div>
-                    
-                    {/* EAST - Middle Right */}
-                    <div className="flex items-center justify-center z-20">
+                    {/* EAST - Positioned over right star point */}
+                    <div className="absolute right-8 top-1/2 transform -translate-y-1/2 z-20">
                       <div className="w-52 h-24">
                         <Link href="/unit/east">
                           <button
@@ -260,11 +227,8 @@ export default function Dashboard() {
                       </div>
                     </div>
                     
-                    {/* Empty Bottom Left */}
-                    <div></div>
-                    
-                    {/* SOUTH - Bottom Center */}
-                    <div className="flex items-center justify-center z-20">
+                    {/* SOUTH - Positioned over bottom star point */}
+                    <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
                       <div className="w-52 h-24">
                         <Link href="/unit/south">
                           <button
@@ -285,23 +249,27 @@ export default function Dashboard() {
                       </div>
                     </div>
                     
-                    {/* Empty Bottom Right */}
-                    <div></div>
-                  </div>
-
-                  {/* Compass Direction Labels */}
-                  <div className="absolute top-8 left-1/2 transform -translate-x-1/2">
-                    <div className="text-lg font-bold text-slate-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">N</div>
-                  </div>
-                  <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-                    <div className="text-lg font-bold text-slate-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">S</div>
-                  </div>
-                  <div className="absolute left-8 top-1/2 transform -translate-y-1/2">
-                    <div className="text-lg font-bold text-slate-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">W</div>
-                  </div>
-                  <div className="absolute right-8 top-1/2 transform -translate-y-1/2">
-                    <div className="text-lg font-bold text-slate-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">E</div>
-                  </div>
+                    {/* WEST - Positioned over left star point */}
+                    <div className="absolute left-8 top-1/2 transform -translate-y-1/2 z-20">
+                      <div className="w-52 h-24">
+                        <Link href="/unit/west">
+                          <button
+                            type="button"
+                            className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg hover:scale-105 hover:shadow-lg"
+                          >
+                            <img 
+                              src={westNameplate} 
+                              alt="WEST - Repair, Restore, Rejoice" 
+                              className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                              style={{
+                                filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                                backgroundColor: 'transparent'
+                              }}
+                            />
+                          </button>
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
