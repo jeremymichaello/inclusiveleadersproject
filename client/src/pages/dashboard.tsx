@@ -163,8 +163,6 @@ export default function Dashboard() {
                 
                 {/* Content */}
                 <div className="relative z-10">
-                  
-                  
                   {/* Compass Layout Container */}
                   <div className="relative w-full max-w-4xl mx-auto min-h-[700px]">
                     {/* Center - Compass Rose Star */}
