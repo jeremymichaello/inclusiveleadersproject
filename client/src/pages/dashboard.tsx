@@ -127,16 +127,12 @@ export default function Dashboard() {
           {/* Central Journey Display */}
           <div className="space-y-6">
 
-            {/* Unit Navigation */}
-            <UnitNavigationSection />
-            
 
-            
             {/* Page 1 - SSD STAR Compass Layout */}
-            <div className="w-full">
-              <div className="relative rounded-lg p-8 overflow-hidden border border-slate-600/50 shadow-xl">
+            <div className="w-full flex items-center justify-center min-h-[calc(100vh-200px)]">
+              <div className="relative rounded-lg p-12 overflow-hidden border-2 border-slate-700/70 shadow-2xl bg-slate-900/50 backdrop-blur-sm max-w-5xl w-full">
                 {/* Starry Night Background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
+                <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 rounded-lg">
                   {/* Static Stars */}
                   <div className="absolute inset-0">
                     <div className="absolute top-[10%] left-[15%] w-1 h-1 bg-white rounded-full opacity-70 animate-twinkle"></div>
@@ -159,18 +155,20 @@ export default function Dashboard() {
                 
                 {/* Content */}
                 <div className="relative z-10">
-                  <h2 className="text-3xl font-bold text-center text-white mb-8">SSD STAR Leadership Compass</h2>
+                  <h2 className="text-4xl font-bold text-center text-white mb-12 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]">
+                    SSD STAR Leadership Compass
+                  </h2>
                   
                   {/* Compass Layout Container */}
                   <div className="relative w-full max-w-4xl mx-auto">
                   {/* Compass Grid Layout with STAR in center */}
-                  <div className="relative grid grid-cols-3 grid-rows-3 gap-4 w-full max-w-3xl mx-auto min-h-[600px] items-center">
+                  <div className="relative grid grid-cols-3 grid-rows-3 gap-8 w-full max-w-4xl mx-auto min-h-[700px] items-center place-items-center">
                     {/* Empty Top Left */}
                     <div></div>
                     
                     {/* NORTH - Top Center */}
                     <div className="flex items-center justify-center z-20">
-                      <div className="w-48 h-20">
+                      <div className="w-52 h-24">
                         <Link href="/unit/north">
                           <button
                             type="button"
@@ -183,9 +181,9 @@ export default function Dashboard() {
                               transition-all duration-200
                               before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-amber-500/10 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700
                               after:absolute after:inset-[2px] after:rounded-md after:bg-gradient-to-b after:from-amber-600/50 after:via-transparent after:to-amber-800/50 after:pointer-events-none">
-                              <Compass className="w-4 h-4 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
-                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">NORTH</div>
-                              <div className="text-xs text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Sense</div>
+                              <Compass className="w-6 h-6 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
+                              <div className="font-bold text-lg text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">NORTH</div>
+                              <div className="text-sm text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Sense</div>
                             </div>
                           </button>
                         </Link>
@@ -197,7 +195,7 @@ export default function Dashboard() {
                     
                     {/* WEST - Middle Left */}
                     <div className="flex items-center justify-center z-20">
-                      <div className="w-48 h-20">
+                      <div className="w-52 h-24">
                         <Link href="/unit/west">
                           <button
                             type="button"
@@ -210,9 +208,9 @@ export default function Dashboard() {
                               transition-all duration-200
                               before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-amber-500/10 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700
                               after:absolute after:inset-[2px] after:rounded-md after:bg-gradient-to-b after:from-amber-600/50 after:via-transparent after:to-amber-800/50 after:pointer-events-none">
-                              <Star className="w-4 h-4 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
-                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">WEST</div>
-                              <div className="text-xs text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Repair, Restore, Rejoice</div>
+                              <Star className="w-6 h-6 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
+                              <div className="font-bold text-lg text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">WEST</div>
+                              <div className="text-sm text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Repair, Restore, Rejoice</div>
                             </div>
                           </button>
                         </Link>
@@ -224,9 +222,9 @@ export default function Dashboard() {
                       <img 
                         src={compassRoseImage} 
                         alt="SSD Compass Rose" 
-                        className="w-[500px] h-[500px] object-contain"
+                        className="w-[600px] h-[600px] object-contain"
                         style={{
-                          filter: 'drop-shadow(0 0 30px rgba(255, 215, 0, 0.5)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.3))'
+                          filter: 'drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 80px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 120px rgba(255, 215, 0, 0.2))'
                         }}
                       />
                     </div>
@@ -236,7 +234,7 @@ export default function Dashboard() {
                     
                     {/* EAST - Middle Right */}
                     <div className="flex items-center justify-center z-20">
-                      <div className="w-48 h-20">
+                      <div className="w-52 h-24">
                         <Link href="/unit/east">
                           <button
                             type="button"
@@ -249,9 +247,9 @@ export default function Dashboard() {
                               transition-all duration-200
                               before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-amber-500/10 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700
                               after:absolute after:inset-[2px] after:rounded-md after:bg-gradient-to-b after:from-amber-600/50 after:via-transparent after:to-amber-800/50 after:pointer-events-none">
-                              <Sun className="w-4 h-4 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
-                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">EAST</div>
-                              <div className="text-xs text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Track</div>
+                              <Sun className="w-6 h-6 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
+                              <div className="font-bold text-lg text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">EAST</div>
+                              <div className="text-sm text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Track</div>
                             </div>
                           </button>
                         </Link>
@@ -263,7 +261,7 @@ export default function Dashboard() {
                     
                     {/* SOUTH - Bottom Center */}
                     <div className="flex items-center justify-center z-20">
-                      <div className="w-48 h-20">
+                      <div className="w-52 h-24">
                         <Link href="/unit/south">
                           <button
                             type="button"
@@ -276,9 +274,9 @@ export default function Dashboard() {
                               transition-all duration-200
                               before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-amber-500/10 before:to-transparent before:skew-x-12 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700
                               after:absolute after:inset-[2px] after:rounded-md after:bg-gradient-to-b after:from-amber-600/50 after:via-transparent after:to-amber-800/50 after:pointer-events-none">
-                              <Users className="w-4 h-4 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
-                              <div className="font-bold text-sm text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">SOUTH</div>
-                              <div className="text-xs text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Align</div>
+                              <Users className="w-6 h-6 text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]" />
+                              <div className="font-bold text-lg text-amber-100 mb-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">SOUTH</div>
+                              <div className="text-sm text-amber-200/90 leading-tight px-1 relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">Align</div>
                             </div>
                           </button>
                         </Link>
@@ -290,17 +288,17 @@ export default function Dashboard() {
                   </div>
 
                   {/* Compass Direction Labels */}
-                  <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-4">
-                    <div className="text-xs font-bold text-slate-400">N</div>
+                  <div className="absolute top-8 left-1/2 transform -translate-x-1/2">
+                    <div className="text-lg font-bold text-slate-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">N</div>
                   </div>
-                  <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-4">
-                    <div className="text-xs font-bold text-slate-400">S</div>
+                  <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+                    <div className="text-lg font-bold text-slate-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">S</div>
                   </div>
-                  <div className="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4">
-                    <div className="text-xs font-bold text-slate-400">W</div>
+                  <div className="absolute left-8 top-1/2 transform -translate-y-1/2">
+                    <div className="text-lg font-bold text-slate-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">W</div>
                   </div>
-                  <div className="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4">
-                    <div className="text-xs font-bold text-slate-400">E</div>
+                  <div className="absolute right-8 top-1/2 transform -translate-y-1/2">
+                    <div className="text-lg font-bold text-slate-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">E</div>
                   </div>
                   </div>
                 </div>
