@@ -174,7 +174,7 @@ export default function Dashboard() {
             </div>
             
             {/* NORTH - Positioned at the tip of the north star point */}
-            <div className="absolute top-[8%] left-1/2 transform -translate-x-1/2 z-20">
+            <div className="absolute top-[2%] left-1/2 transform -translate-x-1/2 z-20">
               <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
                 <Link href="/unit/north">
                   <button
@@ -196,7 +196,7 @@ export default function Dashboard() {
             </div>
             
             {/* EAST - Positioned at the tip of the east star point */}
-            <div className="absolute right-[2%] top-1/2 transform -translate-y-1/2 z-20">
+            <div className="absolute right-[1%] top-1/2 transform -translate-y-1/2 z-20">
               <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
                 <Link href="/unit/east">
                   <button
@@ -218,7 +218,7 @@ export default function Dashboard() {
             </div>
             
             {/* SOUTH - Positioned at the tip of the south star point */}
-            <div className="absolute bottom-[8%] left-1/2 transform -translate-x-1/2 z-20">
+            <div className="absolute bottom-[2%] left-1/2 transform -translate-x-1/2 z-20">
               <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
                 <Link href="/unit/south">
                   <button
@@ -240,7 +240,7 @@ export default function Dashboard() {
             </div>
             
             {/* WEST - Positioned at the tip of the west star point */}
-            <div className="absolute left-[8%] top-1/2 transform -translate-y-1/2 z-20">
+            <div className="absolute left-[1%] top-1/2 transform -translate-y-1/2 z-20">
               <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
                 <Link href="/unit/west">
                   <button
