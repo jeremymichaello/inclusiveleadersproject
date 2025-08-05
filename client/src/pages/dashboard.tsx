@@ -19,14 +19,15 @@ import eastNameplate from '@assets/image_1754358300549.png';
 import southNameplate from '@assets/image_1754358352193.png';
 import westNameplate from '@assets/image_1754358209430.png';
 import leatherTexture from '@assets/image_1754388545134.png';
-import inclusiveTitle from "@assets/image_1754386892618.png";
-import leadersTitle from "@assets/image_1754386907341.png";
-import projectTitle from "@assets/image_1754386946787.png";
+
 import mindfulnessImage from "@assets/image_1754392074888.png";
 import leadershipImage1 from "@assets/image_1754392100977.png";
 import accessibilityImage from "@assets/image_1754392860432.png";
 import accessibilityText from "@assets/b1bb67ef-1c7e-486e-ac05-258dd9ebca82_1754394040623.png";
 import inclusiveLeadersProject from "@assets/a307f0ca-50ff-4d64-bdab-c36a25e91552_1754394443508.png";
+import inclusiveTitle from "@assets/4a81c16c-2bdd-48da-9562-45273c273ae2_1754410220326.png";
+import leadersTitle from "@assets/cd6964de-7ce8-450f-9dd4-e37f56292ac8_1754410940528.png";
+import projectTitle from "@assets/9e025418-fd45-4254-93d6-644c94e11f31_1754411444135.png";
 
 import mindfulnessText from "@assets/c65f32f1-8c1c-4004-8492-76fcd9cfce2c_1754394971052.png";
 import northPlate from "@assets/image_1754395008335.png";
@@ -93,12 +94,28 @@ export default function Dashboard() {
              `
            }}>
         
-        {/* Title Image Overlay */}
-        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-center z-20">
+        {/* Title Images - Side by Side */}
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-center gap-4 z-20">
           <img 
-            src={inclusiveLeadersProject}
-            alt="INCLUSIVE LEADERS PROJECT"
-            className="h-[432px] sm:h-[360px] xs:h-[288px] w-auto object-contain"
+            src={inclusiveTitle}
+            alt="INCLUSIVE"
+            className="h-24 w-auto object-contain"
+            style={{
+              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
+            }}
+          />
+          <img 
+            src={leadersTitle}
+            alt="LEADERS"
+            className="h-24 w-auto object-contain"
+            style={{
+              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
+            }}
+          />
+          <img 
+            src={projectTitle}
+            alt="PROJECT"
+            className="h-24 w-auto object-contain"
             style={{
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
