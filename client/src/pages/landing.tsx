@@ -3,10 +3,6 @@ import { Link, useLocation } from "wouter";
 import VideoBackground from "@/components/video-background";
 import { Pause, Play } from "lucide-react";
 import compassRoseImage from '@assets/image_1754383520211.png';
-import northNameplate from '@assets/image_1754357215697.png';
-import eastNameplate from '@assets/image_1754358300549.png';
-import southNameplate from '@assets/image_1754358352193.png';
-import westNameplate from '@assets/image_1754358209430.png';
 
 
 export default function Landing() {
@@ -75,15 +71,7 @@ export default function Landing() {
                     type="button"
                     className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
                   >
-                    <img 
-                      src={northNameplate} 
-                      alt="NORTH - Sense" 
-                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                      style={{
-                        filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
+                    
                   </button>
                 </Link>
               </div>
@@ -97,15 +85,7 @@ export default function Landing() {
                     type="button"
                     className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
                   >
-                    <img 
-                      src={eastNameplate} 
-                      alt="EAST - Track" 
-                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                      style={{
-                        filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
+                    
                   </button>
                 </Link>
               </div>
@@ -119,15 +99,7 @@ export default function Landing() {
                     type="button"
                     className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
                   >
-                    <img 
-                      src={southNameplate} 
-                      alt="SOUTH - Align" 
-                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                      style={{
-                        filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
+                    
                   </button>
                 </Link>
               </div>
@@ -141,15 +113,7 @@ export default function Landing() {
                     type="button"
                     className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
                   >
-                    <img 
-                      src={westNameplate} 
-                      alt="WEST - Repair, Restore, Rejoice" 
-                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                      style={{
-                        filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
+                    
                   </button>
                 </Link>
               </div>
