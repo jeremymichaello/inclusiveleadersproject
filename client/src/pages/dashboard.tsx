@@ -161,7 +161,7 @@ export default function Dashboard() {
             </div>
 
             {/* ILP Logo in Center - Glowing Medallion */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center z-20">
+            <div className="absolute inset-0 flex items-center justify-center z-20">
               <Link href="/help">
                 <button className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-full relative"
                         style={{ padding: 'clamp(0.25rem, 0.5vw, 0.5rem)' }}>
@@ -194,21 +194,6 @@ export default function Dashboard() {
                   />
                 </button>
               </Link>
-              
-              {/* Start Here Button */}
-              <div className="mt-4">
-                <Link href="/help">
-                  <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-lg relative bg-gradient-to-br from-amber-600 to-amber-800 text-white px-4 py-2 shadow-lg"
-                          style={{ 
-                            fontSize: 'clamp(0.75rem, 2.5vw, 1rem)',
-                            fontWeight: '600',
-                            textShadow: '0 1px 2px rgba(0,0,0,0.8)',
-                            backdropFilter: 'blur(4px)'
-                          }}>
-                    Start Here
-                  </button>
-                </Link>
-              </div>
             </div>
 
             {/* NORTH Plate - Glowing */}
@@ -360,50 +345,7 @@ export default function Dashboard() {
           
         </div>
       
-        {/* Bottom Navigation - Fully Responsive */}
-        <div className="absolute left-0 right-0 z-50"
-             style={{ bottom: 'clamp(0.5rem, 2vw, 1rem)' }}>
-          <div className="flex items-center justify-center"
-               style={{ 
-                 gap: 'clamp(0.5rem, 3vw, 2rem)',
-                 paddingLeft: 'clamp(0.5rem, 2vw, 1.5rem)',
-                 paddingRight: 'clamp(0.5rem, 2vw, 1.5rem)'
-               }}>
-            <button 
-              onClick={() => handleOpenModal('sensoryLessons')}
-              className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded"
-            >
-              <img 
-                src={mindfulnessText} 
-                alt="MINDFULNESS - Open mindfulness and sensory regulation lessons" 
-                className="w-auto object-contain"
-                style={{ 
-                  height: 'clamp(3rem, 10vw, 12rem)',
-                  maxWidth: '40vw',
-                  backgroundColor: 'transparent',
-                  filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
-                }}
-              />
-            </button>
-            
-            <button 
-              onClick={() => handleOpenModal('accessibility')}
-              className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded"
-            >
-              <img 
-                src={accessibilityText}
-                alt="ACCESSIBILITY - Open accessibility options and settings" 
-                className="w-auto object-contain"
-                style={{ 
-                  height: 'clamp(3.6rem, 12vw, 14.4rem)',
-                  maxWidth: '48vw',
-                  backgroundColor: 'transparent',
-                  filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
-                }}
-              />
-            </button>
-          </div>
-        </div>
+
       {/* Accessibility Menu */}
       <AccessibilityMenu 
         isOpen={isAccessibilityMenuOpen} 
