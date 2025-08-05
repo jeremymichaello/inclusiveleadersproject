@@ -171,15 +171,13 @@ export default function Dashboard() {
                         alt="SSD Compass Rose" 
                         className="w-[600px] h-[600px] object-contain"
                         style={{
-                          filter: 'drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 80px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 120px rgba(255, 215, 0, 0.2)) brightness(1.1) contrast(1.2)',
-                          backgroundColor: 'transparent',
-                          isolation: 'isolate'
+                          backgroundColor: 'transparent'
                         }}
                       />
                     </div>
                     
-                    {/* NORTH - Positioned over N cardinal letter */}
-                    <div className="absolute top-[15%] left-1/2 transform -translate-x-1/2 z-20">
+                    {/* NORTH - Positioned at the tip of the north star point */}
+                    <div className="absolute top-[5%] left-1/2 transform -translate-x-1/2 z-20">
                       <div className="w-52 h-24">
                         <Link href="/unit/north">
                           <button
@@ -200,8 +198,8 @@ export default function Dashboard() {
                       </div>
                     </div>
                     
-                    {/* EAST - Positioned over E cardinal letter */}
-                    <div className="absolute right-[15%] top-1/2 transform -translate-y-1/2 z-20">
+                    {/* EAST - Positioned at the tip of the east star point */}
+                    <div className="absolute right-[5%] top-1/2 transform -translate-y-1/2 z-20">
                       <div className="w-52 h-24">
                         <Link href="/unit/east">
                           <button
@@ -222,8 +220,8 @@ export default function Dashboard() {
                       </div>
                     </div>
                     
-                    {/* SOUTH - Positioned over S cardinal letter */}
-                    <div className="absolute bottom-[15%] left-1/2 transform -translate-x-1/2 z-20">
+                    {/* SOUTH - Positioned at the tip of the south star point */}
+                    <div className="absolute bottom-[5%] left-1/2 transform -translate-x-1/2 z-20">
                       <div className="w-52 h-24">
                         <Link href="/unit/south">
                           <button
@@ -244,8 +242,8 @@ export default function Dashboard() {
                       </div>
                     </div>
                     
-                    {/* WEST - Positioned over W cardinal letter */}
-                    <div className="absolute left-[15%] top-1/2 transform -translate-y-1/2 z-20">
+                    {/* WEST - Positioned at the tip of the west star point */}
+                    <div className="absolute left-[5%] top-1/2 transform -translate-y-1/2 z-20">
                       <div className="w-52 h-24">
                         <Link href="/unit/west">
                           <button

@@ -91,15 +91,12 @@ export default function CompassParticles() {
 
         // Draw particle as a small compass star
         ctx.fillStyle = `rgba(255, 215, 0, ${particle.opacity})`;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = 'rgba(255, 215, 0, 0.5)';
         drawCompassStar(particle.x, particle.y, particle.size, particle.angle);
       });
 
       // Draw connections between nearby particles
       ctx.strokeStyle = 'rgba(255, 215, 0, 0.05)';
       ctx.lineWidth = 1;
-      ctx.shadowBlur = 0;
 
       for (let i = 0; i < particlesRef.current.length; i++) {
         for (let j = i + 1; j < particlesRef.current.length; j++) {
