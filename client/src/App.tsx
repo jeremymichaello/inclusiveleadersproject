@@ -9,12 +9,12 @@ import Starfield from "@/components/starfield";
 // Eager load critical pages
 import Landing from "@/pages/landing";
 import Signup from "@/pages/signup";
+import UnitPage from "@/pages/unit";
+import ModulePage from "@/pages/module";
 
 // Lazy load all other pages for better performance
 const Dashboard = lazy(() => import("@/pages/dashboard"));
 const TeamSetup = lazy(() => import("@/pages/team-setup"));
-const Unit = lazy(() => import("@/pages/unit"));
-const Module = lazy(() => import("@/pages/module"));
 const MyNotes = lazy(() => import("@/pages/my-notes"));
 const Team = lazy(() => import("@/pages/team"));
 const Analytics = lazy(() => import("@/pages/analytics"));
@@ -47,10 +47,8 @@ function Router() {
       <Route path="/signup" component={Signup} />
       
       {/* Semi-public routes - viewable by all, but require auth for interaction */}
-      <Suspense fallback={LoadingFallback}>
-        <Route path="/unit/:unitId" component={Unit} />
-        <Route path="/module/:moduleId" component={Module} />
-      </Suspense>
+      <Route path="/unit/:unitId" component={UnitPage} />
+      <Route path="/module/:moduleId" component={ModulePage} />
       
       {/* Protected routes only for authenticated users */}
       {isAuthenticated && (

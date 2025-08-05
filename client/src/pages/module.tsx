@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import VideoBackground from "@/components/video-background";
 import ModuleContent from "@/components/module-content";
-import { Module, UserProgress } from '@shared/schema';
+import { Module as ModuleType, UserProgress } from '@shared/schema';
 import NoteTaking from "@/components/note-taking";
 import ModulePreview from "@/components/module-preview";
 import AchievementBadge from "@/components/achievement-badge";
@@ -33,7 +33,7 @@ export default function Module() {
   const [startTime] = useState(Date.now());
   const [showAuthModal, setShowAuthModal] = useState(false);
 
-  const { data: module } = useQuery<Module>({
+  const { data: module } = useQuery<ModuleType>({
     queryKey: ["/api/modules", moduleId],
     retry: false,
   });
