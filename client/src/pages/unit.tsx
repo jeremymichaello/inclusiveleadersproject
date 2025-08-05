@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-import { useAuth } from "@/hooks/useAuth";
+// Authentication removed - public access enabled
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, PlayCircle, CheckCircle } from "lucide-react";
-import { isUnauthorizedError } from "@/lib/authUtils";
+// Auth utilities removed - no longer needed
 import { useToast } from "@/hooks/use-toast";
 import Starfield from "@/components/starfield";
 import { Module, UserProgress } from '@shared/schema';
@@ -11,7 +11,7 @@ import { Module, UserProgress } from '@shared/schema';
 
 export default function Unit() {
   const { unitId } = useParams();
-  const { user, isAuthenticated } = useAuth();
+  // Public access enabled - no authentication required
   const { toast } = useToast();
 
   const { data: modules = [] } = useQuery<Module[]>({
@@ -19,19 +19,9 @@ export default function Unit() {
     retry: false,
   });
 
-  // Only fetch user progress if authenticated
   const { data: userProgress = [] } = useQuery<UserProgress[]>({
     queryKey: ["/api/progress/user", unitId],
     retry: false,
-    enabled: isAuthenticated,
-    meta: {
-      onError: (error: Error) => {
-        if (isUnauthorizedError(error)) {
-          // Don't show error toast for unauthenticated users browsing
-          return;
-        }
-      }
-    }
   });
 
   const getUnitInfo = (id: string) => {
@@ -55,10 +45,10 @@ export default function Unit() {
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
         <div className="max-w-4xl mx-auto">
-          <Link href={isAuthenticated ? "/" : "/"}>
+          <Link href="/">
             <button className="flex items-center gap-2 text-gray-300 hover:text-orange-400 transition-colors mb-8">
               <ArrowLeft className="h-5 w-5" />
-              {isAuthenticated ? "Back to Dashboard" : "Back to Home"}
+              Back to Dashboard
             </button>
           </Link>
 
@@ -71,17 +61,10 @@ export default function Unit() {
             <p className={`text-xl ${unit.textColor} font-medium mb-4`}>{unit.description}</p>
             
             <div className="flex justify-center gap-8 text-sm">
-              {isAuthenticated ? (
-                <div>
-                  <span className="text-gray-400">Progress: </span>
-                  <span className={unit.textColor}>{completedCount}/8 modules</span>
-                </div>
-              ) : (
-                <div>
-                  <span className="text-gray-400">Modules: </span>
-                  <span className={unit.textColor}>8 total</span>
-                </div>
-              )}
+              <div>
+                <span className="text-gray-400">Progress: </span>
+                <span className={unit.textColor}>{completedCount}/8 modules</span>
+              </div>
               <div>
                 <span className="text-gray-400">Estimated: </span>
                 <span className={unit.textColor}>8 hours</span>
@@ -98,7 +81,7 @@ export default function Unit() {
             {modules.map((module, index) => {
               const progress = progressMap.get(module.id);
               const isCompleted = progress?.completed || false;
-              const isLocked = isAuthenticated && index > 0 && !progressMap.get(modules[index - 1]?.id)?.completed;
+              const isLocked = false; // Public access - no modules are locked
 
               return (
                 <div key={module.id} className="content-card p-6">
@@ -138,10 +121,7 @@ export default function Unit() {
                               ? 'bg-green-600 text-white hover:bg-green-700'
                               : 'themed-btn'
                           }`}>
-                            {isAuthenticated 
-                              ? (isCompleted ? 'Review' : progress ? 'Continue' : 'Start')
-                              : 'View Module'
-                            }
+                            {isCompleted ? 'Review' : progress ? 'Continue' : 'Start'}
                           </button>
                         </Link>
                       )}

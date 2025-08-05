@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
+// Authentication removed - public access enabled
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
 import { BookOpen, Eye, ChevronLeft, ChevronRight, Brain, BarChart3, Compass, Sun, Users, Star } from "lucide-react";
-import { isUnauthorizedError } from "@/lib/authUtils";
+// Auth utilities removed - no longer needed
 import { useToast } from "@/hooks/use-toast";
 import AccessibilityMenu from "@/components/accessibility-menu";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
@@ -41,7 +41,6 @@ import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
 
 export default function Dashboard() {
-  const { user, isLoading } = useAuth() as { user: User | null; isLoading: boolean };
   const { toast } = useToast();
   const queryClient = useQueryClient();
   
@@ -61,54 +60,11 @@ export default function Dashboard() {
   const { data: teams = [] } = useQuery<Team[]>({
     queryKey: ["/api/teams/my"],
     retry: false,
-    meta: {
-      onError: (error: Error) => {
-        if (isUnauthorizedError(error)) {
-          toast({
-            title: "Unauthorized",
-            description: "You are logged out. Logging in again...",
-            variant: "destructive",
-          });
-          setTimeout(() => {
-            window.location.href = "/api/login";
-          }, 500);
-          return;
-        }
-      }
-    }
   });
 
 
 
-  // Allow all authenticated users to access dashboard directly
-  // Team setup is now optional via top menu
-
-  // Redirect to home if not authenticated
-  useEffect(() => {
-    if (!isLoading && !user) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [user, isLoading, toast]);
-
-  if (isLoading || !user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-400"></div>
-      </div>
-    );
-  }
-
-  const userInitials = user?.firstName && user?.lastName 
-    ? `${user.firstName[0]}${user.lastName[0]}`
-    : user?.email?.[0]?.toUpperCase() || "U";
+  // Public access enabled - no authentication required
 
   // Modal handler for header buttons
   const handleOpenModal = (modalKey: string) => {

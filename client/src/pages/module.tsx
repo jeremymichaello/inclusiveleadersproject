@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
+// Authentication removed - public access enabled
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, CheckCircle, Lock } from "lucide-react";
-import { isUnauthorizedError } from "@/lib/authUtils";
+// Auth utilities removed - no longer needed
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import VideoBackground from "@/components/video-background";
@@ -27,7 +27,7 @@ function SimpleBackground() {
 
 export default function Module() {
   const { moduleId } = useParams();
-  const { user, isAuthenticated } = useAuth();
+  // Public access enabled - no authentication required
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [startTime] = useState(Date.now());
@@ -40,16 +40,8 @@ export default function Module() {
 
   const { data: progress } = useQuery<UserProgress[]>({
     queryKey: ["/api/progress/user", module?.unitId],
-    enabled: !!module && isAuthenticated,
+    enabled: !!module,
     retry: false,
-    meta: {
-      onError: (error: Error) => {
-        if (isUnauthorizedError(error)) {
-          // Don't show error for unauthenticated users
-          return;
-        }
-      }
-    }
   });
 
   const updateProgressMutation = useMutation({
@@ -67,17 +59,6 @@ export default function Module() {
       });
     },
     onError: (error) => {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
       toast({
         title: "Error",
         description: "Failed to save progress. Please try again.",
@@ -177,43 +158,10 @@ export default function Module() {
       {/* Module Content */}
       <div className="relative z-10 pb-12 px-4">
         <div className="max-w-4xl mx-auto">
-          {!isAuthenticated ? (
+          {/* Public access enabled - show full content */}
+          {module && (
             <>
-              {/* Show preview for unauthenticated users */}
-              <ModulePreview 
-                module={{
-                  id: module?.id || '',
-                  title: module?.title || '',
-                  description: module?.description || '',
-                  duration: module?.estimatedDuration || 60,
-                  objectives: [
-                    "Develop deeper awareness of personal leadership style",
-                    "Practice inclusive communication techniques",
-                    "Build skills for collaborative decision-making"
-                  ],
-                  difficulty: 'intermediate' as const,
-                  collaborativeActivity: true
-                }}
-              />
-              
-              {/* Sign in prompt */}
-              <div className="content-card p-8 text-center mt-6">
-                <Lock className="h-12 w-12 text-orange-400 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold text-white mb-3">Sign In to Access Full Module</h3>
-                <p className="text-gray-300 mb-6">
-                  To access the complete module content, interactive activities, and track your progress, please sign in with your invite code.
-                </p>
-                <Button
-                  onClick={() => setShowAuthModal(true)}
-                  className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 text-lg"
-                >
-                  Sign In to Continue
-                </Button>
-              </div>
-            </>
-          ) : (
-            <>
-              {/* Show full content for authenticated users */}
+              {/* Show full content for all users */}
               {!currentProgress && (
                 <ModulePreview 
                   module={{
@@ -242,12 +190,10 @@ export default function Module() {
               />
 
               {/* Note Taking */}
-              {user?.id && (
-                <NoteTaking 
-                  moduleId={module.id}
-                  userId={user.id}
-                />
-              )}
+              <NoteTaking 
+                moduleId={module.id}
+                userId="anonymous-user"
+              />
             </>
           )}
 
