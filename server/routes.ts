@@ -48,23 +48,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     await storage.getUser(DEFAULT_USER_ID);
   } catch (error) {
     await storage.createUser({
-      id: DEFAULT_USER_ID,
       email: "anonymous@inclusiveleaders.org",
       firstName: "Anonymous",
       lastName: "User",
+      inviteCode: "PUBLIC",
     });
   }
 
-  // Public auth endpoint - returns default user for compatibility
-  app.get('/api/auth/user', async (req, res) => {
-    try {
-      const user = await storage.getUser(DEFAULT_USER_ID);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching default user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
+  // Remove all auth endpoints - no authentication needed
 
   // Team routes
   app.post('/api/teams', async (req: any, res) => {

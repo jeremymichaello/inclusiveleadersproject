@@ -4,12 +4,11 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { useAuth } from "@/hooks/useAuth";
+// Authentication hook removed - no longer needed
 import Starfield from "@/components/starfield";
 import ErrorBoundary from "@/components/error-boundary";
 // Eager load critical pages
 import Landing from "@/pages/landing";
-import Signup from "@/pages/signup";
 import UnitPage from "@/pages/unit";
 import ModulePage from "@/pages/module";
 
@@ -28,7 +27,7 @@ const NotFound = lazy(() => import("@/pages/not-found"));
 const LeadershipStylesComparison = lazy(() => import("@/pages/leadership-styles-comparison"));
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
+  // Authentication completely removed - all routes are public
 
   const LoadingFallback = (
     <div className="min-h-screen flex items-center justify-center bg-gray-900">
@@ -36,39 +35,36 @@ function Router() {
     </div>
   );
 
-  // Show loading state while checking authentication
-  if (isLoading) {
-    return LoadingFallback;
-  }
+  // No authentication checks needed
 
   return (
     <Switch>
       {/* Public routes - available to everyone */}
-      <Route path="/" component={isAuthenticated ? Dashboard : Landing} />
-      <Route path="/signup" component={Signup} />
+      <Route path="/" component={Landing} />
       
-      {/* Semi-public routes - viewable by all, but require auth for interaction */}
+      {/* Public unit and module routes */}
       <Route path="/unit/:unitId" component={UnitPage} />
       <Route path="/module/:moduleId" component={ModulePage} />
       
-      {/* Protected routes only for authenticated users */}
-      {isAuthenticated && (
-        <>
-          <Route path="/dashboard" component={Dashboard} />
-          <Route path="/team-setup" component={TeamSetup} />
-          <Route path="/my-notes" component={MyNotes} />
-          <Route path="/team" component={Team} />
-          <Route path="/analytics" component={Analytics} />
-          <Route path="/admin-analytics" component={AdminAnalytics} />
-          <Route path="/ai-analytics" component={AIAnalytics} />
-          <Route path="/realtime-analytics" component={RealTimeAnalytics} />
-          <Route path="/team-analytics" component={TeamAnalytics} />
-          <Route path="/gamification" component={Gamification} />
-          <Route path="/leadership-styles" component={LeadershipStylesComparison} />
-        </>
-      )}
+      {/* Dashboard and other feature routes */}
+      <Suspense fallback={LoadingFallback}>
+        <Route path="/dashboard" component={Dashboard} />
+        <Route path="/team-setup" component={TeamSetup} />
+        <Route path="/my-notes" component={MyNotes} />
+        <Route path="/team" component={Team} />
+        <Route path="/analytics" component={Analytics} />
+        <Route path="/admin-analytics" component={AdminAnalytics} />
+        <Route path="/ai-analytics" component={AIAnalytics} />
+        <Route path="/realtime-analytics" component={RealTimeAnalytics} />
+        <Route path="/team-analytics" component={TeamAnalytics} />
+        <Route path="/gamification" component={Gamification} />
+        <Route path="/leadership-styles-comparison" component={LeadershipStylesComparison} />
+      </Suspense>
       
-      <Route component={NotFound} />
+      {/* 404 Not Found Route */}
+      <Suspense fallback={LoadingFallback}>
+        <Route component={NotFound} />
+      </Suspense>
     </Switch>
   );
 }

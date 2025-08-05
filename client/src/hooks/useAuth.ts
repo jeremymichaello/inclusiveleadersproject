@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+// Authentication completely removed - public access only
 
 interface User {
   id: string;
@@ -9,16 +9,10 @@ interface User {
 }
 
 export function useAuth() {
-  const { data: user, isLoading, error } = useQuery<User | null>({
-    queryKey: ["/api/auth/user"],
-    retry: false,
-    staleTime: 5 * 60 * 1000, // 5 minutes
-    throwOnError: false,
-  });
-
+  // Return mock values for compatibility - no actual authentication
   return {
-    user,
-    isLoading,
-    isAuthenticated: !!user && !error,
+    user: null,
+    isLoading: false,
+    isAuthenticated: false,
   };
 }

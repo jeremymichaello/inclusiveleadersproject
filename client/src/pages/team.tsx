@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { ArrowLeft, Users, MessageSquare, BarChart3, Award, Wand2, UserCheck, Plus } from "lucide-react";
-import { isUnauthorizedError } from "@/lib/authUtils";
+// Authentication utilities removed
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -36,17 +36,7 @@ export default function Team() {
     retry: false,
     meta: {
       onError: (error: Error) => {
-        if (isUnauthorizedError(error)) {
-          toast({
-            title: "Unauthorized",
-            description: "You are logged out. Logging in again...",
-            variant: "destructive",
-          });
-          setTimeout(() => {
-            window.location.href = "/api/login";
-          }, 500);
-          return;
-        }
+        // Authentication checks removed - public access
       }
     }
   });

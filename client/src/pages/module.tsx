@@ -12,7 +12,7 @@ import { Module as ModuleType, UserProgress } from '@shared/schema';
 import NoteTaking from "@/components/note-taking";
 import ModulePreview from "@/components/module-preview";
 import AchievementBadge from "@/components/achievement-badge";
-import ModuleAuthModal from "@/components/module-auth-modal";
+// Authentication modal removed - no longer needed
 import { Button } from "@/components/ui/button";
 
 // Simple static background for professional modules
@@ -31,7 +31,7 @@ export default function Module() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [startTime] = useState(Date.now());
-  const [showAuthModal, setShowAuthModal] = useState(false);
+  // Authentication modal removed
 
   const { data: module } = useQuery<ModuleType>({
     queryKey: ["/api/modules", moduleId],
@@ -224,13 +224,7 @@ export default function Module() {
           />
         </div>
       </div>
-      
-      {/* Authentication Modal */}
-      <ModuleAuthModal 
-        isOpen={showAuthModal}
-        onClose={() => setShowAuthModal(false)}
-        moduleName={module.title}
-      />
+
     </div>
   );
 }

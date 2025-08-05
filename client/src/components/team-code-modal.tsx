@@ -17,7 +17,10 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
 
   const joinTeamMutation = useMutation({
     mutationFn: async (code: string) => {
-      return await apiRequest("POST", "/api/teams/join", { code });
+      return await apiRequest("/api/teams/join", {
+        method: "POST",
+        body: JSON.stringify({ code }),
+      });
     },
     onSuccess: () => {
       toast({
@@ -26,7 +29,7 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
       });
       onClose();
       // Redirect to login to complete authentication
-      window.location.href = "/api/login";
+      window.location.reload();
     },
     onError: (error) => {
       toast({
@@ -39,7 +42,10 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
 
   const createTeamMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest("POST", "/api/teams/create", {});
+      return await apiRequest("/api/teams/create", {
+        method: "POST",
+        body: JSON.stringify({}),
+      });
     },
     onSuccess: () => {
       toast({
@@ -48,7 +54,7 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
       });
       onClose();
       // Redirect to login to complete authentication
-      window.location.href = "/api/login";
+      window.location.reload();
     },
     onError: (error) => {
       toast({
@@ -69,7 +75,7 @@ export default function TeamCodeModal({ isOpen, onClose }: TeamCodeModalProps) {
   const handleIndividualStart = () => {
     onClose();
     // Redirect to login for individual access
-    window.location.href = "/api/login";
+    window.location.reload();
   };
 
   const handleCreateTeam = () => {

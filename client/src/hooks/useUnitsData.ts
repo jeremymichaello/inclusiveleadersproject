@@ -7,23 +7,19 @@ import { useMemo } from 'react';
 import { Unit, UserProgress } from '@shared/schema';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
-import { isUnauthorizedError } from '@/lib/authUtils';
+// Authentication utilities removed
 
 export const useUnitsData = () => {
   const { user, isLoading: authLoading } = useAuth();
   const { toast } = useToast();
 
   const handleAuthError = (error: Error) => {
-    if (isUnauthorizedError(error)) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-    }
+    // Authentication checks removed - public access  
+    toast({
+      title: "Error",
+      description: "An error occurred while loading units data",
+      variant: "destructive",
+    });
   };
 
   const {

@@ -1,4 +1,4 @@
-import { isUnauthorizedError } from "@/lib/authUtils";
+// Authentication utilities removed - no longer needed
 
 export type ErrorLevel = 'error' | 'warning' | 'info';
 
@@ -37,16 +37,7 @@ class ErrorHandler {
     const timestamp = Date.now();
 
     if (error instanceof Error) {
-      // Handle unauthorized errors
-      if (isUnauthorizedError(error)) {
-        return {
-          message: "Your session has expired. Please log in again.",
-          code: "UNAUTHORIZED",
-          level: "warning",
-          details: { context },
-          timestamp
-        };
-      }
+      // Authentication checks removed - public access
 
       // Handle network errors
       if (error.message.includes('fetch')) {
