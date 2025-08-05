@@ -95,21 +95,23 @@ export default function Dashboard() {
              `
            }}>
         
-        {/* Title Images - Side by Side - Responsive */}
-        <div className="absolute top-2 sm:top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-center gap-2 sm:gap-4 z-20">
+        {/* Title Images - CSS Viewport Scaled */}
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-center gap-4 z-20">
           <img 
             src={inclusiveTitle}
             alt="INCLUSIVE"
-            className="h-24 sm:h-32 md:h-40 lg:h-48 w-auto object-contain"
+            className="w-auto object-contain"
             style={{
+              height: 'clamp(3rem, 8vw, 12rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
           />
           <img 
             src={leadersTitle}
             alt="LEADERS"
-            className="h-24 sm:h-32 md:h-40 lg:h-48 w-auto object-contain"
+            className="w-auto object-contain"
             style={{
+              height: 'clamp(3rem, 8vw, 12rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)',
               transform: 'scale(1.2)'
             }}
@@ -117,37 +119,45 @@ export default function Dashboard() {
           <img 
             src={projectTitle}
             alt="PROJECT"
-            className="h-24 sm:h-32 md:h-40 lg:h-48 w-auto object-contain"
+            className="w-auto object-contain"
             style={{
+              height: 'clamp(3rem, 8vw, 12rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
           />
         </div>
 
-        {/* Main Content Area with Compass - Fully Responsive */}
-        <div className="flex-1 flex items-center justify-center relative z-10 px-2 sm:px-4 pb-8 sm:pb-16 pt-16 sm:pt-20">
-          <div className="relative w-full max-w-xs sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl mx-auto aspect-square max-h-[calc(100vh-180px)] sm:max-h-[calc(100vh-200px)]">
-            {/* Center - Compass Rose Star - Responsive */}
+        {/* Main Content Area with Compass - CSS Viewport Scaled */}
+        <div className="flex-1 flex items-center justify-center relative z-10 px-4 pb-16 pt-20">
+          <div className="relative mx-auto aspect-square"
+               style={{ 
+                 width: 'clamp(250px, 50vw, 600px)',
+                 height: 'clamp(250px, 50vw, 600px)',
+                 maxHeight: 'calc(100vh - 200px)'
+               }}>
+            {/* Center - Compass Rose Star */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
               <img 
                 src={compassRoseImage} 
                 alt="SSD Compass Rose" 
-                className="w-full h-full max-w-[280px] sm:max-w-[350px] md:max-w-[420px] lg:max-w-[552px] xl:max-w-[650px] max-h-[280px] sm:max-h-[350px] md:max-h-[420px] lg:max-h-[552px] xl:max-h-[650px] object-contain"
+                className="w-full h-full object-contain"
                 style={{
                   backgroundColor: 'transparent'
                 }}
               />
             </div>
 
-            {/* ILP Logo in Center - Responsive Clickable Link to Help */}
+            {/* ILP Logo in Center - Clickable Link to Help */}
             <div className="absolute inset-0 flex items-center justify-center z-20">
               <Link href="/help">
-                <button className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-full p-1 sm:p-2">
+                <button className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-full p-2">
                   <img 
                     src={ilpLogo}
                     alt="ILP - Click for help and guidance" 
-                    className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 object-contain"
+                    className="object-contain"
                     style={{
+                      width: 'clamp(3rem, 6vw, 6rem)',
+                      height: 'clamp(3rem, 6vw, 6rem)',
                       filter: 'drop-shadow(0 4px 8px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
                     }}
@@ -156,15 +166,17 @@ export default function Dashboard() {
               </Link>
             </div>
 
-            {/* NORTH Plate - Responsive Positioning */}
-            <div className="absolute -top-6 sm:-top-8 md:-top-10 lg:-top-12 left-1/2 transform -translate-x-1/2 z-20">
+            {/* NORTH Plate */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
+                 style={{ top: 'clamp(-4rem, -8vw, -3rem)' }}>
               <Link href="/unit/north">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
                     src={northPlate} 
                     alt="NORTH - Sense" 
-                    className="h-16 sm:h-20 md:h-24 lg:h-[115px] xl:h-32 w-auto object-contain"
+                    className="w-auto object-contain"
                     style={{
+                      height: 'clamp(4rem, 8vw, 7rem)',
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
                     }}
@@ -173,15 +185,17 @@ export default function Dashboard() {
               </Link>
             </div>
 
-            {/* EAST Plate - Responsive Positioning */}
-            <div className="absolute top-1/2 -right-12 sm:-right-16 md:-right-20 lg:-right-24 xl:-right-28 transform -translate-y-1/2 z-20">
+            {/* EAST Plate */}
+            <div className="absolute top-1/2 transform -translate-y-1/2 z-20"
+                 style={{ right: 'clamp(-4rem, -8vw, -6rem)' }}>
               <Link href="/unit/east">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
                     src={eastPlate} 
                     alt="EAST - Track" 
-                    className="h-16 sm:h-20 md:h-24 lg:h-[115px] xl:h-32 w-auto object-contain"
+                    className="w-auto object-contain"
                     style={{
+                      height: 'clamp(4rem, 8vw, 7rem)',
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
                     }}
@@ -190,15 +204,17 @@ export default function Dashboard() {
               </Link>
             </div>
 
-            {/* SOUTH Plate - Responsive Positioning */}
-            <div className="absolute -bottom-6 sm:-bottom-8 md:-bottom-10 lg:-bottom-12 left-1/2 transform -translate-x-1/2 z-20">
+            {/* SOUTH Plate */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
+                 style={{ bottom: 'clamp(-4rem, -8vw, -3rem)' }}>
               <Link href="/unit/south">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
                     src={southPlate} 
                     alt="SOUTH - Align" 
-                    className="h-16 sm:h-20 md:h-24 lg:h-[115px] xl:h-32 w-auto object-contain"
+                    className="w-auto object-contain"
                     style={{
+                      height: 'clamp(4rem, 8vw, 7rem)',
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
                     }}
@@ -207,15 +223,17 @@ export default function Dashboard() {
               </Link>
             </div>
 
-            {/* WEST Plate - Responsive Positioning */}
-            <div className="absolute top-1/2 -left-12 sm:-left-16 md:-left-20 lg:-left-24 xl:-left-28 transform -translate-y-1/2 z-20">
+            {/* WEST Plate */}
+            <div className="absolute top-1/2 transform -translate-y-1/2 z-20"
+                 style={{ left: 'clamp(-4rem, -8vw, -6rem)' }}>
               <Link href="/unit/west">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
                     src={westPlate} 
                     alt="WEST - Repair, Restore, Rejoice" 
-                    className="h-16 sm:h-20 md:h-24 lg:h-[115px] xl:h-32 w-auto object-contain"
+                    className="w-auto object-contain"
                     style={{
+                      height: 'clamp(4rem, 8vw, 7rem)',
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
                     }}
@@ -229,9 +247,10 @@ export default function Dashboard() {
           
         </div>
       
-        {/* Bottom Navigation - Responsive Image-based Links */}
-        <div className="absolute bottom-2 sm:bottom-4 left-0 right-0 z-50">
-          <div className="flex items-center justify-center gap-4 sm:gap-6 md:gap-8 px-2 sm:px-6">
+        {/* Bottom Navigation - CSS Viewport Scaled */}
+        <div className="absolute bottom-4 left-0 right-0 z-50">
+          <div className="flex items-center justify-center px-6"
+               style={{ gap: 'clamp(1rem, 4vw, 2rem)' }}>
             <button 
               onClick={() => handleOpenModal('sensoryLessons')}
               className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded"
@@ -239,8 +258,9 @@ export default function Dashboard() {
               <img 
                 src={mindfulnessText} 
                 alt="MINDFULNESS - Open mindfulness and sensory regulation lessons" 
-                className="h-24 sm:h-32 md:h-40 lg:h-48 xl:h-56 object-contain"
+                className="w-auto object-contain"
                 style={{ 
+                  height: 'clamp(3rem, 8vw, 12rem)',
                   backgroundColor: 'transparent',
                   filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
                 }}
@@ -254,8 +274,9 @@ export default function Dashboard() {
               <img 
                 src={accessibilityText}
                 alt="ACCESSIBILITY - Open accessibility options and settings" 
-                className="h-24 sm:h-32 md:h-40 lg:h-48 xl:h-56 object-contain"
+                className="w-auto object-contain"
                 style={{ 
+                  height: 'clamp(3rem, 8vw, 12rem)',
                   backgroundColor: 'transparent',
                   filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)',
                   transform: 'scale(1.2)'
