@@ -185,7 +185,7 @@ export default function Dashboard() {
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
                                 backgroundColor: 'transparent',
-                                mixBlendMode: 'multiply'
+                                opacity: '0.7'
                               }}
                             />
                           </button>
@@ -211,7 +211,7 @@ export default function Dashboard() {
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
                                 backgroundColor: 'transparent',
-                                mixBlendMode: 'multiply'
+                                opacity: '0.7'
                               }}
                             />
                           </button>
@@ -251,7 +251,7 @@ export default function Dashboard() {
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
                                 backgroundColor: 'transparent',
-                                mixBlendMode: 'multiply'
+                                opacity: '0.7'
                               }}
                             />
                           </button>
@@ -277,7 +277,7 @@ export default function Dashboard() {
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
                                 backgroundColor: 'transparent',
-                                mixBlendMode: 'multiply'
+                                opacity: '0.7'
                               }}
                             />
                           </button>
