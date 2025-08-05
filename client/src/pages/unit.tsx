@@ -74,60 +74,77 @@ export default function Unit() {
            backgroundAttachment: 'fixed'
          }}>
       
-      {/* Header */}
-      <div className="relative z-10 py-8 px-4">
-        <div className="max-w-4xl mx-auto">
-          <Link href="/">
-            <button className="flex items-center gap-2 text-amber-900 hover:text-amber-700 transition-colors mb-8"
-                    style={{ fontFamily: 'Playfair Display, serif', fontWeight: 600 }}>
-              <ArrowLeft className="h-5 w-5" />
-              Back to Dashboard
+      {/* Top Banner */}
+      <div className="relative z-20 w-full flex-shrink-0"
+           style={{ 
+             backgroundColor: 'rgba(255, 248, 230, 0.95)',
+             borderBottom: '3px solid #8B4513',
+             boxShadow: '0 4px 12px rgba(139, 69, 19, 0.4)'
+           }}>
+        <div className="flex items-center justify-between px-6 py-4">
+          {/* Back Button */}
+          <Link href="/dashboard">
+            <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+                    style={{ 
+                      backgroundColor: 'rgba(255, 243, 210, 0.9)',
+                      border: '2px solid #8B4513',
+                      color: '#5D2E0F',
+                      fontFamily: 'Playfair Display, serif',
+                      fontWeight: 600,
+                      boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)'
+                    }}>
+              <ArrowLeft className="h-4 w-4" />
+              Back
             </button>
           </Link>
-
-          <div className="p-8 text-center mb-8 rounded-lg"
-               style={{ 
-                 backgroundColor: 'rgba(255, 248, 230, 0.7)',
-                 border: '2px solid #8B4513',
-                 boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
-               }}>
-            <div className={`w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center`} 
+          
+          {/* Center Unit Info */}
+          <div className="flex items-center gap-4">
+            <div className={`w-14 h-14 rounded-full flex items-center justify-center`} 
                  style={{ 
                    background: `linear-gradient(to br, ${unit.color}, ${unit.color}88)`,
-                   border: '3px solid #8B4513'
+                   border: '3px solid #8B4513',
+                   boxShadow: '0 2px 8px rgba(139, 69, 19, 0.3)'
                  }}>
-              <div className="text-3xl font-bold"
+              <div className="text-2xl font-bold"
                    style={{ 
                      fontFamily: 'Playfair Display, serif',
                      color: '#FFF8E6',
                      textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
                    }}>{unit.name[0]}</div>
             </div>
-            <h1 style={{ 
-              fontFamily: 'Playfair Display, serif',
-              fontSize: '3rem',
-              fontWeight: 700,
-              color: '#5D2E0F',
-              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
-              letterSpacing: '0.05em'
-            }}>{unit.name}</h1>
-            <p style={{ 
-              fontFamily: 'Playfair Display, serif',
-              fontSize: '1.5rem',
-              fontStyle: 'italic',
-              color: '#8B4513',
-              marginBottom: '1rem'
-            }}>{unit.description}</p>
-            
-            <div className="flex justify-center gap-8 text-sm">
-              <div>
-                <span style={{ fontFamily: 'serif', color: '#8B4513' }}>Progress: </span>
-                <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>{completedCount}/8 modules</span>
-              </div>
-              <div>
-                <span style={{ fontFamily: 'serif', color: '#8B4513' }}>Estimated: </span>
-                <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>8 hours</span>
-              </div>
+            <div className="text-center">
+              <h1 style={{ 
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '2rem',
+                fontWeight: 700,
+                color: '#5D2E0F',
+                letterSpacing: '0.05em',
+                lineHeight: '1.2'
+              }}>{unit.name}</h1>
+              <p style={{ 
+                fontFamily: 'serif',
+                fontSize: '1rem',
+                fontStyle: 'italic',
+                color: '#8B4513',
+                maxWidth: '400px'
+              }}>{unit.description}</p>
+            </div>
+          </div>
+          
+          {/* Progress Info */}
+          <div className="flex flex-col gap-1 text-right">
+            <div>
+              <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.875rem' }}>Progress: </span>
+              <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '1rem' }}>
+                {completedCount}/8
+              </span>
+            </div>
+            <div>
+              <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.875rem' }}>Duration: </span>
+              <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '1rem' }}>
+                8 hours
+              </span>
             </div>
           </div>
         </div>
@@ -138,7 +155,7 @@ export default function Unit() {
         ref={containerRef}
         className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide relative"
         style={{
-          height: 'calc(100vh - 250px)',
+          height: 'calc(100vh - 160px)',
           scrollBehavior: 'smooth',
           perspective: '2000px',
           perspectiveOrigin: 'center center'
