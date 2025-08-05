@@ -24,7 +24,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
       color: '#f39c12',
       icon: Compass,
       textColor: 'text-orange-400',
-      bgGradient: 'from-orange-500/30 to-orange-600/30',
+      bgGradient: 'from-slate-800/95 to-slate-900/95',
       borderColor: 'border-orange-400/50'
     },
     {
@@ -35,7 +35,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
       color: '#10b981',
       icon: Sun,
       textColor: 'text-green-400',
-      bgGradient: 'from-green-500/30 to-green-600/30',
+      bgGradient: 'from-slate-800/95 to-slate-900/95',
       borderColor: 'border-green-400/50'
     },
     {
@@ -46,7 +46,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
       color: '#f97316',
       icon: Users,
       textColor: 'text-orange-400',
-      bgGradient: 'from-orange-500/30 to-red-600/30',
+      bgGradient: 'from-slate-800/95 to-slate-900/95',
       borderColor: 'border-orange-400/50'
     },
     {
@@ -57,7 +57,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
       color: '#8b5cf6',
       icon: Star,
       textColor: 'text-purple-400',
-      bgGradient: 'from-purple-500/30 to-purple-600/30', 
+      bgGradient: 'from-slate-800/95 to-slate-900/95', 
       borderColor: 'border-purple-400/50'
     }
   ];
@@ -74,7 +74,7 @@ export default function UnitNavigationBanner({ currentUnitId }: UnitBannerProps)
             return (
               <div
                 key={unit.id}
-                className="relative flex-1 min-w-0 h-[70px] sm:h-[80px] max-w-[220px]"
+                className="relative w-[180px] h-[75px] sm:w-[200px] sm:h-[80px]"
                 style={{ perspective: '1000px' }}
                 onMouseEnter={() => setFlippedCard(unit.id)}
                 onMouseLeave={() => setFlippedCard(null)}
