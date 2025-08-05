@@ -98,7 +98,7 @@ export default function Dashboard() {
           <img 
             src={inclusiveLeadersProject}
             alt="INCLUSIVE LEADERS PROJECT"
-            className="h-[180px] sm:h-[150px] xs:h-[120px] w-auto object-contain"
+            className="h-[540px] sm:h-[450px] xs:h-[360px] w-auto object-contain"
             style={{
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
