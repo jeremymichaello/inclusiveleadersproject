@@ -172,7 +172,7 @@ export default function Dashboard() {
             </div>
 
             {/* WEST Plate - Positioned to the left of the star */}
-            <div className="absolute top-1/2 -left-30 transform -translate-y-1/2 z-20">
+            <div className="absolute top-1/2 -left-12 transform -translate-y-1/2 z-20">
               <Link href="/unit/west">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded">
                   <img 
