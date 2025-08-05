@@ -102,7 +102,7 @@ export default function Module() {
 
   if (!module) {
     return (
-      <div className="min-h-screen flex items-center justify-center"
+      <div className="min-h-screen flex items-center justify-center overflow-auto"
            style={{
              backgroundImage: `url(${parchmentBackground})`,
              backgroundSize: 'cover',
@@ -144,7 +144,7 @@ export default function Module() {
   const isProfessionalModule = module?.id?.match(/^[1-4]\.[1-8]$/);
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen overflow-auto">
       <ParchmentBackground />
       
       {/* Header */}

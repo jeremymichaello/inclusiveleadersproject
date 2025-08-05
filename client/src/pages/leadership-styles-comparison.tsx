@@ -201,7 +201,7 @@ export default function LeadershipStylesComparison() {
   ];
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen overflow-auto">
       <Starfield />
       
       {/* Header */}

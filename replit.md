@@ -19,6 +19,12 @@ The application is built as a full-stack solution using React with TypeScript fo
   - All text styled with serif fonts and appropriate letter spacing for calligraphy effect
   - **Important**: Main dashboard and landing page styling remain unchanged
 
+- **Scrollable Page Layout**: Made all pages scrollable except main landing and dashboard
+  - Added `overflow-auto` to all unit, module, analytics, and feature pages
+  - Landing page and dashboard remain fixed layout as requested
+  - Ensures proper content accessibility on all screen sizes
+  - Maintains responsive design across all devices
+
 - **Compass Element Fine-Tuning**: Made final positioning adjustments
   - West plate: Moved down additional 0.1 inches for visual balance
   - East plate: Moved down additional 0.1 inches to match west plate
