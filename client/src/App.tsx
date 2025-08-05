@@ -53,7 +53,7 @@ function Router() {
       
       {/* Protected routes only for authenticated users */}
       {isAuthenticated && (
-        <Suspense fallback={LoadingFallback}>
+        <>
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/team-setup" component={TeamSetup} />
           <Route path="/my-notes" component={MyNotes} />
@@ -65,12 +65,10 @@ function Router() {
           <Route path="/team-analytics" component={TeamAnalytics} />
           <Route path="/gamification" component={Gamification} />
           <Route path="/leadership-styles" component={LeadershipStylesComparison} />
-        </Suspense>
+        </>
       )}
       
-      <Suspense fallback={LoadingFallback}>
-        <Route component={NotFound} />
-      </Suspense>
+      <Route component={NotFound} />
     </Switch>
   );
 }
@@ -152,7 +150,13 @@ function App() {
         
         <div role="application" aria-label="The Inclusive Leaders Project">
           <main id="main-content" role="main">
-            <Router />
+            <Suspense fallback={
+              <div className="min-h-screen flex items-center justify-center bg-gray-900">
+                <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-400"></div>
+              </div>
+            }>
+              <Router />
+            </Suspense>
           </main>
         </div>
         
