@@ -12,9 +12,9 @@ import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import LeadershipAssessment from "@/components/leadership-assessment";
 import compassRoseImage from '@assets/generated_images/golden_compass_rose_transparent_136330f8.png';
 import northNameplate from '@assets/generated_images/north_golden_nameplate_011836dd.png';
-import eastNameplate from '@assets/generated_images/east_golden_nameplate_0c2872a3.png';
-import southNameplate from '@assets/generated_images/south_golden_nameplate_85d96834.png';
-import westNameplate from '@assets/generated_images/west_golden_nameplate_f06ce844.png';
+import eastNameplate from '@assets/generated_images/EAST_golden_nameplate_e80b66c0.png';
+import southNameplate from '@assets/generated_images/SOUTH_golden_nameplate_1b170e05.png';
+import westNameplate from '@assets/generated_images/WEST_golden_nameplate_75a64bdf.png';
 
 import UnitNavigationSection from "@/components/unit-navigation-section";
 
@@ -184,8 +184,7 @@ export default function Dashboard() {
                               className="absolute inset-0 w-full h-full object-contain rounded-lg"
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
-                                backgroundColor: 'transparent',
-                                opacity: '0.7'
+                                backgroundColor: 'transparent'
                               }}
                             />
                           </button>
@@ -210,8 +209,7 @@ export default function Dashboard() {
                               className="absolute inset-0 w-full h-full object-contain rounded-lg"
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
-                                backgroundColor: 'transparent',
-                                opacity: '0.7'
+                                backgroundColor: 'transparent'
                               }}
                             />
                           </button>
@@ -250,8 +248,7 @@ export default function Dashboard() {
                               className="absolute inset-0 w-full h-full object-contain rounded-lg"
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
-                                backgroundColor: 'transparent',
-                                opacity: '0.7'
+                                backgroundColor: 'transparent'
                               }}
                             />
                           </button>
@@ -276,8 +273,7 @@ export default function Dashboard() {
                               className="absolute inset-0 w-full h-full object-contain rounded-lg"
                               style={{
                                 filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
-                                backgroundColor: 'transparent',
-                                opacity: '0.7'
+                                backgroundColor: 'transparent'
                               }}
                             />
                           </button>
