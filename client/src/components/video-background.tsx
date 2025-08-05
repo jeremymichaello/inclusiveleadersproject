@@ -3,7 +3,7 @@ import VideoOptimized from "@/components/video-optimized";
 export default function VideoBackground({ brightOverlay = false }: { brightOverlay?: boolean }) {
   return (
     <VideoOptimized
-      src="https://res.cloudinary.com/do7xjiqlw/video/upload/f_auto,q_auto:low,w_1920/v1716301323/Video_Generated_Link_Provided_wzxb4f.mp4"
+      src="/attached_assets/Video_Generated_Link_Provided_wzxb4f_1754405250778.mp4"
       className="video-bg"
       autoPlay={true}
       muted={true}

@@ -9,6 +9,14 @@ The application is built as a full-stack solution using React with TypeScript fo
 ## Recent Changes
 
 ### August 5, 2025
+- **Simplified Landing Page**: Removed all interactive elements and navigation from landing page at user request
+  - Removed all compass rose nameplate images and navigation buttons
+  - Removed all directional unit links (North, East, South, West)
+  - Removed video control buttons and accessibility controls
+  - Updated video background to use new video file: Video_Generated_Link_Provided_wzxb4f_1754405250778.mp4
+  - Maintained accessibility features with screen reader support
+  - Landing page now serves as a pure video background display
+
 - **Removed Share and Notification Features**: Eliminated social media sharing functionality and notification system from the application at user request
   - Removed Share button and Social Media Share component from bottom navigation
   - Removed Notifications button and notification panel from dashboard

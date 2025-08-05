@@ -1,116 +1,19 @@
-import { useState } from "react";
-import { Link, useLocation } from "wouter";
 import VideoBackground from "@/components/video-background";
-import { Pause, Play } from "lucide-react";
 
 
 export default function Landing() {
-  const [isVideoPaused, setIsVideoPaused] = useState(false);
-  const [, setLocation] = useLocation();
-
-  
-
   return (
     <div className="relative min-h-screen">
-      {/* Skip Navigation Links for Accessibility */}
-      <a 
-        href="#main-content" 
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-black focus:rounded focus:shadow-lg"
-      >
-        Skip to main content
-      </a>
       {/* Video Background */}
       <VideoBackground />
-      {/* Video Controls for Accessibility */}
-      <button
-        onClick={() => {
-          const video = document.querySelector('video');
-          if (video) {
-            if (isVideoPaused) {
-              video.play();
-              setIsVideoPaused(false);
-            } else {
-              video.pause();
-              setIsVideoPaused(true);
-            }
-          }
-        }}
-        className="fixed bottom-4 left-4 z-20 p-3 bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:bg-white/90 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-        aria-label={isVideoPaused ? "Play background video" : "Pause background video"}
-      >
-        {isVideoPaused ? <Play className="h-5 w-5 text-gray-700" /> : <Pause className="h-5 w-5 text-gray-700" />}
-      </button>
       
-      {/* Main Content - Centered on compass rose */}
+      {/* Main Content - Minimal content for screen readers */}
       <main 
         id="main-content"
         className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10"
         role="main"
       >
         <div className="text-center motion-safe:fade-in">
-          
-          
-          {/* Compass Rose and Navigation */}
-          <div className="relative w-full max-w-4xl mx-auto">
-            
-            
-            {/* NORTH - Positioned at the top */}
-            <div className="absolute top-[5%] left-1/2 transform -translate-x-1/2 z-20">
-              <div className="w-40 h-20">
-                <Link href="/unit/north">
-                  <button
-                    type="button"
-                    className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
-                  >
-                    
-                  </button>
-                </Link>
-              </div>
-            </div>
-            
-            {/* EAST - Positioned at the right */}
-            <div className="absolute right-[5%] top-1/2 transform -translate-y-1/2 z-20">
-              <div className="w-40 h-20">
-                <Link href="/unit/east">
-                  <button
-                    type="button"
-                    className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
-                  >
-                    
-                  </button>
-                </Link>
-              </div>
-            </div>
-            
-            {/* SOUTH - Positioned at the bottom */}
-            <div className="absolute bottom-[5%] left-1/2 transform -translate-x-1/2 z-20">
-              <div className="w-40 h-20">
-                <Link href="/unit/south">
-                  <button
-                    type="button"
-                    className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
-                  >
-                    
-                  </button>
-                </Link>
-              </div>
-            </div>
-            
-            {/* WEST - Positioned at the left */}
-            <div className="absolute left-[5%] top-1/2 transform -translate-y-1/2 z-20">
-              <div className="w-40 h-20">
-                <Link href="/unit/west">
-                  <button
-                    type="button"
-                    className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
-                  >
-                    
-                  </button>
-                </Link>
-              </div>
-            </div>
-          </div>
-          
           {/* Hidden heading for screen readers */}
           <h1 className="sr-only">Inclusive Leaders Project</h1>
           
@@ -118,8 +21,6 @@ export default function Landing() {
           <p className="sr-only">
             Welcome to The Inclusive Leader's Project. A comprehensive platform for developing inclusive leadership skills through interactive modules and team collaboration.
           </p>
-          
-          
         </div>
       </main>
       
