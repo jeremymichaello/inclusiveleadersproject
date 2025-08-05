@@ -64,61 +64,37 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
         }}
       />
       
-      {/* Module Markers */}
-      <div className="absolute inset-0 flex items-center">
-        {Array.from({ length: totalModules }, (_, i) => (
-          <div
-            key={i}
-            className="flex-1 border-r border-brown-300/30 h-full flex items-center justify-center cursor-pointer hover:bg-amber-100/30 transition-all"
-            style={{
-              borderColor: i === totalModules - 1 ? 'transparent' : 'rgba(139, 69, 19, 0.3)',
-              backgroundColor: i === currentModuleIndex ? 'rgba(255, 215, 0, 0.2)' : 'transparent'
-            }}
-            onClick={() => onModuleChange && onModuleChange(i)}
-          >
-            <span
-              style={{
-                fontFamily: '"Playfair Display", serif',
-                fontSize: '12px',
-                fontWeight: 600,
-                color: i === currentModuleIndex ? '#FFD700' : 'rgba(93, 46, 15, 0.6)',
-                letterSpacing: '1px',
-                textShadow: i === currentModuleIndex ? '0 0 4px rgba(255, 215, 0, 0.5)' : 'none'
-              }}
-            >
-              {modulePrefix}.{i + 1}
-            </span>
-          </div>
-        ))}
-      </div>
+
       
       {/* Calligraphy Text that appears as pen moves */}
       <div 
-        className="absolute inset-0 flex items-center px-4 overflow-hidden"
+        className="absolute inset-0 flex items-center justify-center overflow-hidden"
         style={{
           pointerEvents: 'none'
         }}
       >
         <div
-          className="flex items-center"
+          className="absolute left-0 flex items-center"
           style={{
             width: `${scrollProgress}%`,
             overflow: 'hidden',
-            transition: 'width 0.3s ease-out'
+            transition: 'width 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+            paddingLeft: '20px'
           }}
         >
           <span 
             style={{
               fontFamily: '"Playfair Display", serif',
-              fontSize: '16px',
+              fontSize: '20px',
               fontWeight: 700,
-              color: 'rgba(93, 46, 15, 0.8)',
-              letterSpacing: '2px',
-              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
+              fontStyle: 'italic',
+              color: '#5D2E0F',
+              letterSpacing: '0.5px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.5)',
               whiteSpace: 'nowrap'
             }}
           >
-            INCLUSIVE LEADERS PROJECT
+            Inclusive Leaders Project of the Special School District of St. Louis County
           </span>
         </div>
       </div>
