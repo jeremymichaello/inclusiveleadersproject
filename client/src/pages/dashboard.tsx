@@ -127,7 +127,7 @@ export default function Dashboard() {
                   <img 
                     src={northPlate} 
                     alt="NORTH - Sense" 
-                    className="h-16 w-auto object-contain"
+                    className="h-24 w-auto object-contain"
                     style={{
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
@@ -144,7 +144,7 @@ export default function Dashboard() {
                   <img 
                     src={eastPlate} 
                     alt="EAST - Track" 
-                    className="h-16 w-auto object-contain"
+                    className="h-24 w-auto object-contain"
                     style={{
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
@@ -161,7 +161,7 @@ export default function Dashboard() {
                   <img 
                     src={southPlate} 
                     alt="SOUTH - Align" 
-                    className="h-16 w-auto object-contain"
+                    className="h-24 w-auto object-contain"
                     style={{
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
@@ -178,7 +178,7 @@ export default function Dashboard() {
                   <img 
                     src={westPlate} 
                     alt="WEST - Repair, Restore, Rejoice" 
-                    className="h-16 w-auto object-contain"
+                    className="h-24 w-auto object-contain"
                     style={{
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
