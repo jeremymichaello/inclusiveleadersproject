@@ -3,6 +3,14 @@ import { Link, useLocation } from "wouter";
 import PasswordEntryModal from "@/components/password-entry-modal";
 import VideoBackground from "@/components/video-background";
 import { Pause, Play } from "lucide-react";
+import compassRoseImage from '@assets/image_1754383520211.png';
+import northNameplate from '@assets/image_1754357215697.png';
+import eastNameplate from '@assets/image_1754358300549.png';
+import southNameplate from '@assets/image_1754358352193.png';
+import westNameplate from '@assets/image_1754358209430.png';
+import inclusiveTitle from "@assets/image_1754386892618.png";
+import leadersTitle from "@assets/image_1754386907341.png";
+import projectTitle from "@assets/image_1754386946787.png";
 
 export default function Landing() {
   const [showPasswordModal, setShowPasswordModal] = useState(false);
@@ -51,9 +59,135 @@ export default function Landing() {
         role="main"
       >
         <div className="text-center motion-safe:fade-in">
-          {/* Hero Title with proper heading hierarchy - Centered Position */}
-          <h1 className="font-display gradient-text mb-6 tracking-tight focus:outline-none text-[90px] whitespace-pre-line" tabIndex={-1}>{`Inclusive Leaders
-Project`}</h1>
+          {/* Hero Title Images - Inclusive Leaders on one line, Project below */}
+          <div className="mb-6">
+            <div className="flex justify-center items-center gap-4 mb-2">
+              <img 
+                src={inclusiveTitle} 
+                alt="Inclusive" 
+                className="h-20 object-contain"
+                style={{ backgroundColor: 'transparent' }}
+              />
+              <img 
+                src={leadersTitle} 
+                alt="Leaders" 
+                className="h-20 object-contain"
+                style={{ backgroundColor: 'transparent' }}
+              />
+            </div>
+            <div className="flex justify-center">
+              <img 
+                src={projectTitle} 
+                alt="Project" 
+                className="h-20 object-contain"
+                style={{ backgroundColor: 'transparent' }}
+              />
+            </div>
+          </div>
+          
+          {/* Compass Rose and Navigation */}
+          <div className="relative w-full max-w-4xl mx-auto mb-8">
+            {/* Center - Compass Rose Star */}
+            <div className="flex items-center justify-center">
+              <img 
+                src={compassRoseImage} 
+                alt="Leadership Compass Rose" 
+                className="w-[400px] h-[400px] object-contain"
+                style={{ backgroundColor: 'transparent' }}
+              />
+            </div>
+            
+            {/* NORTH - Positioned at the top */}
+            <div className="absolute top-[5%] left-1/2 transform -translate-x-1/2 z-20">
+              <div className="w-40 h-20">
+                <Link href="/unit/north">
+                  <button
+                    type="button"
+                    className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
+                  >
+                    <img 
+                      src={northNameplate} 
+                      alt="NORTH - Sense" 
+                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                      style={{
+                        filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                        backgroundColor: 'transparent'
+                      }}
+                    />
+                  </button>
+                </Link>
+              </div>
+            </div>
+            
+            {/* EAST - Positioned at the right */}
+            <div className="absolute right-[5%] top-1/2 transform -translate-y-1/2 z-20">
+              <div className="w-40 h-20">
+                <Link href="/unit/east">
+                  <button
+                    type="button"
+                    className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
+                  >
+                    <img 
+                      src={eastNameplate} 
+                      alt="EAST - Track" 
+                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                      style={{
+                        filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                        backgroundColor: 'transparent'
+                      }}
+                    />
+                  </button>
+                </Link>
+              </div>
+            </div>
+            
+            {/* SOUTH - Positioned at the bottom */}
+            <div className="absolute bottom-[5%] left-1/2 transform -translate-x-1/2 z-20">
+              <div className="w-40 h-20">
+                <Link href="/unit/south">
+                  <button
+                    type="button"
+                    className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
+                  >
+                    <img 
+                      src={southNameplate} 
+                      alt="SOUTH - Align" 
+                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                      style={{
+                        filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                        backgroundColor: 'transparent'
+                      }}
+                    />
+                  </button>
+                </Link>
+              </div>
+            </div>
+            
+            {/* WEST - Positioned at the left */}
+            <div className="absolute left-[5%] top-1/2 transform -translate-y-1/2 z-20">
+              <div className="w-40 h-20">
+                <Link href="/unit/west">
+                  <button
+                    type="button"
+                    className="relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
+                  >
+                    <img 
+                      src={westNameplate} 
+                      alt="WEST - Repair, Restore, Rejoice" 
+                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                      style={{
+                        filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                        backgroundColor: 'transparent'
+                      }}
+                    />
+                  </button>
+                </Link>
+              </div>
+            </div>
+          </div>
+          
+          {/* Hidden heading for screen readers */}
+          <h1 className="sr-only">Inclusive Leaders Project</h1>
           
           {/* Descriptive text for screen readers */}
           <p className="sr-only">
