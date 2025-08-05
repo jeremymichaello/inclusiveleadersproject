@@ -202,7 +202,7 @@ export default function Dashboard() {
             {/* EAST Plate - Glowing */}
             <div className="absolute transform -translate-y-1/2 z-20"
                  style={{ 
-                   top: 'calc(50% - 0.5in)',
+                   top: 'calc(50% - 0.5in + 0.1in)',
                    right: 'clamp(-0.5rem, calc(-3rem - 1in), calc(-2rem - 1in))' 
                  }}>
               <Link href="/unit/east">
@@ -277,7 +277,7 @@ export default function Dashboard() {
             {/* WEST Plate - Glowing */}
             <div className="absolute transform -translate-y-1/2 z-20"
                  style={{ 
-                   top: 'calc(50% - 0.5in)',
+                   top: 'calc(50% - 0.5in + 0.1in)',
                    left: 'clamp(-0.5rem, calc(-3rem - 1in), calc(-2rem - 1in))' 
                  }}>
               <Link href="/unit/west">
