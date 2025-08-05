@@ -109,7 +109,8 @@ export default function Dashboard() {
             alt="LEADERS"
             className="h-48 w-auto object-contain"
             style={{
-              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
+              filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)',
+              transform: 'scale(1.2)'
             }}
           />
           <img 
