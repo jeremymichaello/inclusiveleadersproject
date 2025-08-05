@@ -203,7 +203,7 @@ export default function Dashboard() {
               <img 
                 src={mindfulnessText} 
                 alt="MINDFULNESS - Open mindfulness and sensory regulation lessons" 
-                className="h-24 object-contain"
+                className="h-48 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
                   filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
@@ -218,7 +218,7 @@ export default function Dashboard() {
               <img 
                 src={accessibilityText}
                 alt="ACCESSIBILITY - Open accessibility options and settings" 
-                className="h-24 object-contain"
+                className="h-48 object-contain"
                 style={{ 
                   backgroundColor: 'transparent',
                   filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
