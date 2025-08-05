@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { RotateCcw } from "lucide-react";
 
 interface ProgressiveImageProps {
   src: string;
@@ -8,6 +9,7 @@ interface ProgressiveImageProps {
   loading?: "lazy" | "eager";
   onLoad?: () => void;
   onError?: () => void;
+  showReloadButton?: boolean;
 }
 
 export default function ProgressiveImage({
@@ -17,24 +19,32 @@ export default function ProgressiveImage({
   className = "",
   loading = "lazy",
   onLoad,
-  onError
+  onError,
+  showReloadButton = false
 }: ProgressiveImageProps) {
   const [imageSrc, setImageSrc] = useState<string>(placeholder || "");
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [isReloading, setIsReloading] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
-  useEffect(() => {
+  const loadImage = () => {
+    setIsReloading(true);
+    setImageError(false);
+    setImageLoaded(false);
+    
     const img = new Image();
     
     img.onload = () => {
       setImageSrc(src);
       setImageLoaded(true);
+      setIsReloading(false);
       onLoad?.();
     };
     
     img.onerror = () => {
       setImageError(true);
+      setIsReloading(false);
       onError?.();
     };
     
@@ -59,7 +69,38 @@ export default function ProgressiveImage({
       // Load immediately for eager loading
       img.src = src;
     }
+  };
+
+  useEffect(() => {
+    loadImage();
   }, [src, loading, onLoad, onError]);
+
+  const handleReload = () => {
+    // Force reload by adding a timestamp to bust cache
+    const timestamp = new Date().getTime();
+    const reloadSrc = src.includes('?') ? `${src}&t=${timestamp}` : `${src}?t=${timestamp}`;
+    
+    setIsReloading(true);
+    setImageError(false);
+    setImageLoaded(false);
+    
+    const img = new Image();
+    
+    img.onload = () => {
+      setImageSrc(reloadSrc);
+      setImageLoaded(true);
+      setIsReloading(false);
+      onLoad?.();
+    };
+    
+    img.onerror = () => {
+      setImageError(true);
+      setIsReloading(false);
+      onError?.();
+    };
+    
+    img.src = reloadSrc;
+  };
 
   if (imageError) {
     return (
