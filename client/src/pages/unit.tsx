@@ -41,6 +41,18 @@ export default function Unit() {
   const progressMap = new Map(userProgress.map(p => [p.moduleId, p]));
   const completedCount = userProgress.filter(p => p.completed).length;
   
+  // Get module number prefix based on unit
+  const getModulePrefix = () => {
+    switch(unitId) {
+      case 'north': return '1';
+      case 'east': return '2';
+      case 'south': return '3';
+      case 'west': return '4';
+      default: return '1';
+    }
+  };
+  const modulePrefix = getModulePrefix();
+  
   // Handle horizontal scroll for module navigation
   const handleScroll = (index: number) => {
     setCurrentModuleIndex(index);
@@ -124,10 +136,12 @@ export default function Unit() {
       {/* Horizontal Module Pages Container */}
       <div 
         ref={containerRef}
-        className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+        className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide relative"
         style={{
-          height: 'calc(100vh - 300px)',
-          scrollBehavior: 'smooth'
+          height: 'calc(100vh - 250px)',
+          scrollBehavior: 'smooth',
+          perspective: '2000px',
+          perspectiveOrigin: 'center center'
         }}
         onScroll={(e) => {
           const scrollLeft = e.currentTarget.scrollLeft;
@@ -151,28 +165,31 @@ export default function Unit() {
               }}
             >
               <div
-                className={`relative transition-all duration-1000 transform-gpu`}
+                className={`relative transition-all transform-gpu`}
                 style={{
                   width: '90%',
                   maxWidth: '700px',
-                  height: '60vh',
+                  height: '65vh',
                   transformStyle: 'preserve-3d',
                   transform: isActive 
-                    ? 'rotateY(0deg) scale(1)' 
+                    ? 'rotateY(0deg) scale(1) translateZ(0)' 
                     : index < currentModuleIndex 
-                      ? 'rotateY(-25deg) scale(0.9) translateX(-50px)' 
-                      : 'rotateY(25deg) scale(0.9) translateX(50px)',
-                  opacity: isActive ? 1 : 0.6
+                      ? 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)' 
+                      : 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)',
+                  opacity: isActive ? 1 : 0.5,
+                  transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
                 }}
               >
                 {/* Module Card */}
                 <div
-                  className="absolute inset-0 backface-hidden rounded-lg p-8 flex flex-col"
+                  className="absolute inset-0 rounded-lg p-8 flex flex-col"
                   style={{
                     backgroundColor: 'rgba(255, 248, 230, 0.95)',
                     border: '3px solid #8B4513',
-                    boxShadow: isActive ? '0 12px 32px rgba(139, 69, 19, 0.5)' : '0 6px 16px rgba(139, 69, 19, 0.3)',
-                    backfaceVisibility: 'hidden'
+                    boxShadow: isActive ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                    backfaceVisibility: 'hidden',
+                    background: 'linear-gradient(135deg, rgba(255, 248, 230, 0.98) 0%, rgba(255, 243, 210, 0.95) 100%)',
+                    borderImage: 'linear-gradient(135deg, #8B4513, #5D2E0F) 1'
                   }}
                 >
                   {/* Module Header */}
@@ -194,7 +211,7 @@ export default function Unit() {
                       fontWeight: 700,
                       color: '#5D2E0F'
                     }}>
-                      Module 1.{index + 1}
+                      Module {modulePrefix}.{index + 1}
                     </span>
                   </div>
                   
@@ -262,6 +279,7 @@ export default function Unit() {
         totalModules={modules.length} 
         currentModule={currentModuleIndex}
         onModuleChange={handleScroll}
+        modulePrefix={modulePrefix}
       />
     </div>
   );

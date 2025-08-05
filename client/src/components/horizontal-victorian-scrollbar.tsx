@@ -6,9 +6,10 @@ interface HorizontalVictorianScrollbarProps {
   totalModules: number;
   currentModule?: number;
   onModuleChange?: (index: number) => void;
+  modulePrefix?: string;
 }
 
-export default function HorizontalVictorianScrollbar({ totalModules, currentModule = 0, onModuleChange }: HorizontalVictorianScrollbarProps) {
+export default function HorizontalVictorianScrollbar({ totalModules, currentModule = 0, onModuleChange, modulePrefix = '1' }: HorizontalVictorianScrollbarProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolling, setIsScrolling] = useState(false);
   const [location] = useLocation();
@@ -85,7 +86,7 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
                 textShadow: i === currentModuleIndex ? '0 0 4px rgba(255, 215, 0, 0.5)' : 'none'
               }}
             >
-              1.{i + 1}
+              {modulePrefix}.{i + 1}
             </span>
           </div>
         ))}
