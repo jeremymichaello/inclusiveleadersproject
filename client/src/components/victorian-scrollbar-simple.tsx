@@ -20,17 +20,8 @@ export default function VictorianScrollbar() {
       const documentHeight = document.documentElement.scrollHeight;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       
-      console.log('Scroll Debug:', {
-        windowHeight,
-        documentHeight,
-        scrollTop,
-        scrollable: documentHeight > windowHeight
-      });
-      
       const maxScroll = documentHeight - windowHeight;
       const progress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
-      
-      console.log('Progress:', progress);
       
       setScrollProgress(Math.min(100, Math.max(0, progress)));
       setIsScrolling(true);
@@ -75,14 +66,14 @@ export default function VictorianScrollbar() {
   
   return (
     <div 
-      className="fixed right-4 top-20 bottom-20 w-4 z-[9999]"
+      className="fixed right-6 top-24 bottom-24 w-6 z-[9999]"
       onClick={handleTrackClick}
       style={{
         cursor: 'pointer',
-        backgroundColor: 'rgba(139, 69, 19, 0.2)',
+        backgroundColor: 'rgba(139, 69, 19, 0.3)',
         borderRadius: '8px',
-        border: '2px solid rgba(139, 69, 19, 0.4)',
-        boxShadow: '0 4px 8px rgba(0, 0, 0, 0.3)'
+        border: '3px solid rgba(139, 69, 19, 0.6)',
+        boxShadow: '0 6px 12px rgba(0, 0, 0, 0.5)'
       }}
     >
       {/* Track Background */}

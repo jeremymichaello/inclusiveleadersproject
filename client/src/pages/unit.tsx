@@ -39,7 +39,7 @@ export default function Unit() {
   const completedCount = userProgress.filter(p => p.completed).length;
 
   return (
-    <div className="relative min-h-screen overflow-auto"
+    <div className="relative min-h-screen"
          style={{
            backgroundImage: `url(${parchmentBackground})`,
            backgroundSize: 'cover',

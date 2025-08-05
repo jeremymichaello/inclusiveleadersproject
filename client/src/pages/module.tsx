@@ -144,7 +144,7 @@ export default function Module() {
   const isProfessionalModule = module?.id?.match(/^[1-4]\.[1-8]$/);
 
   return (
-    <div className="relative min-h-screen overflow-auto">
+    <div className="relative min-h-screen">
       <ParchmentBackground />
       
       {/* Header */}
