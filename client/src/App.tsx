@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 // Authentication hook removed - no longer needed
 import Starfield from "@/components/starfield";
 import ErrorBoundary from "@/components/error-boundary";
+import VictorianScrollbar from "@/components/victorian-scrollbar";
 // Eager load critical pages
 import Landing from "@/pages/landing";
 import UnitPage from "@/pages/unit";
@@ -156,6 +157,9 @@ function App() {
               <Router />
             </Suspense>
           </main>
+          
+          {/* Victorian Scrollbar - appears on all pages except landing and dashboard */}
+          <VictorianScrollbar />
         </div>
         
         <Toaster />

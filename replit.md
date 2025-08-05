@@ -19,6 +19,17 @@ The application is built as a full-stack solution using React with TypeScript fo
   - All text styled with serif fonts and appropriate letter spacing for calligraphy effect
   - **Important**: Main dashboard and landing page styling remain unchanged
 
+- **Interactive Victorian Scrollbar**: Implemented elegant quill-themed scrollbar with movement animations
+  - Custom Victorian-styled scrollbar with authentic quill feather design
+  - Dynamic quill movement based on scroll direction (tilts down when scrolling down, up when scrolling up)
+  - Ink trail effects that follow the quill during scrolling
+  - Golden glow effects and smooth animations using cubic-bezier transitions
+  - Clickable scrollbar track for direct navigation to specific scroll positions
+  - Keyboard navigation support (Arrow keys, Home, End)
+  - Scroll progress percentage display during active scrolling
+  - Accessibility features with proper ARIA labels and screen reader support
+  - Only appears on content pages (excluded from landing and dashboard)
+
 - **Scrollable Page Layout**: Made all pages scrollable except main landing and dashboard
   - Added `overflow-auto` to all unit, module, analytics, and feature pages
   - Landing page and dashboard remain fixed layout as requested
