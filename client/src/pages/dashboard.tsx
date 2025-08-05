@@ -136,7 +136,7 @@ export default function Dashboard() {
           <div className="space-y-6">
 
 
-            {/* Page 1 - SSD STAR Compass Layout */}
+            {/* Page 1 - Compass Layout */}
             <div className="w-full flex items-center justify-center min-h-[calc(100vh-200px)]">
               <div className="relative rounded-lg p-12 overflow-hidden border-2 border-slate-700/70 shadow-2xl bg-slate-900/50 backdrop-blur-sm max-w-5xl w-full">
                 {/* Starry Night Background */}
