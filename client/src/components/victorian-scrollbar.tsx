@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { useLocation } from 'wouter';
 
 interface VictorianScrollbarProps {
   className?: string;
@@ -72,10 +73,15 @@ export default function VictorianScrollbar({ className = '' }: VictorianScrollba
     return () => clearInterval(interval);
   }, []);
 
+  // Use wouter's location hook for reactive updates
+  const [location] = useLocation();
+  
   // Only show on unit landing pages and module pages
-  const currentPath = window.location.pathname;
-  const isUnitPage = /^\/unit\/[^/]+$/.test(currentPath);
-  const isModulePage = /^\/module\/[^/]+$/.test(currentPath);
+  const isUnitPage = /^\/unit\/[^/]+$/.test(location);
+  const isModulePage = /^\/module\/[^/]+$/.test(location);
+  
+  // Debug logging
+  console.log('Victorian Scrollbar - Location:', location, 'Is Unit Page:', isUnitPage, 'Is Module Page:', isModulePage);
   
   if (!isUnitPage && !isModulePage) {
     return null;
@@ -102,12 +108,13 @@ export default function VictorianScrollbar({ className = '' }: VictorianScrollba
   };
 
   return (
-    <div className={`fixed right-4 top-0 h-full z-50 ${className}`}>
+    <div className={`fixed right-4 top-0 h-full z-[9999] ${className}`}
+         style={{ pointerEvents: 'auto' }}>
       {/* Victorian Scrollbar Track */}
       <div className="relative h-full flex items-center">
         <div 
-          className={`w-2 h-4/5 bg-gradient-to-b from-amber-900/30 to-amber-700/50 rounded-full border border-amber-600/40 shadow-lg transition-all duration-300 cursor-pointer hover:scale-105 ${
-            isScrolling ? 'opacity-100 scale-110' : 'opacity-70 scale-100'
+          className={`w-3 h-4/5 bg-gradient-to-b from-amber-900/50 to-amber-700/70 rounded-full border-2 border-amber-600/60 shadow-lg transition-all duration-300 cursor-pointer hover:scale-105 ${
+            isScrolling ? 'opacity-100 scale-110' : 'opacity-90 scale-100'
           }`}
           style={{
             boxShadow: 'inset 0 2px 4px rgba(139, 69, 19, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2)'
@@ -133,7 +140,7 @@ export default function VictorianScrollbar({ className = '' }: VictorianScrollba
         >
           {/* Scroll Thumb with Quill */}
           <div 
-            className={`absolute w-6 h-12 -left-2 transition-all duration-300 ease-out ${
+            className={`absolute w-8 h-16 -left-3 transition-all duration-300 ease-out ${
               isScrolling ? 'scale-110 victorian-quill-active' : 'scale-100'
             }`}
             style={{

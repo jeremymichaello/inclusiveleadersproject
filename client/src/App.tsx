@@ -7,7 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 // Authentication hook removed - no longer needed
 import Starfield from "@/components/starfield";
 import ErrorBoundary from "@/components/error-boundary";
-import VictorianScrollbar from "@/components/victorian-scrollbar";
+import VictorianScrollbar from "@/components/victorian-scrollbar-simple";
 // Eager load critical pages
 import Landing from "@/pages/landing";
 import UnitPage from "@/pages/unit";
