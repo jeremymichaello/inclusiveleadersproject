@@ -102,7 +102,7 @@ export default function Dashboard() {
             alt="INCLUSIVE"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(3rem, 8vw, 12rem)',
+              height: 'clamp(6rem, 12vw, 15rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
           />
@@ -111,7 +111,7 @@ export default function Dashboard() {
             alt="LEADERS"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(3rem, 8vw, 12rem)',
+              height: 'clamp(6rem, 12vw, 15rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)',
               transform: 'scale(1.2)'
             }}
@@ -121,7 +121,7 @@ export default function Dashboard() {
             alt="PROJECT"
             className="w-auto object-contain"
             style={{
-              height: 'clamp(3rem, 8vw, 12rem)',
+              height: 'clamp(6rem, 12vw, 15rem)',
               filter: 'drop-shadow(0 2px 6px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.1)'
             }}
           />
@@ -260,7 +260,7 @@ export default function Dashboard() {
                 alt="MINDFULNESS - Open mindfulness and sensory regulation lessons" 
                 className="w-auto object-contain"
                 style={{ 
-                  height: 'clamp(3rem, 8vw, 12rem)',
+                  height: 'clamp(6rem, 12vw, 15rem)',
                   backgroundColor: 'transparent',
                   filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)'
                 }}
@@ -276,7 +276,7 @@ export default function Dashboard() {
                 alt="ACCESSIBILITY - Open accessibility options and settings" 
                 className="w-auto object-contain"
                 style={{ 
-                  height: 'clamp(3rem, 8vw, 12rem)',
+                  height: 'clamp(6rem, 12vw, 15rem)',
                   backgroundColor: 'transparent',
                   filter: 'drop-shadow(0 2px 4px rgba(139,69,19,0.6)) brightness(1.1) contrast(1.05)',
                   transform: 'scale(1.2)'
