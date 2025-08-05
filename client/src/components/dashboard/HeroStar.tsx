@@ -5,10 +5,10 @@
 import { memo } from 'react';
 import { Link } from 'wouter';
 import compassRoseImage from '@assets/image_1754383520211.png';
-import northNameplate from '@assets/image_1754357215697.png';
-import eastNameplate from '@assets/image_1754358300549.png';
-import southNameplate from '@assets/image_1754358352193.png';
-import westNameplate from '@assets/image_1754358209430.png';
+import northNameplate from '@assets/north_oval.svg';
+import eastNameplate from '@assets/east_oval.svg';
+import southNameplate from '@assets/south_oval.svg';
+import westNameplate from '@assets/west_oval.svg';
 
 const HeroStar = memo(function HeroStar() {
   return (
@@ -31,8 +31,8 @@ const HeroStar = memo(function HeroStar() {
         </div>
         
         {/* NORTH - Positioned at the tip of the north star point */}
-        <div className="absolute top-[5%] left-1/2 transform -translate-x-1/2 z-20">
-          <div className="w-52 h-24">
+        <div className="absolute top-[1%] left-1/2 transform -translate-x-1/2 z-20">
+          <div className="w-44 h-16">
             <Link href="/unit/north">
               <button
                 type="button"
@@ -53,8 +53,8 @@ const HeroStar = memo(function HeroStar() {
         </div>
         
         {/* EAST - Positioned at the tip of the east star point */}
-        <div className="absolute right-[5%] top-1/2 transform -translate-y-1/2 z-20">
-          <div className="w-52 h-24">
+        <div className="absolute right-[1%] top-1/2 transform -translate-y-1/2 z-20">
+          <div className="w-40 h-16">
             <Link href="/unit/east">
               <button
                 type="button"
@@ -75,8 +75,8 @@ const HeroStar = memo(function HeroStar() {
         </div>
         
         {/* SOUTH - Positioned at the tip of the south star point */}
-        <div className="absolute bottom-[5%] left-1/2 transform -translate-x-1/2 z-20">
-          <div className="w-52 h-24">
+        <div className="absolute bottom-[1%] left-1/2 transform -translate-x-1/2 z-20">
+          <div className="w-44 h-16">
             <Link href="/unit/south">
               <button
                 type="button"
@@ -97,8 +97,8 @@ const HeroStar = memo(function HeroStar() {
         </div>
         
         {/* WEST - Positioned at the tip of the west star point */}
-        <div className="absolute left-[5%] top-1/2 transform -translate-y-1/2 z-20">
-          <div className="w-52 h-24">
+        <div className="absolute left-[1%] top-1/2 transform -translate-y-1/2 z-20">
+          <div className="w-40 h-16">
             <Link href="/unit/west">
               <button
                 type="button"
