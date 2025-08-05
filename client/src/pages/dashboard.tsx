@@ -172,93 +172,93 @@ export default function Dashboard() {
                 }}
               />
             </div>
-            
-            {/* NORTH - Positioned at the tip of the north star point */}
-            <div className="absolute top-[2%] left-1/2 transform -translate-x-1/2 z-20">
-              <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
-                <Link href="/unit/north">
-                  <button
-                    type="button"
-                    className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
-                  >
-                    <img 
-                      src={northNameplate} 
-                      alt="NORTH - Sense" 
-                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                      style={{
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
-                  </button>
-                </Link>
-              </div>
+          </div>
+          
+          {/* NORTH - Positioned at the top edge */}
+          <div className="fixed top-4 left-1/2 transform -translate-x-1/2 z-30">
+            <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
+              <Link href="/unit/north">
+                <button
+                  type="button"
+                  className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
+                >
+                  <img 
+                    src={northNameplate} 
+                    alt="NORTH - Sense" 
+                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                    style={{
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
-            
-            {/* EAST - Positioned at the tip of the east star point */}
-            <div className="absolute right-[1%] top-1/2 transform -translate-y-1/2 z-20">
-              <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
-                <Link href="/unit/east">
-                  <button
-                    type="button"
-                    className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
-                  >
-                    <img 
-                      src={eastNameplate} 
-                      alt="EAST - Track" 
-                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                      style={{
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
-                  </button>
-                </Link>
-              </div>
+          </div>
+          
+          {/* EAST - Positioned at the right edge */}
+          <div className="fixed right-4 top-1/2 transform -translate-y-1/2 z-30">
+            <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
+              <Link href="/unit/east">
+                <button
+                  type="button"
+                  className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
+                >
+                  <img 
+                    src={eastNameplate} 
+                    alt="EAST - Track" 
+                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                    style={{
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
-            
-            {/* SOUTH - Positioned at the tip of the south star point */}
-            <div className="absolute bottom-[2%] left-1/2 transform -translate-x-1/2 z-20">
-              <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
-                <Link href="/unit/south">
-                  <button
-                    type="button"
-                    className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
-                  >
-                    <img 
-                      src={southNameplate} 
-                      alt="SOUTH - Align" 
-                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                      style={{
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
-                  </button>
-                </Link>
-              </div>
+          </div>
+          
+          {/* SOUTH - Positioned at the bottom edge */}
+          <div className="fixed bottom-20 left-1/2 transform -translate-x-1/2 z-30">
+            <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
+              <Link href="/unit/south">
+                <button
+                  type="button"
+                  className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
+                >
+                  <img 
+                    src={southNameplate} 
+                    alt="SOUTH - Align" 
+                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                    style={{
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
-            
-            {/* WEST - Positioned at the tip of the west star point */}
-            <div className="absolute left-[1%] top-1/2 transform -translate-y-1/2 z-20">
-              <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
-                <Link href="/unit/west">
-                  <button
-                    type="button"
-                    className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
-                  >
-                    <img 
-                      src={westNameplate} 
-                      alt="WEST - Repair, Restore, Rejoice" 
-                      className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                      style={{
-                        filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                        backgroundColor: 'transparent'
-                      }}
-                    />
-                  </button>
-                </Link>
-              </div>
+          </div>
+          
+          {/* WEST - Positioned at the left edge */}
+          <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-30">
+            <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
+              <Link href="/unit/west">
+                <button
+                  type="button"
+                  className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
+                >
+                  <img 
+                    src={westNameplate} 
+                    alt="WEST - Repair, Restore, Rejoice" 
+                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                    style={{
+                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
+                      backgroundColor: 'transparent'
+                    }}
+                  />
+                </button>
+              </Link>
             </div>
           </div>
         </div>
