@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import VideoBackground from "@/components/video-background";
 import { Pause, Play } from "lucide-react";
-import compassRoseImage from '@assets/image_1754383520211.png';
 
 
 export default function Landing() {
@@ -53,15 +52,7 @@ export default function Landing() {
           
           {/* Compass Rose and Navigation */}
           <div className="relative w-full max-w-4xl mx-auto">
-            {/* Center - Compass Rose Star */}
-            <div className="flex items-center justify-center">
-              <img 
-                src={compassRoseImage} 
-                alt="Leadership Compass Rose" 
-                className="w-[400px] h-[400px] object-contain"
-                style={{ backgroundColor: 'transparent' }}
-              />
-            </div>
+            
             
             {/* NORTH - Positioned at the top */}
             <div className="absolute top-[5%] left-1/2 transform -translate-x-1/2 z-20">
