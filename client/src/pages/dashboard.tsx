@@ -231,63 +231,58 @@ export default function Dashboard() {
           </div>
         </div>
       
-      {/* Leather Book Bottom Navigation */}
-      <div className="fixed bottom-0 left-0 right-0 leather-book-bottom z-50 py-2">
+      {/* Bottom Navigation - Clean Links */}
+      <div className="fixed bottom-0 left-0 right-0 z-50 py-3 bg-transparent">
         <div className="w-full px-4 sm:px-6 md:px-8">
-          <div className="flex items-center justify-evenly gap-1 flex-wrap">
+          <div className="flex items-center justify-center gap-6 flex-wrap">
             <button
               onClick={() => setShowJoinTeam(true)}
-              className="leather-button h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
+              className="text-yellow-300 hover:text-yellow-100 transition-colors text-sm font-medium"
             >
-              <span className="font-semibold text-xs sm:text-sm text-yellow-200 group-hover:text-yellow-100 transition-colors">Join</span>
+              Join
             </button>
             
             <button 
               onClick={() => window.location.href = "/api/logout"}
-              className="leather-button h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
+              className="text-yellow-300 hover:text-yellow-100 transition-colors text-sm font-medium"
             >
-              <span className="font-semibold text-xs sm:text-sm text-yellow-200 group-hover:text-yellow-100 transition-colors">Logout</span>
+              Logout
             </button>
             
             <Link href="/analytics">
-              <button className="leather-button h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0">
-                <BarChart3 className="w-3 h-3 text-yellow-300 group-hover:text-yellow-100 transition-colors" />
-                <span className="font-semibold text-xs sm:text-sm text-yellow-200 group-hover:text-yellow-100 transition-colors ml-1 hidden sm:inline">Analytics</span>
-              </button>
+              <span className="text-yellow-300 hover:text-yellow-100 transition-colors text-sm font-medium cursor-pointer">
+                Analytics
+              </span>
             </Link>
             
             <button 
               onClick={() => handleOpenModal('socialShare')}
-              className="leather-button h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
+              className="text-yellow-300 hover:text-yellow-100 transition-colors text-sm font-medium"
             >
-              <Share2 className="w-3 h-3 text-yellow-300 group-hover:text-yellow-100 transition-colors" />
-              <span className="font-semibold text-xs sm:text-sm text-yellow-200 group-hover:text-yellow-100 transition-colors ml-1 hidden sm:inline">Share</span>
+              Share
             </button>
             
             <button 
               onClick={() => handleOpenModal('sensoryLessons')}
-              className="leather-button h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
+              className="text-yellow-300 hover:text-yellow-100 transition-colors text-sm font-medium"
             >
-              <Brain className="w-3 h-3 text-yellow-300 group-hover:text-yellow-100 transition-colors" />
-              <span className="font-semibold text-xs sm:text-sm text-yellow-200 group-hover:text-yellow-100 transition-colors ml-1 hidden sm:inline">Mindfulness</span>
+              Mindfulness
             </button>
             
             <button 
               onClick={() => handleOpenModal('accessibility')}
-              className="leather-button h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group whitespace-nowrap flex-shrink-0"
+              className="text-yellow-300 hover:text-yellow-100 transition-colors text-sm font-medium"
             >
-              <Eye className="w-3 h-3 text-yellow-300 group-hover:text-yellow-100 transition-colors" />
-              <span className="font-semibold text-xs sm:text-sm text-yellow-200 group-hover:text-yellow-100 transition-colors ml-1 hidden sm:inline">Accessibility</span>
+              Accessibility
             </button>
             
             <button 
               onClick={() => handleOpenModal('notifications')}
-              className="leather-button h-7 sm:h-8 px-2 sm:px-3 rounded-lg flex items-center justify-center transform hover:scale-105 hover:shadow-lg transition-all duration-200 group relative whitespace-nowrap flex-shrink-0"
+              className="text-yellow-300 hover:text-yellow-100 transition-colors text-sm font-medium relative"
               title="Notifications"
             >
-              <Bell className="w-3 h-3 text-yellow-300 group-hover:text-yellow-100 transition-colors" />
-              <span className="font-semibold text-xs sm:text-sm text-yellow-200 group-hover:text-yellow-100 transition-colors ml-1 hidden sm:inline">Notifications</span>
-              <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center border border-surface-primary shadow-lg">2</span>
+              Notifications
+              <span className="absolute -top-2 -right-3 w-3 h-3 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">2</span>
             </button>
           </div>
         </div>
