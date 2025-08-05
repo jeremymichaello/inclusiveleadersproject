@@ -1,4 +1,6 @@
 import VideoBackground from "@/components/video-background";
+import { Link } from "wouter";
+import enterStarImage from "@assets/16b98688-f8e8-450c-932d-220d1dcfb058_1754406272490.png";
 
 
 export default function Landing() {
@@ -6,6 +8,27 @@ export default function Landing() {
     <div className="relative min-h-screen">
       {/* Video Background */}
       <VideoBackground />
+      
+      {/* ENTER Button - Top Right Corner */}
+      <div className="fixed top-4 right-4 z-30">
+        <Link href="/dashboard">
+          <button
+            type="button"
+            className="transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
+            aria-label="Enter Dashboard"
+          >
+            <img 
+              src={enterStarImage} 
+              alt="ENTER" 
+              className="w-20 h-20 object-contain"
+              style={{
+                filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8)) brightness(1.05)',
+                backgroundColor: 'transparent'
+              }}
+            />
+          </button>
+        </Link>
+      </div>
       
       {/* Main Content - Minimal content for screen readers */}
       <main 
