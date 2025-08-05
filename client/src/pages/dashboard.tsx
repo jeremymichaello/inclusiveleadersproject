@@ -361,7 +361,7 @@ export default function Dashboard() {
           <div className="w-full max-w-md bg-gray-900 border border-gray-700 rounded-lg mt-16 mr-4">
             <div className="p-6">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-bold gradient-text">Notifications</h2>
+                <h2 className="text-xl font-bold text-gold-leaf">Notifications</h2>
                 <button 
                   onClick={() => setIsNotificationsOpen(false)}
                   className="text-gray-400 hover:text-orange-400 text-xl font-bold transition-colors rounded-full p-2 hover:bg-gray-800 flex-shrink-0"
