@@ -239,27 +239,7 @@ export default function Dashboard() {
             </div>
           </div>
           
-          {/* WEST - Positioned at the left edge */}
-          <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-30">
-            <div className="w-28 sm:w-32 md:w-36 h-12 sm:h-14 md:h-16">
-              <Link href="/unit/west">
-                <button
-                  type="button"
-                  className="leather-navigation-button relative w-full h-full transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-amber-400/50 focus:ring-offset-2 focus:ring-offset-amber-100 rounded-lg hover:scale-105 hover:shadow-lg"
-                >
-                  <img 
-                    src={westNameplate} 
-                    alt="WEST - Repair, Restore, Rejoice" 
-                    className="absolute inset-0 w-full h-full object-contain rounded-lg pl-[0px] pr-[0px] ml-[237px] mr-[237px] mt-[24px] mb-[24px]"
-                    style={{
-                      filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) brightness(1.1) contrast(1.05)',
-                      backgroundColor: 'transparent'
-                    }}
-                  />
-                </button>
-              </Link>
-            </div>
-          </div>
+          
         </div>
       
         {/* Bottom Navigation - Image-based Links */}
