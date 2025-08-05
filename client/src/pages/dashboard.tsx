@@ -10,6 +10,7 @@ import SocialMediaShare from "@/components/social-media-share";
 import SensoryRegulationLessons from "@/components/sensory-regulation-lessons";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import LeadershipAssessment from "@/components/leadership-assessment";
+import goldenStarImage from '@assets/generated_images/golden_leadership_star_c35e01eb.png';
 
 import UnitNavigationSection from "@/components/unit-navigation-section";
 
@@ -186,11 +187,12 @@ export default function Dashboard() {
                     <div className="flex items-center justify-center">
                       <div className="relative">
                         <img 
-                          src="https://res.cloudinary.com/do7xjiqlw/image/upload/v1752920857/STAR_o3q4pj.jpg" 
+                          src={goldenStarImage} 
                           alt="SSD STAR" 
-                          className="w-48 h-48 object-contain rounded-lg shadow-2xl border-4 border-gold-leaf/30"
+                          className="w-48 h-48 object-contain rounded-lg shadow-2xl"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/20 rounded-lg"></div>
+                        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/10 rounded-lg pointer-events-none"></div>
+                        <div className="absolute inset-0 rounded-lg shadow-[0_0_40px_rgba(255,215,0,0.3)] pointer-events-none"></div>
                       </div>
                     </div>
                     
