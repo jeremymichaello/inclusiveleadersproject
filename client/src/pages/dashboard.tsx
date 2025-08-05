@@ -162,7 +162,8 @@ export default function Dashboard() {
             </div>
 
             {/* ILP Logo in Center - Glowing Medallion */}
-            <div className="absolute inset-0 flex items-center justify-center z-20">
+            <div className="absolute inset-0 flex items-center justify-center z-20"
+                 style={{ transform: 'translateY(0.5in)' }}>
               <Link href="/help">
                 <button className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-full relative"
                         style={{ padding: 'clamp(0.25rem, 0.5vw, 0.5rem)' }}>
@@ -187,8 +188,8 @@ export default function Dashboard() {
                     alt="ILP - Click for help and guidance" 
                     className="object-contain relative z-10"
                     style={{
-                      width: 'clamp(2.5125rem, 10.05vw, 6.03rem)',
-                      height: 'clamp(2.5125rem, 10.05vw, 6.03rem)',
+                      width: 'clamp(2.52rem, 10.1vw, 6.06rem)',
+                      height: 'clamp(2.52rem, 10.1vw, 6.06rem)',
                       filter: 'drop-shadow(0 4px 8px rgba(139,69,19,0.8)) drop-shadow(0 0 12px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
                     }}
