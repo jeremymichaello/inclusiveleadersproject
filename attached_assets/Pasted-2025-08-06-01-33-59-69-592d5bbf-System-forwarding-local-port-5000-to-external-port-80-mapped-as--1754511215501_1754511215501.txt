@@ -1,0 +1,204 @@
+2025-08-06 01:33:59.69
+592d5bbf
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+2025-08-06 01:34:00.37
+592d5bbf
+User
+> rest-express@1.0.0 start
+2025-08-06 01:34:00.37
+592d5bbf
+User
+> NODE_ENV=production node dist/index.js
+2025-08-06 01:34:01.81
+592d5bbf
+User
+6:34:01 AM [express] serving on port 5000
+2025-08-06 02:28:36.09
+592d5bbf
+System
+system: received signal terminated
+2025-08-06 02:33:24.76
+592d5bbf
+System
+starting up user application
+2025-08-06 02:33:24.92
+592d5bbf
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+2025-08-06 02:33:25.73
+592d5bbf
+User
+> rest-express@1.0.0 start
+2025-08-06 02:33:25.73
+592d5bbf
+User
+> NODE_ENV=production node dist/index.js
+2025-08-06 02:33:27.27
+592d5bbf
+User
+7:33:27 AM [express] serving on port 5000
+2025-08-06 02:48:46.10
+592d5bbf
+System
+system: received signal terminated
+2025-08-06 02:55:22.68
+592d5bbf
+System
+starting up user application
+2025-08-06 02:55:22.83
+592d5bbf
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+2025-08-06 02:55:23.72
+592d5bbf
+User
+> rest-express@1.0.0 start
+2025-08-06 02:55:23.72
+592d5bbf
+User
+> NODE_ENV=production node dist/index.js
+2025-08-06 02:55:25.24
+592d5bbf
+User
+7:55:25 AM [express] serving on port 5000
+2025-08-06 03:10:36.11
+592d5bbf
+System
+system: received signal terminated
+2025-08-06 03:14:42.53
+592d5bbf
+System
+starting up user application
+2025-08-06 03:14:42.65
+592d5bbf
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+2025-08-06 03:14:43.46
+592d5bbf
+User
+> rest-express@1.0.0 start
+2025-08-06 03:14:43.46
+592d5bbf
+User
+> NODE_ENV=production node dist/index.js
+2025-08-06 03:14:44.86
+592d5bbf
+User
+8:14:44 AM [express] serving on port 5000
+2025-08-06 04:02:00.76
+008cd8f3
+System
+starting up user application
+2025-08-06 04:02:01.09
+008cd8f3
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+2025-08-06 04:02:04.32
+008cd8f3
+User
+> rest-express@1.0.0 start
+2025-08-06 04:02:04.32
+008cd8f3
+User
+> NODE_ENV=production node dist/index.js
+2025-08-06 04:02:07.13
+008cd8f3
+User
+9:02:06 AM [express] serving on port 5000
+2025-08-06 04:03:19.97
+592d5bbf
+System
+system: received signal terminated
+2025-08-06 04:04:52.53
+008cd8f3
+User
+9:04:52 AM [express] GET /api/teams/my 401 in 5ms :: {"message":"Unauthorized"}
+2025-08-06 04:04:53.01
+008cd8f3
+User
+9:04:53 AM [express] GET /api/units 200 in 497ms :: [{"id":"north","name":"NORTH","description":"Sen…
+2025-08-06 04:04:54.93
+008cd8f3
+User
+9:04:54 AM [express] GET /api/auth/user 401 in 1ms :: {"message":"Unauthorized"}
+2025-08-06 04:04:54.98
+008cd8f3
+User
+9:04:54 AM [express] GET /api/units/north/modules 200 in 69ms :: [{"id":"1.1","unitId":"north","titl…
+2025-08-06 04:04:59.81
+008cd8f3
+User
+Wed, 06 Aug 2025 09:04:59 GMT express deprecated req.host: Use req.hostname instead at file:/home/runner/workspace/node_modules/openid-client/build/passport.js:224:49
+2025-08-06 04:05:00.23
+008cd8f3
+User
+9:05:00 AM [express] GET /api/login 302 in 425ms
+2025-08-06 04:05:10.58
+008cd8f3
+User
+9:05:10 AM [express] GET /api/callback 302 in 562ms
+2025-08-06 04:05:16.38
+008cd8f3
+User
+9:05:16 AM [express] GET /api/units 304 in 380ms :: [{"id":"north","name":"NORTH","description":"Sen…
+2025-08-06 04:05:16.43
+008cd8f3
+User
+9:05:16 AM [express] GET /api/teams/my 200 in 399ms :: []
+2025-08-06 04:05:17.65
+008cd8f3
+User
+9:05:17 AM [express] GET /api/units/north/modules 304 in 139ms :: [{"id":"1.1","unitId":"north","tit…
+2025-08-06 04:05:17.67
+008cd8f3
+User
+9:05:17 AM [express] GET /api/auth/user 200 in 138ms :: {"id":"45861353","email":"jmlo@ssdmo.org","f…
+2025-08-06 04:05:17.87
+008cd8f3
+User
+9:05:17 AM [express] GET /api/progress/user/north 200 in 148ms :: []
+2025-08-06 04:05:19.33
+008cd8f3
+User
+9:05:19 AM [express] GET /api/auth/user 304 in 137ms :: {"id":"45861353","email":"jmlo@ssdmo.org","f…
+2025-08-06 04:05:19.33
+008cd8f3
+User
+9:05:19 AM [express] GET /api/units/north/modules 304 in 134ms :: [{"id":"1.1","unitId":"north","tit…
+2025-08-06 04:05:19.51
+008cd8f3
+User
+9:05:19 AM [express] GET /api/progress/user/north 304 in 138ms :: []
+2025-08-06 05:44:38.33
+008cd8f3
+System
+starting up user application
+2025-08-06 05:44:38.54
+008cd8f3
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+2025-08-06 05:44:40.84
+008cd8f3
+User
+> rest-express@1.0.0 start
+2025-08-06 05:44:40.84
+008cd8f3
+User
+> NODE_ENV=production node dist/index.js
+2025-08-06 06:55:41.18
+008cd8f3
+System
+system: received signal terminated
+2025-08-06 06:57:45.62
+008cd8f3
+System
+starting up user application
+2025-08-06 06:57:46.05
+008cd8f3
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+2025-08-06 06:57:48.20
+008cd8f3
+User
+> rest-express@1.0.0 start
