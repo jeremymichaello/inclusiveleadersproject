@@ -160,14 +160,9 @@ export default function Unit() {
                   </span>
                 </div>
                 <button
-                  onClick={async () => {
-                    try {
-                      await fetch('/api/logout', { method: 'POST' });
-                      window.location.href = '/';
-                    } catch (error) {
-                      console.error('Logout failed:', error);
-                      window.location.href = '/';
-                    }
+                  onClick={() => {
+                    // Use Replit's logout endpoint directly
+                    window.location.href = '/api/logout';
                   }}
                   className="px-3 py-1 rounded-lg text-xs transition-all hover:scale-105"
                   style={{

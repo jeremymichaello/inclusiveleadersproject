@@ -93,14 +93,9 @@ export default function NavigationHeader() {
               )}
             </div>
             <Button
-              onClick={async () => {
-                try {
-                  await fetch('/api/logout', { method: 'POST' });
-                  window.location.href = '/';
-                } catch (error) {
-                  console.error('Logout failed:', error);
-                  window.location.href = '/';
-                }
+              onClick={() => {
+                // Use Replit's logout endpoint directly
+                window.location.href = '/api/logout';
               }}
               variant="ghost"
               size="sm"
