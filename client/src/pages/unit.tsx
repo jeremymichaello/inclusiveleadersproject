@@ -145,27 +145,24 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
           
           {/* Progress Info and User Controls */}
           {isAuthenticated ? (
-            <div className="flex flex-col gap-1 text-right" style={{ marginRight: '1.5in' }}>
-              <div 
-                className="px-3 py-1 rounded-lg text-xs transition-all hover:scale-105 mb-2"
-                style={{
-                  backgroundColor: 'rgba(255, 248, 230, 0.9)',
-                  border: '2px solid #8B4513',
-                  color: '#5D2E0F',
-                  fontFamily: 'Playfair Display, serif',
-                  fontWeight: 600,
-                  boxShadow: '0 2px 4px rgba(139, 69, 19, 0.3)',
-                  display: 'inline-block',
-                  minWidth: '80px',
-                  textAlign: 'center'
-                }}
-              >
-                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.75rem' }}>Progress: </span>
-                <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '0.75rem' }}>
-                  {completedCount}/8
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
+            <div className="flex flex-col gap-2 text-right" style={{ marginRight: '1.5in' }}>
+              {/* Top line: Progress and Logout buttons */}
+              <div className="flex items-center gap-3 justify-end">
+                <div 
+                  className="px-3 py-1 rounded-lg text-xs"
+                  style={{
+                    backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                    border: '2px solid #8B4513',
+                    color: '#5D2E0F',
+                    fontFamily: 'Playfair Display, serif',
+                    fontWeight: 600,
+                    boxShadow: '0 2px 4px rgba(139, 69, 19, 0.3)',
+                    display: 'inline-block',
+                    textAlign: 'center'
+                  }}
+                >
+                  Progress: {completedCount}/8
+                </div>
                 <button
                   onClick={() => {
                     // Clear local storage first
@@ -200,7 +197,15 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                 >
                   Logout
                 </button>
-                <div className="flex items-center gap-2 px-2 py-1 rounded-full" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '1px solid #8B4513' }}>
+              </div>
+              
+              {/* Bottom line: User's name stretched */}
+              <div className="flex items-center justify-end">
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full" style={{ 
+                  backgroundColor: 'rgba(255, 248, 230, 0.9)', 
+                  border: '1px solid #8B4513',
+                  minWidth: '140px'
+                }}>
                   <div className="w-5 h-5 bg-amber-700 rounded-full flex items-center justify-center">
                     {(user as any)?.profileImageUrl ? (
                       <img
@@ -218,7 +223,8 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                     fontFamily: 'Playfair Display, serif',
                     fontSize: '0.75rem',
                     color: '#5D2E0F',
-                    fontWeight: 600
+                    fontWeight: 600,
+                    flex: 1
                   }}>
                     {(user as any)?.firstName} {(user as any)?.lastName}
                   </span>
