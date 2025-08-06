@@ -35,7 +35,7 @@ export function AuthModal({
     setIsAuthenticating(true);
     setAuthStep('authenticating');
     
-    // Create a full-screen branded overlay to cover the Replit page
+    // Create a full-screen branded overlay that will completely cover the Replit auth page
     const overlay = document.createElement('div');
     overlay.id = 'auth-overlay';
     overlay.innerHTML = `
@@ -45,51 +45,95 @@ export function AuthModal({
         left: 0;
         width: 100vw;
         height: 100vh;
-        background: linear-gradient(135deg, rgba(255, 248, 230, 0.98) 0%, rgba(255, 243, 210, 0.95) 100%);
+        background: linear-gradient(135deg, rgba(255, 248, 230, 0.99) 0%, rgba(255, 243, 210, 0.99) 100%);
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        z-index: 10000;
+        z-index: 999999;
         font-family: 'Playfair Display', serif;
+        backdrop-filter: blur(10px);
       ">
         <div style="
-          width: 80px;
-          height: 80px;
-          border: 6px solid #8B4513;
-          border-top: 6px solid transparent;
-          border-radius: 50%;
-          animation: spin 1s linear infinite;
-          margin-bottom: 30px;
-        "></div>
-        <h2 style="
-          color: #5D2E0F;
-          font-size: 2.5rem;
-          font-weight: bold;
-          margin-bottom: 20px;
+          max-width: 600px;
           text-align: center;
-        ">Connecting Your Account</h2>
-        <p style="
-          color: #8B4513;
-          font-size: 1.2rem;
-          text-align: center;
-          max-width: 500px;
-          line-height: 1.6;
-        ">Please complete authentication with ${provider === 'google' ? 'Google' : 'Microsoft'} in the next window...</p>
+          padding: 40px;
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 20px;
+          border: 3px solid #8B4513;
+          box-shadow: 0 30px 60px rgba(139, 69, 19, 0.4);
+        ">
+          <div style="
+            width: 80px;
+            height: 80px;
+            border: 6px solid #8B4513;
+            border-top: 6px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px auto;
+          "></div>
+          <h2 style="
+            color: #5D2E0F;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+          ">Almost There!</h2>
+          <p style="
+            color: #8B4513;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+          ">Connecting you with ${provider === 'google' ? 'Google' : 'Microsoft'} for secure authentication...</p>
+          <div style="
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+          ">
+            <div style="
+              width: 12px;
+              height: 12px;
+              background: #8B4513;
+              border-radius: 50%;
+              animation: bounce 1.4s ease-in-out infinite both;
+            "></div>
+            <div style="
+              width: 12px;
+              height: 12px;
+              background: #8B4513;
+              border-radius: 50%;
+              animation: bounce 1.4s ease-in-out 0.2s infinite both;
+            "></div>
+            <div style="
+              width: 12px;
+              height: 12px;
+              background: #8B4513;
+              border-radius: 50%;
+              animation: bounce 1.4s ease-in-out 0.4s infinite both;
+            "></div>
+          </div>
+        </div>
         <style>
           @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
+          }
+          @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1.2); opacity: 1; }
           }
         </style>
       </div>
     `;
     document.body.appendChild(overlay);
     
-    // Small delay to show the branded overlay, then redirect
+    // Immediately redirect to Replit auth - the overlay will cover it
     setTimeout(() => {
-      window.location.href = `/api/custom-login/${provider}`;
-    }, 800);
+      window.location.href = '/api/login';
+    }, 300);
+    
+    // Keep the overlay visible longer to ensure complete coverage
+    // It will be removed when the page reloads after successful auth
   };
 
   // Check if we're returning from authentication
