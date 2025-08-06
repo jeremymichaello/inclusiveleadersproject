@@ -122,8 +122,9 @@ export default function VideoOptimized({
         onLoadStart={handleLoadStart}
         onLoadedData={handleLoadedData}
         onError={handleError}
-        className={`w-full h-full ${stretchToFit ? 'object-fill' : 'object-cover'}`}
+        className="w-full h-full"
         style={{
+          objectFit: 'cover',
           filter: 'none',
         }}
         aria-label="Background video"
