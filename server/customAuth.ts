@@ -1,0 +1,113 @@
+import express from 'express';
+import session from 'express-session';
+import connectPg from 'connect-pg-simple';
+import { storage } from './storage';
+
+// Custom OAuth implementation that bypasses Replit Auth completely
+export function getCustomSession() {
+  const sessionTtl = 7 * 24 * 60 * 60 * 1000; // 1 week
+  const pgStore = connectPg(session);
+  const sessionStore = new pgStore({
+    conString: process.env.DATABASE_URL,
+    createTableIfMissing: false,
+    ttl: sessionTtl,
+    tableName: 'sessions',
+  });
+  
+  return session({
+    secret: process.env.SESSION_SECRET || 'fallback-secret-for-dev',
+    store: sessionStore,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: sessionTtl,
+    },
+  });
+}
+
+export async function setupCustomAuth(app: express.Express) {
+  app.set('trust proxy', 1);
+  app.use(getCustomSession());
+
+  // Custom Google OAuth endpoint
+  app.get('/api/custom-login/google', (req, res) => {
+    const googleAuthUrl = `https://accounts.google.com/oauth/authorize?` +
+      `client_id=${process.env.GOOGLE_CLIENT_ID}&` +
+      `redirect_uri=${encodeURIComponent(process.env.GOOGLE_REDIRECT_URI!)}&` +
+      `response_type=code&` +
+      `scope=openid email profile&` +
+      `access_type=offline`;
+    
+    res.redirect(googleAuthUrl);
+  });
+
+  // Google OAuth callback
+  app.get('/api/auth/google/callback', async (req, res) => {
+    const { code } = req.query;
+    
+    if (!code) {
+      return res.status(400).json({ message: 'Authorization code not found' });
+    }
+
+    try {
+      // Exchange code for access token
+      const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams({
+          client_id: process.env.GOOGLE_CLIENT_ID!,
+          client_secret: process.env.GOOGLE_CLIENT_SECRET!,
+          code: code as string,
+          grant_type: 'authorization_code',
+          redirect_uri: process.env.GOOGLE_REDIRECT_URI!,
+        }),
+      });
+
+      const tokens = await tokenResponse.json();
+      
+      if (!tokens.access_token) {
+        throw new Error('Failed to get access token');
+      }
+
+      // Get user info from Google
+      const userResponse = await fetch(
+        `https://www.googleapis.com/oauth2/v2/userinfo?access_token=${tokens.access_token}`
+      );
+      const userInfo = await userResponse.json();
+
+      // Store user in database
+      const user = await storage.upsertUser({
+        id: userInfo.id,
+        email: userInfo.email,
+        firstName: userInfo.given_name,
+        lastName: userInfo.family_name,
+        profileImageUrl: userInfo.picture,
+      });
+
+      // Create session
+      (req.session as any).user = {
+        id: user.id,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        profileImageUrl: user.profileImageUrl,
+      };
+
+      res.redirect('/');
+    } catch (error) {
+      console.error('Google OAuth error:', error);
+      res.status(500).json({ message: 'Authentication failed' });
+    }
+  });
+}
+
+export const isCustomAuthenticated: express.RequestHandler = (req, res, next) => {
+  if (req.session && (req.session as any).user) {
+    return next();
+  }
+  res.status(401).json({ message: 'Unauthorized' });
+};
