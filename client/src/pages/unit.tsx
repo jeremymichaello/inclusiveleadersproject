@@ -1,10 +1,11 @@
 import { useEffect, useState, useRef } from "react";
-// Authentication removed - public access enabled
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, PlayCircle, CheckCircle } from "lucide-react";
-// Auth utilities removed - no longer needed
+import { ArrowLeft, PlayCircle, CheckCircle, LogIn } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
+import { AuthModal } from "@/components/auth-modal";
+import { Button } from "@/components/ui/button";
 import { Module, UserProgress } from '@shared/schema';
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scrollbar';
@@ -18,9 +19,10 @@ import westPlate from "@assets/image_1754395035321.png";
 
 export default function Unit() {
   const { unitId } = useParams();
-  // Public access enabled - no authentication required
   const { toast } = useToast();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const [currentModuleIndex, setCurrentModuleIndex] = useState(0);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { data: modules = [] } = useQuery<Module[]>({
@@ -31,6 +33,7 @@ export default function Unit() {
   const { data: userProgress = [] } = useQuery<UserProgress[]>({
     queryKey: ["/api/progress/user", unitId],
     retry: false,
+    enabled: isAuthenticated,
   });
 
   const getUnitInfo = (id: string) => {
@@ -44,8 +47,8 @@ export default function Unit() {
   };
 
   const unit = getUnitInfo(unitId || "");
-  const progressMap = new Map(userProgress.map(p => [p.moduleId, p]));
-  const completedCount = userProgress.filter(p => p.completed).length;
+  const progressMap = new Map(userProgress?.map(p => [p.moduleId, p]) || []);
+  const completedCount = userProgress?.filter(p => p.completed).length || 0;
   
   // Get the appropriate plate image based on unit
   const getPlateImage = () => {
@@ -129,21 +132,39 @@ export default function Unit() {
             />
           </div>
           
-          {/* Progress Info */}
-          <div className="flex flex-col gap-1 text-right">
-            <div>
-              <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.875rem' }}>Progress: </span>
-              <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '1rem' }}>
-                {completedCount}/8
-              </span>
+          {/* Progress Info or Sign In Button */}
+          {isAuthenticated ? (
+            <div className="flex flex-col gap-1 text-right">
+              <div>
+                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.875rem' }}>Progress: </span>
+                <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '1rem' }}>
+                  {completedCount}/8
+                </span>
+              </div>
+              <div>
+                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.875rem' }}>Duration: </span>
+                <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '1rem' }}>
+                  8 hours
+                </span>
+              </div>
             </div>
-            <div>
-              <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.875rem' }}>Duration: </span>
-              <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '1rem' }}>
-                8 hours
-              </span>
-            </div>
-          </div>
+          ) : (
+            <button
+              onClick={() => setShowAuthModal(true)}
+              className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+              style={{
+                backgroundColor: '#8B4513',
+                color: '#FFF8E6',
+                fontFamily: 'Playfair Display, serif',
+                fontWeight: 600,
+                border: '2px solid #5D2E0F',
+                boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)'
+              }}
+            >
+              <LogIn className="h-4 w-4" />
+              Sign In
+            </button>
+          )}
         </div>
       </div>
 
@@ -266,11 +287,18 @@ export default function Unit() {
                   
                   {/* Module Action Button */}
                   <div className="flex justify-center mt-6">
-                    <Link href={`/module/${module.id}`}>
-                      <button className="px-8 py-3 rounded-lg font-medium transition-all hover:scale-105"
-                              style={{ 
-                                backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
-                                color: '#FFF8E6',
+                    <button 
+                      onClick={() => {
+                        if (!isAuthenticated) {
+                          setShowAuthModal(true);
+                        } else {
+                          window.location.href = `/module/${module.id}`;
+                        }
+                      }}
+                      className="px-8 py-3 rounded-lg font-medium transition-all hover:scale-105"
+                      style={{ 
+                        backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
+                        color: '#FFF8E6',
                                 fontFamily: 'Playfair Display, serif',
                                 fontSize: '1.25rem',
                                 border: '3px solid #5D2E0F',
@@ -278,7 +306,6 @@ export default function Unit() {
                               }}>
                         {isCompleted ? 'Review Module' : progress ? 'Continue Learning' : 'Start Module'}
                       </button>
-                    </Link>
                   </div>
                 </div>
               </div>
@@ -294,6 +321,14 @@ export default function Unit() {
         currentModule={currentModuleIndex}
         onModuleChange={handleScroll}
         modulePrefix={modulePrefix}
+      />
+
+      {/* Authentication Modal */}
+      <AuthModal 
+        open={showAuthModal}
+        onOpenChange={setShowAuthModal}
+        title="Sign in to Start Module"
+        description="Please sign in with your Google or Microsoft account to save your progress and access the learning modules."
       />
     </div>
   );

@@ -1,18 +1,14 @@
-// Authentication completely removed - public access only
-
-interface User {
-  id: string;
-  email: string;
-  firstName?: string;
-  lastName?: string;
-  profileImageUrl?: string;
-}
+import { useQuery } from "@tanstack/react-query";
 
 export function useAuth() {
-  // Return mock values for compatibility - no actual authentication
+  const { data: user, isLoading } = useQuery({
+    queryKey: ["/api/auth/user"],
+    retry: false,
+  });
+
   return {
-    user: null,
-    isLoading: false,
-    isAuthenticated: false,
+    user,
+    isLoading,
+    isAuthenticated: !!user,
   };
 }
