@@ -46,21 +46,8 @@ export default function NavigationHeader() {
              boxShadow: 'inset 0 2px 10px rgba(0,0,0,0.7)'
            }} />
       
-      {/* ILP ornamental overlay - above leather, closer to content */}
-      <div 
-        className="absolute inset-0 z-[10]"
-        style={{
-          backgroundImage: `url(${headerOverlayImage})`,
-          backgroundPosition: 'center center',
-          backgroundSize: 'auto 80px',
-          backgroundRepeat: 'no-repeat',
-          opacity: 0.9,
-          filter: 'brightness(1.5) contrast(1.2) saturate(1.3)'
-        }}
-      />
-      
-      {/* Content container with highest z-index */}
-      <div className="container mx-auto px-4 relative z-[20]">
+      {/* Content container */}
+      <div className="container mx-auto px-4 relative z-[10]">
         <div className="flex items-center justify-between h-16">
           {/* Logo/Brand */}
           <Link href="/">
@@ -128,6 +115,19 @@ export default function NavigationHeader() {
           </div>
         </div>
       </div>
+      
+      {/* ILP ornamental overlay - frontmost layer */}
+      <div 
+        className="absolute inset-0 z-[30] pointer-events-none"
+        style={{
+          backgroundImage: `url(${headerOverlayImage})`,
+          backgroundPosition: 'center center',
+          backgroundSize: 'auto 80px',
+          backgroundRepeat: 'no-repeat',
+          opacity: 0.9,
+          filter: 'brightness(1.5) contrast(1.2) saturate(1.3)'
+        }}
+      />
     </nav>
   );
 }
