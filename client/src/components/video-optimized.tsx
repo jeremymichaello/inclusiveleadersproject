@@ -126,6 +126,8 @@ export default function VideoOptimized({
         style={{
           objectFit: 'cover',
           filter: 'none',
+          transform: 'scale(1.15)',
+          transformOrigin: '45% 45%',
         }}
         aria-label="Background video"
       />
