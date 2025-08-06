@@ -111,14 +111,14 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   const currentModuleIndex = currentModule;
   
   return (
-    <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 h-12 z-[9999] flex items-center">
-      {/* Left Arrow Control - Bigger and More Visible */}
+    <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 h-16 z-[9999] flex items-center">
+      {/* Left Arrow Control - 2X Size */}
       <div 
-        className="flex-shrink-0 w-24 h-24 cursor-pointer transition-all duration-300 hover:scale-125 group mr-6"
+        className="flex-shrink-0 w-32 h-32 cursor-pointer transition-all duration-300 hover:scale-110 group mr-4"
         onClick={handleLeftArrow}
         title="Previous module"
         style={{
-          opacity: currentModule > 0 ? 1 : 0.5,
+          opacity: currentModule > 0 ? 1 : 0.4,
           pointerEvents: currentModule > 0 ? 'auto' : 'none'
         }}
       >
@@ -128,17 +128,17 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
           className="w-full h-full object-contain transition-all duration-300"
           style={{
             filter: currentModule > 0 
-              ? 'drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4)) brightness(1.2) saturate(1.2)' 
-              : 'drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3)) brightness(0.6)',
-            transform: currentModule > 0 ? 'scale(1)' : 'scale(0.85)'
+              ? 'drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5)) brightness(1.3) saturate(1.3)' 
+              : 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) brightness(0.5) grayscale(0.5)',
+            transform: currentModule > 0 ? 'scale(1)' : 'scale(0.8)'
           }}
         />
       </div>
 
-      {/* Main Scrollbar Track - Shorter */}
+      {/* Main Scrollbar Track - Compact and Centered */}
       <div 
         ref={trackRef}
-        className="w-96 h-12"
+        className="relative w-80 h-12"
         onClick={handleTrackClick}
         style={{
           cursor: isDragging ? 'grabbing' : 'pointer',
@@ -158,33 +158,33 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
       
 
       
-      {/* Calligraphy Text that appears as pen moves - Starting on scrollbar */}
+      {/* Calligraphy Text that appears as pen moves - Starts directly on scrollbar */}
       <div 
-        className="absolute inset-0 flex items-center overflow-hidden"
+        className="absolute inset-0 flex items-center overflow-hidden rounded"
         style={{
           pointerEvents: 'none'
         }}
       >
         <div
-          className="absolute left-0 flex items-center h-full"
+          className="absolute left-0 top-0 bottom-0 flex items-center"
           style={{
             width: `${scrollProgress}%`,
             overflow: 'hidden',
             transition: 'width 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
-            paddingLeft: '8px'
+            paddingLeft: '4px'
           }}
         >
           <span 
             style={{
               fontFamily: '"Playfair Display", serif',
-              fontSize: '16px',
+              fontSize: '14px',
               fontWeight: 700,
               fontStyle: 'italic',
               color: '#5D2E0F',
-              letterSpacing: '0.5px',
-              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.5)',
+              letterSpacing: '0.3px',
+              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.6)',
               whiteSpace: 'nowrap',
-              lineHeight: '1'
+              lineHeight: '48px'
             }}
           >
             Welcome to the Inclusive Leaders Project at the Special School District of St. Louis County
@@ -266,13 +266,13 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
       </div>
       </div>
 
-      {/* Right Arrow Control - Bigger and More Visible */}
+      {/* Right Arrow Control - 2X Size */}
       <div 
-        className="flex-shrink-0 w-24 h-24 cursor-pointer transition-all duration-300 hover:scale-125 group ml-6"
+        className="flex-shrink-0 w-32 h-32 cursor-pointer transition-all duration-300 hover:scale-110 group ml-4"
         onClick={handleRightArrow}
         title="Next module"
         style={{
-          opacity: currentModule < totalModules - 1 ? 1 : 0.5,
+          opacity: currentModule < totalModules - 1 ? 1 : 0.4,
           pointerEvents: currentModule < totalModules - 1 ? 'auto' : 'none'
         }}
       >
@@ -282,9 +282,9 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
           className="w-full h-full object-contain transition-all duration-300"
           style={{
             filter: currentModule < totalModules - 1 
-              ? 'drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4)) brightness(1.2) saturate(1.2)' 
-              : 'drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3)) brightness(0.6)',
-            transform: currentModule < totalModules - 1 ? 'scale(1)' : 'scale(0.85)'
+              ? 'drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5)) brightness(1.3) saturate(1.3)' 
+              : 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) brightness(0.5) grayscale(0.5)',
+            transform: currentModule < totalModules - 1 ? 'scale(1)' : 'scale(0.8)'
           }}
         />
       </div>
