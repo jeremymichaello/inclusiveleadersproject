@@ -111,10 +111,10 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   const currentModuleIndex = currentModule;
   
   return (
-    <div className="fixed bottom-8 left-4 right-4 h-10 z-[9999] flex items-center">
-      {/* Left Arrow Control */}
+    <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 h-12 z-[9999] flex items-center">
+      {/* Left Arrow Control - Bigger and More Visible */}
       <div 
-        className="flex-shrink-0 w-16 h-16 cursor-pointer transition-all duration-300 hover:scale-110 group"
+        className="flex-shrink-0 w-24 h-24 cursor-pointer transition-all duration-300 hover:scale-125 group mr-6"
         onClick={handleLeftArrow}
         title="Previous module"
         style={{
@@ -128,17 +128,17 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
           className="w-full h-full object-contain transition-all duration-300"
           style={{
             filter: currentModule > 0 
-              ? 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) brightness(1.1)' 
-              : 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) brightness(0.7)',
-            transform: currentModule > 0 ? 'scale(1)' : 'scale(0.9)'
+              ? 'drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4)) brightness(1.2) saturate(1.2)' 
+              : 'drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3)) brightness(0.6)',
+            transform: currentModule > 0 ? 'scale(1)' : 'scale(0.85)'
           }}
         />
       </div>
 
-      {/* Main Scrollbar Track */}
+      {/* Main Scrollbar Track - Shorter */}
       <div 
         ref={trackRef}
-        className="flex-1 h-10 mx-4"
+        className="w-96 h-12"
         onClick={handleTrackClick}
         style={{
           cursor: isDragging ? 'grabbing' : 'pointer',
@@ -158,32 +158,33 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
       
 
       
-      {/* Calligraphy Text that appears as pen moves */}
+      {/* Calligraphy Text that appears as pen moves - Starting on scrollbar */}
       <div 
-        className="absolute inset-0 flex items-center justify-center overflow-hidden"
+        className="absolute inset-0 flex items-center overflow-hidden"
         style={{
           pointerEvents: 'none'
         }}
       >
         <div
-          className="absolute left-0 flex items-center"
+          className="absolute left-0 flex items-center h-full"
           style={{
             width: `${scrollProgress}%`,
             overflow: 'hidden',
             transition: 'width 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
-            paddingLeft: '20px'
+            paddingLeft: '8px'
           }}
         >
           <span 
             style={{
               fontFamily: '"Playfair Display", serif',
-              fontSize: '20px',
+              fontSize: '16px',
               fontWeight: 700,
               fontStyle: 'italic',
               color: '#5D2E0F',
               letterSpacing: '0.5px',
               textShadow: '1px 1px 2px rgba(139, 69, 19, 0.5)',
-              whiteSpace: 'nowrap'
+              whiteSpace: 'nowrap',
+              lineHeight: '1'
             }}
           >
             Welcome to the Inclusive Leaders Project at the Special School District of St. Louis County
@@ -265,9 +266,9 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
       </div>
       </div>
 
-      {/* Right Arrow Control */}
+      {/* Right Arrow Control - Bigger and More Visible */}
       <div 
-        className="flex-shrink-0 w-16 h-16 cursor-pointer transition-all duration-300 hover:scale-110 group"
+        className="flex-shrink-0 w-24 h-24 cursor-pointer transition-all duration-300 hover:scale-125 group ml-6"
         onClick={handleRightArrow}
         title="Next module"
         style={{
@@ -281,9 +282,9 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
           className="w-full h-full object-contain transition-all duration-300"
           style={{
             filter: currentModule < totalModules - 1 
-              ? 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) brightness(1.1)' 
-              : 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) brightness(0.7)',
-            transform: currentModule < totalModules - 1 ? 'scale(1)' : 'scale(0.9)'
+              ? 'drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4)) brightness(1.2) saturate(1.2)' 
+              : 'drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3)) brightness(0.6)',
+            transform: currentModule < totalModules - 1 ? 'scale(1)' : 'scale(0.85)'
           }}
         />
       </div>
