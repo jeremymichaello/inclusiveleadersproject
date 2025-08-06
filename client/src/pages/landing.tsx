@@ -17,11 +17,11 @@ export default function Landing() {
       
       {/* ENTER Button - Moved down and left, doubled size */}
       <div className="fixed top-16 right-16 z-30">
-        <Link href="/north">
+        <Link href="/dashboard">
           <button
             type="button"
             className="transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
-            aria-label="Explore Units"
+            aria-label="Enter Dashboard"
           >
             <img 
               src={enterStarImage} 
