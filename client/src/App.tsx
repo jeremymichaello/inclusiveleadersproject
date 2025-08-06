@@ -43,24 +43,74 @@ function Router() {
       <Route path="/module/:moduleId" component={ModulePage} />
       <Route path="/auth" component={AuthPage} />
       
-      {/* Protected routes - require authentication only for unit pages */}
+      {/* Unit pages with different routing - these support both /north, /east, /south, /west shortcuts */}
+      <Route path="/north" component={() => <UnitPage unitId="north" />} />
+      <Route path="/east" component={() => <UnitPage unitId="east" />} />
+      <Route path="/south" component={() => <UnitPage unitId="south" />} />
+      <Route path="/west" component={() => <UnitPage unitId="west" />} />
       <ProtectedRoute path="/unit/:unitId" component={UnitPage} />
       
       {/* Protected dashboard and feature routes */}
-      <Suspense fallback={LoadingFallback}>
-        <ProtectedRoute path="/dashboard" component={Dashboard} />
-        <ProtectedRoute path="/team-setup" component={TeamSetup} />
-        <ProtectedRoute path="/my-notes" component={MyNotes} />
-        <ProtectedRoute path="/team" component={Team} />
-        <ProtectedRoute path="/analytics" component={Analytics} />
-        <ProtectedRoute path="/admin-analytics" component={AdminAnalytics} />
-        <ProtectedRoute path="/ai-analytics" component={AIAnalytics} />
-        <ProtectedRoute path="/realtime-analytics" component={RealTimeAnalytics} />
-        <ProtectedRoute path="/team-analytics" component={TeamAnalytics} />
-        <ProtectedRoute path="/gamification" component={Gamification} />
-        <ProtectedRoute path="/leadership-styles-comparison" component={LeadershipStylesComparison} />
-        <ProtectedRoute path="/help" component={Help} />
-      </Suspense>
+      <Route path="/dashboard">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/dashboard" component={() => <Dashboard />} />
+        </Suspense>
+      </Route>
+      <Route path="/team-setup">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/team-setup" component={() => <TeamSetup />} />
+        </Suspense>
+      </Route>
+      <Route path="/my-notes">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/my-notes" component={() => <MyNotes />} />
+        </Suspense>
+      </Route>
+      <Route path="/team">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/team" component={() => <Team />} />
+        </Suspense>
+      </Route>
+      <Route path="/analytics">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/analytics" component={() => <Analytics />} />
+        </Suspense>
+      </Route>
+      <Route path="/admin-analytics">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/admin-analytics" component={() => <AdminAnalytics />} />
+        </Suspense>
+      </Route>
+      <Route path="/ai-analytics">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/ai-analytics" component={() => <AIAnalytics />} />
+        </Suspense>
+      </Route>
+      <Route path="/realtime-analytics">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/realtime-analytics" component={() => <RealTimeAnalytics />} />
+        </Suspense>
+      </Route>
+      <Route path="/team-analytics">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/team-analytics" component={() => <TeamAnalytics />} />
+        </Suspense>
+      </Route>
+      <Route path="/gamification">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/gamification" component={() => <Gamification />} />
+        </Suspense>
+      </Route>
+      <Route path="/leadership-styles-comparison">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/leadership-styles-comparison" component={() => <LeadershipStylesComparison />} />
+        </Suspense>
+      </Route>
+      <Route path="/help">
+        <Suspense fallback={LoadingFallback}>
+          <ProtectedRoute path="/help" component={() => <Help />} />
+        </Suspense>
+      </Route>
       
       {/* 404 Not Found Route */}
       <Suspense fallback={LoadingFallback}>

@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, PlayCircle, CheckCircle, LogIn } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/use-auth";
 import { AuthModal } from "@/components/auth-modal";
 import { Button } from "@/components/ui/button";
 import { Module, UserProgress } from '@shared/schema';
@@ -18,10 +18,16 @@ import southPlate from "@assets/image_1754395023243.png";
 import westPlate from "@assets/image_1754395035321.png";
 
 
-export default function Unit() {
-  const { unitId } = useParams();
+interface UnitProps {
+  unitId?: string;
+}
+
+export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
+  const { unitId: paramUnitId } = useParams();
+  const unitId = propUnitId || paramUnitId;
   const { toast } = useToast();
-  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
+  const { user, isLoading: authLoading } = useAuth();
+  const isAuthenticated = !!user;
   const [currentModuleIndex, setCurrentModuleIndex] = useState(0);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
