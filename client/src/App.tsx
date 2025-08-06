@@ -13,6 +13,7 @@ import Landing from "@/pages/landing";
 import UnitPage from "@/pages/unit";
 import ModulePage from "@/pages/module";
 import AuthPage from "@/pages/auth-page";
+import ResetPasswordPage from "@/pages/reset-password";
 
 // Lazy load all other pages for better performance
 const Dashboard = lazy(() => import("@/pages/dashboard"));
@@ -42,6 +43,7 @@ function Router() {
       <Route path="/" component={Landing} />
       <Route path="/module/:moduleId" component={ModulePage} />
       <Route path="/auth" component={AuthPage} />
+      <Route path="/reset-password" component={ResetPasswordPage} />
       
       {/* Unit pages with different routing - these support both /north, /east, /south, /west shortcuts */}
       <Route path="/north" component={() => <UnitPage unitId="north" />} />

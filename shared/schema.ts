@@ -38,6 +38,8 @@ export const users = pgTable("users", {
   leadershipTestScore: integer("leadership_test_score"),
   leadershipTestData: jsonb("leadership_test_data"), // Store test responses
   accountStatus: varchar("account_status", { length: 20 }).default("pending"), // "pending", "active", "disabled"
+  resetToken: varchar("reset_token"),
+  resetTokenExpiry: timestamp("reset_token_expiry"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

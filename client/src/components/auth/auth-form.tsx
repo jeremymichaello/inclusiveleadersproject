@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
 import { LeadershipTest } from "@/components/auth/leadership-test";
+import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
 import { queryClient } from "@/lib/queryClient";
 
 const loginSchema = z.object({
@@ -32,7 +33,7 @@ interface AuthFormProps {
 }
 
 export function AuthForm({ onSuccess }: AuthFormProps) {
-  const [mode, setMode] = useState<"login" | "register" | "leadership-test">("login");
+  const [mode, setMode] = useState<"login" | "register" | "leadership-test" | "forgot-password">("login");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [pendingUserId, setPendingUserId] = useState<string | null>(null);
@@ -158,6 +159,14 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
     }
   };
 
+  if (mode === "forgot-password") {
+    return (
+      <ForgotPasswordForm 
+        onBack={() => setMode("login")} 
+      />
+    );
+  }
+
   if (mode === "leadership-test") {
     return (
       <div className="w-full max-w-2xl mx-auto">
@@ -224,6 +233,16 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                 {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Sign In
               </Button>
+              
+              <div className="text-center">
+                <button
+                  type="button"
+                  onClick={() => setMode("forgot-password")}
+                  className="text-sm text-blue-600 hover:text-blue-800 underline"
+                >
+                  Forgot your password?
+                </button>
+              </div>
             </form>
           ) : (
             <form onSubmit={registerForm.handleSubmit(handleRegister)} className="space-y-4">

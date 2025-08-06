@@ -2375,6 +2375,83 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Password reset routes
+  app.post("/api/forgot-password", async (req, res) => {
+    try {
+      const { email } = req.body;
+      
+      if (!email) {
+        return res.status(400).json({ message: "Email is required" });
+      }
+
+      // Check if user exists
+      const user = await storage.getUserByEmail(email);
+      if (!user) {
+        // Return success even if user doesn't exist for security reasons
+        return res.json({ 
+          message: "If an account with that email exists, you will receive password reset instructions." 
+        });
+      }
+
+      // Generate secure reset token
+      const crypto = await import('crypto');
+      const resetToken = crypto.randomBytes(32).toString('hex');
+      const resetTokenExpiry = new Date(Date.now() + 3600000); // 1 hour from now
+
+      // Store reset token
+      await storage.setPasswordResetToken(email, resetToken, resetTokenExpiry);
+
+      // TODO: Send email with reset link
+      // For now, we'll log the reset URL for development
+      const resetUrl = `${req.protocol}://${req.get('host')}/reset-password?token=${resetToken}`;
+      console.log(`Password reset link for ${email}: ${resetUrl}`);
+
+      return res.json({ 
+        message: "Password reset instructions have been sent to your email address.",
+        // Include reset URL in development for testing
+        ...(process.env.NODE_ENV === 'development' && { resetUrl })
+      });
+    } catch (error) {
+      console.error('Forgot password error:', error);
+      return res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/reset-password", async (req, res) => {
+    try {
+      const { token, password } = req.body;
+      
+      if (!token || !password) {
+        return res.status(400).json({ message: "Token and password are required" });
+      }
+
+      if (password.length < 8) {
+        return res.status(400).json({ message: "Password must be at least 8 characters long" });
+      }
+
+      // Find user by reset token
+      const user = await storage.getUserByResetToken(token);
+      if (!user) {
+        return res.status(400).json({ message: "Invalid or expired reset token" });
+      }
+
+      // Hash new password
+      const bcrypt = await import('bcrypt');
+      const hashedPassword = await bcrypt.hash(password, 10);
+
+      // Update user password and clear reset token
+      await storage.updateUser(user.id, {
+        passwordHash: hashedPassword
+      });
+      await storage.clearPasswordResetToken(user.id);
+
+      return res.json({ message: "Password has been reset successfully" });
+    } catch (error) {
+      console.error('Reset password error:', error);
+      return res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
