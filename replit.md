@@ -9,6 +9,20 @@ The application is built as a full-stack solution using React with TypeScript fo
 ## Recent Changes
 
 ### August 6, 2025
+- **Leather Texture Top Banners**: Applied consistent leather texture styling to unit and module page headers
+  - Added leather texture background to unit landing page top banners
+  - Applied same texture to module page title headers
+  - Matches dashboard's layered leather texture effect with gradient overlays
+  - Maintains Victorian book aesthetic across all navigation pages
+  - Uses imported leather texture asset with proper transparency and visual depth
+
+- **Horizontal Scrolling Module Pages**: Implemented page-turning navigation within individual modules
+  - Created ModuleHorizontalScrollbar component with Victorian styling and pen cursor
+  - Restructured modules with horizontal sections: Overview, Learning Objectives, Content, Activities, Reflection, Completion
+  - Added 3D card effects and smooth page-turning animations matching unit pages
+  - Section indicators show current position and allow direct navigation
+  - Maintains parchment background and consistent design language
+  - Module content now navigates horizontally like unit landing pages
 - **Replit Authentication Integration**: Switched to Replit's built-in OAuth system for real Google authentication
   - Uses Replit's secure OAuth page that handles actual Google/Microsoft sign-in
   - Maintains custom branded modal that shows before redirecting to Replit auth

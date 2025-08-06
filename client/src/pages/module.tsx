@@ -16,6 +16,7 @@ import ModuleHorizontalScrollbar from "@/components/module-horizontal-scrollbar"
 // Authentication modal removed - no longer needed
 import { Button } from "@/components/ui/button";
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
+import leatherTexture from '@assets/image_1754388545134.png';
 
 // Parchment background for all modules
 function ParchmentBackground() {
@@ -191,7 +192,11 @@ export default function Module() {
 
           <div className="p-8 text-center mb-8 rounded-lg"
                style={{ 
-                 backgroundColor: 'rgba(255, 248, 230, 0.7)',
+                 background: `
+                   linear-gradient(rgba(255, 248, 230, 0.9), rgba(255, 243, 210, 0.85)),
+                   linear-gradient(rgba(20, 15, 10, 0.2), rgba(20, 15, 10, 0.2)),
+                   url(${leatherTexture}) center center / cover no-repeat
+                 `,
                  border: '2px solid #8B4513',
                  boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
                }}>
