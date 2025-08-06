@@ -102,14 +102,14 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
            backgroundAttachment: 'fixed'
          }}>
       {/* Top Banner */}
-      <div className="relative z-20 w-full flex-shrink-0 pt-[0px] pb-[0px]"
+      <div className="relative z-20 w-full flex-shrink-0"
            style={{ 
              background: `url(${leatherTexture}) center center / cover no-repeat`,
              borderBottom: '3px solid #8B4513',
              boxShadow: '0 4px 12px rgba(139, 69, 19, 0.4)',
              minHeight: '160px',
-             paddingTop: '20px',
-             paddingBottom: '20px'
+             paddingTop: '0px',
+             paddingBottom: '0px'
            }}>
         <div className="flex items-center justify-between px-6 h-full">
           {/* Back Button */}
