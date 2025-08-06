@@ -22,18 +22,22 @@ export async function setupTempAuth(app: express.Express) {
   // Temporary demo authentication endpoint
   app.get('/api/temp-auth/demo', async (req, res) => {
     try {
-      console.log('Creating demo user for authentication...');
+      console.log('Processing demo authentication...');
       
-      // Create a demo user
+      // Always use the same demo user ID for consistency
+      const demoUserId = 'demo-user-001';
+      const demoEmail = `demo-${Date.now()}@inclusive-leaders.edu`;
+      
+      // Create or update demo user
       const demoUser = await storage.upsertUser({
-        id: 'demo-user-' + Date.now(),
-        email: 'demo@inclusive-leaders.edu',
+        id: demoUserId,
+        email: demoEmail,
         firstName: 'Demo',
         lastName: 'User',
         profileImageUrl: 'https://ui-avatars.com/api/?name=Demo+User&background=8B4513&color=fff',
       });
 
-      console.log('Demo user created:', demoUser);
+      console.log('Demo user ready:', demoUser);
 
       // Store user in session
       (req.session as any).user = demoUser;
