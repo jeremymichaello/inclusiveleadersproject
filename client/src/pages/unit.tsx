@@ -145,7 +145,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
           
           {/* Progress Info and User Controls */}
           {isAuthenticated ? (
-            <div className="flex flex-col gap-1 text-right" style={{ marginRight: '1.8in' }}>
+            <div className="flex flex-col gap-1 text-right" style={{ marginRight: '1.5in' }}>
               <div className="flex items-center gap-3 mb-2">
                 <div className="flex items-center gap-2 px-2 py-1 rounded-full" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '1px solid #8B4513' }}>
                   <div className="w-5 h-5 bg-amber-700 rounded-full flex items-center justify-center">
@@ -205,15 +205,22 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                   Logout
                 </button>
               </div>
-              <div style={{ 
-                backgroundColor: 'rgba(255, 248, 230, 0.9)', 
-                padding: '4px 8px', 
-                borderRadius: '6px',
-                border: '1px solid #8B4513',
-                boxShadow: '0 1px 3px rgba(139, 69, 19, 0.2)'
-              }}>
-                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.875rem' }}>Progress: </span>
-                <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '1rem' }}>
+              <div 
+                className="px-3 py-1 rounded-lg text-xs transition-all hover:scale-105"
+                style={{
+                  backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                  border: '2px solid #8B4513',
+                  color: '#5D2E0F',
+                  fontFamily: 'Playfair Display, serif',
+                  fontWeight: 600,
+                  boxShadow: '0 2px 4px rgba(139, 69, 19, 0.3)',
+                  display: 'inline-block',
+                  minWidth: '80px',
+                  textAlign: 'center'
+                }}
+              >
+                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.75rem' }}>Progress: </span>
+                <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '0.75rem' }}>
                   {completedCount}/8
                 </span>
               </div>
