@@ -137,6 +137,7 @@ export default function Module() {
     if (!module) return [];
     
     return [
+      { name: "Introduction", component: "introduction" },
       { name: "Overview", component: "overview" },
       { name: "Learning Objectives", component: "objectives" },
       { name: "Content", component: "content" },
@@ -366,59 +367,12 @@ export default function Module() {
       
       {/* Main Content */}
       <div className="flex-1 overflow-auto">
-        <div className="p-8 text-center mb-8 rounded-lg mx-8 mt-8"
-               style={{ 
-                 background: `
-                   linear-gradient(rgba(255, 248, 230, 0.9), rgba(255, 243, 210, 0.85)),
-                   linear-gradient(rgba(20, 15, 10, 0.2), rgba(20, 15, 10, 0.2)),
-                   url(${leatherTexture}) center center / cover no-repeat
-                 `,
-                 border: '2px solid #8B4513',
-                 boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
-               }}>
-            <h1 style={{ 
-              fontFamily: 'Playfair Display, serif',
-              fontSize: '3rem',
-              fontWeight: 700,
-              color: '#5D2E0F',
-              textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
-              letterSpacing: '0.05em',
-              marginBottom: '0.5rem'
-            }}>{module?.title}</h1>
-            <p style={{ 
-              fontFamily: 'Playfair Display, serif',
-              fontSize: '1.25rem',
-              fontStyle: 'italic',
-              color: '#8B4513',
-              marginBottom: '1rem'
-            }}>{module?.description}</p>
-            
-            <div className="flex justify-center gap-8">
-              <div>
-                <span style={{ fontFamily: 'serif', color: '#8B4513' }}>Duration: </span>
-                <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>{module?.estimatedDuration || 60} min</span>
-              </div>
-              {currentProgress?.timeSpent && (
-                <div>
-                  <span style={{ fontFamily: 'serif', color: '#8B4513' }}>Time spent: </span>
-                  <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>{currentProgress.timeSpent} min</span>
-                </div>
-              )}
-              {isCompleted && (
-                <div className="flex items-center gap-1">
-                  <CheckCircle className="h-4 w-4" style={{ color: '#2ECC40' }} />
-                  <span style={{ fontFamily: 'serif', color: '#2ECC40', fontWeight: 600 }}>Completed</span>
-                </div>
-              )}
-            </div>
-          </div>
-        
         {/* Horizontal Module Sections Container */}
       <div 
         ref={containerRef}
         className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide relative"
         style={{
-          height: 'calc(100vh - 300px)',
+          height: 'calc(100vh - 180px)',
           scrollBehavior: 'smooth',
           perspective: '2000px',
           perspectiveOrigin: 'center center'
@@ -492,6 +446,74 @@ export default function Module() {
                   
                   {/* Section Content */}
                   <div className="flex-1 overflow-y-auto">
+                    {section.component === "introduction" && (
+                      <div className="space-y-6">
+                        <div className="text-center space-y-6">
+                          <h1 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '3rem',
+                            fontWeight: 700,
+                            color: '#5D2E0F',
+                            textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
+                            letterSpacing: '0.05em',
+                            marginBottom: '1rem'
+                          }}>{module?.title}</h1>
+                          
+                          <p style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.25rem',
+                            fontStyle: 'italic',
+                            color: '#8B4513',
+                            marginBottom: '2rem',
+                            lineHeight: '1.6'
+                          }}>{module?.description}</p>
+                          
+                          <div className="flex justify-center gap-8 flex-wrap">
+                            <div className="text-center">
+                              <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '1rem' }}>Duration: </span>
+                              <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, fontSize: '1rem' }}>{module?.estimatedDuration || 60} min</span>
+                            </div>
+                            {currentProgress?.timeSpent && (
+                              <div className="text-center">
+                                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '1rem' }}>Time spent: </span>
+                                <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, fontSize: '1rem' }}>{currentProgress.timeSpent} min</span>
+                              </div>
+                            )}
+                            {isCompleted && (
+                              <div className="flex items-center gap-2">
+                                <CheckCircle className="h-5 w-5" style={{ color: '#2ECC40' }} />
+                                <span style={{ fontFamily: 'serif', color: '#2ECC40', fontWeight: 600, fontSize: '1rem' }}>Completed</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        
+                        <div className="p-6 rounded-lg mt-8"
+                             style={{
+                               backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                               border: '2px solid rgba(139, 69, 19, 0.3)'
+                             }}>
+                          <h4 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.25rem',
+                            fontWeight: 600,
+                            color: '#5D2E0F',
+                            marginBottom: '1rem'
+                          }}>Welcome to this Module</h4>
+                          <p style={{ 
+                            fontFamily: 'serif',
+                            color: '#8B4513',
+                            lineHeight: '1.6',
+                            fontSize: '1rem'
+                          }}>
+                            This module will guide you through essential leadership concepts with interactive content, 
+                            practical activities, and reflective exercises. Navigate through each section using the Victorian 
+                            scrollbar below to explore different aspects of the material at your own pace.
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    
                     {section.component === "overview" && (
                       <div className="space-y-6">
                         <div style={{ 
