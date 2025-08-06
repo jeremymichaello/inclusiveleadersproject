@@ -106,14 +106,17 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
       <div className="relative z-20 w-full flex-shrink-0"
            style={{ 
              background: `
-               linear-gradient(rgba(255, 248, 230, 0.95), rgba(255, 243, 210, 0.9)),
-               linear-gradient(rgba(20, 15, 10, 0.3), rgba(20, 15, 10, 0.3)),
+               linear-gradient(rgba(255, 248, 230, 0.85), rgba(255, 243, 210, 0.80)),
+               linear-gradient(rgba(20, 15, 10, 0.2), rgba(20, 15, 10, 0.2)),
                url(${leatherTexture}) center center / cover no-repeat
              `,
              borderBottom: '3px solid #8B4513',
-             boxShadow: '0 4px 12px rgba(139, 69, 19, 0.4)'
+             boxShadow: '0 4px 12px rgba(139, 69, 19, 0.4)',
+             minHeight: '160px',
+             paddingTop: '20px',
+             paddingBottom: '20px'
            }}>
-        <div className="flex items-center justify-between px-6">
+        <div className="flex items-center justify-between px-6 h-full">
           {/* Back Button */}
           <Link href="/dashboard">
             <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
@@ -242,7 +245,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
         ref={containerRef}
         className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide relative"
         style={{
-          height: 'calc(100vh - 200px)',
+          height: 'calc(100vh - 240px)',
           scrollBehavior: 'smooth',
           perspective: '2000px',
           perspectiveOrigin: 'center center'
