@@ -16,16 +16,20 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   const [location] = useLocation();
   const trackRef = useRef<HTMLDivElement>(null);
   
-  // Show on unit landing pages (both /unit/ paths and shortcut paths like /north, /east, etc.)
-  const isUnitPage = (location.startsWith('/unit/') || location === '/north' || location === '/east' || location === '/south' || location === '/west') && !location.includes('/module/');
+  // Show on EVERY SINGLE PAGE - Victorian scroller must be on every page!
+  const isUnitPage = (location.startsWith('/unit/') || location === '/north' || location === '/east' || location === '/south' || location === '/west');
+  const isModulePage = location.startsWith('/module/');
+  const isDashboard = location === '/dashboard';
+  const isOtherPage = !isUnitPage && !isModulePage && !isDashboard;
+  const shouldShow = true; // Always show on every page
   
   useEffect(() => {
-    if (!isUnitPage) return;
+    if (!shouldShow) return;
     
     // Set progress based on current module
     const progress = totalModules > 0 ? (currentModule / (totalModules - 1)) * 100 : 0;
     setScrollProgress(Math.min(100, Math.max(0, progress)));
-  }, [isUnitPage, currentModule, totalModules]);
+  }, [shouldShow, currentModule, totalModules]);
   
   // Handle mouse move for dragging
   useEffect(() => {
@@ -57,7 +61,7 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
     }
   }, [isDragging, totalModules, onModuleChange]);
   
-  if (!isUnitPage) {
+  if (!shouldShow) {
     return null;
   }
   

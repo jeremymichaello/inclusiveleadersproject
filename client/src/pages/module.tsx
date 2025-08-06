@@ -12,7 +12,7 @@ import { Module as ModuleType, UserProgress } from '@shared/schema';
 import NoteTaking from "@/components/note-taking";
 import ModulePreview from "@/components/module-preview";
 import AchievementBadge from "@/components/achievement-badge";
-// Removed ModuleHorizontalScrollbar - all sidebar scrollers disabled
+import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scrollbar';
 // Authentication modal removed - no longer needed
 import { Button } from "@/components/ui/button";
 import { AuthModal } from "@/components/auth-modal";
@@ -365,7 +365,7 @@ export default function Module() {
       </div>
       
       {/* Main Content */}
-      <div className="flex-1 overflow-auto">
+      <div className="flex-1 overflow-auto page-flip-enter">
         <div className="p-8 text-center mb-8 rounded-lg mx-8 mt-8"
                style={{ 
                  background: `
@@ -436,7 +436,8 @@ export default function Module() {
           return (
             <div
               key={section.name}
-              className="min-w-full snap-center flex items-center justify-center p-8"
+              data-module-index={index}
+              className="min-w-full snap-center flex items-center justify-center p-8 page-flip-enter"
               style={{
                 perspective: '1000px'
               }}
@@ -723,7 +724,22 @@ export default function Module() {
         })}
       </div>
 
-      {/* All sidebar scrollers removed from website */}
+      {/* Horizontal Victorian Scroller - THE ONLY SCROLLER TYPE ALLOWED */}
+      <HorizontalVictorianScrollbar
+        totalModules={moduleSections.length}
+        currentModule={currentSectionIndex}
+        onModuleChange={(index) => {
+          setCurrentSectionIndex(index);
+          if (containerRef.current) {
+            const sectionWidth = containerRef.current.offsetWidth;
+            containerRef.current.scrollTo({
+              left: index * sectionWidth,
+              behavior: 'smooth'
+            });
+          }
+        }}
+        modulePrefix="Section"
+      />
 
       {/* Achievement badge overlay */}
       {isCompleted && (

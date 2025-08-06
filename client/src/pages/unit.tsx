@@ -94,7 +94,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
   };
 
   return (
-    <div className="relative h-screen overflow-hidden flex flex-col"
+    <div className="relative h-screen overflow-hidden flex flex-col page-flip-enter"
          style={{
            backgroundImage: `url(${parchmentBackground})`,
            backgroundSize: 'cover',
@@ -283,7 +283,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
               }}
             >
               <div
-                className={`relative transition-all transform-gpu`}
+                className={`relative transition-all transform-gpu page-flip-enter`}
                 style={{
                   width: '90%',
                   maxWidth: '700px',

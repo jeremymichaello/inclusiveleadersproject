@@ -5,7 +5,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorBoundary from "@/components/error-boundary";
-// Removed VictorianScrollbar - all sidebar scrollers disabled
+import HorizontalVictorianScrollbar from "@/components/horizontal-victorian-scrollbar";
 import { AuthProvider } from "./hooks/use-auth";
 import { ProtectedRoute } from "./lib/protected-route";
 // Eager load critical pages
@@ -207,7 +207,13 @@ function App() {
             </Suspense>
           </main>
           
-          {/* All sidebar scrollers removed from website */}
+          {/* Horizontal Victorian Scroller - THE ONLY SCROLLER ON ENTIRE WEBSITE */}
+          <HorizontalVictorianScrollbar
+            totalModules={3}
+            currentModule={0}
+            onModuleChange={() => {}}
+            modulePrefix="Page"
+          />
         </div>
         
         <Toaster />
