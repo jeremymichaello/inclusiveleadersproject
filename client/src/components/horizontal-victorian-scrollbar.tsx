@@ -111,15 +111,15 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   const currentModuleIndex = currentModule;
   
   return (
-    <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 h-32 z-[9999] flex items-center">
-      {/* Left Arrow Control - 120px */}
+    <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 h-40 z-[9999] flex items-center">
+      {/* Left Arrow Control - 160px */}
       <div 
         className="flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-110 group mr-8"
         onClick={handleLeftArrow}
         title="Previous module"
         style={{
-          width: '120px',
-          height: '120px',
+          width: '160px',
+          height: '160px',
           opacity: currentModule > 0 ? 1 : 0.4,
           pointerEvents: currentModule > 0 ? 'auto' : 'none'
         }}
@@ -269,14 +269,14 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
       </div>
       </div>
 
-      {/* Right Arrow Control - 120px */}
+      {/* Right Arrow Control - 160px */}
       <div 
         className="flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-110 group ml-8"
         onClick={handleRightArrow}
         title="Next module"
         style={{
-          width: '120px',
-          height: '120px',
+          width: '160px',
+          height: '160px',
           opacity: currentModule < totalModules - 1 ? 1 : 0.4,
           pointerEvents: currentModule < totalModules - 1 ? 'auto' : 'none'
         }}
