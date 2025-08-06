@@ -33,13 +33,18 @@ export async function setupCustomAuth(app: express.Express) {
 
   // Custom Google OAuth endpoint
   app.get('/api/custom-login/google', (req, res) => {
+    console.log('Google OAuth - Client ID:', process.env.GOOGLE_CLIENT_ID?.substring(0, 20) + '...');
+    console.log('Google OAuth - Redirect URI:', process.env.GOOGLE_REDIRECT_URI);
+    
     const googleAuthUrl = `https://accounts.google.com/oauth/authorize?` +
       `client_id=${process.env.GOOGLE_CLIENT_ID}&` +
       `redirect_uri=${encodeURIComponent(process.env.GOOGLE_REDIRECT_URI!)}&` +
       `response_type=code&` +
       `scope=openid email profile&` +
-      `access_type=offline`;
+      `access_type=offline&` +
+      `prompt=select_account`;
     
+    console.log('Redirecting to:', googleAuthUrl);
     res.redirect(googleAuthUrl);
   });
 

@@ -127,9 +127,9 @@ export function AuthModal({
     `;
     document.body.appendChild(overlay);
     
-    // Immediately redirect to Replit auth - the overlay will cover it
+    // Redirect to Google OAuth - the overlay will show loading state
     setTimeout(() => {
-      window.location.href = '/api/login';
+      window.location.href = `/api/custom-login/${provider}`;
     }, 300);
     
     // Keep the overlay visible longer to ensure complete coverage
