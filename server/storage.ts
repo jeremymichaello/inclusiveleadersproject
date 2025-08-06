@@ -39,6 +39,7 @@ import {
   extendedUserProfiles,
   offlineDataSync,
   type User,
+  type InsertUser,
   type UpsertUser,
   type Team,
   type InsertTeam,
@@ -127,11 +128,17 @@ import { db } from "./db";
 import { eq, and, desc, asc, count, inArray, gt, lt, isNull, notInArray, sql } from "drizzle-orm";
 
 export interface IStorage {
-  // User operations - mandatory for Replit Auth
+  // User operations - for local authentication
   getUser(id: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
-  createUser(user: { email: string; firstName: string; lastName: string; inviteCode: string }): Promise<User>;
+  getUserByUsername(username: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
+  updateUser(id: string, updates: Partial<User>): Promise<User>;
   upsertUser(user: UpsertUser): Promise<User>;
+  
+  // Leadership Test operations
+  getLeadershipTestQuestions(): Promise<any[]>;
+  submitLeadershipTest(userId: string, responses: Record<number, string>): Promise<any>;
   
   // Team operations
   createTeam(team: InsertTeam): Promise<Team>;
@@ -347,12 +354,22 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  async createUser(userData: { email: string; firstName: string; lastName: string; inviteCode: string }): Promise<User> {
-    const [user] = await db.insert(users).values({
-      email: userData.email,
-      firstName: userData.firstName,
-      lastName: userData.lastName,
-    }).returning();
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user;
+  }
+
+  async createUser(userData: InsertUser): Promise<User> {
+    const [user] = await db.insert(users).values(userData).returning();
+    return user;
+  }
+
+  async updateUser(id: string, updates: Partial<User>): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(users.id, id))
+      .returning();
     return user;
   }
 
@@ -369,6 +386,130 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return user;
+  }
+
+  // Leadership Test operations
+  async getLeadershipTestQuestions(): Promise<any[]> {
+    return [
+      {
+        id: 1,
+        question: "When faced with a challenging team situation, what is your natural first response?",
+        options: [
+          { value: "reflect", text: "Take time to reflect on the deeper meaning and values at stake", weight: 10 },
+          { value: "analyze", text: "Analyze the problem systematically and gather all available data", weight: 7 },
+          { value: "adapt", text: "Quickly assess what changes need to be made and pivot accordingly", weight: 8 },
+          { value: "connect", text: "Focus on understanding each person's perspective and building consensus", weight: 9 }
+        ]
+      },
+      {
+        id: 2,
+        question: "How do you prefer to make important decisions?",
+        options: [
+          { value: "intuitive", text: "Trust my intuition and inner guidance", weight: 9 },
+          { value: "data-driven", text: "Base decisions on concrete evidence and logical analysis", weight: 8 },
+          { value: "flexible", text: "Keep options open and be ready to change course as needed", weight: 7 },
+          { value: "collaborative", text: "Involve others and seek input from all stakeholders", weight: 10 }
+        ]
+      },
+      {
+        id: 3,
+        question: "What energizes you most as a leader?",
+        options: [
+          { value: "purpose", text: "Connecting work to a higher purpose and meaningful impact", weight: 10 },
+          { value: "results", text: "Achieving clear, measurable outcomes and goals", weight: 8 },
+          { value: "innovation", text: "Exploring new possibilities and creative solutions", weight: 9 },
+          { value: "relationships", text: "Building strong, supportive relationships with team members", weight: 7 }
+        ]
+      },
+      {
+        id: 4,
+        question: "When your team is struggling, you typically:",
+        options: [
+          { value: "inspire", text: "Help them reconnect with their deeper motivation and values", weight: 9 },
+          { value: "strategize", text: "Create a clear action plan with specific steps to move forward", weight: 8 },
+          { value: "experiment", text: "Encourage trying new approaches and learning from failures", weight: 7 },
+          { value: "support", text: "Provide emotional support and strengthen team bonds", weight: 10 }
+        ]
+      },
+      {
+        id: 5,
+        question: "Your greatest strength as a leader is:",
+        options: [
+          { value: "wisdom", text: "Providing perspective and helping others see the bigger picture", weight: 10 },
+          { value: "execution", text: "Getting things done efficiently and effectively", weight: 7 },
+          { value: "agility", text: "Adapting quickly to change and helping others do the same", weight: 8 },
+          { value: "empathy", text: "Understanding and connecting with people on a personal level", weight: 9 }
+        ]
+      }
+    ];
+  }
+
+  async submitLeadershipTest(userId: string, responses: Record<number, string>): Promise<any> {
+    // Calculate STAR profile based on responses
+    const scores = { spiritual: 0, tactical: 0, adaptive: 0, relational: 0 };
+    const questions = await this.getLeadershipTestQuestions();
+    
+    Object.entries(responses).forEach(([questionId, answer]) => {
+      const question = questions.find(q => q.id === parseInt(questionId));
+      if (question) {
+        const option = question.options.find((opt: any) => opt.value === answer);
+        if (option) {
+          switch (answer) {
+            case 'reflect':
+            case 'intuitive':
+            case 'purpose':
+            case 'inspire':
+            case 'wisdom':
+              scores.spiritual += option.weight;
+              break;
+            case 'analyze':
+            case 'data-driven':
+            case 'results':
+            case 'strategize':
+            case 'execution':
+              scores.tactical += option.weight;
+              break;
+            case 'adapt':
+            case 'flexible':
+            case 'innovation':
+            case 'experiment':
+            case 'agility':
+              scores.adaptive += option.weight;
+              break;
+            case 'connect':
+            case 'collaborative':
+            case 'relationships':
+            case 'support':
+            case 'empathy':
+              scores.relational += option.weight;
+              break;
+          }
+        }
+      }
+    });
+
+    // Determine primary and secondary directions
+    const sortedScores = Object.entries(scores).sort(([,a], [,b]) => b - a);
+    const primaryDirection = sortedScores[0][0];
+    const secondaryDirection = sortedScores[1][0];
+    const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+
+    // Update user with leadership test completion
+    await this.updateUser(userId, {
+      hasCompletedLeadershipTest: true,
+      leadershipTestScore: totalScore,
+      leadershipTestData: { scores, responses, primaryDirection, secondaryDirection },
+      accountStatus: 'active'
+    });
+
+    return {
+      success: true,
+      scores,
+      primaryDirection,
+      secondaryDirection,
+      totalScore,
+      profileType: `${primaryDirection.toUpperCase()}-${secondaryDirection.toUpperCase()}`
+    };
   }
 
   // Team operations
@@ -1181,9 +1322,15 @@ export class DatabaseStorage implements IStorage {
         user: {
           id: users.id,
           email: users.email,
+          username: users.username,
+          password: users.password,
           firstName: users.firstName,
           lastName: users.lastName,
           profileImageUrl: users.profileImageUrl,
+          hasCompletedLeadershipTest: users.hasCompletedLeadershipTest,
+          leadershipTestScore: users.leadershipTestScore,
+          leadershipTestData: users.leadershipTestData,
+          accountStatus: users.accountStatus,
           createdAt: users.createdAt,
           updatedAt: users.updatedAt,
         },
@@ -1597,9 +1744,15 @@ export class DatabaseStorage implements IStorage {
         user: {
           id: users.id,
           email: users.email,
+          username: users.username,
+          password: users.password,
           firstName: users.firstName,
           lastName: users.lastName,
           profileImageUrl: users.profileImageUrl,
+          hasCompletedLeadershipTest: users.hasCompletedLeadershipTest,
+          leadershipTestScore: users.leadershipTestScore,
+          leadershipTestData: users.leadershipTestData,
+          accountStatus: users.accountStatus,
           createdAt: users.createdAt,
           updatedAt: users.updatedAt
         }

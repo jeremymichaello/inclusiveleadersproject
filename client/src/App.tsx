@@ -4,14 +4,15 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-// Authentication hook removed - no longer needed
-import Starfield from "@/components/starfield";
 import ErrorBoundary from "@/components/error-boundary";
 import VictorianScrollbar from "@/components/victorian-scrollbar-simple";
+import { AuthProvider } from "./hooks/use-auth";
+import { ProtectedRoute } from "./lib/protected-route";
 // Eager load critical pages
 import Landing from "@/pages/landing";
 import UnitPage from "@/pages/unit";
 import ModulePage from "@/pages/module";
+import AuthPage from "@/pages/auth-page";
 
 // Lazy load all other pages for better performance
 const Dashboard = lazy(() => import("@/pages/dashboard"));
@@ -29,39 +30,36 @@ const LeadershipStylesComparison = lazy(() => import("@/pages/leadership-styles-
 const Help = lazy(() => import("@/pages/help"));
 
 function Router() {
-  // Authentication completely removed - all routes are public
-
   const LoadingFallback = (
     <div className="min-h-screen flex items-center justify-center bg-gray-900">
       <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-400"></div>
     </div>
   );
 
-  // No authentication checks needed
-
   return (
     <Switch>
-      {/* Public routes - available to everyone */}
-      <Route path="/" component={Landing} />
+      {/* Public auth route */}
+      <Route path="/auth" component={AuthPage} />
       
-      {/* Public unit and module routes */}
-      <Route path="/unit/:unitId" component={UnitPage} />
-      <Route path="/module/:moduleId" component={ModulePage} />
+      {/* Protected routes - require authentication */}
+      <ProtectedRoute path="/" component={Landing} />
+      <ProtectedRoute path="/unit/:unitId" component={UnitPage} />
+      <ProtectedRoute path="/module/:moduleId" component={ModulePage} />
       
-      {/* Dashboard and other feature routes */}
+      {/* Protected dashboard and feature routes */}
       <Suspense fallback={LoadingFallback}>
-        <Route path="/dashboard" component={Dashboard} />
-        <Route path="/team-setup" component={TeamSetup} />
-        <Route path="/my-notes" component={MyNotes} />
-        <Route path="/team" component={Team} />
-        <Route path="/analytics" component={Analytics} />
-        <Route path="/admin-analytics" component={AdminAnalytics} />
-        <Route path="/ai-analytics" component={AIAnalytics} />
-        <Route path="/realtime-analytics" component={RealTimeAnalytics} />
-        <Route path="/team-analytics" component={TeamAnalytics} />
-        <Route path="/gamification" component={Gamification} />
-        <Route path="/leadership-styles-comparison" component={LeadershipStylesComparison} />
-        <Route path="/help" component={Help} />
+        <ProtectedRoute path="/dashboard" component={Dashboard} />
+        <ProtectedRoute path="/team-setup" component={TeamSetup} />
+        <ProtectedRoute path="/my-notes" component={MyNotes} />
+        <ProtectedRoute path="/team" component={Team} />
+        <ProtectedRoute path="/analytics" component={Analytics} />
+        <ProtectedRoute path="/admin-analytics" component={AdminAnalytics} />
+        <ProtectedRoute path="/ai-analytics" component={AIAnalytics} />
+        <ProtectedRoute path="/realtime-analytics" component={RealTimeAnalytics} />
+        <ProtectedRoute path="/team-analytics" component={TeamAnalytics} />
+        <ProtectedRoute path="/gamification" component={Gamification} />
+        <ProtectedRoute path="/leadership-styles-comparison" component={LeadershipStylesComparison} />
+        <ProtectedRoute path="/help" component={Help} />
       </Suspense>
       
       {/* 404 Not Found Route */}
@@ -96,8 +94,9 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <ErrorBoundary>
+      <AuthProvider>
+        <TooltipProvider>
+          <ErrorBoundary>
           {/* Skip Navigation Links */}
           <div className="sr-only">
             <a href="#main-content" className="skip-link">
@@ -163,8 +162,9 @@ function App() {
         </div>
         
         <Toaster />
-        </ErrorBoundary>
-      </TooltipProvider>
+          </ErrorBoundary>
+        </TooltipProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
