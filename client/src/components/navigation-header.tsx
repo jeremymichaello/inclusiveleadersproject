@@ -116,31 +116,7 @@ export default function NavigationHeader() {
         </div>
       </div>
       
-      {/* ILP ornamental overlay - SVG version */}
-      <div className="absolute inset-0 z-[5] pointer-events-none flex items-center justify-center">
-        <svg width="400" height="60" viewBox="0 0 400 60" className="opacity-80">
-          {/* Ornamental border */}
-          <rect x="10" y="25" width="380" height="10" fill="none" stroke="#D4AF37" strokeWidth="2" rx="5"/>
-          
-          {/* Central circle with ILP */}
-          <circle cx="200" cy="30" r="25" fill="#D4AF37" stroke="#B8860B" strokeWidth="2"/>
-          <text x="200" y="38" textAnchor="middle" fill="#8B4513" fontSize="14" fontWeight="bold" fontFamily="serif">ILP</text>
-          
-          {/* Left flourishes */}
-          <path d="M50 30 Q30 15 10 30 Q30 45 50 30" fill="none" stroke="#D4AF37" strokeWidth="2"/>
-          <path d="M80 30 Q60 20 50 30 Q60 40 80 30" fill="none" stroke="#D4AF37" strokeWidth="1.5"/>
-          <path d="M120 30 Q100 22 90 30 Q100 38 120 30" fill="none" stroke="#D4AF37" strokeWidth="1.5"/>
-          
-          {/* Right flourishes */}
-          <path d="M350 30 Q370 15 390 30 Q370 45 350 30" fill="none" stroke="#D4AF37" strokeWidth="2"/>
-          <path d="M320 30 Q340 20 350 30 Q340 40 320 30" fill="none" stroke="#D4AF37" strokeWidth="1.5"/>
-          <path d="M280 30 Q300 22 310 30 Q300 38 280 30" fill="none" stroke="#D4AF37" strokeWidth="1.5"/>
-          
-          {/* Connecting elements */}
-          <line x1="145" y1="30" x2="175" y2="30" stroke="#D4AF37" strokeWidth="2"/>
-          <line x1="225" y1="30" x2="255" y2="30" stroke="#D4AF37" strokeWidth="2"/>
-        </svg>
-      </div>
+
     </nav>
   );
 }
