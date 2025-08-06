@@ -58,3 +58,6 @@ export const queryClient = new QueryClient({
     },
   },
 });
+
+// Make queryClient globally available for logout
+(window as any).queryClient = queryClient;

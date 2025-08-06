@@ -165,25 +165,26 @@ export default function Unit() {
                   </span>
                 </div>
                 <button
-                  onClick={async () => {
-                    try {
-                      // Clear any local storage data
-                      localStorage.removeItem('lastLoginEventTime');
-                      localStorage.removeItem('userLoginEvent');
-                      
-                      // Make a logout request and handle response
-                      const response = await fetch('/api/logout', {
-                        method: 'GET',
-                        credentials: 'include'
-                      });
-                      
-                      // Force redirect to landing page regardless of response
-                      window.location.href = '/';
-                    } catch (error) {
-                      console.error('Logout error:', error);
-                      // Always redirect to landing page
-                      window.location.href = '/';
+                  onClick={() => {
+                    // Clear local storage first
+                    localStorage.removeItem('lastLoginEventTime');
+                    localStorage.removeItem('userLoginEvent');
+                    
+                    // Clear all query cache to force re-fetch
+                    if (window.queryClient) {
+                      window.queryClient.clear();
                     }
+                    
+                    // Logout in background without waiting for response
+                    fetch('/api/logout', { 
+                      method: 'GET', 
+                      credentials: 'include' 
+                    }).catch(() => {
+                      // Ignore any errors - we're redirecting anyway
+                    });
+                    
+                    // Immediately redirect to landing page
+                    window.location.replace('/');
                   }}
                   className="px-3 py-1 rounded-lg text-xs transition-all hover:scale-105"
                   style={{
