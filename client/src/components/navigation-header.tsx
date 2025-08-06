@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Home, Users, BookOpen, User, FileText, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import headerOverlayImage from '@assets/25d23e3e-f6a1-4823-891e-8861de7d01f4_1754515515242.png';
 
 interface User {
   firstName?: string;
@@ -37,8 +38,20 @@ export default function NavigationHeader() {
   }
 
   return (
-    <nav className="bg-gray-800/50 backdrop-blur-sm border-b border-gray-700 sticky top-0 z-50">
-      <div className="container mx-auto px-4">
+    <nav className="relative bg-gray-800/50 backdrop-blur-sm border-b border-gray-700 sticky top-0 z-50 overflow-hidden">
+      {/* Background overlay image */}
+      <div 
+        className="absolute inset-0 z-0 opacity-30"
+        style={{
+          backgroundImage: `url(${headerOverlayImage})`,
+          backgroundPosition: 'center',
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat'
+        }}
+      />
+      
+      {/* Content container with higher z-index */}
+      <div className="container mx-auto px-4 relative z-10">
         <div className="flex items-center justify-between h-16">
           {/* Logo/Brand */}
           <Link href="/">
