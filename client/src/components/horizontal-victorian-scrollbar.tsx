@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useLocation } from 'wouter';
 import victorianPenImage from '@assets/880e3004-4063-4484-99c5-aa99c451504f_1754436004483.png';
 
@@ -12,7 +12,9 @@ interface HorizontalVictorianScrollbarProps {
 export default function HorizontalVictorianScrollbar({ totalModules, currentModule = 0, onModuleChange, modulePrefix = '1' }: HorizontalVictorianScrollbarProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolling, setIsScrolling] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const [location] = useLocation();
+  const trackRef = useRef<HTMLDivElement>(null);
   
   // Only show on unit landing pages
   const isUnitPage = location.startsWith('/unit/') && !location.includes('/module/');
@@ -25,12 +27,42 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
     setScrollProgress(Math.min(100, Math.max(0, progress)));
   }, [isUnitPage, currentModule, totalModules]);
   
+  // Handle mouse move for dragging
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isDragging || !trackRef.current || !onModuleChange) return;
+      
+      const rect = trackRef.current.getBoundingClientRect();
+      const x = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
+      const percentage = (x / rect.width) * 100;
+      
+      setScrollProgress(percentage);
+      const targetModule = Math.round((percentage / 100) * (totalModules - 1));
+      onModuleChange(targetModule);
+    };
+    
+    const handleMouseUp = () => {
+      setIsDragging(false);
+      setIsScrolling(false);
+    };
+    
+    if (isDragging) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+      
+      return () => {
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseup', handleMouseUp);
+      };
+    }
+  }, [isDragging, totalModules, onModuleChange]);
+  
   if (!isUnitPage) {
     return null;
   }
   
   const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!onModuleChange) return;
+    if (!onModuleChange || isDragging) return;
     
     const rect = e.currentTarget.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
@@ -41,15 +73,23 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
     onModuleChange(targetModule);
   };
   
+  const handlePenMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+    setIsScrolling(true);
+  };
+  
   // Use the provided currentModule prop instead of calculating
   const currentModuleIndex = currentModule;
   
   return (
     <div 
+      ref={trackRef}
       className="fixed bottom-8 left-24 right-24 h-10 z-[9999]"
       onClick={handleTrackClick}
       style={{
-        cursor: 'pointer',
+        cursor: isDragging ? 'grabbing' : 'pointer',
         backgroundColor: 'rgba(255, 248, 230, 0.8)',
         borderRadius: '8px',
         border: '3px solid rgba(139, 69, 19, 0.8)',
@@ -94,20 +134,23 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
               whiteSpace: 'nowrap'
             }}
           >
-            Inclusive Leaders Project of the Special School District of St. Louis County
+            Welcome to the Inclusive Leaders Project at the Special School District of St. Louis County
           </span>
         </div>
       </div>
       
       {/* Scroll Thumb - Ornate Golden Fountain Pen */}
       <div 
-        className="absolute -top-8 transition-all duration-300"
+        className="absolute -top-8 transition-all duration-300 group"
+        onMouseDown={handlePenMouseDown}
+        title="Drag to navigate through modules"
         style={{
           left: `${scrollProgress}%`,
           transform: 'translateX(-50%)',
           width: '120px',
           height: '80px',
-          pointerEvents: 'none',
+          cursor: isDragging ? 'grabbing' : 'grab',
+          pointerEvents: 'auto',
           zIndex: 10
         }}
       >
@@ -119,9 +162,12 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
             isScrolling ? 'scale-110' : 'scale-100'
           }`}
           style={{
-            filter: isScrolling 
-              ? 'drop-shadow(0 0 15px rgba(255, 191, 0, 0.9))' 
-              : 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5))'
+            filter: isDragging 
+              ? 'drop-shadow(0 0 20px rgba(255, 215, 0, 1))' 
+              : isScrolling 
+                ? 'drop-shadow(0 0 15px rgba(255, 191, 0, 0.9))' 
+                : 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5))',
+            userSelect: 'none'
           }}
         />
         
