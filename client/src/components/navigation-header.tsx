@@ -46,9 +46,9 @@ export default function NavigationHeader() {
              boxShadow: 'inset 0 2px 10px rgba(0,0,0,0.7)'
            }} />
       
-      {/* ILP ornamental overlay - above leather, below content */}
+      {/* ILP ornamental overlay - above leather, closer to content */}
       <div 
-        className="absolute inset-0 z-[1]"
+        className="absolute inset-0 z-[10]"
         style={{
           backgroundImage: `url(${headerOverlayImage})`,
           backgroundPosition: 'center center',
