@@ -152,8 +152,8 @@ export default function Dashboard() {
                     alt="ILP - Click for help and guidance" 
                     className="object-contain relative z-10"
                     style={{
-                      width: 'clamp(5.04rem, 20.2vw, 12.12rem)',
-                      height: 'clamp(5.04rem, 20.2vw, 12.12rem)',
+                      width: 'clamp(4.536rem, 18.18vw, 10.908rem)',
+                      height: 'clamp(4.536rem, 18.18vw, 10.908rem)',
                       filter: 'drop-shadow(0 4px 8px rgba(139,69,19,0.8)) drop-shadow(0 0 12px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent',
                       animation: 'coinFlip 45s ease-in-out infinite'
