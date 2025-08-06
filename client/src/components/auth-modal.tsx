@@ -27,50 +27,90 @@ export function AuthModal({
   const [authStep, setAuthStep] = useState<'choose' | 'authenticating' | 'success'>('choose');
 
   const handleLogin = (provider: 'google' | 'microsoft') => {
+    // Store the provider choice for branded messaging
+    sessionStorage.setItem('authProvider', provider);
+    sessionStorage.setItem('returnUrl', window.location.href);
+    
+    // Show branded loading overlay immediately
     setIsAuthenticating(true);
     setAuthStep('authenticating');
     
-    // Store return URL
-    sessionStorage.setItem('returnUrl', window.location.href);
+    // Create a full-screen branded overlay to cover the Replit page
+    const overlay = document.createElement('div');
+    overlay.id = 'auth-overlay';
+    overlay.innerHTML = `
+      <div style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: linear-gradient(135deg, rgba(255, 248, 230, 0.98) 0%, rgba(255, 243, 210, 0.95) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+        font-family: 'Playfair Display', serif;
+      ">
+        <div style="
+          width: 80px;
+          height: 80px;
+          border: 6px solid #8B4513;
+          border-top: 6px solid transparent;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+          margin-bottom: 30px;
+        "></div>
+        <h2 style="
+          color: #5D2E0F;
+          font-size: 2.5rem;
+          font-weight: bold;
+          margin-bottom: 20px;
+          text-align: center;
+        ">Connecting Your Account</h2>
+        <p style="
+          color: #8B4513;
+          font-size: 1.2rem;
+          text-align: center;
+          max-width: 500px;
+          line-height: 1.6;
+        ">Please complete authentication with ${provider === 'google' ? 'Google' : 'Microsoft'} in the next window...</p>
+        <style>
+          @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+          }
+        </style>
+      </div>
+    `;
+    document.body.appendChild(overlay);
     
-    // Create popup window with better sizing and positioning
-    const width = 500;
-    const height = 650;
-    const left = (screen.width - width) / 2;
-    const top = (screen.height - height) / 2;
-    
-    const popup = window.open(
-      '/api/login', 
-      'auth-popup', 
-      `width=${width},height=${height},left=${left},top=${top},scrollbars=yes,resizable=yes,status=no,menubar=no,toolbar=no`
-    );
-    
-    // Focus the popup
-    if (popup) {
-      popup.focus();
-    }
-    
-    // Listen for popup close and check authentication
-    const checkClosed = setInterval(() => {
-      if (popup?.closed) {
-        clearInterval(checkClosed);
-        setAuthStep('success');
-        // Small delay before reloading to show success state
-        setTimeout(() => {
-          window.location.reload();
-        }, 1000);
-      }
-    }, 500);
-    
-    // Fallback timeout
+    // Small delay to show the branded overlay, then redirect
     setTimeout(() => {
-      if (!popup?.closed) {
-        clearInterval(checkClosed);
-        setIsAuthenticating(false);
-        setAuthStep('choose');
-      }
-    }, 30000); // 30 second timeout
+      window.location.href = '/api/login';
+    }, 800);
   };
+
+  // Check if we're returning from authentication
+  useEffect(() => {
+    const authProvider = sessionStorage.getItem('authProvider');
+    if (authProvider) {
+      // We're returning from auth, remove any overlay and check success
+      const overlay = document.getElementById('auth-overlay');
+      if (overlay) {
+        document.body.removeChild(overlay);
+      }
+      
+      setAuthStep('success');
+      sessionStorage.removeItem('authProvider');
+      
+      // Reload after showing success
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
+    }
+  }, []);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
