@@ -171,8 +171,8 @@ export default function Unit() {
                     localStorage.removeItem('userLoginEvent');
                     
                     // Clear all query cache to force re-fetch
-                    if (window.queryClient) {
-                      window.queryClient.clear();
+                    if ((window as any).queryClient) {
+                      (window as any).queryClient.clear();
                     }
                     
                     // Logout in background without waiting for response

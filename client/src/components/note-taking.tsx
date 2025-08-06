@@ -16,10 +16,10 @@ interface Note {
 
 interface NoteTakingProps {
   moduleId: string;
-  userId: string;
+  onSave?: (notes: string) => void;
 }
 
-const NoteTaking = memo(({ moduleId, userId }: NoteTakingProps) => {
+const NoteTaking = memo(({ moduleId, onSave }: NoteTakingProps) => {
   const [isEditing, setIsEditing] = useState(false);
   const [noteContent, setNoteContent] = useState("");
   const queryClient = useQueryClient();
@@ -40,6 +40,9 @@ const NoteTaking = memo(({ moduleId, userId }: NoteTakingProps) => {
       queryClient.invalidateQueries({ queryKey: ["/api/notes", moduleId] });
       setIsEditing(false);
       setNoteContent("");
+      if (onSave) {
+        onSave(noteContent);
+      }
     },
   });
 
