@@ -99,7 +99,7 @@ export default function Unit() {
              borderBottom: '3px solid #8B4513',
              boxShadow: '0 4px 12px rgba(139, 69, 19, 0.4)'
            }}>
-        <div className="flex items-center justify-between px-6 py-8">
+        <div className="flex items-center justify-between px-6">
           {/* Back Button */}
           <Link href="/dashboard">
             <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
@@ -152,7 +152,7 @@ export default function Unit() {
         ref={containerRef}
         className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide relative"
         style={{
-          height: 'calc(100vh - 240px)',
+          height: 'calc(100vh - 200px)',
           scrollBehavior: 'smooth',
           perspective: '2000px',
           perspectiveOrigin: 'center center'
