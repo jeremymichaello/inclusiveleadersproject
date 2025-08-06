@@ -94,7 +94,7 @@ export default function NavigationHeader() {
             </div>
             <Button
               onClick={() => {
-                // Use Replit's logout endpoint directly
+                // Use Replit's logout endpoint which now redirects to exit page
                 window.location.href = '/api/logout';
               }}
               variant="ghost"

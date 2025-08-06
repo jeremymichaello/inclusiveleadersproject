@@ -2441,7 +2441,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Update user password and clear reset token
       await storage.updateUser(user.id, {
-        passwordHash: hashedPassword
+        password: hashedPassword
       });
       await storage.clearPasswordResetToken(user.id);
 

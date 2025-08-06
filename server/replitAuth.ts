@@ -125,8 +125,8 @@ export async function setupAuth(app: Express) {
         }
         // Clear the session cookie
         res.clearCookie('connect.sid');
-        // Redirect directly to landing page
-        res.redirect('/');
+        // Redirect to beautiful exit page
+        res.redirect('/exit');
       });
     });
   });
