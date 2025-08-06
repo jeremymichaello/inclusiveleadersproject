@@ -38,13 +38,13 @@ function Router() {
 
   return (
     <Switch>
-      {/* Public auth route */}
+      {/* Public routes - no authentication required */}
+      <Route path="/" component={Landing} />
+      <Route path="/module/:moduleId" component={ModulePage} />
       <Route path="/auth" component={AuthPage} />
       
-      {/* Protected routes - require authentication */}
-      <ProtectedRoute path="/" component={Landing} />
+      {/* Protected routes - require authentication only for unit pages */}
       <ProtectedRoute path="/unit/:unitId" component={UnitPage} />
-      <ProtectedRoute path="/module/:moduleId" component={ModulePage} />
       
       {/* Protected dashboard and feature routes */}
       <Suspense fallback={LoadingFallback}>
