@@ -18,7 +18,7 @@ import northNameplate from '@assets/image_1754357215697.png';
 import eastNameplate from '@assets/image_1754358300549.png';
 import southNameplate from '@assets/image_1754358352193.png';
 import westNameplate from '@assets/image_1754358209430.png';
-import leatherTexture from '@assets/image_1754475128740.png';
+import leatherTexture from '@assets/image_1754388545134.png';
 
 import mindfulnessImage from "@assets/image_1754392074888.png";
 import leadershipImage1 from "@assets/image_1754392100977.png";

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Module, UserProgress } from '@shared/schema';
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scrollbar';
-import leatherTexture from '@assets/image_1754475128740.png';
+import leatherTexture from '@assets/image_1754388545134.png';
 
 // Import plate images from dashboard
 import northPlate from "@assets/image_1754395008335.png";
