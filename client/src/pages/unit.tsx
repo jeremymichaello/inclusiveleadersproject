@@ -99,7 +99,7 @@ export default function Unit() {
              borderBottom: '3px solid #8B4513',
              boxShadow: '0 4px 12px rgba(139, 69, 19, 0.4)'
            }}>
-        <div className="flex items-center justify-between px-6 py-4">
+        <div className="flex items-center justify-between px-6 py-5">
           {/* Back Button */}
           <Link href="/dashboard">
             <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
@@ -121,10 +121,10 @@ export default function Unit() {
             <img 
               src={plateImage} 
               alt={`${unit.name} - ${unit.description}`} 
-              className="h-12 w-auto object-contain"
+              className="h-16 w-auto object-contain"
               style={{
                 filter: 'drop-shadow(0 2px 4px rgba(139, 69, 19, 0.6)) brightness(1.05)',
-                maxWidth: '200px'
+                maxWidth: '240px'
               }}
             />
           </div>
