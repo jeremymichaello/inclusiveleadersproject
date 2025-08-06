@@ -54,6 +54,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     onSuccess: (user: User) => {
       queryClient.setQueryData(["/api/user"], user);
+      
+      // Dispatch custom login event for video rotation
+      const loginEvent = new CustomEvent('userLogin', { detail: { user } });
+      window.dispatchEvent(loginEvent);
+      
+      // Also store in localStorage for cross-tab communication
+      localStorage.setItem('userLoginEvent', Date.now().toString());
+      
       toast({
         title: "Welcome back!",
         description: "You have successfully signed in.",
@@ -78,6 +86,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     onSuccess: (user: User) => {
       queryClient.setQueryData(["/api/user"], user);
+      
+      // Dispatch custom login event for video rotation (registration is also a login)
+      const loginEvent = new CustomEvent('userLogin', { detail: { user } });
+      window.dispatchEvent(loginEvent);
+      
+      // Also store in localStorage for cross-tab communication
+      localStorage.setItem('userLoginEvent', Date.now().toString());
+      
       toast({
         title: "Account created!",
         description: "Welcome to Inclusive Leaders.",
