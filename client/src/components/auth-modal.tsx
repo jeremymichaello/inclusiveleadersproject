@@ -127,9 +127,9 @@ export function AuthModal({
     `;
     document.body.appendChild(overlay);
     
-    // Use temporary demo authentication while Google OAuth is being configured
+    // Use Replit authentication page for real Google OAuth
     setTimeout(() => {
-      window.location.href = '/api/temp-auth/demo';
+      window.location.href = '/api/login';
     }, 800);
     
     // Keep the overlay visible longer to ensure complete coverage

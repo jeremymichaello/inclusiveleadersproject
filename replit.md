@@ -9,15 +9,14 @@ The application is built as a full-stack solution using React with TypeScript fo
 ## Recent Changes
 
 ### August 6, 2025
-- **Custom Authentication Modal**: Replaced default Replit auth page with elegant custom-branded modal
-  - Beautiful parchment-themed design matching unit page aesthetics
-  - Popup-based authentication flow that hides Replit branding completely
-  - Multi-state modal: selection → authenticating → success with smooth transitions
-  - Enhanced UX with benefits display (Track Progress, Secure Sync, Personal Profile)
-  - Proper error handling and 30-second timeout fallback
-  - Branded Google and Microsoft login buttons with company colors
-  - Seamless reload after successful authentication
-  - **Result**: Users now see a professional, branded authentication experience
+- **Replit Authentication Integration**: Switched to Replit's built-in OAuth system for real Google authentication
+  - Uses Replit's secure OAuth page that handles actual Google/Microsoft sign-in
+  - Maintains custom branded modal that shows before redirecting to Replit auth
+  - Beautiful loading overlay with parchment theme during authentication
+  - Proper session management with PostgreSQL-based session storage
+  - Logout button added to unit pages with user profile display
+  - Authentication works across all four units with single sign-on
+  - **Result**: Real Google OAuth authentication with secure session management
 
 - **Unified Authentication System**: Implemented complete auth system across all four unit pages
   - PostgreSQL database integration for user progress tracking  
