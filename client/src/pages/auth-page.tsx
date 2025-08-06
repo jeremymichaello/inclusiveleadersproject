@@ -6,7 +6,7 @@ export default function AuthPage() {
   const [, setLocation] = useLocation();
 
   const handleAuthSuccess = () => {
-    setLocation("/");
+    setLocation("/dashboard");
   };
 
   return (
