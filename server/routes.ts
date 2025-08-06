@@ -79,7 +79,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/teams/join', async (req: any, res) => {
+  app.post('/api/teams/join', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { code } = req.body;
@@ -106,7 +106,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/teams/my', async (req: any, res) => {
+  app.get('/api/teams/my', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const teams = await storage.getUserTeams(userId);

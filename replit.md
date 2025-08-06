@@ -8,6 +8,26 @@ The application is built as a full-stack solution using React with TypeScript fo
 
 ## Recent Changes
 
+### August 6, 2025
+- **Custom Authentication Modal**: Replaced default Replit auth page with elegant custom-branded modal
+  - Beautiful parchment-themed design matching unit page aesthetics
+  - Popup-based authentication flow that hides Replit branding completely
+  - Multi-state modal: selection → authenticating → success with smooth transitions
+  - Enhanced UX with benefits display (Track Progress, Secure Sync, Personal Profile)
+  - Proper error handling and 30-second timeout fallback
+  - Branded Google and Microsoft login buttons with company colors
+  - Seamless reload after successful authentication
+  - **Result**: Users now see a professional, branded authentication experience
+
+- **Unified Authentication System**: Implemented complete auth system across all four unit pages
+  - PostgreSQL database integration for user progress tracking  
+  - Authentication required only when starting modules, browsing remains public
+  - Protected API endpoints with proper middleware (isAuthenticated)
+  - User progress queries only run when authenticated to prevent errors
+  - All four units (North, East, South, West) share same auth system and database
+  - Fixed server errors with proper authentication middleware on team routes
+  - **Result**: Single sign-on works across entire application with seamless experience
+
 ### August 5, 2025
 - **Module and Unit Pages - Parchment Theme**: Added beautiful parchment background with calligraphy styling
   - Applied parchment background image to all Unit and Module landing pages
