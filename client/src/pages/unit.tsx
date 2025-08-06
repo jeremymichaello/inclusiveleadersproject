@@ -143,15 +143,15 @@ export default function Unit() {
               <div className="flex items-center gap-3 mb-2">
                 <div className="flex items-center gap-2 px-2 py-1 rounded-full bg-white/50">
                   <div className="w-5 h-5 bg-amber-700 rounded-full flex items-center justify-center">
-                    {user?.profileImageUrl ? (
+                    {(user as any)?.profileImageUrl ? (
                       <img
-                        src={user.profileImageUrl}
-                        alt={`${user.firstName} ${user.lastName}`}
+                        src={(user as any).profileImageUrl}
+                        alt={`${(user as any).firstName} ${(user as any).lastName}`}
                         className="w-5 h-5 rounded-full object-cover"
                       />
                     ) : (
                       <span className="text-xs font-bold text-white">
-                        {user?.firstName?.[0]}{user?.lastName?.[0]}
+                        {(user as any)?.firstName?.[0]}{(user as any)?.lastName?.[0]}
                       </span>
                     )}
                   </div>
@@ -161,7 +161,7 @@ export default function Unit() {
                     color: '#5D2E0F',
                     fontWeight: 600
                   }}>
-                    {user?.firstName} {user?.lastName}
+                    {(user as any)?.firstName} {(user as any)?.lastName}
                   </span>
                 </div>
                 <button

@@ -478,7 +478,6 @@ export default function Module() {
                       <div className="space-y-6">
                         <NoteTaking
                           moduleId={module.id}
-                          initialNotes={(currentProgress?.data as any)?.reflections || ""}
                           onSave={(notes) => handleSaveProgress({ reflections: notes })}
                         />
                       </div>
@@ -561,9 +560,14 @@ export default function Module() {
       {/* Achievement badge overlay */}
       {isCompleted && (
         <AchievementBadge 
-          title="Module Completed!"
-          description={`You've successfully completed ${module.title}`}
-          onClose={() => {}}
+          achievements={[{
+            id: `module-completion-${module?.id}`,
+            title: "Module Completed!",
+            description: `You've successfully completed ${module?.title}`,
+            type: "completion",
+            icon: "trophy"
+          }]}
+          showAll={true}
         />
       )}
     </div>

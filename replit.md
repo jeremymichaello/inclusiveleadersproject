@@ -9,6 +9,20 @@ The application is built as a full-stack solution using React with TypeScript fo
 ## Recent Changes
 
 ### August 6, 2025
+- **Rotating Video Backgrounds**: Implemented video rotation system for landing page that changes each time user logs in
+  - Added three rotating background videos (original, forest, star shine)
+  - Videos cycle through sequence on each successful login event
+  - System tracks login events and stores current video index in localStorage
+  - Added cross-tab communication for consistent video rotation
+  - Included development test panel to verify rotation functionality
+
+- **Authentication Restricted to Unit Pages**: Modified auth flow so create account prompts only appear on unit landing pages
+  - Landing page now accessible without authentication for preview
+  - Module pages allow public browsing without authentication requirements
+  - Create account/login prompts only trigger when accessing unit landing pages
+  - Users can preview all content before being asked to create accounts
+  - Maintains seamless preview experience across landing and module pages
+
 - **Leather Texture Top Banners**: Applied consistent leather texture styling to unit and module page headers
   - Added leather texture background to unit landing page top banners
   - Applied same texture to module page title headers
