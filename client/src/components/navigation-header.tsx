@@ -118,18 +118,15 @@ export default function NavigationHeader() {
       
       {/* ILP ornamental overlay - frontmost layer */}
       <div 
-        className="absolute inset-0 z-[30] pointer-events-none flex items-center justify-center"
-      >
-        <img 
-          src={headerOverlayImage}
-          alt="ILP Ornamental Design" 
-          className="h-16 w-auto opacity-90"
-          style={{
-            filter: 'brightness(1.5) contrast(1.2) saturate(1.3)',
-            maxWidth: 'none'
-          }}
-        />
-      </div>
+        className="absolute inset-0 z-[5] pointer-events-none"
+        style={{
+          backgroundImage: `url(${headerOverlayImage})`,
+          backgroundPosition: 'center center',
+          backgroundSize: 'auto 60px',
+          backgroundRepeat: 'no-repeat',
+          opacity: 0.8
+        }}
+      />
     </nav>
   );
 }
