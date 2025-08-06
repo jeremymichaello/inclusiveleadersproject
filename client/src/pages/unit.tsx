@@ -171,11 +171,17 @@ export default function Unit() {
                       localStorage.removeItem('lastLoginEventTime');
                       localStorage.removeItem('userLoginEvent');
                       
-                      // Use Replit's logout endpoint
-                      window.location.href = '/api/logout';
+                      // Make a logout request and handle response
+                      const response = await fetch('/api/logout', {
+                        method: 'GET',
+                        credentials: 'include'
+                      });
+                      
+                      // Force redirect to landing page regardless of response
+                      window.location.href = '/';
                     } catch (error) {
                       console.error('Logout error:', error);
-                      // Fallback redirect to landing page
+                      // Always redirect to landing page
                       window.location.href = '/';
                     }
                   }}
