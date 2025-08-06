@@ -165,9 +165,19 @@ export default function Unit() {
                   </span>
                 </div>
                 <button
-                  onClick={() => {
-                    // Use Replit's logout endpoint directly
-                    window.location.href = '/api/logout';
+                  onClick={async () => {
+                    try {
+                      // Clear any local storage data
+                      localStorage.removeItem('lastLoginEventTime');
+                      localStorage.removeItem('userLoginEvent');
+                      
+                      // Use Replit's logout endpoint
+                      window.location.href = '/api/logout';
+                    } catch (error) {
+                      console.error('Logout error:', error);
+                      // Fallback redirect to landing page
+                      window.location.href = '/';
+                    }
                   }}
                   className="px-3 py-1 rounded-lg text-xs transition-all hover:scale-105"
                   style={{
