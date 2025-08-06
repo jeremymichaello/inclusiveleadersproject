@@ -1,6 +1,8 @@
 import { useEffect, useState, useRef } from 'react';
 import { useLocation } from 'wouter';
 import victorianPenImage from '@assets/880e3004-4063-4484-99c5-aa99c451504f_1754436004483.png';
+import rightArrowImage from '@assets/f8800cd5-a30a-4aaf-ac0b-d218c0ba6cd3_1754512910742.png';
+import leftArrowImage from '@assets/image_1754513155233.png';
 
 interface HorizontalVictorianScrollbarProps {
   totalModules: number;
@@ -84,22 +86,68 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
     setIsScrolling(true);
   };
   
+  // Arrow navigation functions
+  const handleLeftArrow = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onModuleChange && currentModule > 0) {
+      onModuleChange(currentModule - 1);
+      setIsScrolling(true);
+      setTimeout(() => setIsScrolling(false), 300);
+    }
+  };
+  
+  const handleRightArrow = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onModuleChange && currentModule < totalModules - 1) {
+      onModuleChange(currentModule + 1);
+      setIsScrolling(true);
+      setTimeout(() => setIsScrolling(false), 300);
+    }
+  };
+  
   // Use the provided currentModule prop instead of calculating
   const currentModuleIndex = currentModule;
   
   return (
-    <div 
-      ref={trackRef}
-      className="fixed bottom-8 left-24 right-24 h-10 z-[9999]"
-      onClick={handleTrackClick}
-      style={{
-        cursor: isDragging ? 'grabbing' : 'pointer',
-        backgroundColor: 'rgba(255, 248, 230, 0.8)',
-        borderRadius: '8px',
-        border: '3px solid rgba(139, 69, 19, 0.8)',
-        boxShadow: '0 6px 12px rgba(0, 0, 0, 0.5)'
-      }}
-    >
+    <div className="fixed bottom-8 left-4 right-4 h-10 z-[9999] flex items-center">
+      {/* Left Arrow Control */}
+      <div 
+        className="flex-shrink-0 w-16 h-16 cursor-pointer transition-all duration-300 hover:scale-110 group"
+        onClick={handleLeftArrow}
+        title="Previous module"
+        style={{
+          opacity: currentModule > 0 ? 1 : 0.5,
+          pointerEvents: currentModule > 0 ? 'auto' : 'none'
+        }}
+      >
+        <img 
+          src={leftArrowImage}
+          alt="Previous"
+          className="w-full h-full object-contain transition-all duration-300"
+          style={{
+            filter: currentModule > 0 
+              ? 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) brightness(1.1)' 
+              : 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) brightness(0.7)',
+            transform: currentModule > 0 ? 'scale(1)' : 'scale(0.9)'
+          }}
+        />
+      </div>
+
+      {/* Main Scrollbar Track */}
+      <div 
+        ref={trackRef}
+        className="flex-1 h-10 mx-4"
+        onClick={handleTrackClick}
+        style={{
+          cursor: isDragging ? 'grabbing' : 'pointer',
+          backgroundColor: 'rgba(255, 248, 230, 0.8)',
+          borderRadius: '8px',
+          border: '3px solid rgba(139, 69, 19, 0.8)',
+          boxShadow: '0 6px 12px rgba(0, 0, 0, 0.5)'
+        }}
+      >
       {/* Track Background */}
       <div 
         className="absolute inset-0 rounded"
@@ -214,6 +262,30 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
             }}
           />
         )}
+      </div>
+      </div>
+
+      {/* Right Arrow Control */}
+      <div 
+        className="flex-shrink-0 w-16 h-16 cursor-pointer transition-all duration-300 hover:scale-110 group"
+        onClick={handleRightArrow}
+        title="Next module"
+        style={{
+          opacity: currentModule < totalModules - 1 ? 1 : 0.5,
+          pointerEvents: currentModule < totalModules - 1 ? 'auto' : 'none'
+        }}
+      >
+        <img 
+          src={rightArrowImage}
+          alt="Next"
+          className="w-full h-full object-contain transition-all duration-300"
+          style={{
+            filter: currentModule < totalModules - 1 
+              ? 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) brightness(1.1)' 
+              : 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) brightness(0.7)',
+            transform: currentModule < totalModules - 1 ? 'scale(1)' : 'scale(0.9)'
+          }}
+        />
       </div>
     </div>
   );
