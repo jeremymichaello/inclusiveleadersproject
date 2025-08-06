@@ -40,21 +40,22 @@ export default function NavigationHeader() {
   return (
     <nav className="relative sticky top-0 z-50 overflow-hidden border-b-2 border-amber-700/50">
       {/* Leather background layer */}
-      <div className="absolute inset-0 bg-gradient-to-r from-amber-900/90 via-amber-800/80 to-amber-900/90" 
+      <div className="absolute inset-0" 
            style={{
-             backgroundImage: `linear-gradient(135deg, rgba(92, 51, 23, 0.95) 0%, rgba(120, 67, 21, 0.9) 50%, rgba(92, 51, 23, 0.95) 100%)`,
-             boxShadow: 'inset 0 2px 10px rgba(0,0,0,0.5)'
+             background: 'linear-gradient(135deg, rgba(46, 25, 11, 0.98) 0%, rgba(74, 41, 13, 0.95) 50%, rgba(46, 25, 11, 0.98) 100%)',
+             boxShadow: 'inset 0 2px 10px rgba(0,0,0,0.7)'
            }} />
       
       {/* ILP ornamental overlay - above leather, below content */}
       <div 
-        className="absolute inset-0 z-[1] opacity-40"
+        className="absolute inset-0 z-[1]"
         style={{
           backgroundImage: `url(${headerOverlayImage})`,
-          backgroundPosition: 'center',
-          backgroundSize: 'cover',
+          backgroundPosition: 'center center',
+          backgroundSize: 'auto 80px',
           backgroundRepeat: 'no-repeat',
-          mixBlendMode: 'luminosity'
+          opacity: 0.9,
+          filter: 'brightness(1.5) contrast(1.2) saturate(1.3)'
         }}
       />
       
