@@ -1,13 +1,10 @@
 import VideoBackground from "@/components/video-background";
 import TestVideoRotation from "@/components/test-video-rotation";
 import { Link } from "wouter";
-import { useAuth } from "@/hooks/useAuth";
 import enterStarImage from "@assets/16b98688-f8e8-450c-932d-220d1dcfb058_1754406272490.png";
 
 
 export default function Landing() {
-  const { user, isAuthenticated } = useAuth();
-
   return (
     <div className="relative min-h-screen">
       {/* Video Background */}
@@ -16,42 +13,15 @@ export default function Landing() {
       {/* Test Video Rotation - Remove this in production */}
       {process.env.NODE_ENV === 'development' && <TestVideoRotation />}
       
-      {/* Authentication Status Display */}
-      <div className="fixed top-4 right-4 z-30">
-        {isAuthenticated ? (
-          <div className="flex items-center gap-4">
-            <span className="text-white bg-black/50 px-4 py-2 rounded-lg backdrop-blur-sm">
-              Welcome, {(user as any)?.username || 'User'}
-            </span>
-            <Link href="/dashboard">
-              <button className="bg-yellow-600 hover:bg-yellow-700 text-white px-6 py-2 rounded-lg transition-colors">
-                Dashboard
-              </button>
-            </Link>
-          </div>
-        ) : (
-          <div className="flex gap-2">
-            <Link href="/auth">
-              <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors">
-                Login
-              </button>
-            </Link>
-            <Link href="/auth">
-              <button className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors">
-                Sign Up
-              </button>
-            </Link>
-          </div>
-        )}
-      </div>
+
       
       {/* ENTER Button - Moved down and left, doubled size */}
       <div className="fixed top-16 right-16 z-30">
-        <Link href={isAuthenticated ? "/dashboard" : "/north"}>
+        <Link href="/north">
           <button
             type="button"
             className="transition-all duration-200 cursor-pointer outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent rounded-lg hover:scale-105 hover:shadow-lg"
-            aria-label={isAuthenticated ? "Enter Dashboard" : "Explore Units"}
+            aria-label="Explore Units"
           >
             <img 
               src={enterStarImage} 

@@ -17,11 +17,12 @@ The application is built as a full-stack solution using React with TypeScript fo
   - Included development test panel to verify rotation functionality
 
 - **Authentication Restricted to Unit Pages**: Modified auth flow so create account prompts only appear on unit landing pages
-  - Landing page now accessible without authentication for preview
+  - Landing page now accessible without authentication for preview  
   - Module pages allow public browsing without authentication requirements
-  - Create account/login prompts only trigger when accessing unit landing pages
+  - Create account/login prompts only trigger when accessing unit landing pages (/north, /east, /south, /west)
   - Users can preview all content before being asked to create accounts
   - Maintains seamless preview experience across landing and module pages
+  - Removed login/signup buttons from landing page and module pages per user requirement
 
 - **Leather Texture Top Banners**: Applied consistent leather texture styling to unit and module page headers
   - Added leather texture background to unit landing page top banners
