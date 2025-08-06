@@ -69,6 +69,18 @@ async function upsertUser(claims: any) {
 
 export async function setupAuth(app: Express) {
   app.set("trust proxy", 1);
+  
+  // Workaround for openid-client deprecation warning
+  // Ensures req.host exists to prevent deprecation warning
+  app.use((req, res, next) => {
+    if (!req.host && req.hostname) {
+      Object.defineProperty(req, 'host', {
+        get() { return this.hostname; },
+        configurable: true
+      });
+    }
+    next();
+  });
   app.use(getSession());
   app.use(passport.initialize());
   app.use(passport.session());
