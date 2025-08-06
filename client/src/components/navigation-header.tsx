@@ -39,8 +39,8 @@ export default function NavigationHeader() {
 
   return (
     <nav className="relative sticky top-0 z-50 overflow-hidden border-b-2 border-amber-700/50">
-      {/* Leather background layer */}
-      <div className="absolute inset-0" 
+      {/* Leather background layer - bottom most */}
+      <div className="absolute inset-0 z-[0]" 
            style={{
              background: 'linear-gradient(135deg, rgba(46, 25, 11, 0.98) 0%, rgba(74, 41, 13, 0.95) 50%, rgba(46, 25, 11, 0.98) 100%)',
              boxShadow: 'inset 0 2px 10px rgba(0,0,0,0.7)'
@@ -59,8 +59,8 @@ export default function NavigationHeader() {
         }}
       />
       
-      {/* Content container with higher z-index */}
-      <div className="container mx-auto px-4 relative z-10">
+      {/* Content container with highest z-index */}
+      <div className="container mx-auto px-4 relative z-[20]">
         <div className="flex items-center justify-between h-16">
           {/* Logo/Brand */}
           <Link href="/">
