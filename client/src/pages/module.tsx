@@ -61,7 +61,7 @@ export default function Module() {
     return shortcuts[unitId] || `/unit/${unitId}`;
   };
 
-  const { data: module } = useQuery<ModuleType>({
+  const { data: module, isLoading: moduleLoading } = useQuery<ModuleType>({
     queryKey: [`/api/modules/${moduleId}`],
     retry: false,
   });
@@ -173,7 +173,33 @@ export default function Module() {
     }
   };
 
-  // Don't show loading for unauthenticated users viewing modules
+  // Show loading state while module data is being fetched
+  if (moduleLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center overflow-auto"
+           style={{
+             backgroundImage: `url(${parchmentBackground})`,
+             backgroundSize: 'cover',
+             backgroundPosition: 'center',
+             backgroundAttachment: 'fixed'
+           }}>
+        <div className="text-center p-8 rounded-lg"
+             style={{ 
+               backgroundColor: 'rgba(255, 248, 230, 0.9)',
+               border: '2px solid #8B4513',
+               boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
+             }}>
+          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-orange-400 mx-auto mb-4"></div>
+          <h2 style={{ 
+            fontFamily: 'Playfair Display, serif',
+            fontSize: '1.5rem',
+            fontWeight: 700,
+            color: '#5D2E0F'
+          }}>Loading Module...</h2>
+        </div>
+      </div>
+    );
+  }
 
   if (!module) {
     return (
