@@ -88,7 +88,7 @@ export function AuthModal({
     
     // Small delay to show the branded overlay, then redirect
     setTimeout(() => {
-      window.location.href = '/api/login';
+      window.location.href = `/api/custom-login/${provider}`;
     }, 800);
   };
 

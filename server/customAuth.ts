@@ -43,6 +43,19 @@ export async function setupCustomAuth(app: express.Express) {
     res.redirect(googleAuthUrl);
   });
 
+  // Microsoft OAuth endpoint (redirects to Google for now - can be expanded later)
+  app.get('/api/custom-login/microsoft', (req, res) => {
+    // For now, redirect to Google OAuth - can be expanded to support Microsoft later
+    const googleAuthUrl = `https://accounts.google.com/oauth/authorize?` +
+      `client_id=${process.env.GOOGLE_CLIENT_ID}&` +
+      `redirect_uri=${encodeURIComponent(process.env.GOOGLE_REDIRECT_URI!)}&` +
+      `response_type=code&` +
+      `scope=openid email profile&` +
+      `access_type=offline`;
+    
+    res.redirect(googleAuthUrl);
+  });
+
   // Google OAuth callback
   app.get('/api/auth/google/callback', async (req, res) => {
     const { code } = req.query;
@@ -96,6 +109,13 @@ export async function setupCustomAuth(app: express.Express) {
         lastName: user.lastName,
         profileImageUrl: user.profileImageUrl,
       };
+
+      // Save the session before redirecting
+      req.session.save((err) => {
+        if (err) {
+          console.error('Session save error:', err);
+        }
+      });
 
       res.redirect('/');
     } catch (error) {
