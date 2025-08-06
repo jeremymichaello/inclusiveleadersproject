@@ -3,7 +3,7 @@ import { useEffect } from "react";
 
 export function useAuth() {
   const { data: user, isLoading, isSuccess } = useQuery({
-    queryKey: ["/api/auth/user"],
+    queryKey: ["/api/user"],
     retry: false,
   });
 

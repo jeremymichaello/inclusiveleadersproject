@@ -2,8 +2,9 @@ import { useEffect, useState, useRef } from "react";
 // Authentication removed - public access enabled
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, CheckCircle, Lock } from "lucide-react";
+import { ArrowLeft, CheckCircle, Lock, User } from "lucide-react";
 // Auth utilities removed - no longer needed
+import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import VideoBackground from "@/components/video-background";
@@ -34,6 +35,7 @@ function ParchmentBackground() {
 export default function Module() {
   const { moduleId } = useParams();
   // Public access enabled - no authentication required
+  const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [startTime] = useState(Date.now());
@@ -182,13 +184,42 @@ export default function Module() {
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
         <div className="max-w-4xl mx-auto">
-          <Link href={`/unit/${module.unitId}`}>
-            <button className="flex items-center gap-2 text-amber-900 hover:text-amber-700 transition-colors mb-8"
-                    style={{ fontFamily: 'Playfair Display, serif', fontWeight: 600 }}>
-              <ArrowLeft className="h-5 w-5" />
-              Back to Unit
-            </button>
-          </Link>
+          <div className="flex justify-between items-center mb-8">
+            <Link href={`/unit/${module.unitId}`}>
+              <button className="flex items-center gap-2 text-amber-900 hover:text-amber-700 transition-colors"
+                      style={{ fontFamily: 'Playfair Display, serif', fontWeight: 600 }}>
+                <ArrowLeft className="h-5 w-5" />
+                Back to Unit
+              </button>
+            </Link>
+            
+            {/* Authentication Status in Header */}
+            <div className="flex items-center gap-2">
+              {isAuthenticated ? (
+                <div className="flex items-center gap-3 text-amber-900">
+                  <User className="h-4 w-4" />
+                  <span style={{ fontFamily: 'serif', fontSize: '0.95rem' }}>
+                    {(user as any)?.username || 'User'}
+                  </span>
+                </div>
+              ) : (
+                <div className="flex gap-2">
+                  <Link href="/auth">
+                    <button className="bg-amber-700 hover:bg-amber-800 text-white px-4 py-2 rounded text-sm transition-colors"
+                            style={{ fontFamily: 'serif' }}>
+                      Login
+                    </button>
+                  </Link>
+                  <Link href="/auth">
+                    <button className="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded text-sm transition-colors"
+                            style={{ fontFamily: 'serif' }}>
+                      Sign Up
+                    </button>
+                  </Link>
+                </div>
+              )}
+            </div>
+          </div>
 
           <div className="p-8 text-center mb-8 rounded-lg"
                style={{ 
