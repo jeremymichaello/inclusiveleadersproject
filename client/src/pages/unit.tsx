@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useParams } from "wouter";
+import { Link, useParams, useLocation } from "wouter";
 import { ArrowLeft, PlayCircle, CheckCircle, LogIn } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
@@ -31,6 +31,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
   const [currentModuleIndex, setCurrentModuleIndex] = useState(0);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [, setLocation] = useLocation();
 
   const { data: modules = [] } = useQuery<Module[]>({
     queryKey: ["/api/units", unitId, "modules"],
@@ -375,7 +376,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                         if (!isAuthenticated) {
                           setShowAuthModal(true);
                         } else {
-                          window.location.href = `/module/${module.id}`;
+                          setLocation(`/module/${module.id}`);
                         }
                       }}
                       className="px-8 py-3 rounded-lg font-medium transition-all hover:scale-105"

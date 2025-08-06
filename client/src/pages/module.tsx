@@ -48,6 +48,18 @@ export default function Module() {
   const containerRef = useRef<HTMLDivElement>(null);
   // Authentication modal removed
   const [showAuthModal, setShowAuthModal] = useState(false);
+  
+  // Helper function to get correct unit route
+  const getUnitRoute = (unitId: string) => {
+    // Use shortcut routes for consistency
+    const shortcuts: Record<string, string> = {
+      'north': '/north',
+      'east': '/east', 
+      'south': '/south',
+      'west': '/west'
+    };
+    return shortcuts[unitId] || `/unit/${unitId}`;
+  };
 
   const { data: module } = useQuery<ModuleType>({
     queryKey: ["/api/modules", moduleId],
@@ -227,7 +239,7 @@ export default function Module() {
         <div className="flex items-center justify-between px-6 h-full">
           {/* Back Button */}
           <div style={{ marginLeft: '1.8in' }}>
-            <Link href={`/unit/${module.unitId}`}>
+            <Link href={getUnitRoute(module?.unitId || '')}>
               <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
                     style={{ 
                       backgroundColor: 'rgba(255, 243, 210, 0.9)',
