@@ -9,6 +9,12 @@ import { Module, UserProgress } from '@shared/schema';
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scrollbar';
 
+// Import plate images from dashboard
+import northPlate from "@assets/image_1754395008335.png";
+import eastPlate from "@assets/image_1754395017749.png";
+import southPlate from "@assets/image_1754395023243.png";
+import westPlate from "@assets/image_1754395035321.png";
+
 
 export default function Unit() {
   const { unitId } = useParams();
@@ -40,6 +46,18 @@ export default function Unit() {
   const unit = getUnitInfo(unitId || "");
   const progressMap = new Map(userProgress.map(p => [p.moduleId, p]));
   const completedCount = userProgress.filter(p => p.completed).length;
+  
+  // Get the appropriate plate image based on unit
+  const getPlateImage = () => {
+    switch(unitId) {
+      case 'north': return northPlate;
+      case 'east': return eastPlate;
+      case 'south': return southPlate;
+      case 'west': return westPlate;
+      default: return northPlate;
+    }
+  };
+  const plateImage = getPlateImage();
   
   // Get module number prefix based on unit
   const getModulePrefix = () => {
@@ -98,38 +116,17 @@ export default function Unit() {
             </button>
           </Link>
           
-          {/* Center Unit Info */}
-          <div className="flex items-center gap-4">
-            <div className={`w-14 h-14 rounded-full flex items-center justify-center`} 
-                 style={{ 
-                   background: `linear-gradient(to br, ${unit.color}, ${unit.color}88)`,
-                   border: '3px solid #8B4513',
-                   boxShadow: '0 2px 8px rgba(139, 69, 19, 0.3)'
-                 }}>
-              <div className="text-2xl font-bold"
-                   style={{ 
-                     fontFamily: 'Playfair Display, serif',
-                     color: '#FFF8E6',
-                     textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
-                   }}>{unit.name[0]}</div>
-            </div>
-            <div className="text-center">
-              <h1 style={{ 
-                fontFamily: 'Playfair Display, serif',
-                fontSize: '2rem',
-                fontWeight: 700,
-                color: '#5D2E0F',
-                letterSpacing: '0.05em',
-                lineHeight: '1.2'
-              }}>{unit.name}</h1>
-              <p style={{ 
-                fontFamily: 'serif',
-                fontSize: '1rem',
-                fontStyle: 'italic',
-                color: '#8B4513',
-                maxWidth: '400px'
-              }}>{unit.description}</p>
-            </div>
+          {/* Center Unit Plate Image */}
+          <div className="flex items-center">
+            <img 
+              src={plateImage} 
+              alt={`${unit.name} - ${unit.description}`} 
+              className="h-12 w-auto object-contain"
+              style={{
+                filter: 'drop-shadow(0 2px 4px rgba(139, 69, 19, 0.6)) brightness(1.05)',
+                maxWidth: '200px'
+              }}
+            />
           </div>
           
           {/* Progress Info */}
