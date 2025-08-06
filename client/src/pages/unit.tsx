@@ -113,7 +113,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
            }}>
         <div className="flex items-center justify-between px-6 h-full">
           {/* Back Button */}
-          <div style={{ marginLeft: '1.5in' }}>
+          <div style={{ marginLeft: '1.8in' }}>
             <Link href="/dashboard">
               <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
                     style={{ 
