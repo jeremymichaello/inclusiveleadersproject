@@ -113,8 +113,9 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
            }}>
         <div className="flex items-center justify-between px-6 h-full">
           {/* Back Button */}
-          <Link href="/dashboard">
-            <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+          <div style={{ marginLeft: '1.5in' }}>
+            <Link href="/dashboard">
+              <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
                     style={{ 
                       backgroundColor: 'rgba(255, 243, 210, 0.9)',
                       border: '2px solid #8B4513',
@@ -123,10 +124,11 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                       fontWeight: 600,
                       boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)'
                     }}>
-              <ArrowLeft className="h-4 w-4" />
-              Back
-            </button>
-          </Link>
+                <ArrowLeft className="h-4 w-4" />
+                Back
+              </button>
+            </Link>
+          </div>
           
           {/* Center Unit Plate Image */}
           <div className="flex items-center">
