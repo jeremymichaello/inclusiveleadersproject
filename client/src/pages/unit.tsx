@@ -200,11 +200,11 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
               </div>
               
               {/* Bottom line: User's name stretched */}
-              <div className="flex items-center justify-end">
+              <div className="flex items-center">
                 <div className="flex items-center gap-2 px-3 py-1 rounded-full" style={{ 
                   backgroundColor: 'rgba(255, 248, 230, 0.9)', 
                   border: '1px solid #8B4513',
-                  minWidth: '140px'
+                  width: '100%'
                 }}>
                   <div className="w-5 h-5 bg-amber-700 rounded-full flex items-center justify-center">
                     {(user as any)?.profileImageUrl ? (
