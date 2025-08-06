@@ -76,9 +76,9 @@ export default function VictorianScrollbar({ className = '' }: VictorianScrollba
   // Use wouter's location hook for reactive updates
   const [location] = useLocation();
   
-  // Only show on unit landing pages and module pages
-  const isUnitPage = /^\/unit\/[^/]+$/.test(location);
-  const isModulePage = /^\/module\/[^/]+$/.test(location);
+  // Completely disabled - removing all sidebar scrollers
+  const isUnitPage = false;
+  const isModulePage = false;
   
   // Debug logging
   console.log('Victorian Scrollbar - Location:', location, 'Is Unit Page:', isUnitPage, 'Is Module Page:', isModulePage);

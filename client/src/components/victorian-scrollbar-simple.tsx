@@ -7,9 +7,9 @@ export default function VictorianScrollbar() {
   const [isScrolling, setIsScrolling] = useState(false);
   const [location] = useLocation();
   
-  // Only show on module pages (removed from unit pages)
+  // Completely disabled - removing all sidebar scrollers
   const isUnitPage = false; // Disabled for unit pages
-  const isModulePage = location.startsWith('/module/');
+  const isModulePage = false; // Disabled for module pages
   
   useEffect(() => {
     if (!isUnitPage && !isModulePage) return;

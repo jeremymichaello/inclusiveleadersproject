@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from "react";
 // Authentication removed - public access enabled
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, CheckCircle, Lock } from "lucide-react";
+import { ArrowLeft, CheckCircle, Lock, LogIn } from "lucide-react";
 // Auth utilities removed - no longer needed
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -12,11 +12,18 @@ import { Module as ModuleType, UserProgress } from '@shared/schema';
 import NoteTaking from "@/components/note-taking";
 import ModulePreview from "@/components/module-preview";
 import AchievementBadge from "@/components/achievement-badge";
-import ModuleHorizontalScrollbar from "@/components/module-horizontal-scrollbar";
+// Removed ModuleHorizontalScrollbar - all sidebar scrollers disabled
 // Authentication modal removed - no longer needed
 import { Button } from "@/components/ui/button";
+import { AuthModal } from "@/components/auth-modal";
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import leatherTexture from '@assets/image_1754388545134.png';
+
+// Import plate images for modules
+import northPlate from '@assets/image_1754357215697.png';
+import eastPlate from '@assets/image_1754358300549.png';
+import southPlate from '@assets/image_1754358352193.png';
+import westPlate from '@assets/image_1754358209430.png';
 
 // Parchment background for all modules
 function ParchmentBackground() {
@@ -40,6 +47,7 @@ export default function Module() {
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   // Authentication modal removed
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const { data: module } = useQuery<ModuleType>({
     queryKey: ["/api/modules", moduleId],
@@ -51,6 +59,28 @@ export default function Module() {
     enabled: !!module,
     retry: false,
   });
+
+  // Check authentication status
+  const { data: user } = useQuery({
+    queryKey: ["/api/user"],
+    retry: false,
+  });
+  const isAuthenticated = !!user;
+
+  // Get unit plate image
+  const getPlateImage = () => {
+    if (!module?.unitId) return northPlate;
+    
+    switch (module.unitId) {
+      case 'north': return northPlate;
+      case 'east': return eastPlate;
+      case 'south': return southPlate;
+      case 'west': return westPlate;
+      default: return northPlate;
+    }
+  };
+
+  const plateImage = getPlateImage();
 
   const updateProgressMutation = useMutation({
     mutationFn: async (data: { moduleId: string; completed: boolean; timeSpent: number; data?: Record<string, unknown> }) => {
@@ -176,21 +206,167 @@ export default function Module() {
   const isProfessionalModule = module?.id?.match(/^[1-4]\.[1-8]$/);
 
   return (
-    <div className="relative min-h-screen">
-      <ParchmentBackground />
-      
-      {/* Header */}
-      <div className="relative z-10 py-8 px-4">
-        <div className="max-w-4xl mx-auto">
-          <Link href={`/unit/${module.unitId}`}>
-            <button className="flex items-center gap-2 text-amber-900 hover:text-amber-700 transition-colors mb-8"
-                    style={{ fontFamily: 'Playfair Display, serif', fontWeight: 600 }}>
-              <ArrowLeft className="h-5 w-5" />
-              Back to Unit
+    <div className="relative h-screen overflow-hidden flex flex-col"
+         style={{
+           backgroundImage: `url(${parchmentBackground})`,
+           backgroundSize: 'cover',
+           backgroundPosition: 'center',
+           backgroundAttachment: 'fixed'
+         }}>
+      {/* Top Banner */}
+      <div className="relative z-20 w-full flex-shrink-0"
+           style={{ 
+             background: `url(${leatherTexture}) center center / cover no-repeat`,
+             borderBottom: '3px solid #8B4513',
+             boxShadow: '0 4px 12px rgba(139, 69, 19, 0.4)',
+             minHeight: '160px',
+             paddingTop: '0px',
+             paddingBottom: '0px'
+           }}>
+        <div className="flex items-center justify-between px-6 h-full">
+          {/* Back Button */}
+          <div style={{ marginLeft: '1.8in' }}>
+            <Link href={`/unit/${module.unitId}`}>
+              <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+                    style={{ 
+                      backgroundColor: 'rgba(255, 243, 210, 0.9)',
+                      border: '2px solid #8B4513',
+                      color: '#5D2E0F',
+                      fontFamily: 'Playfair Display, serif',
+                      fontWeight: 600,
+                      boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)'
+                    }}>
+                <ArrowLeft className="h-4 w-4" />
+                Back to Unit
+              </button>
+            </Link>
+          </div>
+          
+          {/* Center Module Plate Image */}
+          <div className="flex items-center">
+            <img 
+              src={plateImage} 
+              alt={`Module ${module.id}`} 
+              className="h-32 w-auto object-contain"
+              style={{
+                filter: 'drop-shadow(0 2px 4px rgba(139, 69, 19, 0.6)) brightness(1.05)',
+                maxWidth: '480px'
+              }}
+            />
+          </div>
+          
+          {/* Progress Info and User Controls */}
+          {isAuthenticated ? (
+            <div className="flex flex-col gap-2 text-right" style={{ marginRight: '1.5in' }}>
+              {/* Top line: Progress and Logout buttons */}
+              <div className="flex items-center gap-3 justify-end">
+                <div 
+                  className="px-3 py-1 rounded-lg text-xs"
+                  style={{
+                    backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                    border: '2px solid #8B4513',
+                    color: '#5D2E0F',
+                    fontFamily: 'Playfair Display, serif',
+                    fontWeight: 600,
+                    boxShadow: '0 2px 4px rgba(139, 69, 19, 0.3)',
+                    display: 'inline-block',
+                    textAlign: 'center'
+                  }}
+                >
+                  {isCompleted ? 'Completed' : 'In Progress'}
+                </div>
+                <button
+                  onClick={() => {
+                    // Clear local storage first
+                    localStorage.removeItem('lastLoginEventTime');
+                    localStorage.removeItem('userLoginEvent');
+                    
+                    // Clear all query cache to force re-fetch
+                    if ((window as any).queryClient) {
+                      (window as any).queryClient.clear();
+                    }
+                    
+                    // Logout in background without waiting for response
+                    fetch('/api/logout', { 
+                      method: 'GET', 
+                      credentials: 'include' 
+                    }).catch(() => {
+                      // Ignore any errors - we're redirecting anyway
+                    });
+                    
+                    // Immediately redirect to landing page
+                    window.location.replace('/');
+                  }}
+                  className="px-3 py-1 rounded-lg text-xs transition-all hover:scale-105"
+                  style={{
+                    backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                    border: '2px solid #8B4513',
+                    color: '#5D2E0F',
+                    fontFamily: 'Playfair Display, serif',
+                    fontWeight: 600,
+                    boxShadow: '0 2px 4px rgba(139, 69, 19, 0.3)'
+                  }}
+                >
+                  Logout
+                </button>
+              </div>
+              
+              {/* Bottom line: User's name stretched */}
+              <div className="flex items-center">
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full" style={{ 
+                  backgroundColor: 'rgba(255, 248, 230, 0.9)', 
+                  border: '1px solid #8B4513',
+                  width: '100%'
+                }}>
+                  <div className="w-5 h-5 bg-amber-700 rounded-full flex items-center justify-center">
+                    {(user as any)?.profileImageUrl ? (
+                      <img
+                        src={(user as any).profileImageUrl}
+                        alt={`${(user as any).firstName} ${(user as any).lastName}`}
+                        className="w-5 h-5 rounded-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-xs font-bold text-white">
+                        {(user as any)?.firstName?.[0]}{(user as any)?.lastName?.[0]}
+                      </span>
+                    )}
+                  </div>
+                  <span style={{ 
+                    fontFamily: 'Playfair Display, serif',
+                    fontSize: '0.75rem',
+                    color: '#5D2E0F',
+                    fontWeight: 600,
+                    flex: 1
+                  }}>
+                    {(user as any)?.firstName} {(user as any)?.lastName}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <button
+              onClick={() => setShowAuthModal(true)}
+              className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+              style={{
+                backgroundColor: '#8B4513',
+                color: '#FFF8E6',
+                fontFamily: 'Playfair Display, serif',
+                fontWeight: 600,
+                border: '2px solid #5D2E0F',
+                boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)',
+                marginRight: '1.5in'
+              }}
+            >
+              <LogIn className="h-4 w-4" />
+              Sign In
             </button>
-          </Link>
-
-          <div className="p-8 text-center mb-8 rounded-lg"
+          )}
+        </div>
+      </div>
+      
+      {/* Main Content */}
+      <div className="flex-1 overflow-auto">
+        <div className="p-8 text-center mb-8 rounded-lg mx-8 mt-8"
                style={{ 
                  background: `
                    linear-gradient(rgba(255, 248, 230, 0.9), rgba(255, 243, 210, 0.85)),
@@ -208,19 +384,19 @@ export default function Module() {
               textShadow: '1px 1px 2px rgba(139, 69, 19, 0.3)',
               letterSpacing: '0.05em',
               marginBottom: '0.5rem'
-            }}>{module.title}</h1>
+            }}>{module?.title}</h1>
             <p style={{ 
               fontFamily: 'Playfair Display, serif',
               fontSize: '1.25rem',
               fontStyle: 'italic',
               color: '#8B4513',
               marginBottom: '1rem'
-            }}>{module.description}</p>
+            }}>{module?.description}</p>
             
             <div className="flex justify-center gap-8">
               <div>
                 <span style={{ fontFamily: 'serif', color: '#8B4513' }}>Duration: </span>
-                <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>{module.estimatedDuration || 60} min</span>
+                <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>{module?.estimatedDuration || 60} min</span>
               </div>
               {currentProgress?.timeSpent && (
                 <div>
@@ -236,10 +412,8 @@ export default function Module() {
               )}
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Horizontal Module Sections Container */}
+        
+        {/* Horizontal Module Sections Container */}
       <div 
         ref={containerRef}
         className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide relative"
@@ -326,13 +500,13 @@ export default function Module() {
                           lineHeight: '1.8',
                           marginBottom: '2rem'
                         }}>
-                          {module.description}
+                          {module?.description}
                         </div>
                         
                         <div className="space-y-4">
                           <div className="flex justify-between" style={{ fontSize: '1rem', color: '#8B4513' }}>
                             <span style={{ fontWeight: 600 }}>Duration:</span>
-                            <span>{module.estimatedDuration || 60} minutes</span>
+                            <span>{module?.estimatedDuration || 60} minutes</span>
                           </div>
                           {currentProgress?.timeSpent && (
                             <div className="flex justify-between" style={{ fontSize: '1rem', color: '#8B4513' }}>
@@ -477,7 +651,7 @@ export default function Module() {
                     {section.component === "reflection" && (
                       <div className="space-y-6">
                         <NoteTaking
-                          moduleId={module.id}
+                          moduleId={module?.id || ''}
                           onSave={(notes) => handleSaveProgress({ reflections: notes })}
                         />
                       </div>
@@ -549,13 +723,7 @@ export default function Module() {
         })}
       </div>
 
-      {/* Module Horizontal Victorian Scrollbar */}
-      <ModuleHorizontalScrollbar 
-        totalSections={moduleSections.length} 
-        currentSection={currentSectionIndex}
-        onSectionChange={handleSectionScroll}
-        sectionNames={moduleSections.map(s => s.name)}
-      />
+      {/* All sidebar scrollers removed from website */}
 
       {/* Achievement badge overlay */}
       {isCompleted && (
@@ -570,6 +738,15 @@ export default function Module() {
           showAll={true}
         />
       )}
+      
+      {/* Authentication Modal */}
+      <AuthModal 
+        open={showAuthModal}
+        onOpenChange={setShowAuthModal}
+        title="Sign in to Access Full Features"
+        description="Please sign in with your Google or Microsoft account to save your progress and access all module features."
+      />
+      </div>
     </div>
   );
 }

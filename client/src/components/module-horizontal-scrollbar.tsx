@@ -21,8 +21,8 @@ export default function ModuleHorizontalScrollbar({
   const [location] = useLocation();
   const trackRef = useRef<HTMLDivElement>(null);
   
-  // Only show on module pages
-  const isModulePage = location.startsWith('/module/');
+  // Disabled - removing all scrollbars
+  const isModulePage = false;
   
   useEffect(() => {
     if (!isModulePage) return;

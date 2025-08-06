@@ -5,7 +5,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorBoundary from "@/components/error-boundary";
-import VictorianScrollbar from "@/components/victorian-scrollbar-simple";
+// Removed VictorianScrollbar - all sidebar scrollers disabled
 import { AuthProvider } from "./hooks/use-auth";
 import { ProtectedRoute } from "./lib/protected-route";
 // Eager load critical pages
@@ -207,8 +207,7 @@ function App() {
             </Suspense>
           </main>
           
-          {/* Victorian Scrollbar - appears on all pages except landing and dashboard */}
-          <VictorianScrollbar />
+          {/* All sidebar scrollers removed from website */}
         </div>
         
         <Toaster />
