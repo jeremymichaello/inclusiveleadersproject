@@ -120,7 +120,7 @@ export default function VideoOptimized({
         onLoadStart={handleLoadStart}
         onLoadedData={handleLoadedData}
         onError={handleError}
-        className="w-full h-full object-cover"
+        className="w-full h-full object-fill"
         style={{
           filter: 'none',
         }}
