@@ -365,7 +365,7 @@ export default function Module() {
       </div>
       
       {/* Main Content */}
-      <div className="flex-1 overflow-auto page-flip-enter">
+      <div className="flex-1 overflow-auto">
         <div className="p-8 text-center mb-8 rounded-lg mx-8 mt-8"
                style={{ 
                  background: `
@@ -437,7 +437,7 @@ export default function Module() {
             <div
               key={section.name}
               data-module-index={index}
-              className="min-w-full snap-center flex items-center justify-center p-8 page-flip-enter"
+              className="min-w-full snap-center flex items-center justify-center p-8"
               style={{
                 perspective: '1000px'
               }}

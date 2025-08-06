@@ -82,7 +82,7 @@ export default function Dashboard() {
 
 
   return (
-    <div className="leather-book-container h-screen max-h-screen overflow-hidden flex flex-col page-flip-enter">
+    <div className="leather-book-container h-screen max-h-screen overflow-hidden flex flex-col">
       {/* Leather Book Spine and Binding */}
       <div className="leather-book-spine-left"></div>
       <div className="leather-book-spine-right"></div>

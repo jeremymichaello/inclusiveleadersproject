@@ -207,13 +207,7 @@ function App() {
             </Suspense>
           </main>
           
-          {/* Horizontal Victorian Scroller - THE ONLY SCROLLER ON ENTIRE WEBSITE */}
-          <HorizontalVictorianScrollbar
-            totalModules={3}
-            currentModule={0}
-            onModuleChange={() => {}}
-            modulePrefix="Page"
-          />
+          {/* Horizontal Victorian Scroller - Removed from App level, now handled per page */}
         </div>
         
         <Toaster />

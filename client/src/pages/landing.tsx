@@ -6,7 +6,7 @@ import enterStarImage from "@assets/16b98688-f8e8-450c-932d-220d1dcfb058_1754406
 
 export default function Landing() {
   return (
-    <div className="relative min-h-screen page-flip-enter">
+    <div className="relative min-h-screen">
       {/* Video Background */}
       <VideoBackground />
       
