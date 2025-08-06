@@ -112,12 +112,14 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   
   return (
     <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 h-16 z-[9999] flex items-center">
-      {/* Left Arrow Control - 2X Size */}
+      {/* Left Arrow Control - Increased by 15% */}
       <div 
-        className="flex-shrink-0 w-32 h-32 cursor-pointer transition-all duration-300 hover:scale-110 group mr-4"
+        className="flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-110 group mr-4"
         onClick={handleLeftArrow}
         title="Previous module"
         style={{
+          width: '37px',
+          height: '37px',
           opacity: currentModule > 0 ? 1 : 0.4,
           pointerEvents: currentModule > 0 ? 'auto' : 'none'
         }}
@@ -135,12 +137,13 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
         />
       </div>
 
-      {/* Main Scrollbar Track - Compact and Centered */}
+      {/* Main Scrollbar Track - Lengthened */}
       <div 
         ref={trackRef}
-        className="relative w-80 h-12"
+        className="relative h-12"
         onClick={handleTrackClick}
         style={{
+          width: '480px',
           cursor: isDragging ? 'grabbing' : 'pointer',
           backgroundColor: 'rgba(255, 248, 230, 0.8)',
           borderRadius: '8px',
@@ -266,12 +269,14 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
       </div>
       </div>
 
-      {/* Right Arrow Control - 2X Size */}
+      {/* Right Arrow Control - Increased by 15% */}
       <div 
-        className="flex-shrink-0 w-32 h-32 cursor-pointer transition-all duration-300 hover:scale-110 group ml-4"
+        className="flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-110 group ml-4"
         onClick={handleRightArrow}
         title="Next module"
         style={{
+          width: '37px',
+          height: '37px',
           opacity: currentModule < totalModules - 1 ? 1 : 0.4,
           pointerEvents: currentModule < totalModules - 1 ? 'auto' : 'none'
         }}
