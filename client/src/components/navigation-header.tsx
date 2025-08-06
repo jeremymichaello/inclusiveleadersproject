@@ -38,15 +38,23 @@ export default function NavigationHeader() {
   }
 
   return (
-    <nav className="relative bg-gray-800/50 backdrop-blur-sm border-b border-gray-700 sticky top-0 z-50 overflow-hidden">
-      {/* Background overlay image */}
+    <nav className="relative sticky top-0 z-50 overflow-hidden border-b-2 border-amber-700/50">
+      {/* Leather background layer */}
+      <div className="absolute inset-0 bg-gradient-to-r from-amber-900/90 via-amber-800/80 to-amber-900/90" 
+           style={{
+             backgroundImage: `linear-gradient(135deg, rgba(92, 51, 23, 0.95) 0%, rgba(120, 67, 21, 0.9) 50%, rgba(92, 51, 23, 0.95) 100%)`,
+             boxShadow: 'inset 0 2px 10px rgba(0,0,0,0.5)'
+           }} />
+      
+      {/* ILP ornamental overlay - above leather, below content */}
       <div 
-        className="absolute inset-0 z-0 opacity-30"
+        className="absolute inset-0 z-[1] opacity-40"
         style={{
           backgroundImage: `url(${headerOverlayImage})`,
           backgroundPosition: 'center',
           backgroundSize: 'cover',
-          backgroundRepeat: 'no-repeat'
+          backgroundRepeat: 'no-repeat',
+          mixBlendMode: 'luminosity'
         }}
       />
       
@@ -59,7 +67,7 @@ export default function NavigationHeader() {
               <div className="w-8 h-8 bg-gradient-to-br from-orange-400 to-yellow-400 rounded-lg flex items-center justify-center">
                 <BookOpen className="h-5 w-5 text-gray-900" />
               </div>
-              <span className="font-serif text-xl font-bold gradient-text">
+              <span className="font-serif text-xl font-bold text-amber-100 drop-shadow-lg">
                 Inclusive Leader
               </span>
             </div>
@@ -74,14 +82,14 @@ export default function NavigationHeader() {
                   size="sm"
                   className={`flex items-center gap-2 ${
                     location === href 
-                      ? "bg-orange-500/20 text-orange-300 border-orange-500/30" 
-                      : "text-gray-300 hover:text-gray-200"
+                      ? "bg-amber-200/20 text-amber-200 border-amber-300/40 shadow-lg" 
+                      : "text-amber-100 hover:text-amber-50 hover:bg-amber-800/30"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
                   {label}
                   {label === "Team" && teams.length > 0 && (
-                    <Badge className="bg-orange-500/20 text-orange-300 text-xs">
+                    <Badge className="bg-amber-300/30 text-amber-200 text-xs border-amber-400/30">
                       {teams[0].code}
                     </Badge>
                   )}
@@ -92,7 +100,7 @@ export default function NavigationHeader() {
 
           {/* User Profile */}
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center">
+            <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center ring-2 ring-amber-300/50">
               {user.profileImageUrl ? (
                 <img
                   src={user.profileImageUrl}
@@ -100,7 +108,7 @@ export default function NavigationHeader() {
                   className="w-8 h-8 rounded-full object-cover"
                 />
               ) : (
-                <span className="text-sm font-bold text-gray-900">
+                <span className="text-sm font-bold text-amber-900">
                   {user.firstName?.[0]}{user.lastName?.[0]}
                 </span>
               )}
@@ -112,7 +120,7 @@ export default function NavigationHeader() {
               }}
               variant="ghost"
               size="sm"
-              className="text-gray-400 hover:text-gray-300"
+              className="text-amber-200 hover:text-amber-100 hover:bg-amber-800/30"
             >
               Logout
             </Button>
