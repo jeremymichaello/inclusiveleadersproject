@@ -145,7 +145,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
           
           {/* Progress Info and User Controls */}
           {isAuthenticated ? (
-            <div className="flex flex-col gap-1 text-right">
+            <div className="flex flex-col gap-1 text-right" style={{ marginRight: '1.5in' }}>
               <div className="flex items-center gap-3 mb-2">
                 <div className="flex items-center gap-2 px-2 py-1 rounded-full bg-white/50">
                   <div className="w-5 h-5 bg-amber-700 rounded-full flex items-center justify-center">
@@ -208,12 +208,6 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                 <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.875rem' }}>Progress: </span>
                 <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '1rem' }}>
                   {completedCount}/8
-                </span>
-              </div>
-              <div>
-                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.875rem' }}>Duration: </span>
-                <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '1rem' }}>
-                  8 hours
                 </span>
               </div>
             </div>
