@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Module, UserProgress } from '@shared/schema';
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scrollbar';
-import leatherTexture from '@assets/image_1754475128740.png';
+import leatherTexture from '@assets/image_1754475747538.png';
 
 // Import plate images from dashboard
 import northPlate from "@assets/image_1754395008335.png";
@@ -106,8 +106,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
       <div className="relative z-20 w-full flex-shrink-0"
            style={{ 
              background: `
-               linear-gradient(rgba(255, 248, 230, 0.85), rgba(255, 243, 210, 0.80)),
-               linear-gradient(rgba(20, 15, 10, 0.2), rgba(20, 15, 10, 0.2)),
+               linear-gradient(rgba(255, 248, 230, 0.4), rgba(255, 243, 210, 0.3)),
                url(${leatherTexture}) center center / cover no-repeat
              `,
              borderBottom: '3px solid #8B4513',

@@ -16,7 +16,7 @@ import ModuleHorizontalScrollbar from "@/components/module-horizontal-scrollbar"
 // Authentication modal removed - no longer needed
 import { Button } from "@/components/ui/button";
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
-import leatherTexture from '@assets/image_1754475128740.png';
+import leatherTexture from '@assets/image_1754475747538.png';
 
 // Parchment background for all modules
 function ParchmentBackground() {
