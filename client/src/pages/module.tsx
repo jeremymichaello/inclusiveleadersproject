@@ -62,7 +62,7 @@ export default function Module() {
   };
 
   const { data: module } = useQuery<ModuleType>({
-    queryKey: ["/api/modules", moduleId],
+    queryKey: [`/api/modules/${moduleId}`],
     retry: false,
   });
 
