@@ -779,14 +779,14 @@ body::-webkit-scrollbar {
 
 .video-bg {
   position: fixed;
-  top: -5%;
-  left: -5%;
-  width: 110vw;
-  height: 110vh;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
   z-index: -3;
   object-fit: cover;
-  transform: scale(1.1);
-  transform-origin: center center;
 }
 
 .video-overlay {
