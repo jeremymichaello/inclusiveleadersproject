@@ -8,7 +8,7 @@ import { AuthModal } from "@/components/auth-modal";
 import { Button } from "@/components/ui/button";
 import { Module, UserProgress } from '@shared/schema';
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
-// Removed HorizontalVictorianScrollbar - all sidebar scrollers disabled
+import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scrollbar';
 import leatherTexture from '@assets/image_1754388545134.png';
 
 // Import plate images from dashboard
@@ -276,6 +276,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
           return (
             <div
               key={module.id}
+              data-module-index={index}
               className="min-w-full snap-center flex items-center justify-center p-8"
               style={{
                 perspective: '1000px'
@@ -395,7 +396,19 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
           );
         })}
       </div>
-      {/* All sidebar scrollers removed from website */}
+      {/* Horizontal Victorian Scroller - THE ONLY SCROLLER TYPE ALLOWED */}
+      <HorizontalVictorianScrollbar
+        totalModules={modules.length}
+        currentModule={currentModuleIndex}
+        onModuleChange={(index) => {
+          setCurrentModuleIndex(index);
+          const moduleElement = document.querySelector(`[data-module-index="${index}"]`);
+          if (moduleElement) {
+            moduleElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }}
+        modulePrefix={getModulePrefix()}
+      />
       {/* Authentication Modal */}
       <AuthModal 
         open={showAuthModal}

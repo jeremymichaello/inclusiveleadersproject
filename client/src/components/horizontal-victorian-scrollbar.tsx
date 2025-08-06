@@ -16,8 +16,8 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   const [location] = useLocation();
   const trackRef = useRef<HTMLDivElement>(null);
   
-  // Show on unit landing pages (not individual module pages within units)
-  const isUnitPage = location.startsWith('/unit/') && !location.includes('/module/');
+  // Show on unit landing pages (both /unit/ paths and shortcut paths like /north, /east, etc.)
+  const isUnitPage = (location.startsWith('/unit/') || location === '/north' || location === '/east' || location === '/south' || location === '/west') && !location.includes('/module/');
   
   useEffect(() => {
     if (!isUnitPage) return;
