@@ -101,9 +101,8 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
            backgroundPosition: 'center',
            backgroundAttachment: 'fixed'
          }}>
-      
       {/* Top Banner */}
-      <div className="relative z-20 w-full flex-shrink-0"
+      <div className="relative z-20 w-full flex-shrink-0 pt-[0px] pb-[0px]"
            style={{ 
              background: `
                linear-gradient(rgba(255, 248, 230, 0.85), rgba(255, 243, 210, 0.80)),
@@ -239,7 +238,6 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
           )}
         </div>
       </div>
-
       {/* Horizontal Module Pages Container */}
       <div 
         ref={containerRef}
@@ -385,8 +383,6 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
           );
         })}
       </div>
-
-      
       {/* Horizontal Victorian Scrollbar */}
       <HorizontalVictorianScrollbar 
         totalModules={modules.length} 
@@ -394,7 +390,6 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
         onModuleChange={handleScroll}
         modulePrefix={modulePrefix}
       />
-
       {/* Authentication Modal */}
       <AuthModal 
         open={showAuthModal}
