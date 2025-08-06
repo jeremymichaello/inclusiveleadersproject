@@ -50,6 +50,9 @@ export default function VideoBackground({ brightOverlay = false }: { brightOverl
     };
   }, []);
 
+  // Stretch the last two videos (index 2 and 3) to fit the screen
+  const shouldStretch = currentVideoIndex >= 2;
+
   return (
     <VideoOptimized
       key={currentVideoIndex} // Force re-render when video changes
@@ -61,6 +64,7 @@ export default function VideoBackground({ brightOverlay = false }: { brightOverl
       playsInline={true}
       preload="metadata"
       brightOverlay={brightOverlay}
+      stretchToFit={shouldStretch}
       onError={() => console.log(`Background video ${currentVideoIndex + 1} failed to load`)}
     />
   );

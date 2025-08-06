@@ -13,6 +13,7 @@ interface VideoOptimizedProps {
   onLoadedData?: () => void;
   onError?: () => void;
   brightOverlay?: boolean;
+  stretchToFit?: boolean;
 }
 
 export default function VideoOptimized({
@@ -27,7 +28,8 @@ export default function VideoOptimized({
   onLoadStart,
   onLoadedData,
   onError,
-  brightOverlay = false
+  brightOverlay = false,
+  stretchToFit = false
 }: VideoOptimizedProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -120,7 +122,7 @@ export default function VideoOptimized({
         onLoadStart={handleLoadStart}
         onLoadedData={handleLoadedData}
         onError={handleError}
-        className="w-full h-full object-fill"
+        className={`w-full h-full ${stretchToFit ? 'object-fill' : 'object-cover'}`}
         style={{
           filter: 'none',
         }}
