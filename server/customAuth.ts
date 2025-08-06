@@ -34,11 +34,18 @@ export async function setupCustomAuth(app: express.Express) {
   // Custom Google OAuth endpoint
   app.get('/api/custom-login/google', (req, res) => {
     console.log('Google OAuth - Client ID:', process.env.GOOGLE_CLIENT_ID?.substring(0, 20) + '...');
-    console.log('Google OAuth - Redirect URI:', process.env.GOOGLE_REDIRECT_URI);
+    
+    // Use the current request's domain to build redirect URI dynamically
+    const protocol = req.headers['x-forwarded-proto'] || 'https';
+    const host = req.headers.host;
+    const dynamicRedirectUri = `${protocol}://${host}/api/auth/google/callback`;
+    
+    console.log('Google OAuth - Redirect URI:', dynamicRedirectUri);
+    console.log('Google OAuth - Using dynamic domain:', host);
     
     const googleAuthUrl = `https://accounts.google.com/oauth/authorize?` +
       `client_id=${process.env.GOOGLE_CLIENT_ID}&` +
-      `redirect_uri=${encodeURIComponent(process.env.GOOGLE_REDIRECT_URI!)}&` +
+      `redirect_uri=${encodeURIComponent(dynamicRedirectUri)}&` +
       `response_type=code&` +
       `scope=openid email profile&` +
       `access_type=offline&` +
@@ -63,10 +70,22 @@ export async function setupCustomAuth(app: express.Express) {
 
   // Google OAuth callback
   app.get('/api/auth/google/callback', async (req, res) => {
-    const { code } = req.query;
+    const { code, error, error_description } = req.query;
     
+    console.log('OAuth callback received:', { 
+      code: code ? 'present' : 'missing', 
+      error, 
+      error_description 
+    });
+    
+    if (error) {
+      console.error('Google OAuth error:', error, error_description);
+      return res.redirect('/?auth=error&message=' + encodeURIComponent(error as string));
+    }
+
     if (!code) {
-      return res.status(400).json({ message: 'Authorization code not found' });
+      console.error('No authorization code received');
+      return res.redirect('/?auth=error&message=no_code');
     }
 
     try {
@@ -81,7 +100,7 @@ export async function setupCustomAuth(app: express.Express) {
           client_secret: process.env.GOOGLE_CLIENT_SECRET!,
           code: code as string,
           grant_type: 'authorization_code',
-          redirect_uri: process.env.GOOGLE_REDIRECT_URI!,
+          redirect_uri: `${req.headers['x-forwarded-proto'] || 'https'}://${req.headers.host}/api/auth/google/callback`,
         }),
       });
 
