@@ -132,9 +132,55 @@ export default function Unit() {
             />
           </div>
           
-          {/* Progress Info or Sign In Button */}
+          {/* Progress Info and User Controls */}
           {isAuthenticated ? (
             <div className="flex flex-col gap-1 text-right">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="flex items-center gap-2 px-2 py-1 rounded-full bg-white/50">
+                  <div className="w-5 h-5 bg-amber-700 rounded-full flex items-center justify-center">
+                    {user?.profileImageUrl ? (
+                      <img
+                        src={user.profileImageUrl}
+                        alt={`${user.firstName} ${user.lastName}`}
+                        className="w-5 h-5 rounded-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-xs font-bold text-white">
+                        {user?.firstName?.[0]}{user?.lastName?.[0]}
+                      </span>
+                    )}
+                  </div>
+                  <span style={{ 
+                    fontFamily: 'Playfair Display, serif',
+                    fontSize: '0.75rem',
+                    color: '#5D2E0F',
+                    fontWeight: 600
+                  }}>
+                    {user?.firstName} {user?.lastName}
+                  </span>
+                </div>
+                <button
+                  onClick={async () => {
+                    try {
+                      await fetch('/api/logout', { method: 'POST' });
+                      window.location.href = '/';
+                    } catch (error) {
+                      console.error('Logout failed:', error);
+                      window.location.href = '/';
+                    }
+                  }}
+                  className="px-3 py-1 rounded-lg text-xs transition-all hover:scale-105"
+                  style={{
+                    backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                    border: '1px solid #8B4513',
+                    color: '#5D2E0F',
+                    fontFamily: 'Playfair Display, serif',
+                    fontWeight: 600
+                  }}
+                >
+                  Logout
+                </button>
+              </div>
               <div>
                 <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.875rem' }}>Progress: </span>
                 <span style={{ fontFamily: 'Playfair Display, serif', color: '#5D2E0F', fontWeight: 700, fontSize: '1rem' }}>

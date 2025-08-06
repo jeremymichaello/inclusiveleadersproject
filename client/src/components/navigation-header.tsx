@@ -93,7 +93,15 @@ export default function NavigationHeader() {
               )}
             </div>
             <Button
-              onClick={() => window.location.href = "/api/logout"}
+              onClick={async () => {
+                try {
+                  await fetch('/api/logout', { method: 'POST' });
+                  window.location.href = '/';
+                } catch (error) {
+                  console.error('Logout failed:', error);
+                  window.location.href = '/';
+                }
+              }}
               variant="ghost"
               size="sm"
               className="text-gray-400 hover:text-gray-300"
