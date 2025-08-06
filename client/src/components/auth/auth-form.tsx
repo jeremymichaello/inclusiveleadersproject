@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
 import { LeadershipTest } from "@/components/auth/leadership-test";
+import { queryClient } from "@/lib/queryClient";
 
 const loginSchema = z.object({
   username: z.string().min(1, "Username is required"),
@@ -64,7 +65,12 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
         return;
       }
 
-      onSuccess();
+      // Invalidate queries to refresh auth state
+      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
+      // Small delay to ensure auth state is updated
+      setTimeout(() => {
+        onSuccess();
+      }, 100);
     } catch (error) {
       setError("Network error. Please try again.");
     } finally {
@@ -96,7 +102,12 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
         setPendingUserId(result.userId);
         setMode("leadership-test");
       } else {
-        onSuccess();
+        // Invalidate queries to refresh auth state
+        queryClient.invalidateQueries({ queryKey: ["/api/user"] });
+        // Small delay to ensure auth state is updated
+        setTimeout(() => {
+          onSuccess();
+        }, 100);
       }
     } catch (error) {
       setError("Network error. Please try again.");
@@ -134,6 +145,8 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
       setMode("login");
       setPendingUserId(null);
       setError("");
+      // Invalidate queries to refresh auth state
+      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
       // Show success message or automatically log in
       setTimeout(() => {
         onSuccess();
