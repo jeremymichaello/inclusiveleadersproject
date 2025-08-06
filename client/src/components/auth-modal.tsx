@@ -127,10 +127,10 @@ export function AuthModal({
     `;
     document.body.appendChild(overlay);
     
-    // Redirect to Google OAuth - the overlay will show loading state
+    // Use temporary demo authentication while Google OAuth is being configured
     setTimeout(() => {
-      window.location.href = `/api/custom-login/${provider}`;
-    }, 300);
+      window.location.href = '/api/temp-auth/demo';
+    }, 800);
     
     // Keep the overlay visible longer to ensure complete coverage
     // It will be removed when the page reloads after successful auth

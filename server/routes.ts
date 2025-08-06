@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupCustomAuth, isCustomAuthenticated } from "./customAuth";
+import { setupTempAuth, isTempAuthenticated } from "./tempAuth";
 import { 
   insertTeamSchema, 
   insertTeamMemberSchema, 
@@ -36,13 +36,13 @@ import { randomBytes } from "crypto";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
-  await setupCustomAuth(app);
+  await setupTempAuth(app);
 
   // Initialize default data
   await storage.initializeDefaultData();
 
   // Auth routes
-  app.get('/api/auth/user', isCustomAuthenticated, async (req: any, res) => {
+  app.get('/api/auth/user', isTempAuthenticated, async (req: any, res) => {
     try {
       const userId = (req.session as any).user.id;
       const user = await storage.getUser(userId);
@@ -54,7 +54,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Team routes
-  app.post('/api/teams', isCustomAuthenticated, async (req: any, res) => {
+  app.post('/api/teams', isTempAuthenticated, async (req: any, res) => {
     try {
       const userId = (req.session as any).user.id;
       const teamData = insertTeamSchema.parse({
@@ -79,7 +79,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/teams/join', isCustomAuthenticated, async (req: any, res) => {
+  app.post('/api/teams/join', isTempAuthenticated, async (req: any, res) => {
     try {
       const userId = (req.session as any).user.id;
       const { code } = req.body;
@@ -106,7 +106,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/teams/my', isCustomAuthenticated, async (req: any, res) => {
+  app.get('/api/teams/my', isTempAuthenticated, async (req: any, res) => {
     try {
       const userId = (req.session as any).user.id;
       const teams = await storage.getUserTeams(userId);
@@ -165,7 +165,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Progress routes
-  app.get('/api/progress/user', isCustomAuthenticated, async (req: any, res) => {
+  app.get('/api/progress/user', isTempAuthenticated, async (req: any, res) => {
     try {
       const userId = (req.session as any).user.id;
       const progress = await storage.getAllUserProgress(userId);
@@ -176,7 +176,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/progress/user/:unitId', isCustomAuthenticated, async (req: any, res) => {
+  app.get('/api/progress/user/:unitId', isTempAuthenticated, async (req: any, res) => {
     try {
       const userId = (req.session as any).user.id;
       const { unitId } = req.params;
@@ -188,7 +188,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/progress', isCustomAuthenticated, async (req: any, res) => {
+  app.post('/api/progress', isTempAuthenticated, async (req: any, res) => {
     try {
       const userId = (req.session as any).user.id;
       const progressData = insertUserProgressSchema.parse({
@@ -223,7 +223,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Notes routes  
-  app.get('/api/notes/all', isCustomAuthenticated, async (req: any, res) => {
+  app.get('/api/notes/all', isTempAuthenticated, async (req: any, res) => {
     try {
       const userId = (req.session as any).user.id;
       const notes = await storage.getAllUserNotes(userId);
@@ -235,7 +235,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Discussion routes
-  app.post('/api/discussions', isCustomAuthenticated, async (req: any, res) => {
+  app.post('/api/discussions', isTempAuthenticated, async (req: any, res) => {
     try {
       const userId = (req.session as any).user.id;
       const discussionData = insertDiscussionSchema.parse({
@@ -263,7 +263,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/discussions/:discussionId/replies', isCustomAuthenticated, async (req: any, res) => {
+  app.post('/api/discussions/:discussionId/replies', isTempAuthenticated, async (req: any, res) => {
     try {
       const userId = (req.session as any).user.id;
       const { discussionId } = req.params;
