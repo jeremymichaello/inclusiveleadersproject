@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useLocation } from 'wouter';
 import victorianPenImage from '@assets/880e3004-4063-4484-99c5-aa99c451504f_1754436004483.png';
 import rightArrowImage from '@assets/f8800cd5-a30a-4aaf-ac0b-d218c0ba6cd3_1754512910742.png';
@@ -18,12 +18,10 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   const [location] = useLocation();
   const trackRef = useRef<HTMLDivElement>(null);
   
-  // Show on EVERY SINGLE PAGE - Victorian scroller must be on every page!
+  // Show only on unit pages per user requirements  
   const isUnitPage = (location.startsWith('/unit/') || location === '/north' || location === '/east' || location === '/south' || location === '/west');
   const isModulePage = location.startsWith('/module/');
-  const isDashboard = location === '/dashboard';
-  const isOtherPage = !isUnitPage && !isModulePage && !isDashboard;
-  const shouldShow = true; // Always show on every page
+  const shouldShow = isUnitPage || isModulePage; // Only show on unit and module pages
   
   useEffect(() => {
     if (!shouldShow) return;
