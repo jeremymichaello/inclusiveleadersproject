@@ -37,6 +37,111 @@
   animation: pageFlip 0.8s cubic-bezier(0.645, 0.045, 0.355, 1) reverse;
 }
 
+/* Victorian Error Boundary Animations */
+@keyframes borderGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px rgba(139, 69, 19, 0.6));
+    opacity: 0.8;
+  }
+  50% {
+    filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.8));
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+  75% {
+    transform: translateY(10px) rotate(-5deg);
+  }
+}
+
+@keyframes errorSlideIn {
+  0% {
+    transform: translateY(-50px) scale(0.9);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(10px) scale(1.05);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 4px 12px currentColor);
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 8px 24px currentColor);
+  }
+}
+
+@keyframes quillWrite {
+  0% {
+    transform: rotate(0deg) translateX(0);
+  }
+  25% {
+    transform: rotate(-10deg) translateX(5px);
+  }
+  50% {
+    transform: rotate(5deg) translateX(-3px);
+  }
+  75% {
+    transform: rotate(-5deg) translateX(2px);
+  }
+  100% {
+    transform: rotate(0deg) translateX(0);
+  }
+}
+
+/* Advanced Performance Optimization Classes */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.preload-transitions {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Skeleton Loading Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton-loading {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 248, 230, 0.3) 0%,
+    rgba(255, 248, 230, 0.5) 50%,
+    rgba(255, 248, 230, 0.3) 100%
+  );
+  background-size: 1000px 100%;
+}
+
 /* Viewport optimization - ensure content fits within browser window */
 html, body {
   height: 100vh;

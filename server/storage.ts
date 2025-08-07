@@ -903,7 +903,7 @@ export class DatabaseStorage implements IStorage {
         console.log('Demo user created: username=demo, password=demo123');
       }
     } catch (error) {
-      console.log('Demo user already exists or creation failed:', error);
+      // Silently handle if demo user exists
     }
   }
 
