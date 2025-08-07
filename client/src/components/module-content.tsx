@@ -228,13 +228,14 @@ export default function ModuleContent({
               <CardTitle className="font-serif text-2xl gradient-text">Video: The Power of Vulnerability</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="aspect-video bg-gray-800 rounded-lg flex items-center justify-center mb-4">
-                <p className="text-gray-400">
-                  <a href="https://www.youtube.com/watch?v=iCvmsMzlF7o" target="_blank" rel="noopener noreferrer" 
-                     className="text-orange-400 hover:text-orange-300 underline">
-                    Watch: Brené Brown - The Power of Vulnerability
-                  </a>
-                </p>
+              <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden mb-4">
+                <iframe
+                  src="https://www.youtube.com/embed/iCvmsMzlF7o"
+                  title="Brené Brown - The Power of Vulnerability"
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
               </div>
               <p className="text-gray-300">
                 Dr. Akande-Bartsch's work highlights the importance of leadership in community building. 

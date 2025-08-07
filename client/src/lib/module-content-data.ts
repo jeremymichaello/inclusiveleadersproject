@@ -41,7 +41,7 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       title: "Principal",
       school: "Gateway Elementary School",
       bio: "Dr. Johnson has led Gateway Elementary for 10 years, transforming it into a model of inclusive education. Her focus on building self-awareness among educators has created a culture of continuous growth and reflection.",
-      videoUrl: "https://www.youtube.com/watch?v=example1",
+      videoUrl: "https://www.youtube.com/watch?v=Y7m9eNoB3NU",
     },
     professional: {
       name: "Daniel Goleman",
@@ -108,7 +108,7 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       title: "Assistant Superintendent",
       school: "St. Louis Public Schools",
       bio: "Michael Chen champions narrative-based learning and believes that sharing our stories builds stronger, more inclusive communities. His work focuses on creating safe spaces for authentic dialogue.",
-      videoUrl: "https://www.youtube.com/watch?v=example2",
+      videoUrl: "https://www.youtube.com/watch?v=iCvmsMzlF7o",
     },
     professional: {
       name: "Brené Brown",
@@ -177,7 +177,7 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       title: "Director of Curriculum",
       school: "Parkway School District",
       bio: "Dr. Thompson specializes in systems thinking and data-driven decision making. She has pioneered approaches that balance analytical rigor with human-centered design in education.",
-      videoUrl: "https://www.youtube.com/watch?v=example3",
+      videoUrl: "https://www.youtube.com/watch?v=HOPfVVMCw5w",
     },
     professional: {
       name: "Peter Senge",
@@ -233,7 +233,7 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       title: "Principal",
       school: "Confluence Academy",
       bio: "Maria Rodriguez has built a school culture centered on belonging and community. Her leadership demonstrates how aligning values with action creates transformative educational environments.",
-      videoUrl: "https://www.youtube.com/watch?v=example4",
+      videoUrl: "https://www.youtube.com/watch?v=u4ZoJKF_VuA",
     },
     professional: {
       name: "Simon Sinek",
@@ -291,14 +291,14 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       title: "Superintendent",
       school: "Normandy Schools Collaborative",
       bio: "Dr. Wilson leads with a focus on healing-centered engagement and restorative practices. His work demonstrates how addressing trauma and building resilience creates stronger learning communities.",
-      videoUrl: "https://www.youtube.com/watch?v=example5",
+      videoUrl: "https://www.youtube.com/watch?v=CbsqlGNL2Hk",
     },
     professional: {
       name: "Dr. Shawn Ginwright",
       title: "Professor and Author",
       expertise: "Healing-Centered Engagement",
       description: "Dr. Ginwright's pioneering work on healing-centered engagement offers transformative approaches to supporting youth and communities.",
-      videoUrl: "https://www.youtube.com/watch?v=example6",
+      videoUrl: "https://www.youtube.com/watch?v=bS8ZPcHINEM",
       videoTitle: "The Future of Healing: Shifting From Trauma-Informed Care to Healing-Centered Engagement"
     },
     readings: [
