@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useLocation } from "wouter";
-import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap, X, Target } from "lucide-react";
+import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap, X, Target, FileText } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { AuthModal } from "@/components/auth-modal";
@@ -366,6 +366,30 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                       textAlign: 'center',
                       lineHeight: '1.6'
                     }}>{module.description}</p>
+
+                    {/* Module Description */}
+                    {moduleContent?.narrativeContent && moduleContent.narrativeContent[0] && (
+                      <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.03)' }}>
+                        <h4 className="flex items-center gap-2 mb-2" style={{
+                          fontSize: '1rem',
+                          fontWeight: 'bold',
+                          color: '#8B4513'
+                        }}>
+                          <FileText className="h-4 w-4" />
+                          Module Overview
+                        </h4>
+                        <p style={{
+                          color: '#5D2E0F',
+                          fontSize: '0.85rem',
+                          lineHeight: '1.5',
+                          maxHeight: '80px',
+                          overflow: 'auto',
+                          paddingRight: '0.5rem'
+                        }}>
+                          {moduleContent.narrativeContent[0].substring(0, 300)}...
+                        </p>
+                      </div>
+                    )}
 
                     {/* Learning Objectives */}
                     {moduleContent?.learningPoints && (
