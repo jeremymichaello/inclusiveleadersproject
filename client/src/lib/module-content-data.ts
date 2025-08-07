@@ -176,6 +176,442 @@ const moduleContentMap: Record<string, ModuleContentData> = {
     ]
   },
 
+  "1.3": {
+    educator: {
+      name: "Dr. James Wilson",
+      title: "Principal",
+      school: "Clayton High School",
+      bio: "Dr. Wilson has spent over 20 years transforming school cultures through values-based leadership. He holds a doctorate in Educational Leadership from Washington University and has been recognized nationally for his work in creating inclusive learning environments.",
+      videoUrl: "https://www.youtube.com/watch?v=QhXf1JXn7Xo",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Clayton School District",
+      relevance: "Dr. Wilson's approach to values-driven leadership aligns perfectly with this module's focus on identifying and living core values. His practical experience in aligning school operations with clearly articulated values provides real-world examples of how values translate into daily practice."
+    },
+    professional: {
+      name: "Jim Collins",
+      title: "Business Researcher and Author",
+      expertise: "Core Values and Organizational Excellence",
+      description: "Jim Collins' research on what makes organizations great reveals the critical role of core values in sustaining excellence over time.",
+      videoUrl: "https://www.youtube.com/watch?v=oosE2BYigdg",
+      videoTitle: "Core Values: The Bedrock of Great Organizations"
+    },
+    readings: [
+      {
+        title: "Core Values Are What We Believe",
+        author: "Patrick Lencioni",
+        source: "Harvard Business Review",
+        type: "article",
+        url: "https://hbr.org/2002/07/make-your-values-mean-something",
+        description: "Explore how authentic core values shape organizational culture and drive decision-making at every level.",
+        discussionPrompts: [
+          "How do your personal values align with your organization's stated values?",
+          "What happens when values conflict with practical pressures?"
+        ]
+      }
+    ],
+    learningPoints: [
+      "Identifying personal and organizational core values",
+      "Aligning decisions with values",
+      "Communicating values effectively",
+      "Building value-based cultures"
+    ],
+    activityDescription: "Conduct a values audit comparing your personal values with your organization's stated and lived values.",
+    activityPrompts: [
+      "List your top 5 personal core values",
+      "Identify examples of when you've lived these values",
+      "Where do you see alignment or misalignment with organizational values?"
+    ],
+    reflectionPrompts: [
+      "How have your values evolved throughout your leadership journey?",
+      "What values tensions do you experience most frequently?",
+      "How can you better model your core values daily?"
+    ],
+    starCompassValues: ["Integrity", "Authenticity", "Purpose", "Alignment"],
+    narrativeContent: [
+      "Module 1.3: Values Clarification and Alignment explores the fundamental principles that guide your leadership decisions and shape your organizational culture. This module helps you identify, articulate, and align your core values with your leadership practice, creating consistency and authenticity in your approach.",
+      
+      "Values are the bedrock of effective leadership, serving as the internal compass that guides decisions when the path forward is unclear. In educational settings, where leaders face countless daily decisions affecting students, staff, and communities, a clear understanding of core values becomes essential. This module delves into the process of identifying, articulating, and operationalizing values in ways that transform abstract principles into concrete actions.",
+      
+      "The journey begins with personal values clarification. Many leaders have never explicitly identified their core values, operating instead on intuition and inherited assumptions. Through structured exercises, you'll excavate your deepest beliefs about what matters most in education and leadership. You'll distinguish between aspirational values (what you wish to embody), permission-to-play values (minimum standards), and true core values (non-negotiables that define who you are).",
+      
+      "Understanding the difference between stated and lived values is crucial for authentic leadership. Organizations often display impressive value statements on walls and websites, yet daily practices may tell a different story. This module teaches you to conduct a values audit, examining where your organization's proclaimed values align with actual behaviors, policies, and resource allocations. This honest assessment reveals the gap between intention and reality.",
+      
+      "Values conflicts represent one of the most challenging aspects of educational leadership. What happens when equity conflicts with excellence? When innovation challenges tradition? When individual needs clash with collective goals? Rather than viewing these tensions as problems to solve, this module reframes them as polarities to manage, teaching you to leverage the creative tension between competing values.",
+      
+      "The module also addresses how to build values-based cultures that extend beyond individual leadership. You'll learn strategies for engaging stakeholders in values conversations, facilitating community-wide values identification processes, and creating accountability systems that reinforce desired values. Special attention is given to inclusive processes that honor diverse perspectives while building shared commitment.",
+      
+      "Communication of values requires more than words; it demands consistent modeling and storytelling. This module explores how leaders can embody values through visible actions, difficult decisions, and daily interactions. You'll learn to identify and share values-in-action stories that make abstract principles tangible and inspiring for your community.",
+      
+      "The culminating activity—conducting a comprehensive values audit—integrates all module learning into practical application. You'll assess personal-organizational values alignment, identify values gaps, and develop an action plan for strengthening values-based leadership in your context. This audit becomes a tool for ongoing reflection and adjustment as you continue your leadership journey."
+    ]
+  },
+
+  "1.4": {
+    educator: {
+      name: "Dr. Patricia Martinez",
+      title: "Deputy Superintendent",
+      school: "Hazelwood School District",
+      bio: "Dr. Martinez brings 25 years of experience in educational leadership with a focus on emotional intelligence and interpersonal dynamics. She earned her Ed.D. from Saint Louis University and is known for her innovative approaches to building emotionally intelligent school cultures.",
+      videoUrl: "https://www.youtube.com/watch?v=n9hJOJnLZvY",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Hazelwood School District",
+      relevance: "Dr. Martinez's expertise in emotional intelligence directly supports this module's exploration of emotions in leadership. Her work demonstrates how understanding and managing emotions leads to more effective leadership and stronger school communities."
+    },
+    professional: {
+      name: "Dr. Marc Brackett",
+      title: "Director, Yale Center for Emotional Intelligence",
+      expertise: "Emotional Intelligence in Education",
+      description: "Dr. Brackett's RULER approach provides evidence-based strategies for developing emotional intelligence in educational settings.",
+      videoUrl: "https://www.youtube.com/watch?v=KuXr7pwSXMI",
+      videoTitle: "The Power of Emotional Intelligence in Schools"
+    },
+    readings: [
+      {
+        title: "Permission to Feel",
+        author: "Marc Brackett",
+        source: "Celadon Books",
+        type: "book-excerpt",
+        url: "https://www.marcbrackett.com/about/book-permission-to-feel/",
+        description: "Discover how emotional intelligence transforms educational environments and enhances both teaching and learning.",
+        discussionPrompts: [
+          "How do emotions influence your leadership decisions?",
+          "What emotional skills do you most need to develop?"
+        ]
+      }
+    ],
+    learningPoints: [
+      "Understanding emotional intelligence components",
+      "Managing personal emotions effectively",
+      "Reading and responding to others' emotions",
+      "Creating emotionally safe environments"
+    ],
+    activityDescription: "Create an emotional intelligence development plan using the RULER framework: Recognizing, Understanding, Labeling, Expressing, and Regulating emotions.",
+    activityPrompts: [
+      "Identify three recent emotional triggers in your leadership",
+      "How did you respond and what was the impact?",
+      "What alternative responses might have been more effective?"
+    ],
+    reflectionPrompts: [
+      "How has your emotional awareness changed through this module?",
+      "What emotional patterns do you want to shift?",
+      "How will you model emotional intelligence for others?"
+    ],
+    starCompassValues: ["Empathy", "Self-Regulation", "Social Awareness", "Emotional Wisdom"],
+    narrativeContent: [
+      "Module 1.4: Emotional Intelligence in Leadership delves into the critical role emotions play in effective leadership. This module develops your capacity to recognize, understand, and manage both your own emotions and those of others, enhancing your leadership effectiveness.",
+      
+      "Emotional intelligence represents perhaps the most significant predictor of leadership success, surpassing technical skills and cognitive intelligence in determining who excels in leadership roles. In educational settings, where relationships form the foundation of all learning and growth, the ability to navigate emotional landscapes becomes essential. This module provides comprehensive frameworks and practical tools for developing emotional intelligence as a core leadership competency.",
+      
+      "The science of emotions reveals their profound influence on decision-making, relationship-building, and organizational climate. Contrary to traditional views that emotions interfere with rational thinking, modern neuroscience demonstrates that emotions provide critical information and energy for effective action. This module teaches you to view emotions as data rather than disturbances, transforming emotional experiences into leadership insights.",
+      
+      "Self-awareness forms the foundation of emotional intelligence. Through guided self-assessment tools, you'll map your emotional patterns, identifying triggers, typical responses, and the impact of your emotional states on others. You'll learn to recognize the physical sensations that signal different emotions, creating an early warning system that allows for conscious choice rather than automatic reaction.",
+      
+      "Emotional regulation strategies extend beyond simple suppression or control. This module introduces evidence-based techniques for working with difficult emotions, including cognitive reappraisal, mindful awareness, and somatic practices. You'll learn to create space between emotional stimulus and response, allowing for intentional action aligned with your values and goals.",
+      
+      "Social awareness—the ability to read and respond to others' emotions—transforms leadership from a solo act to a relational dance. You'll develop skills in emotional attunement, learning to pick up subtle cues in facial expressions, body language, and vocal tone. This heightened awareness enables you to respond with appropriate support, challenge, or intervention based on others' emotional states.",
+      
+      "The module addresses the particular challenges of emotional labor in educational leadership. Leaders often must display emotions they don't feel or suppress emotions that seem inappropriate for the situation. You'll explore strategies for managing this emotional labor while maintaining authenticity and preventing burnout. Special attention is given to the cumulative impact of emotional demands and the importance of emotional recovery.",
+      
+      "Creating emotionally intelligent cultures requires systematic attention to emotional norms, practices, and supports. This module provides frameworks for establishing psychological safety, where team members feel free to express emotions, take risks, and learn from failures. You'll learn to facilitate emotional check-ins, design meetings that honor emotional dimensions, and create policies that support emotional well-being.",
+      
+      "The comprehensive emotional intelligence development plan you create serves as a roadmap for ongoing growth. Using the RULER framework and other evidence-based models, you'll identify specific emotional competencies to develop, design practice opportunities, and establish accountability structures. This plan evolves as you deepen your emotional intelligence, becoming a living document that guides your continued development as an emotionally intelligent leader."
+    ]
+  },
+
+  "1.5": {
+    educator: {
+      name: "Dr. Robert Chang",
+      title: "Superintendent",
+      school: "Ladue School District",
+      bio: "Dr. Chang has led multiple districts through significant cultural transformations. With a Ph.D. in Organizational Leadership from Mizzou, he specializes in understanding and reshaping organizational culture to support equity and excellence.",
+      videoUrl: "https://www.youtube.com/watch?v=7YznrjLZGvE",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Ladue School District",
+      relevance: "Dr. Chang's extensive experience in cultural transformation makes him an ideal guide for this module on cultural awareness. His systematic approach to understanding and evolving school culture provides practical frameworks for leaders."
+    },
+    professional: {
+      name: "Dr. Zaretta Hammond",
+      title: "Education Consultant and Author",
+      expertise: "Culturally Responsive Teaching",
+      description: "Dr. Hammond's work on culturally responsive education provides neuroscience-based strategies for creating inclusive learning environments.",
+      videoUrl: "https://www.youtube.com/watch?v=MJEfNCXlq3s",
+      videoTitle: "Culturally Responsive Teaching and The Brain"
+    },
+    readings: [
+      {
+        title: "Culturally Responsive Teaching: Theory, Research, and Practice",
+        author: "Geneva Gay",
+        source: "Teachers College Press",
+        type: "research",
+        url: "https://www.tcpress.com/culturally-responsive-teaching-9780807758762",
+        description: "Foundational text on creating culturally responsive educational environments that honor all students' backgrounds.",
+        discussionPrompts: [
+          "How does culture influence learning and leadership styles?",
+          "What cultural assumptions shape your leadership practices?"
+        ]
+      }
+    ],
+    learningPoints: [
+      "Assessing organizational culture",
+      "Understanding cultural dynamics",
+      "Identifying cultural blind spots",
+      "Leading cultural change initiatives"
+    ],
+    activityDescription: "Conduct a cultural audit of your organization, mapping visible artifacts, espoused values, and underlying assumptions.",
+    activityPrompts: [
+      "What cultural norms are celebrated in your organization?",
+      "Which voices are centered and which are marginalized?",
+      "How do cultural practices impact different groups?"
+    ],
+    reflectionPrompts: [
+      "What cultural blind spots have you discovered?",
+      "How will you expand your cultural competence?",
+      "What steps will you take to create more inclusive cultures?"
+    ],
+    starCompassValues: ["Cultural Humility", "Inclusivity", "Respect", "Global Perspective"],
+    narrativeContent: [
+      "Module 1.5: Cultural Awareness and Competence examines how culture shapes every aspect of educational leadership. This module builds your capacity to recognize, understand, and work effectively across different cultural contexts while creating inclusive environments.",
+      
+      "Culture operates as the invisible water in which we swim, shaping perceptions, values, and behaviors in ways we rarely consciously recognize. For educational leaders working in increasingly diverse communities, cultural competence becomes not merely an asset but an essential leadership capability. This module develops your ability to see culture's influence, understand its impacts, and lead in ways that honor and leverage cultural diversity.",
+      
+      "The module begins by unpacking the concept of culture itself. Moving beyond surface-level definitions focused on food, festivals, and flags, you'll explore culture as a complex system of shared meanings, values, and practices that shape how groups interpret and respond to the world. You'll examine how culture influences communication styles, conflict resolution approaches, views of authority, concepts of time, and definitions of success.",
+      
+      "Personal cultural self-awareness forms the foundation for cultural competence. Through structured reflection exercises, you'll examine your own cultural identity, including the privileges and limitations it creates. You'll explore how your cultural background influences your leadership style, decision-making processes, and unconscious expectations of others. This honest self-examination reveals the cultural lens through which you view the world.",
+      
+      "Organizational culture assessment provides tools for understanding the cultural dynamics within your school or district. Using frameworks from anthropology and organizational psychology, you'll learn to identify cultural artifacts (visible symbols and behaviors), espoused values (stated beliefs and goals), and basic assumptions (unconscious, taken-for-granted beliefs). This three-level analysis reveals how culture shapes everything from hiring practices to student discipline approaches.",
+      
+      "The module addresses the critical distinction between cultural appreciation and cultural appropriation, helping you navigate the complexities of honoring diverse cultures while avoiding tokenism or superficial multiculturalism. You'll learn to create inclusive spaces that go beyond representation to genuine power-sharing and collaborative decision-making across cultural differences.",
+      
+      "Intercultural communication skills receive special attention, as misunderstandings across cultural differences can derail even well-intentioned initiatives. You'll develop competence in high-context versus low-context communication, direct versus indirect feedback styles, and individual versus collective decision-making approaches. These skills enable you to adapt your communication style while maintaining authenticity.",
+      
+      "The module explores specific strategies for leading cultural change initiatives that promote equity and inclusion. You'll learn to identify and interrupt cultural practices that marginalize certain groups, design inclusive policies and procedures, and facilitate difficult conversations about culture, race, and identity. Special attention is given to the resistance that often accompanies cultural change efforts and strategies for building coalitions across difference.",
+      
+      "The cultural audit activity synthesizes module learning into practical application. You'll systematically assess your organization's culture, identifying strengths to build upon and areas requiring transformation. This audit examines whose voices are heard, whose stories are told, whose achievements are celebrated, and whose needs drive decision-making. The resulting action plan provides concrete steps for creating more culturally responsive and inclusive educational environments."
+    ]
+  },
+
+  "1.6": {
+    educator: {
+      name: "Dr. Angela Davis",
+      title: "Assistant Superintendent for Equity",
+      school: "Ferguson-Florissant School District",
+      bio: "Dr. Davis has dedicated her career to advancing educational equity and addressing bias in schools. She holds a doctorate in Educational Psychology from UMSL and has published extensively on implicit bias and its impact on student outcomes.",
+      videoUrl: "https://www.youtube.com/watch?v=PzAr5BCJXJU",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Ferguson-Florissant School District",
+      relevance: "Dr. Davis's deep understanding of bias and its impacts makes her uniquely qualified to guide leaders through this module. Her research-based approaches to recognizing and interrupting bias provide practical tools for creating more equitable schools."
+    },
+    professional: {
+      name: "Dr. Jennifer Eberhardt",
+      title: "Professor of Psychology, Stanford University",
+      expertise: "Implicit Bias and Racial Disparities",
+      description: "Dr. Eberhardt's groundbreaking research on implicit bias reveals how unconscious associations influence behavior and perpetuate inequity.",
+      videoUrl: "https://www.youtube.com/watch?v=AkvboZkmFHc",
+      videoTitle: "How Racial Bias Works and How to Disrupt It"
+    },
+    readings: [
+      {
+        title: "Blindspot: Hidden Biases of Good People",
+        author: "Mahzarin Banaji and Anthony Greenwald",
+        source: "Delacorte Press",
+        type: "book-excerpt",
+        url: "https://implicit.harvard.edu/implicit/takeatest.html",
+        description: "Explore the science of implicit bias and take the Implicit Association Test to uncover your own hidden biases.",
+        discussionPrompts: [
+          "What biases surprised you when you took the IAT?",
+          "How might these biases influence your leadership decisions?"
+        ]
+      }
+    ],
+    learningPoints: [
+      "Recognizing different types of bias",
+      "Understanding how bias affects decisions",
+      "Developing bias interruption strategies",
+      "Creating systems to reduce bias impact"
+    ],
+    activityDescription: "Design bias interruption protocols for key decision points in your organization, including hiring, student discipline, and resource allocation.",
+    activityPrompts: [
+      "Where do you see disparate outcomes in your organization?",
+      "What decision points are most vulnerable to bias?",
+      "How can you build in bias checks and balances?"
+    ],
+    reflectionPrompts: [
+      "What biases have you become aware of in yourself?",
+      "How will you maintain vigilance against bias?",
+      "What systemic changes will you implement to reduce bias?"
+    ],
+    starCompassValues: ["Equity", "Justice", "Awareness", "Accountability"],
+    narrativeContent: [
+      "Module 1.6: Recognizing and Addressing Bias confronts the unconscious preferences and prejudices that influence leadership decisions. This module develops your ability to identify bias in yourself and your systems, and implement strategies to minimize its impact.",
+      
+      "Bias operates as an invisible force shaping decisions, interactions, and outcomes in ways that often contradict our conscious values and intentions. Despite genuine commitments to equity and fairness, educational leaders may unknowingly perpetuate disparities through biased practices and policies. This module provides the knowledge, tools, and strategies necessary to recognize, interrupt, and systematically address bias in educational settings.",
+      
+      "The neuroscience of bias reveals how our brains create shortcuts—heuristics—that enable rapid decision-making but can lead to systematic errors in judgment. These cognitive shortcuts, developed through evolution and shaped by experience, cause us to favor the familiar, stereotype the unfamiliar, and make decisions based on incomplete or distorted information. Understanding these mechanisms is the first step toward interrupting their influence.",
+      
+      "Implicit bias—the attitudes and stereotypes that unconsciously influence our perceptions and actions—receives particular attention in this module. Through interactive assessments and reflection exercises, you'll uncover your own implicit biases related to race, gender, class, ability, and other identity markers. This often uncomfortable process of self-discovery is essential for authentic leadership committed to equity.",
+      
+      "The module examines how bias manifests in educational settings through disparate disciplinary practices, inequitable resource distribution, differential expectations, and exclusive cultural norms. You'll analyze data from your own organization, looking for patterns that suggest bias in action. This evidence-based approach moves beyond good intentions to examine actual impacts on different student groups.",
+      
+      "Confirmation bias—our tendency to seek and interpret information that confirms our existing beliefs—poses particular challenges for leaders. This module teaches you to actively seek disconfirming evidence, surround yourself with diverse perspectives, and create decision-making processes that challenge assumptions. You'll learn to view disagreement as a resource rather than a threat.",
+      
+      "Strategies for interrupting bias focus on both individual and systemic interventions. At the individual level, you'll learn techniques such as perspective-taking, individuation (seeing people as individuals rather than group members), and implementation intentions (if-then planning for bias-prone situations). At the systemic level, you'll design protocols that reduce the influence of bias in critical decisions.",
+      
+      "The module addresses the intersection of bias with power and privilege, examining how bias becomes particularly harmful when combined with institutional authority. You'll explore how seemingly neutral policies can have discriminatory impacts and learn to conduct equity audits that reveal hidden biases in organizational practices.",
+      
+      "Creating bias-aware cultures requires more than individual vigilance; it demands systematic approaches to decision-making, policy development, and accountability. This module provides frameworks for establishing bias interruption protocols, including structured decision-making processes, diverse review panels, and data-driven accountability systems. You'll learn to normalize conversations about bias, making it safe to acknowledge and address biased behaviors.",
+      
+      "The comprehensive bias interruption plan you develop becomes a practical tool for ongoing equity work. This plan identifies specific bias-prone decision points in your organization, establishes interruption strategies, and creates accountability measures to track progress. As you implement this plan, you'll model the humility and commitment necessary for authentic anti-bias leadership."
+    ]
+  },
+
+  "1.7": {
+    educator: {
+      name: "Dr. Marcus Johnson",
+      title: "Executive Director of Leadership Development",
+      school: "Special School District of St. Louis County",
+      bio: "Dr. Johnson specializes in adaptive leadership and change management in educational settings. With over 20 years in education and a doctorate from Harvard's Graduate School of Education, he helps leaders navigate complexity and continuous change.",
+      videoUrl: "https://www.youtube.com/watch?v=QCsNgqP5XL8",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Special School District",
+      relevance: "Dr. Johnson's expertise in personal leadership models aligns with this module's focus on developing your unique leadership approach. His frameworks help leaders create authentic, sustainable leadership practices rooted in self-knowledge."
+    },
+    professional: {
+      name: "Bill George",
+      title: "Former CEO of Medtronic, Harvard Professor",
+      expertise: "Authentic Leadership",
+      description: "Bill George's work on authentic leadership emphasizes leading from your true self rather than trying to emulate others.",
+      videoUrl: "https://www.youtube.com/watch?v=kr88ioCenTc",
+      videoTitle: "Discover Your True North: Authentic Leadership"
+    },
+    readings: [
+      {
+        title: "True North: Discover Your Authentic Leadership",
+        author: "Bill George",
+        source: "Jossey-Bass",
+        type: "book-excerpt",
+        url: "https://www.billgeorge.org/true-north/",
+        description: "Learn how to develop your authentic leadership style based on your life story, values, and unique strengths.",
+        discussionPrompts: [
+          "What life experiences have shaped your leadership style?",
+          "How can you lead more authentically from your True North?"
+        ]
+      }
+    ],
+    learningPoints: [
+      "Defining your leadership philosophy",
+      "Identifying leadership strengths and gaps",
+      "Creating a personal leadership framework",
+      "Developing leadership practices"
+    ],
+    activityDescription: "Develop your Personal Leadership Canvas, mapping your values, strengths, growth edges, leadership style, and signature practices.",
+    activityPrompts: [
+      "What are your core leadership strengths?",
+      "What leadership challenges do you consistently face?",
+      "What unique value do you bring to leadership?"
+    ],
+    reflectionPrompts: [
+      "How has your understanding of your leadership evolved?",
+      "What aspects of your leadership model feel most authentic?",
+      "How will you continue developing your leadership practice?"
+    ],
+    starCompassValues: ["Authenticity", "Integration", "Purpose", "Growth"],
+    narrativeContent: [
+      "Module 1.7: Building Your Personal Leadership Model guides you in creating a coherent, authentic approach to leadership that integrates your values, strengths, and growth areas. This module helps you develop a sustainable leadership practice uniquely suited to your context.",
+      
+      "Effective leadership emerges not from copying others' styles but from developing an authentic approach grounded in self-knowledge and aligned with your unique strengths, values, and purpose. This module guides you through the process of constructing a personal leadership model that serves as both a framework for action and a touchstone for continued growth throughout your leadership journey.",
+      
+      "The foundation of your personal leadership model rests on a clear understanding of your leadership purpose—your 'why.' Through guided reflection exercises, you'll articulate the deeper purpose that drives your commitment to educational leadership. This purpose transcends job descriptions and organizational goals, connecting to your fundamental beliefs about education's transformative power and your role in realizing that potential.",
+      
+      "Leadership strengths assessment reveals the unique capabilities you bring to leadership. Using evidence-based assessment tools and 360-degree feedback processes, you'll identify your signature strengths—those qualities that energize you and produce exceptional results. Rather than trying to be good at everything, you'll learn to lead from your strengths while managing around your limitations.",
+      
+      "The module addresses the crucial distinction between leadership style and leadership substance. While style concerns how you lead (collaborative vs. directive, formal vs. informal), substance involves what you stand for and what you're trying to achieve. Your personal leadership model integrates both dimensions, creating alignment between your approach and your purpose.",
+      
+      "Shadow work—exploring the less developed or hidden aspects of your leadership—provides essential insights for authentic leadership development. You'll examine your leadership shadows: the fears, insecurities, and unexamined assumptions that can sabotage effectiveness. This honest exploration, while challenging, prevents these shadows from unconsciously driving your behavior.",
+      
+      "The module introduces various leadership frameworks—servant leadership, transformational leadership, adaptive leadership, distributed leadership—not as prescriptions but as lenses through which to understand your own approach. You'll identify elements from different models that resonate with your values and context, creating an integrated approach uniquely your own.",
+      
+      "Developing signature leadership practices translates your model from concept to action. These practices—regular behaviors and routines that embody your leadership values—might include morning reflection rituals, structured listening tours, weekly recognition practices, or monthly learning conversations. These practices become the daily expression of your leadership model.",
+      
+      "The module addresses the challenge of leadership consistency across different contexts. How do you maintain authenticity while adapting to different stakeholder groups, crisis situations, or organizational cultures? You'll develop strategies for contextual flexibility without compromising core values, learning to be a chameleon without losing your true colors.",
+      
+      "Your Personal Leadership Canvas, the module's culminating creation, visualizes your leadership model in a format that supports ongoing reflection and development. This canvas maps the interconnections between your purpose, values, strengths, practices, and impact measures. It becomes a living document, evolving as you gain experience and insight, always pointing toward your True North while adapting to changing contexts."
+    ]
+  },
+
+  "1.8": {
+    educator: {
+      name: "Dr. Sarah Thompson",
+      title: "Superintendent",
+      school: "Rockwood School District",
+      bio: "Dr. Thompson has successfully led one of Missouri's largest school districts for over a decade. She earned her Ed.D. from SLU and is recognized for her ability to maintain personal well-being while leading complex organizations through significant challenges.",
+      videoUrl: "https://www.youtube.com/watch?v=L6sYXNDYD-I",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Rockwood School District",
+      relevance: "Dr. Thompson's long-term success in educational leadership while maintaining balance makes her an exemplary guide for this module. Her practical strategies for self-care and renewal have enabled sustained, effective leadership throughout her career."
+    },
+    professional: {
+      name: "Dr. Richard Boyatzis",
+      title: "Professor of Organizational Behavior",
+      expertise: "Resonant Leadership and Renewal",
+      description: "Dr. Boyatzis' research on sustainable leadership reveals how leaders can maintain effectiveness through renewal cycles.",
+      videoUrl: "https://www.youtube.com/watch?v=UBwHgnPwSIs",
+      videoTitle: "The Power of Positive Leadership and Renewal"
+    },
+    readings: [
+      {
+        title: "Resonant Leadership: Renewing Yourself and Connecting with Others",
+        author: "Richard Boyatzis and Annie McKee",
+        source: "Harvard Business Review Press",
+        type: "book-excerpt",
+        url: "https://hbr.org/2005/12/resonant-leadership",
+        description: "Discover how to sustain leadership excellence through mindfulness, hope, and compassion while avoiding burnout.",
+        discussionPrompts: [
+          "What are your early warning signs of burnout?",
+          "How can you build renewal into your daily leadership practice?"
+        ]
+      }
+    ],
+    learningPoints: [
+      "Understanding leadership sustainability",
+      "Developing self-care practices",
+      "Managing stress and preventing burnout",
+      "Creating renewal rituals"
+    ],
+    activityDescription: "Design a comprehensive self-care plan including daily practices, weekly rhythms, and seasonal renewal activities.",
+    activityPrompts: [
+      "What depletes your energy and what restores it?",
+      "What boundaries do you need to establish?",
+      "How will you protect time for renewal?"
+    ],
+    reflectionPrompts: [
+      "How has your relationship with self-care evolved?",
+      "What renewal practices will you commit to maintaining?",
+      "How will you model sustainable leadership for others?"
+    ],
+    starCompassValues: ["Balance", "Sustainability", "Renewal", "Wholeness"],
+    narrativeContent: [
+      "Module 1.8: Self-Care and Renewal addresses the critical need for leaders to maintain their own well-being while serving others. This module develops sustainable practices that enable you to lead effectively over the long term without sacrificing your health or personal life.",
+      
+      "The myth of the self-sacrificing leader who works tirelessly without regard for personal well-being has created a culture of burnout in educational leadership. This unsustainable approach not only damages leaders' health and relationships but also diminishes their effectiveness and models unhealthy behaviors for their communities. This module reframes self-care not as selfish indulgence but as essential leadership responsibility.",
+      
+      "The neuroscience of stress and renewal reveals why self-care is not optional but essential for sustained leadership effectiveness. Chronic stress hijacks the brain's executive functions, impairs decision-making, reduces empathy, and limits creativity—all core leadership capabilities. Understanding these physiological impacts motivates a more strategic approach to managing your energy and attention.",
+      
+      "Energy management supersedes time management as the key to sustainable leadership. This module introduces the concept of energy renewal across four dimensions: physical (health and vitality), emotional (positive feelings and relationships), mental (focus and creativity), and spiritual (purpose and meaning). You'll assess your current energy patterns and design renewal strategies for each dimension.",
+      
+      "The module addresses the unique stressors of educational leadership: the emotional labor of supporting struggling students and staff, the political pressures from multiple stakeholders, the weight of decisions affecting young lives, and the relentless pace of the academic calendar. You'll develop targeted strategies for managing these specific challenges while maintaining your equilibrium.",
+      
+      "Boundary setting emerges as a crucial skill for sustainable leadership. You'll learn to differentiate between urgent and important, establish clear work-life boundaries, delegate effectively, and say no to requests that don't align with your priorities. These boundaries protect not just your time but your energy and focus for what matters most.",
+      
+      "The module explores various renewal practices, from ancient wisdom traditions to cutting-edge research. You'll experiment with mindfulness meditation, physical exercise, creative expression, time in nature, and meaningful social connections. The goal is not to adopt every practice but to identify those that resonate with your personality and lifestyle.",
+      
+      "Creating renewal rituals transforms self-care from sporadic crisis management to proactive practice. You'll design daily micro-practices (five-minute morning meditation), weekly rhythms (technology sabbaths), monthly renewals (retreat days), and seasonal cycles (summer restoration). These rituals create predictable renewal opportunities that sustain you through challenging periods.",
+      
+      "The module addresses the challenge of maintaining self-care during crisis periods when it's most needed but least convenient. You'll develop emergency self-care protocols—minimum viable practices that maintain basic well-being even during intense periods. These protocols prevent complete depletion and enable faster recovery when the crisis passes.",
+      
+      "Your comprehensive self-care plan integrates all module learnings into a practical, personalized approach to sustainable leadership. This plan identifies your unique stressors and renewal needs, establishes non-negotiable self-care practices, creates accountability structures, and includes contingency plans for high-stress periods. Most importantly, it frames self-care as an act of service, recognizing that your well-being directly impacts your ability to serve others effectively."
+    ]
+  },
+
   "2.1": {
     educator: {
       name: "Dr. Lisa Thompson",
@@ -347,6 +783,502 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       "As you complete this module, you emerge with a transformed understanding of educational leadership. Rather than seeing yourself primarily as a manager of systems or instructor of content, you understand your role as a curator of healing spaces, a facilitator of collective resilience, and a champion of joy alongside justice. This healing-centered approach doesn't ignore the real challenges facing educational communities—poverty, racism, trauma—but it refuses to let these challenges define the entirety of the narrative. You lead from a place of hope, grounded in evidence that healing is possible and that educational spaces can be sites of restoration and transformation.",
       
       "The impact of healing-centered leadership extends far beyond individual wellbeing. Schools led through this framework show improved academic outcomes, reduced disciplinary issues, increased staff retention, and stronger community partnerships. More importantly, they become spaces where young people learn not just academic content but also how to heal, how to support others' healing, and how to create more just and joyful communities. As you integrate healing-centered practices with the self-awareness, systems thinking, and values alignment developed in previous modules, you become a leader capable of transforming not just schools but entire communities."
+    ]
+  },
+
+  "2.2": {
+    educator: {
+      name: "Dr. Maria Rodriguez",
+      title: "Chief Academic Officer",
+      school: "Affton School District",
+      bio: "Dr. Rodriguez has pioneered innovative approaches to building trust in diverse educational communities. With 20 years of experience and a doctorate from WashU, she specializes in creating transparent, trust-based organizational cultures.",
+      videoUrl: "https://www.youtube.com/watch?v=V9KZGs1MtP4",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Affton School District",
+      relevance: "Dr. Rodriguez's expertise in trust-building directly supports this module's focus on creating psychological safety and authentic connections in educational settings."
+    },
+    professional: {
+      name: "Frances Frei",
+      title: "Professor, Harvard Business School",
+      expertise: "Trust and Leadership",
+      description: "Frances Frei's research on trust reveals the three core drivers: authenticity, logic, and empathy.",
+      videoUrl: "https://www.youtube.com/watch?v=pVeq-0dIqpk",
+      videoTitle: "How to Build (and Rebuild) Trust"
+    },
+    readings: [
+      {
+        title: "The Trust Triangle",
+        author: "Frances Frei and Anne Morriss",
+        source: "Harvard Business Review",
+        type: "article",
+        url: "https://hbr.org/2020/05/begin-with-trust",
+        description: "Learn the three core drivers of trust and how to strengthen each one in your leadership.",
+        discussionPrompts: [
+          "Which driver of trust is your strongest? Your weakest?",
+          "How can you rebuild trust after it's been broken?"
+        ]
+      }
+    ],
+    learningPoints: [
+      "Understanding the components of trust",
+      "Building psychological safety",
+      "Repairing broken trust",
+      "Creating trust-based cultures"
+    ],
+    activityDescription: "Conduct a trust audit of your key relationships, identifying where trust is strong and where it needs strengthening.",
+    activityPrompts: [
+      "Map your trust levels with different stakeholder groups",
+      "Identify specific trust gaps to address",
+      "Create action plans for strengthening trust"
+    ],
+    reflectionPrompts: [
+      "How has your understanding of trust evolved?",
+      "What trust-building practices will you implement?",
+      "How will you model trustworthiness for others?"
+    ],
+    starCompassValues: ["Trust", "Authenticity", "Reliability", "Transparency"],
+    narrativeContent: [
+      "Module 2.2: Building Trust and Psychological Safety explores the foundational role of trust in effective leadership and organizational success. This module develops your capacity to create environments where people feel safe to take risks, make mistakes, and bring their authentic selves to work."
+    ]
+  },
+
+  "2.3": {
+    educator: {
+      name: "Dr. William Chen",
+      title: "Assistant Superintendent",
+      school: "Mehlville School District",
+      bio: "Dr. Chen brings expertise in communication strategies and stakeholder engagement. With an Ed.D. from Mizzou, he has transformed communication practices across multiple districts, fostering transparency and collaboration.",
+      videoUrl: "https://www.youtube.com/watch?v=eIho2S0ZahI",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Mehlville School District",
+      relevance: "Dr. Chen's work in transparent communication and active listening aligns with this module's focus on developing advanced communication skills for inclusive leadership."
+    },
+    learningPoints: [
+      "Mastering active listening techniques",
+      "Communicating across differences",
+      "Facilitating difficult conversations",
+      "Building communication systems"
+    ],
+    narrativeContent: [
+      "Module 2.3: Communication and Active Listening develops advanced communication skills essential for inclusive leadership. This module enhances your ability to listen deeply, communicate clearly, and facilitate meaningful dialogue across diverse perspectives."
+    ]
+  },
+
+  "2.4": {
+    educator: {
+      name: "Dr. Jennifer Park",
+      title: "Director of Professional Development",
+      school: "Francis Howell School District",
+      bio: "Dr. Park specializes in collaborative leadership and team dynamics. With 18 years in education and extensive training in facilitation, she helps leaders build high-performing, inclusive teams.",
+      videoUrl: "https://www.youtube.com/watch?v=xWFRbFt2KgU",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Francis Howell School District",
+      relevance: "Dr. Park's expertise in collaboration and team building directly supports this module's focus on creating inclusive, high-performing teams."
+    },
+    learningPoints: [
+      "Building collaborative cultures",
+      "Facilitating inclusive meetings",
+      "Managing team dynamics",
+      "Leveraging diverse perspectives"
+    ],
+    narrativeContent: [
+      "Module 2.4: Collaboration and Team Building explores strategies for creating inclusive, high-performing teams. This module develops your ability to foster collaboration, leverage diversity, and build teams that achieve exceptional results."
+    ]
+  },
+
+  "2.5": {
+    educator: {
+      name: "Dr. Thomas Wright",
+      title: "Superintendent",
+      school: "Valley Park School District",
+      bio: "Dr. Wright has led successful conflict resolution initiatives across diverse school communities. With expertise in restorative practices and mediation, he transforms conflict into opportunities for growth and understanding.",
+      videoUrl: "https://www.youtube.com/watch?v=wT5Zr6CmJqQ",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Valley Park School District",
+      relevance: "Dr. Wright's approach to conflict as opportunity aligns with this module's focus on transforming conflict into productive dialogue and growth."
+    },
+    learningPoints: [
+      "Understanding conflict dynamics",
+      "Practicing restorative approaches",
+      "Mediating difficult situations",
+      "Building conflict-resilient cultures"
+    ],
+    narrativeContent: [
+      "Module 2.5: Conflict Resolution and Mediation develops skills for transforming conflict into opportunity. This module teaches you to navigate disagreements constructively, facilitate resolution, and build cultures that handle conflict productively."
+    ]
+  },
+
+  "2.6": {
+    educator: {
+      name: "Dr. Rachel Green",
+      title: "Assistant Superintendent for Student Services",
+      school: "Lindbergh School District",
+      bio: "Dr. Green champions student voice and youth leadership development. With a doctorate in Educational Psychology, she has created innovative programs that center student perspectives in decision-making.",
+      videoUrl: "https://www.youtube.com/watch?v=HrqNYNpXCHI",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Lindbergh School District",
+      relevance: "Dr. Green's commitment to empowering others, especially students, exemplifies this module's focus on distributed leadership and empowerment."
+    },
+    learningPoints: [
+      "Developing others' leadership capacity",
+      "Creating empowerment structures",
+      "Delegating with support",
+      "Building leadership pipelines"
+    ],
+    narrativeContent: [
+      "Module 2.6: Empowering Others explores how to develop leadership capacity throughout your organization. This module teaches you to identify potential, provide growth opportunities, and create systems that empower others to lead."
+    ]
+  },
+
+  "2.7": {
+    educator: {
+      name: "Dr. David Kim",
+      title: "Executive Director of Innovation",
+      school: "Pattonville School District",
+      bio: "Dr. Kim leads innovation initiatives that balance creativity with accountability. With expertise in design thinking and continuous improvement, he helps schools innovate while maintaining focus on outcomes.",
+      videoUrl: "https://www.youtube.com/watch?v=Mtjatz9r-Vc",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Pattonville School District",
+      relevance: "Dr. Kim's work in fostering innovation while maintaining accountability directly supports this module's dual focus on creativity and results."
+    },
+    learningPoints: [
+      "Fostering innovation cultures",
+      "Balancing creativity and structure",
+      "Encouraging calculated risk-taking",
+      "Learning from failure"
+    ],
+    narrativeContent: [
+      "Module 2.7: Fostering Innovation and Creativity develops your ability to create cultures of innovation. This module teaches you to encourage creative thinking, support experimentation, and build systems that generate breakthrough solutions."
+    ]
+  },
+
+  "2.8": {
+    educator: {
+      name: "Dr. Sandra Mitchell",
+      title: "Chief Operations Officer",
+      school: "Ritenour School District",
+      bio: "Dr. Mitchell excels at creating accountability systems that support rather than punish. With 25 years in educational leadership, she has developed frameworks that balance high expectations with developmental support.",
+      videoUrl: "https://www.youtube.com/watch?v=O7B6dMTqJP8",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Ritenour School District",
+      relevance: "Dr. Mitchell's approach to supportive accountability aligns with this module's focus on creating systems that drive results while maintaining trust and growth."
+    },
+    learningPoints: [
+      "Designing accountability systems",
+      "Setting clear expectations",
+      "Providing developmental feedback",
+      "Celebrating progress and results"
+    ],
+    narrativeContent: [
+      "Module 2.8: Accountability and Results explores how to create accountability systems that drive performance while supporting growth. This module teaches you to set clear expectations, track progress, and achieve results through supportive accountability."
+    ]
+  },
+
+  "3.2": {
+    educator: {
+      name: "Dr. Amanda Foster",
+      title: "Assistant Superintendent for Curriculum",
+      school: "Webster Groves School District",
+      bio: "Dr. Foster specializes in strategic planning and vision development. With an Ed.D. from SLU, she has guided multiple districts through comprehensive strategic planning processes that engage entire communities.",
+      videoUrl: "https://www.youtube.com/watch?v=Tfw8KQBU5gQ",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Webster Groves School District",
+      relevance: "Dr. Foster's expertise in collaborative strategic planning directly supports this module's focus on creating shared vision and direction."
+    },
+    learningPoints: [
+      "Developing compelling visions",
+      "Engaging stakeholders in planning",
+      "Creating strategic alignment",
+      "Implementing with fidelity"
+    ],
+    narrativeContent: [
+      "Module 3.2: Strategic Planning and Vision develops your ability to create and implement compelling organizational visions. This module teaches you to engage stakeholders, develop strategic plans, and align resources for maximum impact."
+    ]
+  },
+
+  "3.3": {
+    educator: {
+      name: "Dr. Michael Turner",
+      title: "Director of Data and Assessment",
+      school: "Kirkwood School District",
+      bio: "Dr. Turner transforms data into actionable insights for equity-focused decision making. With expertise in data analytics and program evaluation, he helps leaders use evidence to drive improvement.",
+      videoUrl: "https://www.youtube.com/watch?v=KyOHV8NbOS4",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Kirkwood School District",
+      relevance: "Dr. Turner's work in data-driven decision making supports this module's focus on using evidence to guide leadership actions and measure impact."
+    },
+    learningPoints: [
+      "Building data literacy",
+      "Using data for equity",
+      "Making evidence-based decisions",
+      "Measuring what matters"
+    ],
+    narrativeContent: [
+      "Module 3.3: Data-Driven Decision Making develops your capacity to use data effectively in leadership. This module teaches you to gather, analyze, and act on data to improve outcomes and advance equity."
+    ]
+  },
+
+  "3.4": {
+    educator: {
+      name: "Dr. Nicole Williams",
+      title: "Chief Financial Officer",
+      school: "Brentwood School District",
+      bio: "Dr. Williams excels at aligning resources with educational priorities. With expertise in school finance and resource optimization, she ensures that budgets reflect and support organizational values.",
+      videoUrl: "https://www.youtube.com/watch?v=B4daSoI0AxE",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Brentwood School District",
+      relevance: "Dr. Williams' approach to values-based resource allocation aligns with this module's focus on strategic resource management for maximum impact."
+    },
+    learningPoints: [
+      "Aligning resources with priorities",
+      "Maximizing limited resources",
+      "Building sustainable funding",
+      "Ensuring equitable distribution"
+    ],
+    narrativeContent: [
+      "Module 3.4: Resource Allocation and Management explores how to strategically manage resources for maximum impact. This module teaches you to align budgets with values, optimize resource use, and ensure equitable distribution."
+    ]
+  },
+
+  "3.5": {
+    educator: {
+      name: "Dr. Christopher Lee",
+      title: "Director of Human Resources",
+      school: "Maplewood Richmond Heights School District",
+      bio: "Dr. Lee has transformed HR practices to center equity and inclusion. With 20 years in education, he specializes in creating talent management systems that develop and retain diverse educators.",
+      videoUrl: "https://www.youtube.com/watch?v=DU2tVp5l4nU",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Maplewood Richmond Heights School District",
+      relevance: "Dr. Lee's expertise in equitable talent management directly supports this module's focus on building and developing diverse, high-performing teams."
+    },
+    learningPoints: [
+      "Recruiting diverse talent",
+      "Developing people strategically",
+      "Creating retention strategies",
+      "Building succession plans"
+    ],
+    narrativeContent: [
+      "Module 3.5: Talent Development and Management explores how to build and develop exceptional teams. This module teaches you to recruit, develop, and retain diverse talent that drives organizational success."
+    ]
+  },
+
+  "3.6": {
+    educator: {
+      name: "Dr. Jessica Martinez",
+      title: "Assistant Superintendent for Teaching and Learning",
+      school: "Jennings School District",
+      bio: "Dr. Martinez leads systemic change initiatives focused on equity and excellence. With expertise in change management and implementation science, she helps organizations navigate complex transformations.",
+      videoUrl: "https://www.youtube.com/watch?v=bs6U_fZRxPg",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Jennings School District",
+      relevance: "Dr. Martinez's experience leading systemic change aligns with this module's focus on managing complex organizational transformations."
+    },
+    learningPoints: [
+      "Understanding change dynamics",
+      "Building change readiness",
+      "Managing resistance",
+      "Sustaining change over time"
+    ],
+    narrativeContent: [
+      "Module 3.6: Leading Systemic Change develops your ability to guide organizations through transformation. This module teaches you to understand change dynamics, build buy-in, and sustain improvements over time."
+    ]
+  },
+
+  "3.7": {
+    educator: {
+      name: "Dr. Daniel Robinson",
+      title: "Superintendent",
+      school: "Hancock Place School District",
+      bio: "Dr. Robinson has successfully navigated multiple crisis situations while maintaining community trust. With expertise in crisis management and communication, he helps leaders prepare for and respond to challenges.",
+      videoUrl: "https://www.youtube.com/watch?v=ZYOHjBqqZlw",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Hancock Place School District",
+      relevance: "Dr. Robinson's crisis leadership experience directly supports this module's focus on leading effectively through challenging and uncertain times."
+    },
+    learningPoints: [
+      "Preparing for crisis situations",
+      "Leading through uncertainty",
+      "Communicating during crisis",
+      "Learning from crisis experiences"
+    ],
+    narrativeContent: [
+      "Module 3.7: Crisis Management and Resilience develops your capacity to lead through crisis and uncertainty. This module teaches you to prepare for challenges, respond effectively, and build organizational resilience."
+    ]
+  },
+
+  "3.8": {
+    educator: {
+      name: "Dr. Laura Chen",
+      title: "Deputy Superintendent",
+      school: "Bayless School District",
+      bio: "Dr. Chen specializes in building sustainable systems and cultures. With 22 years in education, she helps organizations create lasting change that survives leadership transitions.",
+      videoUrl: "https://www.youtube.com/watch?v=QoNIsF3MMIc",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Bayless School District",
+      relevance: "Dr. Chen's focus on sustainability and systems thinking aligns with this module's emphasis on creating lasting organizational impact."
+    },
+    learningPoints: [
+      "Building sustainable systems",
+      "Creating institutional memory",
+      "Planning succession",
+      "Measuring long-term impact"
+    ],
+    narrativeContent: [
+      "Module 3.8: Sustainability and Long-term Impact explores how to create lasting change that endures beyond your tenure. This module teaches you to build sustainable systems, develop future leaders, and ensure long-term organizational success."
+    ]
+  },
+
+  "4.2": {
+    educator: {
+      name: "Dr. Benjamin Adams",
+      title: "Executive Director of Community Partnerships",
+      school: "Normandy Schools Collaborative",
+      bio: "Dr. Adams has built extensive community partnerships that transform educational outcomes. With expertise in community engagement and collective impact, he helps schools become true community hubs.",
+      videoUrl: "https://www.youtube.com/watch?v=ZcDshNbPQHo",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Normandy Schools Collaborative",
+      relevance: "Dr. Adams' work in community partnerships directly supports this module's focus on building bridges between schools and communities."
+    },
+    learningPoints: [
+      "Building community partnerships",
+      "Engaging diverse stakeholders",
+      "Creating collective impact",
+      "Sustaining community connections"
+    ],
+    narrativeContent: [
+      "Module 4.2: Community Engagement and Partnerships explores how to build meaningful connections between schools and communities. This module teaches you to engage stakeholders, build partnerships, and create collective impact for student success."
+    ]
+  },
+
+  "4.3": {
+    educator: {
+      name: "Dr. Rebecca Foster",
+      title: "Director of Family Engagement",
+      school: "Riverview Gardens School District",
+      bio: "Dr. Foster champions authentic family engagement that honors diverse perspectives. With 19 years in education, she has developed innovative approaches to partnering with families as true collaborators.",
+      videoUrl: "https://www.youtube.com/watch?v=LaKr4kpZ3ns",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Riverview Gardens School District",
+      relevance: "Dr. Foster's expertise in family engagement aligns with this module's focus on building authentic partnerships with families and caregivers."
+    },
+    learningPoints: [
+      "Understanding family perspectives",
+      "Building trust with families",
+      "Creating engagement opportunities",
+      "Honoring family expertise"
+    ],
+    narrativeContent: [
+      "Module 4.3: Family and Caregiver Partnerships develops your ability to engage families as true partners in education. This module teaches you to build trust, create meaningful engagement, and honor family wisdom and expertise."
+    ]
+  },
+
+  "4.4": {
+    educator: {
+      name: "Dr. Charles Washington",
+      title: "Assistant Superintendent for Equity",
+      school: "Wellston School District",
+      bio: "Dr. Washington leads equity initiatives that address systemic barriers and promote inclusive excellence. With a doctorate in Social Justice Education, he helps schools dismantle inequitable practices.",
+      videoUrl: "https://www.youtube.com/watch?v=MUvwCcWtYs0",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Wellston School District",
+      relevance: "Dr. Washington's commitment to equity and inclusion exemplifies this module's focus on creating just and inclusive educational environments."
+    },
+    learningPoints: [
+      "Understanding systemic inequity",
+      "Implementing equity strategies",
+      "Measuring equity progress",
+      "Building inclusive cultures"
+    ],
+    narrativeContent: [
+      "Module 4.4: Equity and Inclusion in Practice explores how to create truly equitable and inclusive schools. This module teaches you to identify and address systemic barriers, implement equity strategies, and build cultures where all students thrive."
+    ]
+  },
+
+  "4.5": {
+    educator: {
+      name: "Dr. Emily Zhang",
+      title: "Director of Social-Emotional Learning",
+      school: "Valley Park School District",
+      bio: "Dr. Zhang integrates social-emotional learning throughout educational systems. With expertise in trauma-informed practices and restorative justice, she helps schools support the whole child.",
+      videoUrl: "https://www.youtube.com/watch?v=ikehX4Ccw6I",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Valley Park School District",
+      relevance: "Dr. Zhang's holistic approach to student development aligns with this module's focus on supporting social-emotional learning and well-being."
+    },
+    learningPoints: [
+      "Implementing SEL frameworks",
+      "Creating trauma-informed systems",
+      "Building emotional support structures",
+      "Measuring social-emotional growth"
+    ],
+    narrativeContent: [
+      "Module 4.5: Social-Emotional Learning and Well-being develops your capacity to support the whole child. This module teaches you to implement SEL frameworks, create trauma-informed practices, and build systems that support emotional well-being."
+    ]
+  },
+
+  "4.6": {
+    educator: {
+      name: "Dr. Marcus Thompson",
+      title: "Superintendent",
+      school: "Confluence Academy",
+      bio: "Dr. Thompson advocates for educational justice and systemic reform. With 25 years fighting for equitable education, he helps leaders become advocates for policy changes that benefit all students.",
+      videoUrl: "https://www.youtube.com/watch?v=WD7XoQdRXWo",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Confluence Academy",
+      relevance: "Dr. Thompson's advocacy work directly supports this module's focus on becoming an effective advocate for educational justice and systemic change."
+    },
+    learningPoints: [
+      "Understanding policy landscapes",
+      "Building advocacy strategies",
+      "Mobilizing stakeholders",
+      "Influencing systemic change"
+    ],
+    narrativeContent: [
+      "Module 4.6: Advocacy and Policy Influence develops your ability to advocate for educational justice. This module teaches you to understand policy contexts, build advocacy coalitions, and influence systemic change."
+    ]
+  },
+
+  "4.7": {
+    educator: {
+      name: "Dr. Patricia Wilson",
+      title: "Executive Director of Professional Learning",
+      school: "St. Louis Public Schools",
+      bio: "Dr. Wilson designs professional learning that transforms practice and builds collective efficacy. With expertise in adult learning and organizational development, she helps schools become learning organizations.",
+      videoUrl: "https://www.youtube.com/watch?v=VcKxZoNaXxU",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "St. Louis Public Schools",
+      relevance: "Dr. Wilson's focus on continuous learning aligns with this module's emphasis on creating cultures of ongoing professional growth and development."
+    },
+    learningPoints: [
+      "Creating learning cultures",
+      "Designing effective professional development",
+      "Building collective efficacy",
+      "Measuring professional growth"
+    ],
+    narrativeContent: [
+      "Module 4.7: Professional Learning Communities explores how to build cultures of continuous learning. This module teaches you to design professional development, foster collaboration, and create organizations that continuously improve."
+    ]
+  },
+
+  "4.8": {
+    educator: {
+      name: "Dr. Richard Coleman",
+      title: "Superintendent Emeritus",
+      school: "Multiple Districts",
+      bio: "Dr. Coleman brings 40 years of educational leadership experience, having led five districts through significant transformations. Now mentoring new leaders, he shares wisdom about leaving lasting legacies.",
+      videoUrl: "https://www.youtube.com/watch?v=JcJkhSUSnek",
+      imageUrl: "/assets/educator-placeholder.jpg",
+      imageCitation: "Missouri Leadership Academy",
+      relevance: "Dr. Coleman's extensive experience and focus on legacy perfectly conclude this program's journey, helping leaders think about their long-term impact and contribution."
+    },
+    learningPoints: [
+      "Defining your leadership legacy",
+      "Mentoring future leaders",
+      "Creating lasting impact",
+      "Transitioning with grace"
+    ],
+    narrativeContent: [
+      "Module 4.8: Legacy and Succession Planning explores how to create lasting impact and prepare the next generation of leaders. This module teaches you to define your legacy, mentor successors, and ensure your work continues beyond your tenure."
     ]
   }
 };
