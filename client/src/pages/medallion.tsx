@@ -9,6 +9,7 @@ import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_17
 import leatherTexture from '@assets/image_1754388545134.png';
 import ilpLogo from '@assets/0e4e55e8-5a75-4756-b9ab-d000f5b7ff9b_1754412669526.png';
 import compassRoseImage from '@assets/image_1754383520211.png';
+import drMaclinImage from '../assets/dr-maclin.jpg';
 import HorizontalVictorianScrollbar from "@/components/horizontal-victorian-scrollbar";
 
 export default function Medallion() {
@@ -41,6 +42,7 @@ export default function Medallion() {
   
   // Pages (formerly sections)
   const pages = [
+    { id: 'dr-maclin', title: 'Dr. Maclin on Granitification™', icon: Star },
     { id: 'medallion', title: 'Your Leadership Badge', icon: Award },
     { id: 'ssd-star', title: 'The SSD Star Framework', icon: Star },
     { id: 'core-values', title: 'District Core Values', icon: Heart },
@@ -213,10 +215,151 @@ export default function Medallion() {
           setCurrentPageIndex(newIndex);
         }}
       >
-        {/* Page 1: Your Leadership Badge */}
+        {/* Page 1: Dr. Maclin on Granitification™ */}
+        <div
+          key="dr-maclin"
+          data-page-index={0}
+          className="min-w-full snap-center flex items-center justify-center p-8"
+          style={{ perspective: '1000px' }}
+        >
+          <div
+            className="relative transition-all transform-gpu"
+            style={{
+              width: '90%',
+              maxWidth: '800px',
+              height: '75vh',
+              transformStyle: 'preserve-3d',
+              transform: currentPageIndex === 0 
+                ? 'rotateY(0deg) scale(1) translateZ(0)' 
+                : currentPageIndex > 0 
+                  ? 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)' 
+                  : 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)',
+              opacity: currentPageIndex === 0 ? 1 : 0.5,
+              transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
+            }}
+          >
+            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
+                 style={{
+                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                   border: '3px solid #8B4513',
+                   boxShadow: currentPageIndex === 0 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   backfaceVisibility: 'hidden'
+                 }}>
+              <div className="text-center">
+                {/* Dr. Maclin's Image */}
+                <div className="relative inline-block mb-6">
+                  <img 
+                    src={drMaclinImage}
+                    alt="Dr. Michael Maclin, Superintendent of SSD" 
+                    className="rounded-full"
+                    style={{
+                      width: '12rem',
+                      height: '12rem',
+                      objectFit: 'cover',
+                      border: '4px solid #8B4513',
+                      boxShadow: '0 8px 16px rgba(139,69,19,0.4)'
+                    }}
+                  />
+                </div>
+                
+                <h2 style={{ 
+                  fontFamily: 'Playfair Display, serif',
+                  fontSize: '2rem',
+                  fontWeight: 700,
+                  color: '#5D2E0F',
+                  marginBottom: '0.5rem'
+                }}>Dr. Michael Maclin</h2>
+                
+                <p style={{
+                  fontFamily: 'serif',
+                  color: '#8B4513',
+                  fontSize: '1.1rem',
+                  marginBottom: '1.5rem'
+                }}>
+                  Superintendent of Special School District
+                </p>
+                
+                {/* Granitification Quote */}
+                <div className="p-6 rounded-lg"
+                     style={{ 
+                       backgroundColor: 'rgba(255, 215, 0, 0.08)', 
+                       border: '2px solid rgba(255, 215, 0, 0.3)',
+                       boxShadow: '0 4px 12px rgba(255, 215, 0, 0.2)',
+                       marginBottom: '1.5rem'
+                     }}>
+                  <p style={{
+                    fontFamily: 'Playfair Display, serif',
+                    fontSize: '1.3rem',
+                    fontStyle: 'italic',
+                    color: '#5D2E0F',
+                    lineHeight: '1.8',
+                    marginBottom: '0.5rem'
+                  }}>
+                    "Our organizational systems are missing an essential process ... They do not have Granitification™ – 
+                    the process of creating a composite group of synergistic people in which individuals retain their identities."
+                  </p>
+                  <p style={{
+                    fontFamily: 'serif',
+                    color: '#8B4513',
+                    fontSize: '1rem',
+                    fontWeight: 600
+                  }}>
+                    — Dr. Michael Maclin
+                  </p>
+                </div>
+                
+                {/* About Dr. Maclin */}
+                <div className="text-left space-y-3">
+                  <p style={{
+                    fontFamily: 'serif',
+                    color: '#8B4513',
+                    lineHeight: '1.8',
+                    fontSize: '1rem'
+                  }}>
+                    Dr. Michael Maclin was appointed as Superintendent of Schools by SSD's Board of Education effective January 1, 2024.
+                    He brings a wealth of knowledge and experience in leading instructional innovation, organizational and leadership 
+                    development, implementation of technology initiatives, development of interventions and support programs for diverse 
+                    populations, maximization of resources, and strategic planning.
+                  </p>
+                  
+                  <p style={{
+                    fontFamily: 'serif',
+                    color: '#8B4513',
+                    lineHeight: '1.8',
+                    fontSize: '1rem'
+                  }}>
+                    Dr. Maclin is highly regarded as an inclusive, collaborative leader and has served the SSD community as the 
+                    executive director of diversity, equity, inclusion, and accessibility (DEIA) and as a key member of the 
+                    District's leadership team.
+                  </p>
+                  
+                  {/* Citation */}
+                  <p style={{
+                    fontFamily: 'serif',
+                    color: '#8B4513',
+                    fontSize: '0.9rem',
+                    fontStyle: 'italic',
+                    marginTop: '1rem',
+                    paddingTop: '1rem',
+                    borderTop: '1px solid rgba(139, 69, 19, 0.2)'
+                  }}>
+                    Source: <a href="https://www.ssdmo.org/leadership/administration" 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              style={{ color: '#8B4513', textDecoration: 'underline' }}>
+                      SSD Leadership & Administration
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        {/* Page 2: Your Leadership Badge */}
         <div
           key="medallion"
-          data-page-index={0}
+          data-page-index={1}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -331,12 +474,12 @@ export default function Medallion() {
               maxWidth: '800px',
               height: '75vh',
               transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 1 
+              transform: currentPageIndex === 2 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 1 
+                : currentPageIndex < 2 
                   ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
                   : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 1 ? 1 : 0.5,
+              opacity: currentPageIndex === 2 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
