@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useLocation } from "wouter";
-import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap, X, Target, Info } from "lucide-react";
+import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap, X, Target } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { AuthModal } from "@/components/auth-modal";
@@ -347,33 +347,57 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                   </div>
                   
                   {/* Module Content */}
-                  <div className="flex-1 flex flex-col justify-center">
+                  <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: 'none' }}>
                     <h2 style={{ 
                       fontFamily: 'Playfair Display, serif',
-                      fontSize: '2rem',
+                      fontSize: '1.75rem',
                       fontWeight: 700,
                       color: '#5D2E0F',
-                      marginBottom: '1rem',
+                      marginBottom: '0.75rem',
                       textAlign: 'center'
                     }}>{module.title}</h2>
                     
                     <p style={{ 
                       fontFamily: 'serif',
-                      fontSize: '1.125rem',
+                      fontSize: '1rem',
                       color: '#8B4513',
                       fontStyle: 'italic',
-                      marginBottom: '2rem',
+                      marginBottom: '1rem',
                       textAlign: 'center',
-                      lineHeight: '1.8'
+                      lineHeight: '1.6'
                     }}>{module.description}</p>
+
+                    {/* Learning Objectives */}
+                    {moduleContent?.learningPoints && (
+                      <div className="mb-4 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                        <h4 className="flex items-center gap-2 mb-2" style={{
+                          fontSize: '1rem',
+                          fontWeight: 'bold',
+                          color: '#8B4513'
+                        }}>
+                          <Target className="h-4 w-4" />
+                          Learning Objectives
+                        </h4>
+                        <ul style={{
+                          color: '#5D2E0F',
+                          fontSize: '0.85rem',
+                          lineHeight: '1.5',
+                          paddingLeft: '1.25rem'
+                        }}>
+                          {moduleContent.learningPoints.map((point: string, idx: number) => (
+                            <li key={idx} style={{ marginBottom: '0.2rem' }}>• {point}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     
-                    <div className="space-y-2 mb-4">
-                      <div className="flex justify-between" style={{ fontSize: '1rem', color: '#8B4513' }}>
+                    <div className="space-y-2">
+                      <div className="flex justify-between" style={{ fontSize: '0.9rem', color: '#8B4513' }}>
                         <span style={{ fontWeight: 600 }}>Duration:</span>
                         <span>{module.estimatedDuration || 60} minutes</span>
                       </div>
                       {progress?.timeSpent && (
-                        <div className="flex justify-between" style={{ fontSize: '1rem', color: '#8B4513' }}>
+                        <div className="flex justify-between" style={{ fontSize: '0.9rem', color: '#8B4513' }}>
                           <span style={{ fontWeight: 600 }}>Time spent:</span>
                           <span>{progress.timeSpent} minutes</span>
                         </div>
@@ -382,7 +406,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                   </div>
                   
                   {/* Module Action Button */}
-                  <div className="flex justify-center mt-6">
+                  <div className="flex justify-center mt-4">
                     <button 
                       onClick={() => {
                         if (!isAuthenticated) {
@@ -422,7 +446,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                           fontSize: '1.75rem',
                           fontWeight: 700,
                           color: '#5D2E0F'
-                        }}>Module {modulePrefix}.{index + 1}: {module.title}</h2>
+                        }}>Educator Spotlight</h2>
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
@@ -437,59 +461,9 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                         </button>
                       </div>
 
-                      {/* Module Description and Objectives */}
-                      <div className="mb-4 p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                        <div className="flex items-center gap-2 mb-2">
-                          <Info className="h-5 w-5" style={{ color: '#8B4513' }} />
-                          <h4 style={{
-                            fontSize: '1.25rem',
-                            fontWeight: 'bold',
-                            color: '#8B4513'
-                          }}>Module Overview</h4>
-                        </div>
-                        <p style={{
-                          color: '#5D2E0F',
-                          fontSize: '1rem',
-                          lineHeight: '1.6',
-                          marginBottom: '1rem'
-                        }}>{module.description}</p>
-                        
-                        {moduleContent?.learningPoints && (
-                          <div>
-                            <div className="flex items-center gap-2 mb-2">
-                              <Target className="h-5 w-5" style={{ color: '#8B4513' }} />
-                              <h5 style={{
-                                fontSize: '1.125rem',
-                                fontWeight: 'bold',
-                                color: '#8B4513'
-                              }}>Learning Objectives</h5>
-                            </div>
-                            <ul style={{
-                              color: '#5D2E0F',
-                              fontSize: '0.95rem',
-                              lineHeight: '1.6',
-                              paddingLeft: '1.5rem'
-                            }}>
-                              {moduleContent.learningPoints.map((point: string, idx: number) => (
-                                <li key={idx} style={{ marginBottom: '0.25rem' }}>• {point}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Educator Header */}
+                      {/* Educator Content */}
                       {educator && (
                         <>
-                          <div className="flex items-center gap-2 mb-4">
-                            <User className="h-6 w-6" style={{ color: '#8B4513' }} />
-                            <h3 style={{
-                              fontFamily: 'Playfair Display, serif',
-                              fontSize: '1.5rem',
-                              fontWeight: 700,
-                              color: '#5D2E0F'
-                            }}>Educator Spotlight</h3>
-                          </div>
 
                           {/* Educator Info with Image */}
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
