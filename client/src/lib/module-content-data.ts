@@ -53,15 +53,15 @@ const moduleContentMap: Record<string, ModuleContentData> = {
     },
     readings: [
       {
-        title: "Emotional Intelligence in Leadership",
-        author: "Daniel Goleman",
-        source: "Harvard Business Review",
+        title: "The Golden Circle",
+        author: "Simon Sinek",
+        source: "SimonSinek.com",
         type: "article",
-        url: "https://hbr.org/2004/01/what-makes-a-leader",
-        description: "This seminal article explores how emotional intelligence distinguishes great leaders from merely good ones.",
+        url: "https://simonsinek.com/golden-circle/",
+        description: "Discover the Golden Circle framework - how great leaders inspire action by starting with WHY rather than WHAT they do.",
         discussionPrompts: [
-          "How does self-awareness contribute to effective leadership?",
-          "What strategies can you use to develop greater emotional intelligence?"
+          "How does starting with 'why' change your approach to leadership?",
+          "What is your personal 'why' as a leader?"
         ]
       }
     ],

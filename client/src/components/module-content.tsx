@@ -92,8 +92,8 @@ export default function ModuleContent({
 ${module.description}
 
 ### Featured Learning Video
-Edgar Schein on Organizational Culture and Leadership
-https://www.youtube.com/watch?v=6wJaNKIALLw
+Simon Sinek: How Great Leaders Inspire Action
+https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action
 
 ### Learning Objectives
 ${moduleContent?.learningPoints?.map(point => `• ${point}`).join('\n') || '• Understanding organizational culture frameworks\n• Developing inclusive leadership practices\n• Building sustainable cultural change processes'}
@@ -142,8 +142,8 @@ ${reflections || 'No reflections recorded yet.'}
 **Last Updated:** ${new Date().toLocaleDateString()}
 
 ### Resources for Continued Learning
-• Schein, E. H. (2017). Organizational Culture and Leadership (5th ed.)
-• Video: Edgar Schein on Organizational Culture - https://www.youtube.com/watch?v=6wJaNKIALLw
+• Simon Sinek's Golden Circle Framework - https://simonsinek.com/golden-circle/
+• Video: How Great Leaders Inspire Action - https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action
 • Module Content: Additional readings and professional spotlights as provided
 
 ---
@@ -247,20 +247,20 @@ Inclusive Leaders Project - Module ${module.id}
                 {module.description}
               </p>
               
-              {/* Featured Video: Edgar Schein on Organizational Culture */}
+              {/* Featured Video: Simon Sinek on Leadership */}
               <div className="mb-6">
-                <h4 className="font-semibold text-orange-400 mb-3">Featured Video: Edgar Schein on Organizational Culture</h4>
+                <h4 className="font-semibold text-orange-400 mb-3">Featured Video: How Great Leaders Inspire Action</h4>
                 <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
                   <iframe
-                    src="https://www.youtube.com/embed/6wJaNKIALLw"
-                    title="Edgar Schein on Organizational Culture and Leadership"
+                    src="https://embed.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
+                    title="Simon Sinek: How Great Leaders Inspire Action"
                     className="w-full h-full"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                   />
                 </div>
                 <p className="text-gray-400 text-sm mt-2">
-                  Dr. Edgar Schein discusses the three levels of organizational culture and how leaders can understand and transform their organizations.
+                  Simon Sinek explains how great leaders inspire everyone to take action by starting with why - the Golden Circle framework.
                 </p>
               </div>
               
