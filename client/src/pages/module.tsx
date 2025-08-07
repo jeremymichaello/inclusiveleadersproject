@@ -1,14 +1,14 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 // Authentication removed - public access enabled
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, CheckCircle, Lock, LogIn } from "lucide-react";
+import { ArrowLeft, CheckCircle, Lock, LogIn, Users, Plus } from "lucide-react";
 // Auth utilities removed - no longer needed
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import VideoBackground from "@/components/video-background";
 import ModuleContent from "@/components/module-content";
-import { Module as ModuleType, UserProgress } from '@shared/schema';
+import { Module as ModuleType, UserProgress, Team } from '@shared/schema';
 import NoteTaking from "@/components/note-taking";
 import ModulePreview from "@/components/module-preview";
 import AchievementBadge from "@/components/achievement-badge";
@@ -49,6 +49,11 @@ export default function Module() {
   // Authentication modal removed
   const [showAuthModal, setShowAuthModal] = useState(false);
   
+  // Team collaboration state
+  const [selectedTeam, setSelectedTeam] = useState<Team | null>(null);
+  const [teamContributions, setTeamContributions] = useState<Record<string, string>>({});
+  const [showTeamSelector, setShowTeamSelector] = useState(false);
+  
   // Helper function to get correct unit route
   const getUnitRoute = (unitId: string) => {
     // Use shortcut routes for consistency
@@ -78,6 +83,35 @@ export default function Module() {
     retry: false,
   });
   const isAuthenticated = !!user;
+  
+  // Get user's teams
+  const { data: userTeams } = useQuery<Team[]>({
+    queryKey: ["/api/teams/my"],
+    enabled: isAuthenticated,
+    retry: false,
+  });
+  
+  // Get team contributions for the current module
+  const { data: currentContributions } = useQuery({
+    queryKey: [`/api/teams/${selectedTeam?.id}/modules/${moduleId}/contributions`],
+    enabled: !!selectedTeam && !!moduleId,
+    retry: false,
+  });
+  
+  // Load team contributions into state when data changes
+  useEffect(() => {
+    if (currentContributions && Array.isArray(currentContributions)) {
+      const contributions: Record<string, string> = {};
+      currentContributions.forEach((contrib: any) => {
+        if (contrib.contributions && Array.isArray(contrib.contributions)) {
+          contrib.contributions.forEach((item: any, index: number) => {
+            contributions[`${contrib.userId}_${index}`] = item;
+          });
+        }
+      });
+      setTeamContributions(contributions);
+    }
+  }, [currentContributions]);
 
   // Get unit plate image
   const getPlateImage = () => {
@@ -143,6 +177,64 @@ export default function Module() {
       data,
     });
   };
+  
+  // Team contribution mutation
+  const saveTeamContributionMutation = useMutation({
+    mutationFn: async ({ teamId, moduleId, contributions }: { teamId: string; moduleId: string; contributions: string[] }) => {
+      return await apiRequest(`/api/teams/${teamId}/modules/${moduleId}/contributions`, {
+        method: "POST",
+        body: JSON.stringify({ contributions }),
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [`/api/teams/${selectedTeam?.id}/modules/${moduleId}/contributions`] });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to save team contribution. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+  
+  // Debounced team contribution save function
+  const debouncedSave = useCallback(
+    debounce((field: string, value: string) => {
+      if (!selectedTeam || !moduleId || !isAuthenticated) return;
+      
+      const updatedContributions = { ...teamContributions, [field]: value };
+      const contributionsArray = Object.values(updatedContributions).filter(Boolean);
+      
+      saveTeamContributionMutation.mutate({
+        teamId: selectedTeam.id,
+        moduleId,
+        contributions: contributionsArray,
+      });
+    }, 1000),
+    [selectedTeam, moduleId, teamContributions, isAuthenticated]
+  );
+  
+  // Handle team contribution input changes
+  const handleTeamContributionChange = (field: string, value: string) => {
+    setTeamContributions(prev => ({ ...prev, [field]: value }));
+    if (isAuthenticated && selectedTeam) {
+      debouncedSave(field, value);
+    }
+  };
+  
+  // Simple debounce utility
+  function debounce(func: Function, wait: number) {
+    let timeout: NodeJS.Timeout;
+    return function executedFunction(...args: any[]) {
+      const later = () => {
+        clearTimeout(timeout);
+        func(...args);
+      };
+      clearTimeout(timeout);
+      timeout = setTimeout(later, wait);
+    };
+  }
 
   // Module content sections following STAR Compass framework
   const getModuleSections = () => {
@@ -556,10 +648,78 @@ export default function Module() {
                           </p>
                           <div className="space-y-4">
                             <div>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Team Name</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Team Collaboration</h5>
+                              {isAuthenticated ? (
+                                <div className="space-y-3">
+                                  {selectedTeam ? (
+                                    <div className="flex items-center justify-between p-3 rounded-lg" 
+                                         style={{ backgroundColor: 'rgba(139, 69, 19, 0.1)', border: '1px solid rgba(139, 69, 19, 0.3)' }}>
+                                      <div className="flex items-center gap-2">
+                                        <Users className="h-4 w-4" style={{ color: '#8B4513' }} />
+                                        <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600 }}>{selectedTeam.name}</span>
+                                      </div>
+                                      <button 
+                                        onClick={() => setShowTeamSelector(true)}
+                                        className="text-xs px-2 py-1 rounded" 
+                                        style={{ backgroundColor: '#8B4513', color: '#FFF8E6' }}>
+                                        Change Team
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <button 
+                                      onClick={() => setShowTeamSelector(true)}
+                                      className="w-full p-3 rounded-lg border-2 border-dashed transition-all hover:bg-opacity-80" 
+                                      style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', borderColor: '#8B4513', color: '#8B4513' }}>
+                                      <Plus className="h-4 w-4 mx-auto mb-1" />
+                                      <span style={{ fontFamily: 'serif', fontSize: '0.9rem' }}>Select or Create Team</span>
+                                    </button>
+                                  )}
+                                  {showTeamSelector && (
+                                    <div className="p-4 rounded-lg border" style={{ backgroundColor: 'rgba(255, 248, 230, 0.95)', borderColor: '#8B4513' }}>
+                                      <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Select Team</h6>
+                                      {userTeams && userTeams.length > 0 ? (
+                                        <div className="space-y-2">
+                                          {userTeams.map((team: Team) => (
+                                            <button
+                                              key={team.id}
+                                              onClick={() => {
+                                                setSelectedTeam(team);
+                                                setShowTeamSelector(false);
+                                              }}
+                                              className="w-full text-left p-2 rounded transition-all hover:bg-opacity-80"
+                                              style={{ backgroundColor: 'rgba(139, 69, 19, 0.1)', color: '#5D2E0F' }}
+                                            >
+                                              {team.name}
+                                            </button>
+                                          ))}
+                                        </div>
+                                      ) : (
+                                        <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem', fontStyle: 'italic' }}>
+                                          No teams found. Create a team first in your dashboard.
+                                        </p>
+                                      )}
+                                      <button 
+                                        onClick={() => setShowTeamSelector(false)}
+                                        className="mt-3 px-3 py-1 rounded text-xs" 
+                                        style={{ backgroundColor: '#8B4513', color: '#FFF8E6' }}>
+                                        Cancel
+                                      </button>
+                                    </div>
+                                  )}
+                                </div>
+                              ) : (
+                                <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem' }}>
+                                    Sign in to collaborate with your team and save shared work.
+                                  </p>
+                                </div>
+                              )}
+                            </div>
+                            <div>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Individual Reflection</h5>
                               <input 
                                 type="text" 
-                                placeholder="Enter your team name"
+                                placeholder="Enter your personal reflection or notes"
                                 className="w-full p-3 rounded-lg"
                                 style={{
                                   backgroundColor: 'rgba(255, 248, 230, 0.9)',
@@ -740,9 +900,11 @@ export default function Module() {
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Stakeholder Mapping 🗺️</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Add your key stakeholders to the map below.</p>
                               <textarea 
-                                placeholder="List your stakeholders here..."
+                                placeholder={selectedTeam ? "List your team's stakeholders here..." : "List your stakeholders here..."}
                                 className="w-full p-3 rounded-lg"
                                 rows={6}
+                                value={teamContributions['stakeholder-mapping'] || ''}
+                                onChange={(e) => handleTeamContributionChange('stakeholder-mapping', e.target.value)}
                                 style={{
                                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
                                   border: '1px solid rgba(139, 69, 19, 0.3)',
@@ -751,6 +913,11 @@ export default function Module() {
                                   resize: 'vertical'
                                 }}
                               />
+                              {selectedTeam && (
+                                <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
+                                  💾 Team data saves automatically • All team members can see and edit
+                                </p>
+                              )}
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -792,9 +959,11 @@ export default function Module() {
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Progress Tracker 📈</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Document your observations and track key metrics.</p>
                               <textarea 
-                                placeholder="Record your tracking data here..."
+                                placeholder={selectedTeam ? "Record your team's tracking data here..." : "Record your tracking data here..."}
                                 className="w-full p-3 rounded-lg"
                                 rows={6}
+                                value={teamContributions['progress-tracking'] || ''}
+                                onChange={(e) => handleTeamContributionChange('progress-tracking', e.target.value)}
                                 style={{
                                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
                                   border: '1px solid rgba(139, 69, 19, 0.3)',
@@ -803,6 +972,11 @@ export default function Module() {
                                   resize: 'vertical'
                                 }}
                               />
+                              {selectedTeam && (
+                                <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
+                                  💾 Team data saves automatically • All team members can see and edit
+                                </p>
+                              )}
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -844,9 +1018,11 @@ export default function Module() {
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Values Alignment 🧭</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Map your actions to your core values and goals.</p>
                               <textarea 
-                                placeholder="Describe how your actions align with inclusive values..."
+                                placeholder={selectedTeam ? "Describe how your team's actions align with inclusive values..." : "Describe how your actions align with inclusive values..."}
                                 className="w-full p-3 rounded-lg"
                                 rows={6}
+                                value={teamContributions['values-alignment'] || ''}
+                                onChange={(e) => handleTeamContributionChange('values-alignment', e.target.value)}
                                 style={{
                                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
                                   border: '1px solid rgba(139, 69, 19, 0.3)',
@@ -913,9 +1089,11 @@ export default function Module() {
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Restorative Practices 💝</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Identify actions to repair, restore, and rejoice in your community.</p>
                               <textarea 
-                                placeholder="Describe restorative practices for your context..."
+                                placeholder={selectedTeam ? "Describe restorative practices for your team..." : "Describe restorative practices for your context..."}
                                 className="w-full p-3 rounded-lg"
                                 rows={6}
+                                value={teamContributions['restorative-practices'] || ''}
+                                onChange={(e) => handleTeamContributionChange('restorative-practices', e.target.value)}
                                 style={{
                                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
                                   border: '1px solid rgba(139, 69, 19, 0.3)',
@@ -924,6 +1102,11 @@ export default function Module() {
                                   resize: 'vertical'
                                 }}
                               />
+                              {selectedTeam && (
+                                <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
+                                  💾 Team data saves automatically • All team members can see and edit
+                                </p>
+                              )}
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -958,29 +1141,45 @@ export default function Module() {
                             fontWeight: 600,
                             color: '#5D2E0F',
                             marginBottom: '1rem'
-                          }}>Your Team's Work Summary</h4>
+                          }}>{selectedTeam ? `${selectedTeam.name}'s Work Summary` : 'Your Work Summary'}</h4>
                           
-                          <div className="space-y-4">
-                            <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.25rem' }}>Sensing Insights</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem' }}>Your stakeholder mapping results...</p>
+                          {selectedTeam ? (
+                            <div className="space-y-4">
+                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                                <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Sensing Insights</h5>
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem', lineHeight: '1.4' }}>
+                                  {teamContributions['stakeholder-mapping'] || 'No stakeholder mapping data yet...'}
+                                </p>
+                              </div>
+                              
+                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                                <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Tracking Data</h5>
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem', lineHeight: '1.4' }}>
+                                  {teamContributions['progress-tracking'] || 'No progress tracking data yet...'}
+                                </p>
+                              </div>
+                              
+                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                                <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Alignment Actions</h5>
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem', lineHeight: '1.4' }}>
+                                  {teamContributions['values-alignment'] || 'No values alignment data yet...'}
+                                </p>
+                              </div>
+                              
+                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                                <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Restorative Practices</h5>
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem', lineHeight: '1.4' }}>
+                                  {teamContributions['restorative-practices'] || 'No restorative practices data yet...'}
+                                </p>
+                              </div>
                             </div>
-                            
-                            <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.25rem' }}>Tracking Data</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem' }}>Your progress tracking findings...</p>
+                          ) : (
+                            <div className="p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem' }}>
+                                Select a team to see your collaborative work summary, or sign in to create and join teams.
+                              </p>
                             </div>
-                            
-                            <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.25rem' }}>Alignment Actions</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem' }}>Your values alignment plan...</p>
-                            </div>
-                            
-                            <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.25rem' }}>Restorative Practices</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem' }}>Your restoration strategies...</p>
-                            </div>
-                          </div>
+                          )}
                           
                           <button 
                             className="w-full mt-6 px-4 py-3 rounded-lg transition-all hover:scale-105"

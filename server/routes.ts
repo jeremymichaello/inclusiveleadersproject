@@ -894,6 +894,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Team Activity Contributions routes
+  app.post('/api/teams/:teamId/modules/:moduleId/contributions', isAuthenticated, async (req: any, res) => {
+    try {
+      const { teamId, moduleId } = req.params;
+      const userId = req.user.id;
+      const { contributions } = req.body;
+      
+      const contributionData = {
+        teamId,
+        moduleId,
+        userId,
+        contributions: contributions || [],
+        hasContributed: true
+      };
+      
+      const result = await storage.upsertTeamActivityContribution(contributionData);
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to save team contributions" });
+    }
+  });
+  
+  app.get('/api/teams/:teamId/modules/:moduleId/contributions', async (req, res) => {
+    try {
+      const { teamId, moduleId } = req.params;
+      const contributions = await storage.getTeamActivityContributions(teamId, moduleId);
+      res.json(contributions);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch team contributions" });
+    }
+  });
+  
+  // Team Reflections routes
+  app.post('/api/teams/:teamId/modules/:moduleId/reflections', isAuthenticated, async (req: any, res) => {
+    try {
+      const { teamId, moduleId } = req.params;
+      const userId = req.user.id;
+      const { reflection, isVisible = true } = req.body;
+      
+      const reflectionData = {
+        teamId,
+        moduleId,
+        userId,
+        reflection,
+        isVisible
+      };
+      
+      const result = await storage.upsertTeamReflection(reflectionData);
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to save team reflection" });
+    }
+  });
+  
+  app.get('/api/teams/:teamId/modules/:moduleId/reflections', async (req, res) => {
+    try {
+      const { teamId, moduleId } = req.params;
+      const reflections = await storage.getTeamReflections(teamId, moduleId);
+      res.json(reflections);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch team reflections" });
+    }
+  });
+
   // Team Compatibility routes
   app.get('/api/teams/:teamId/compatibility', async (req, res) => {
     try {
