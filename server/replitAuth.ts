@@ -133,7 +133,7 @@ export async function setupAuth(app: Express) {
       // Destroy the session completely
       req.session.destroy((err) => {
         if (err) {
-          console.error('Session destroy error:', err);
+          // Session destroy error handled
         }
         // Clear the session cookie
         res.clearCookie('connect.sid');

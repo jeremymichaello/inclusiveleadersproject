@@ -33,15 +33,15 @@ export async function setupCustomAuth(app: express.Express) {
 
   // Custom Google OAuth endpoint
   app.get('/api/custom-login/google', (req, res) => {
-    console.log('Google OAuth - Client ID:', process.env.GOOGLE_CLIENT_ID?.substring(0, 20) + '...');
+    // Google OAuth - Client ID configured
     
     // Use the current request's domain to build redirect URI dynamically
     const protocol = req.headers['x-forwarded-proto'] || 'https';
     const host = req.headers.host;
     const dynamicRedirectUri = `${protocol}://${host}/api/auth/google/callback`;
     
-    console.log('Google OAuth - Redirect URI:', dynamicRedirectUri);
-    console.log('Google OAuth - Using dynamic domain:', host);
+    // Google OAuth - Redirect URI: ${dynamicRedirectUri}
+    // Google OAuth - Using dynamic domain: ${host}
     
     const googleAuthUrl = `https://accounts.google.com/oauth/authorize?` +
       `client_id=${process.env.GOOGLE_CLIENT_ID}&` +
@@ -51,7 +51,7 @@ export async function setupCustomAuth(app: express.Express) {
       `access_type=offline&` +
       `prompt=select_account`;
     
-    console.log('Redirecting to:', googleAuthUrl);
+    // Redirecting to Google OAuth
     res.redirect(googleAuthUrl);
   });
 
@@ -72,19 +72,15 @@ export async function setupCustomAuth(app: express.Express) {
   app.get('/api/auth/google/callback', async (req, res) => {
     const { code, error, error_description } = req.query;
     
-    console.log('OAuth callback received:', { 
-      code: code ? 'present' : 'missing', 
-      error, 
-      error_description 
-    });
+    // OAuth callback received
     
     if (error) {
-      console.error('Google OAuth error:', error, error_description);
+      // Google OAuth error
       return res.redirect('/?auth=error&message=' + encodeURIComponent(error as string));
     }
 
     if (!code) {
-      console.error('No authorization code received');
+      // No authorization code received
       return res.redirect('/?auth=error&message=no_code');
     }
 
@@ -120,6 +116,8 @@ export async function setupCustomAuth(app: express.Express) {
       const user = await storage.upsertUser({
         id: userInfo.id,
         email: userInfo.email,
+        username: userInfo.email.split('@')[0], // Use email prefix as username
+        password: 'oauth_user', // OAuth users don't need a password
         firstName: userInfo.given_name,
         lastName: userInfo.family_name,
         profileImageUrl: userInfo.picture,
@@ -137,13 +135,13 @@ export async function setupCustomAuth(app: express.Express) {
       // Save the session before redirecting
       req.session.save((err) => {
         if (err) {
-          console.error('Session save error:', err);
+          // Session save error
         }
       });
 
       res.redirect('/');
     } catch (error) {
-      console.error('Google OAuth error:', error);
+      // Google OAuth error
       res.status(500).json({ message: 'Authentication failed' });
     }
   });

@@ -42,10 +42,10 @@ export interface ProfileEvolutionResult {
  */
 export async function evolveLeadershipProfile(data: ProfileEvolutionData): Promise<ProfileEvolutionResult> {
   try {
-    const result = await apiRequest("POST", "/api/profile/leadership/evolve", data) as unknown as ProfileEvolutionResult;
+    const result = await apiRequest("/api/profile/leadership/evolve", { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "application/json" }}) as unknown as ProfileEvolutionResult;
     return result;
   } catch (error) {
-    console.error("Failed to evolve leadership profile:", error);
+    // Failed to evolve leadership profile
     throw error;
   }
 }

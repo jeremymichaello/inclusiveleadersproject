@@ -29,7 +29,7 @@ class ErrorHandler {
 
     // Log to console in development
     if (import.meta.env.DEV) {
-      console.error(`[${appError.level.toUpperCase()}] ${context || 'Application'}:`, error);
+      // Development error: [${appError.level.toUpperCase()}] ${context || 'Application'}
     }
   }
 

@@ -55,7 +55,7 @@ export class BatchQueryExecutor {
         queryCache.set(item.key, { data: results[index], timestamp: Date.now() });
       });
     } catch (error) {
-      console.error('Batch query execution failed:', error);
+      // Batch query execution failed
     }
   }
 }

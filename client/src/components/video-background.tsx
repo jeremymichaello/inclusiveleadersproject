@@ -26,7 +26,7 @@ export default function VideoBackground({ brightOverlay = false }: { brightOverl
         const nextIndex = (prevIndex + 1) % VIDEO_SOURCES.length;
         setCurrentVideoSrc(VIDEO_SOURCES[nextIndex]);
         localStorage.setItem('landingVideoIndex', nextIndex.toString());
-        console.log(`Video rotated from ${prevIndex} to ${nextIndex}`);
+        // Video rotated from ${prevIndex} to ${nextIndex}
         return nextIndex;
       });
     };
@@ -60,7 +60,7 @@ export default function VideoBackground({ brightOverlay = false }: { brightOverl
       playsInline={true}
       preload="metadata"
       brightOverlay={brightOverlay}
-      onError={() => console.log(`Background video ${currentVideoIndex + 1} failed to load`)}
+      onError={() => {/* Background video ${currentVideoIndex + 1} failed to load */}}
     />
   );
 }

@@ -36,7 +36,7 @@ export function LeadershipTest({ onComplete, loading, error }: LeadershipTestPro
         const data = await response.json();
         setQuestions(data.questions);
       } catch (error) {
-        console.error("Failed to load questions:", error);
+        // Failed to load questions
       } finally {
         setLoadingQuestions(false);
       }

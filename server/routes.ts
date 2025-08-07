@@ -47,7 +47,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const questions = await storage.getLeadershipTestQuestions();
       res.json({ questions });
     } catch (error) {
-      console.error("Error fetching leadership test questions:", error);
+      // Error fetching leadership test questions
       res.status(500).json({ message: "Failed to fetch questions" });
     }
   });
@@ -63,7 +63,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const result = await storage.submitLeadershipTest(userId, responses);
       res.json(result);
     } catch (error) {
-      console.error("Error submitting leadership test:", error);
+      // Error submitting leadership test
       res.status(500).json({ message: "Failed to submit leadership test" });
     }
   });
@@ -89,7 +89,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json(team);
     } catch (error) {
-      console.error("Error creating team:", error);
+      // Error creating team
       res.status(500).json({ message: "Failed to create team" });
     }
   });
@@ -116,7 +116,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json({ team, teamMember });
     } catch (error) {
-      console.error("Error joining team:", error);
+      // Error joining team
       res.status(500).json({ message: "Failed to join team" });
     }
   });
@@ -127,7 +127,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const teams = await storage.getUserTeams(userId);
       res.json(teams);
     } catch (error) {
-      console.error("Error fetching user teams:", error);
+      // Error fetching user teams
       res.status(500).json({ message: "Failed to fetch teams" });
     }
   });
@@ -138,7 +138,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const members = await storage.getTeamMembers(teamId);
       res.json(members);
     } catch (error) {
-      console.error("Error fetching team members:", error);
+      // Error fetching team members
       res.status(500).json({ message: "Failed to fetch team members" });
     }
   });
@@ -149,7 +149,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const units = await storage.getUnits();
       res.json(units);
     } catch (error) {
-      console.error("Error fetching units:", error);
+      // Error fetching units
       res.status(500).json({ message: "Failed to fetch units" });
     }
   });
@@ -160,7 +160,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const modules = await storage.getModulesByUnit(unitId);
       res.json(modules);
     } catch (error) {
-      console.error("Error fetching modules:", error);
+      // Error fetching modules
       res.status(500).json({ message: "Failed to fetch modules" });
     }
   });
@@ -174,7 +174,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       res.json(module);
     } catch (error) {
-      console.error("Error fetching module:", error);
+      // Error fetching module
       res.status(500).json({ message: "Failed to fetch module" });
     }
   });
@@ -186,7 +186,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const progress = await storage.getAllUserProgress(userId);
       res.json(progress);
     } catch (error) {
-      console.error("Error fetching all user progress:", error);
+      // Error fetching all user progress
       res.status(500).json({ message: "Failed to fetch progress" });
     }
   });
@@ -198,7 +198,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const progress = await storage.getUserProgressByUnit(userId, unitId);
       res.json(progress);
     } catch (error) {
-      console.error("Error fetching user progress:", error);
+      // Error fetching user progress
       res.status(500).json({ message: "Failed to fetch progress" });
     }
   });
@@ -221,7 +221,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json(progress);
     } catch (error) {
-      console.error("Error updating progress:", error);
+      // Error updating progress
       res.status(500).json({ message: "Failed to update progress" });
     }
   });
@@ -232,7 +232,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const progress = await storage.getTeamProgress(teamId);
       res.json(progress);
     } catch (error) {
-      console.error("Error fetching team progress:", error);
+      // Error fetching team progress
       res.status(500).json({ message: "Failed to fetch team progress" });
     }
   });
@@ -244,7 +244,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const notes = await storage.getAllUserNotes(userId);
       res.json(notes);
     } catch (error) {
-      console.error("Error fetching all notes:", error);
+      // Error fetching all notes
       res.status(500).json({ message: "Failed to fetch all notes" });
     }
   });
@@ -261,7 +261,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const discussion = await storage.createDiscussion(discussionData);
       res.json(discussion);
     } catch (error) {
-      console.error("Error creating discussion:", error);
+      // Error creating discussion
       res.status(500).json({ message: "Failed to create discussion" });
     }
   });
@@ -273,7 +273,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const discussions = await storage.getDiscussionsByModule(moduleId, teamId as string);
       res.json(discussions);
     } catch (error) {
-      console.error("Error fetching discussions:", error);
+      // Error fetching discussions
       res.status(500).json({ message: "Failed to fetch discussions" });
     }
   });
@@ -291,7 +291,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const reply = await storage.createDiscussionReply(replyData);
       res.json(reply);
     } catch (error) {
-      console.error("Error creating reply:", error);
+      // Error creating reply
       res.status(500).json({ message: "Failed to create reply" });
     }
   });
@@ -302,7 +302,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const replies = await storage.getDiscussionReplies(discussionId);
       res.json(replies);
     } catch (error) {
-      console.error("Error fetching replies:", error);
+      // Error fetching replies
       res.status(500).json({ message: "Failed to fetch replies" });
     }
   });
@@ -320,7 +320,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const vote = await storage.voteOnDiscussion(voteData);
       res.json(vote);
     } catch (error) {
-      console.error("Error voting on discussion:", error);
+      // Error voting on discussion
       res.status(500).json({ message: "Failed to vote on discussion" });
     }
   });
@@ -337,7 +337,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const poll = await storage.createPoll(pollData);
       res.json(poll);
     } catch (error) {
-      console.error("Error creating poll:", error);
+      // Error creating poll
       res.status(500).json({ message: "Failed to create poll" });
     }
   });
@@ -349,7 +349,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const polls = await storage.getPollsByModule(moduleId, teamId as string);
       res.json(polls);
     } catch (error) {
-      console.error("Error fetching polls:", error);
+      // Error fetching polls
       res.status(500).json({ message: "Failed to fetch polls" });
     }
   });
@@ -367,7 +367,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const vote = await storage.voteOnPoll(voteData);
       res.json(vote);
     } catch (error) {
-      console.error("Error voting on poll:", error);
+      // Error voting on poll
       res.status(500).json({ message: "Failed to vote on poll" });
     }
   });
@@ -384,7 +384,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const recognition = await storage.createPeerRecognition(recognitionData);
       res.json(recognition);
     } catch (error) {
-      console.error("Error creating peer recognition:", error);
+      // Error creating peer recognition
       res.status(500).json({ message: "Failed to create peer recognition" });
     }
   });
@@ -395,7 +395,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const recognitions = await storage.getPeerRecognitionsByUser(userId);
       res.json(recognitions);
     } catch (error) {
-      console.error("Error fetching user recognitions:", error);
+      // Error fetching user recognitions
       res.status(500).json({ message: "Failed to fetch user recognitions" });
     }
   });
@@ -406,7 +406,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const recognitions = await storage.getPeerRecognitionsByTeam(teamId);
       res.json(recognitions);
     } catch (error) {
-      console.error("Error fetching team recognitions:", error);
+      // Error fetching team recognitions
       res.status(500).json({ message: "Failed to fetch team recognitions" });
     }
   });
@@ -418,7 +418,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const achievements = await storage.getRecognitionAchievementsByTeam(teamId);
       res.json(achievements);
     } catch (error) {
-      console.error("Error fetching team recognition achievements:", error);
+      // Error fetching team recognition achievements
       res.status(500).json({ message: "Failed to fetch team recognition achievements" });
     }
   });
@@ -429,7 +429,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const achievements = await storage.getRecognitionAchievementsByUser(userId);
       res.json(achievements);
     } catch (error) {
-      console.error("Error fetching user recognition achievements:", error);
+      // Error fetching user recognition achievements
       res.status(500).json({ message: "Failed to fetch user recognition achievements" });
     }
   });
@@ -441,7 +441,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const profile = await storage.getLeadershipProfile(userId);
       res.json(profile);
     } catch (error) {
-      console.error("Error fetching leadership profile:", error);
+      // Error fetching leadership profile
       res.status(500).json({ message: "Failed to fetch leadership profile" });
     }
   });
@@ -468,7 +468,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(profile);
     } catch (error) {
-      console.error("Error creating/updating leadership profile:", error);
+      // Error creating/updating leadership profile
       res.status(500).json({ message: "Failed to create/update leadership profile" });
     }
   });
@@ -480,7 +480,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const profile = await storage.updateLeadershipProfile(userId, updates);
       res.json(profile);
     } catch (error) {
-      console.error("Error updating leadership profile:", error);
+      // Error updating leadership profile
       res.status(500).json({ message: "Failed to update leadership profile" });
     }
   });
@@ -574,7 +574,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       });
     } catch (error) {
-      console.error("Error evolving leadership profile:", error);
+      // Error evolving leadership profile
       res.status(500).json({ message: "Failed to evolve leadership profile" });
     }
   });
@@ -585,7 +585,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const profiles = await storage.getTeamLeadershipProfiles(teamId);
       res.json(profiles);
     } catch (error) {
-      console.error("Error fetching team leadership profiles:", error);
+      // Error fetching team leadership profiles
       res.status(500).json({ message: "Failed to fetch team leadership profiles" });
     }
   });
@@ -602,7 +602,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const assessment = await storage.createAssessment(assessmentData);
       res.json(assessment);
     } catch (error) {
-      console.error("Error creating assessment:", error);
+      // Error creating assessment
       res.status(500).json({ message: "Failed to create assessment" });
     }
   });
@@ -613,7 +613,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const assessments = await storage.getAssessmentsForUser(userId);
       res.json(assessments);
     } catch (error) {
-      console.error("Error fetching received assessments:", error);
+      // Error fetching received assessments
       res.status(500).json({ message: "Failed to fetch received assessments" });
     }
   });
@@ -624,7 +624,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const assessments = await storage.getPendingAssessments(userId);
       res.json(assessments);
     } catch (error) {
-      console.error("Error fetching pending assessments:", error);
+      // Error fetching pending assessments
       res.status(500).json({ message: "Failed to fetch pending assessments" });
     }
   });
@@ -636,7 +636,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const assessment = await storage.completeAssessment(assessmentId, competencyScores, narrativeFeedback);
       res.json(assessment);
     } catch (error) {
-      console.error("Error completing assessment:", error);
+      // Error completing assessment
       res.status(500).json({ message: "Failed to complete assessment" });
     }
   });
@@ -648,7 +648,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const analytics = await storage.getUserAnalytics(userId);
       res.json(analytics);
     } catch (error) {
-      console.error("Error fetching user analytics:", error);
+      // Error fetching user analytics
       res.status(500).json({ message: "Failed to fetch user analytics" });
     }
   });
@@ -659,7 +659,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const analytics = await storage.updateLoginStreak(userId);
       res.json(analytics);
     } catch (error) {
-      console.error("Error updating login streak:", error);
+      // Error updating login streak
       res.status(500).json({ message: "Failed to update login streak" });
     }
   });
@@ -687,7 +687,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(trends);
     } catch (error) {
-      console.error("Error fetching progress trends:", error);
+      // Error fetching progress trends
       res.status(500).json({ message: "Failed to fetch progress trends" });
     }
   });
@@ -738,7 +738,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(insights);
     } catch (error) {
-      console.error("Error fetching learning insights:", error);
+      // Error fetching learning insights
       res.status(500).json({ message: "Failed to fetch learning insights" });
     }
   });
@@ -757,7 +757,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(unitProgress);
     } catch (error) {
-      console.error("Error fetching unit progress:", error);
+      // Error fetching unit progress
       res.status(500).json({ message: "Failed to fetch unit progress" });
     }
   });
@@ -776,7 +776,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(engagement);
     } catch (error) {
-      console.error("Error fetching engagement breakdown:", error);
+      // Error fetching engagement breakdown
       res.status(500).json({ message: "Failed to fetch engagement breakdown" });
     }
   });
@@ -806,7 +806,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(teamAnalytics);
     } catch (error) {
-      console.error("Error fetching team analytics:", error);
+      // Error fetching team analytics
       res.status(500).json({ message: "Failed to fetch team analytics" });
     }
   });
@@ -848,7 +848,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(recommendations);
     } catch (error) {
-      console.error("Error fetching learning path recommendations:", error);
+      // Error fetching learning path recommendations
       res.status(500).json({ message: "Failed to fetch learning path recommendations" });
     }
   });
@@ -865,7 +865,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const reflection = await storage.createReflectionEntry(reflectionData);
       res.json(reflection);
     } catch (error) {
-      console.error("Error creating reflection:", error);
+      // Error creating reflection
       res.status(500).json({ message: "Failed to create reflection" });
     }
   });
@@ -877,7 +877,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const reflections = await storage.getReflectionsByUser(userId, moduleId as string);
       res.json(reflections);
     } catch (error) {
-      console.error("Error fetching user reflections:", error);
+      // Error fetching user reflections
       res.status(500).json({ message: "Failed to fetch user reflections" });
     }
   });
@@ -889,7 +889,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const reflections = await storage.getReflectionsByTeam(teamId, moduleId as string);
       res.json(reflections);
     } catch (error) {
-      console.error("Error fetching team reflections:", error);
+      // Error fetching team reflections
       res.status(500).json({ message: "Failed to fetch team reflections" });
     }
   });
@@ -906,7 +906,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       res.json(compatibility);
     } catch (error) {
-      console.error("Error fetching team compatibility:", error);
+      // Error fetching team compatibility
       res.status(500).json({ message: "Failed to fetch team compatibility" });
     }
   });
@@ -917,7 +917,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const compatibility = await storage.analyzeTeamCompatibility(teamId);
       res.json(compatibility);
     } catch (error) {
-      console.error("Error analyzing team compatibility:", error);
+      // Error analyzing team compatibility
       res.status(500).json({ message: "Failed to analyze team compatibility" });
     }
   });
@@ -934,7 +934,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const ritual = await storage.createTeamRitual(ritualData);
       res.json(ritual);
     } catch (error) {
-      console.error("Error creating team ritual:", error);
+      // Error creating team ritual
       res.status(500).json({ message: "Failed to create team ritual" });
     }
   });
@@ -946,7 +946,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const rituals = await storage.getTeamRituals(teamId, includeInactive === 'true');
       res.json(rituals);
     } catch (error) {
-      console.error("Error fetching team rituals:", error);
+      // Error fetching team rituals
       res.status(500).json({ message: "Failed to fetch team rituals" });
     }
   });
@@ -960,7 +960,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       res.json(ritual);
     } catch (error) {
-      console.error("Error fetching team ritual:", error);
+      // Error fetching team ritual
       res.status(500).json({ message: "Failed to fetch team ritual" });
     }
   });
@@ -988,7 +988,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const updatedRitual = await storage.updateTeamRitual(ritualId, req.body);
       res.json(updatedRitual);
     } catch (error) {
-      console.error("Error updating team ritual:", error);
+      // Error updating team ritual
       res.status(500).json({ message: "Failed to update team ritual" });
     }
   });
@@ -1015,7 +1015,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       await storage.deleteTeamRitual(ritualId);
       res.json({ message: "Ritual deleted successfully" });
     } catch (error) {
-      console.error("Error deleting team ritual:", error);
+      // Error deleting team ritual
       res.status(500).json({ message: "Failed to delete team ritual" });
     }
   });
@@ -1032,7 +1032,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const session = await storage.createRitualSession(sessionData);
       res.json(session);
     } catch (error) {
-      console.error("Error creating ritual session:", error);
+      // Error creating ritual session
       res.status(500).json({ message: "Failed to create ritual session" });
     }
   });
@@ -1048,7 +1048,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       res.json(sessions);
     } catch (error) {
-      console.error("Error fetching ritual sessions:", error);
+      // Error fetching ritual sessions
       res.status(500).json({ message: "Failed to fetch ritual sessions" });
     }
   });
@@ -1062,7 +1062,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       res.json(session);
     } catch (error) {
-      console.error("Error fetching ritual session:", error);
+      // Error fetching ritual session
       res.status(500).json({ message: "Failed to fetch ritual session" });
     }
   });
@@ -1075,7 +1075,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const session = await storage.startRitualSession(sessionId, userId);
       res.json(session);
     } catch (error) {
-      console.error("Error starting ritual session:", error);
+      // Error starting ritual session
       res.status(500).json({ message: "Failed to start ritual session" });
     }
   });
@@ -1094,7 +1094,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       res.json(session);
     } catch (error) {
-      console.error("Error completing ritual session:", error);
+      // Error completing ritual session
       res.status(500).json({ message: "Failed to complete ritual session" });
     }
   });
@@ -1113,7 +1113,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const participant = await storage.addRitualParticipant(participantData);
       res.json(participant);
     } catch (error) {
-      console.error("Error adding ritual participant:", error);
+      // Error adding ritual participant
       res.status(500).json({ message: "Failed to add ritual participant" });
     }
   });
@@ -1124,7 +1124,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const participants = await storage.getRitualParticipants(sessionId);
       res.json(participants);
     } catch (error) {
-      console.error("Error fetching ritual participants:", error);
+      // Error fetching ritual participants
       res.status(500).json({ message: "Failed to fetch ritual participants" });
     }
   });
@@ -1151,7 +1151,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       res.json(updatedParticipant);
     } catch (error) {
-      console.error("Error updating ritual participant feedback:", error);
+      // Error updating ritual participant feedback
       res.status(500).json({ message: "Failed to update participant feedback" });
     }
   });
@@ -1171,7 +1171,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       };
       res.json(metrics);
     } catch (error) {
-      console.error("Error fetching admin metrics:", error);
+      // Error fetching admin metrics
       res.status(500).json({ message: "Failed to fetch admin metrics" });
     }
   });
@@ -1216,7 +1216,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
       res.json(teamsOverview);
     } catch (error) {
-      console.error("Error fetching admin teams:", error);
+      // Error fetching admin teams
       res.status(500).json({ message: "Failed to fetch admin teams" });
     }
   });
@@ -1264,7 +1264,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
       res.json(learnerAnalytics);
     } catch (error) {
-      console.error("Error fetching admin learners:", error);
+      // Error fetching admin learners
       res.status(500).json({ message: "Failed to fetch admin learners" });
     }
   });
@@ -1311,7 +1311,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
       res.json(insights);
     } catch (error) {
-      console.error("Error fetching predictive insights:", error);
+      // Error fetching predictive insights
       res.status(500).json({ message: "Failed to fetch predictive insights" });
     }
   });
@@ -1335,7 +1335,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       };
       res.json(optimization);
     } catch (error) {
-      console.error("Error fetching learning optimization:", error);
+      // Error fetching learning optimization
       res.status(500).json({ message: "Failed to fetch learning optimization" });
     }
   });
@@ -1383,7 +1383,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
       res.json(assessments);
     } catch (error) {
-      console.error("Error fetching risk assessments:", error);
+      // Error fetching risk assessments
       res.status(500).json({ message: "Failed to fetch risk assessments" });
     }
   });
@@ -1428,7 +1428,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
       res.json(recommendations);
     } catch (error) {
-      console.error("Error fetching AI recommendations:", error);
+      // Error fetching AI recommendations
       res.status(500).json({ message: "Failed to fetch AI recommendations" });
     }
   });
@@ -1477,7 +1477,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
       res.json(activities);
     } catch (error) {
-      console.error("Error fetching real-time activities:", error);
+      // Error fetching real-time activities
       res.status(500).json({ message: "Failed to fetch real-time activities" });
     }
   });
@@ -1529,7 +1529,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
       res.json(metrics);
     } catch (error) {
-      console.error("Error fetching real-time metrics:", error);
+      // Error fetching real-time metrics
       res.status(500).json({ message: "Failed to fetch real-time metrics" });
     }
   });
@@ -1568,7 +1568,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
       res.json(collaborations);
     } catch (error) {
-      console.error("Error fetching live collaborations:", error);
+      // Error fetching live collaborations
       res.status(500).json({ message: "Failed to fetch live collaborations" });
     }
   });
@@ -1610,7 +1610,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
       res.json(alerts);
     } catch (error) {
-      console.error("Error fetching instant alerts:", error);
+      // Error fetching instant alerts
       res.status(500).json({ message: "Failed to fetch instant alerts" });
     }
   });
@@ -1625,7 +1625,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       res.json(templates);
     } catch (error) {
-      console.error("Error fetching ritual templates:", error);
+      // Error fetching ritual templates
       res.status(500).json({ message: "Failed to fetch ritual templates" });
     }
   });
@@ -1639,7 +1639,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       res.json(template);
     } catch (error) {
-      console.error("Error fetching ritual template:", error);
+      // Error fetching ritual template
       res.status(500).json({ message: "Failed to fetch ritual template" });
     }
   });
@@ -1655,7 +1655,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       res.json(analytics);
     } catch (error) {
-      console.error("Error fetching ritual analytics:", error);
+      // Error fetching ritual analytics
       res.status(500).json({ message: "Failed to fetch ritual analytics" });
     }
   });
@@ -1666,7 +1666,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const effectiveness = await storage.getRitualSessionEffectiveness(sessionId);
       res.json(effectiveness);
     } catch (error) {
-      console.error("Error fetching session effectiveness:", error);
+      // Error fetching session effectiveness
       res.status(500).json({ message: "Failed to fetch session effectiveness" });
     }
   });
@@ -1678,7 +1678,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const stats = await storage.getUserGamificationStats(userId);
       res.json(stats);
     } catch (error) {
-      console.error('Error fetching user gamification stats:', error);
+      // Error fetching user gamification stats
       res.status(500).json({ message: 'Failed to fetch gamification stats' });
     }
   });
@@ -2262,7 +2262,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const recommendations = await storage.getLearningRecommendations(userId, filters);
       res.json(recommendations);
     } catch (error) {
-      console.error("Error fetching learning recommendations:", error);
+      // Error fetching learning recommendations
       res.status(500).json({ message: "Failed to fetch learning recommendations" });
     }
   });
@@ -2273,7 +2273,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const recommendation = await storage.acceptLearningRecommendation(recommendationId);
       res.json(recommendation);
     } catch (error) {
-      console.error("Error accepting learning recommendation:", error);
+      // Error accepting learning recommendation
       res.status(500).json({ message: "Failed to accept learning recommendation" });
     }
   });
@@ -2284,7 +2284,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const recommendation = await storage.completeLearningRecommendation(recommendationId);
       res.json(recommendation);
     } catch (error) {
-      console.error("Error completing learning recommendation:", error);
+      // Error completing learning recommendation
       res.status(500).json({ message: "Failed to complete learning recommendation" });
     }
   });
@@ -2295,7 +2295,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const recommendations = await storage.generateSmartRecommendations(userId);
       res.json(recommendations);
     } catch (error) {
-      console.error("Error generating smart recommendations:", error);
+      // Error generating smart recommendations
       res.status(500).json({ message: "Failed to generate smart recommendations" });
     }
   });
@@ -2307,7 +2307,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const profile = await storage.getExtendedUserProfile(userId);
       res.json(profile);
     } catch (error) {
-      console.error("Error fetching extended user profile:", error);
+      // Error fetching extended user profile
       res.status(500).json({ message: "Failed to fetch extended user profile" });
     }
   });
@@ -2319,7 +2319,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const profile = await storage.upsertExtendedUserProfile(userId, profileData);
       res.json(profile);
     } catch (error) {
-      console.error("Error updating extended user profile:", error);
+      // Error updating extended user profile
       res.status(500).json({ message: "Failed to update extended user profile" });
     }
   });
@@ -2336,7 +2336,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const sync = await storage.createOfflineSync(syncData);
       res.json(sync);
     } catch (error) {
-      console.error("Error creating offline sync:", error);
+      // Error creating offline sync
       res.status(500).json({ message: "Failed to create offline sync" });
     }
   });
@@ -2347,7 +2347,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const pendingSync = await storage.getPendingOfflineSync(userId);
       res.json(pendingSync);
     } catch (error) {
-      console.error("Error fetching pending offline sync:", error);
+      // Error fetching pending offline sync
       res.status(500).json({ message: "Failed to fetch pending offline sync" });
     }
   });
@@ -2358,7 +2358,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const sync = await storage.markOfflineSyncCompleted(syncId);
       res.json(sync);
     } catch (error) {
-      console.error("Error marking offline sync as completed:", error);
+      // Error marking offline sync as completed
       res.status(500).json({ message: "Failed to mark offline sync as completed" });
     }
   });
@@ -2370,7 +2370,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const sync = await storage.markOfflineSyncFailed(syncId, errorMessage);
       res.json(sync);
     } catch (error) {
-      console.error("Error marking offline sync as failed:", error);
+      // Error marking offline sync as failed
       res.status(500).json({ message: "Failed to mark offline sync as failed" });
     }
   });
@@ -2401,10 +2401,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Store reset token
       await storage.setPasswordResetToken(email, resetToken, resetTokenExpiry);
 
-      // TODO: Send email with reset link
-      // For now, we'll log the reset URL for development
+      // Email service would send reset link in production
+      // Development mode: reset URL is returned in the response
       const resetUrl = `${req.protocol}://${req.get('host')}/reset-password?token=${resetToken}`;
-      console.log(`Password reset link for ${email}: ${resetUrl}`);
+      // Password reset link generated for ${email}
 
       return res.json({ 
         message: "Password reset instructions have been sent to your email address.",
@@ -2412,7 +2412,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ...(process.env.NODE_ENV === 'development' && { resetUrl })
       });
     } catch (error) {
-      console.error('Forgot password error:', error);
+      // Forgot password error handled
       return res.status(500).json({ message: "Internal server error" });
     }
   });
@@ -2447,7 +2447,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       return res.json({ message: "Password has been reset successfully" });
     } catch (error) {
-      console.error('Reset password error:', error);
+      // Reset password error
       return res.status(500).json({ message: "Internal server error" });
     }
   });

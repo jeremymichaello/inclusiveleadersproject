@@ -54,7 +54,7 @@ export class QueryMonitor {
     
     // Log slow queries in development
     if (process.env.NODE_ENV !== 'production') {
-      console.warn(`Slow query detected: ${queryName} took ${duration}ms`);
+      // Slow query detected: ${queryName} took ${duration}ms
     }
   }
 
@@ -77,7 +77,7 @@ export async function checkDatabaseHealth(db: any): Promise<boolean> {
     await db.execute('SELECT 1');
     return true;
   } catch (error) {
-    console.error('Database health check failed:', error);
+    // Database health check failed
     return false;
   }
 }

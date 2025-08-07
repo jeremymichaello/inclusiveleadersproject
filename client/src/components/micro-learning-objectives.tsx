@@ -305,7 +305,7 @@ export default function MicroLearningObjectives({ moduleId, unitId }: MicroLearn
                                   className="themed-btn text-xs px-3 py-1"
                                   onClick={() => {
                                     // Handle activity start
-                                    console.log('Starting activity:', activity.id);
+                                    // Starting activity: ${activity.id}
                                   }}
                                 >
                                   Start
@@ -328,7 +328,7 @@ export default function MicroLearningObjectives({ moduleId, unitId }: MicroLearn
                         disabled={objective.completed}
                         onClick={() => {
                           // Handle objective completion
-                          console.log('Completing objective:', objective.id);
+                          // Completing objective: ${objective.id}
                         }}
                       >
                         {objective.completed ? (

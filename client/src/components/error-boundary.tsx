@@ -49,7 +49,7 @@ class ErrorBoundary extends Component<Props, State> {
     
     // Log in development
     if (process.env.NODE_ENV === 'development') {
-      console.error('Error Boundary caught an error:', error, errorInfo);
+      // Error Boundary caught an error
     }
   }
 

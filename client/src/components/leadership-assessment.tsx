@@ -338,7 +338,7 @@ export default function StarCompassAssessment({ onComplete, onCancel }: StarComp
         overallImpact: `Based on your current challenging situation (${userInfo.currentSituation.substring(0, 50)}...), you demonstrate ${profile.name} tendencies. Remember that leadership is adaptive - while this represents your current approach, you have the capacity to grow and adapt to meet each unique challenge fairly and effectively.`
       });
     } catch (error) {
-      console.error("Error creating leadership profile:", error);
+      // Error creating leadership profile
     } finally {
       setIsSubmitting(false);
     }

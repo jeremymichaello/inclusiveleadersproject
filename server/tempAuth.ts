@@ -22,7 +22,7 @@ export async function setupTempAuth(app: express.Express) {
   // Temporary demo authentication endpoint
   app.get('/api/temp-auth/demo', async (req, res) => {
     try {
-      console.log('Processing demo authentication...');
+      // Processing demo authentication
       
       // Always use the same demo user ID for consistency
       const demoUserId = 'demo-user-001';
@@ -32,20 +32,22 @@ export async function setupTempAuth(app: express.Express) {
       const demoUser = await storage.upsertUser({
         id: demoUserId,
         email: demoEmail,
+        username: `demo_${Date.now()}`,
+        password: 'demo_password_hash', // This should be properly hashed in production
         firstName: 'Demo',
         lastName: 'User',
         profileImageUrl: 'https://ui-avatars.com/api/?name=Demo+User&background=8B4513&color=fff',
       });
 
-      console.log('Demo user ready:', demoUser);
+      // Demo user ready
 
       // Store user in session
       (req.session as any).user = demoUser;
       
-      console.log('Session created, redirecting to app...');
+      // Session created, redirecting to app
       res.redirect('/?auth=success');
     } catch (error) {
-      console.error('Demo auth error:', error);
+      // Demo auth error
       res.redirect('/?auth=error&message=demo_failed');
     }
   });
@@ -54,7 +56,7 @@ export async function setupTempAuth(app: express.Express) {
   app.post('/api/logout', (req, res) => {
     req.session?.destroy((err) => {
       if (err) {
-        console.error('Logout error:', err);
+        // Logout error
         return res.status(500).json({ message: "Could not log out" });
       }
       res.json({ message: "Logged out successfully" });

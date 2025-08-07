@@ -272,7 +272,7 @@ export function setupAuth(app: Express) {
         requiresLeadershipTest: true
       });
     } catch (error) {
-      console.error("Registration error:", error);
+      // Registration error handled
       res.status(500).json({ message: "Registration failed" });
     }
   });
@@ -329,7 +329,7 @@ export function setupAuth(app: Express) {
         accountActivated: true
       });
     } catch (error) {
-      console.error("Leadership test submission error:", error);
+      // Leadership test submission error handled
       res.status(500).json({ message: "Failed to process leadership test" });
     }
   });
@@ -370,19 +370,19 @@ export function setupAuth(app: Express) {
 
   // Logout route - handles both password and Replit auth
   app.get("/api/logout", (req, res) => {
-    console.log('Logout route hit, user authenticated:', !!req.user);
+    // Logout route processing
     
     if (req.user) {
       req.logout((err) => {
         if (err) {
-          console.error('Passport logout error:', err);
+          // Passport logout error handled
           return res.status(500).json({ message: "Logout failed" });
         }
         
         // Destroy the session completely
         req.session.destroy((err) => {
           if (err) {
-            console.error('Session destroy error:', err);
+            // Session destroy error handled
             return res.status(500).json({ message: "Session destruction failed" });
           }
           
@@ -392,14 +392,14 @@ export function setupAuth(app: Express) {
             domain: req.headers.host?.split(':')[0] // Remove port if present
           });
           
-          console.log('Logout successful, redirecting to exit page');
+          // Logout successful
           // Redirect to beautiful exit page
           res.redirect('/exit');
         });
       });
     } else {
       // User not logged in, redirect to exit page anyway
-      console.log('User not logged in, redirecting to exit page');
+      // User not logged in
       res.redirect('/exit');
     }
   });

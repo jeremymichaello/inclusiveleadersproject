@@ -900,7 +900,7 @@ export class DatabaseStorage implements IStorage {
           }
         };
         await this.createUser(demoUserData);
-        console.log('Demo user created: username=demo, password=demo123');
+        // Demo user created successfully
       }
     } catch (error) {
       // Silently handle if demo user exists
@@ -1350,7 +1350,7 @@ export class DatabaseStorage implements IStorage {
         }
       }
     } catch (error) {
-      console.error('Error updating recognition achievements:', error);
+      // Error updating recognition achievements - silently continue
     }
   }
 
@@ -1413,6 +1413,8 @@ export class DatabaseStorage implements IStorage {
           leadershipTestScore: users.leadershipTestScore,
           leadershipTestData: users.leadershipTestData,
           accountStatus: users.accountStatus,
+          resetToken: users.resetToken,
+          resetTokenExpiry: users.resetTokenExpiry,
           createdAt: users.createdAt,
           updatedAt: users.updatedAt,
         },
@@ -1835,6 +1837,8 @@ export class DatabaseStorage implements IStorage {
           leadershipTestScore: users.leadershipTestScore,
           leadershipTestData: users.leadershipTestData,
           accountStatus: users.accountStatus,
+          resetToken: users.resetToken,
+          resetTokenExpiry: users.resetTokenExpiry,
           createdAt: users.createdAt,
           updatedAt: users.updatedAt
         }

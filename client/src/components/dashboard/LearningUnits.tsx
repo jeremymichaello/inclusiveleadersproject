@@ -68,7 +68,7 @@ const LearningUnits = memo(function LearningUnits({ units }: LearningUnitsProps)
             <div className="pt-4 border-t border-border-primary">
               <EmojiReactions 
                 moduleId={unit.id} 
-                onReaction={useCallback((emoji: string) => console.log(`Reacted with ${emoji} to ${unit.name}`), [unit.name])} 
+                onReaction={useCallback((emoji: string) => {/* Reacted with ${emoji} to ${unit.name} */}, [unit.name])} 
               />
             </div>
           )}

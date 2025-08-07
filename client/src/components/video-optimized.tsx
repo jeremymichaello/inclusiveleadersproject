@@ -50,7 +50,7 @@ export default function VideoOptimized({
             if (playPromise !== undefined) {
               playPromise.catch(() => {
                 // Auto-play was prevented, which is fine
-                console.log("Video autoplay prevented");
+                // Video autoplay prevented
               });
             }
           } else if (!entry.isIntersecting) {

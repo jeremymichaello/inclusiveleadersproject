@@ -119,7 +119,7 @@ export default function Feedback360({ onComplete, onCancel }: FeedbackProps) {
   });
 
   const createAssessmentMutation = useMutation({
-    mutationFn: (assessmentData: any) => apiRequest("POST", "/api/assessments", assessmentData),
+    mutationFn: (assessmentData: any) => apiRequest("/api/assessments", { method: "POST", body: JSON.stringify(assessmentData), headers: { "Content-Type": "application/json" }}),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/assessments/received"] });
       queryClient.invalidateQueries({ queryKey: ["/api/assessments/pending"] });
@@ -131,9 +131,10 @@ export default function Feedback360({ onComplete, onCancel }: FeedbackProps) {
 
   const completeAssessmentMutation = useMutation({
     mutationFn: ({ assessmentId, competencyScores, narrativeFeedback }: any) =>
-      apiRequest("PUT", `/api/assessments/${assessmentId}/complete`, {
-        competencyScores,
-        narrativeFeedback,
+      apiRequest(`/api/assessments/${assessmentId}/complete`, { 
+        method: "PUT", 
+        body: JSON.stringify({ competencyScores, narrativeFeedback }), 
+        headers: { "Content-Type": "application/json" }
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/assessments/received"] });
@@ -160,7 +161,7 @@ export default function Feedback360({ onComplete, onCancel }: FeedbackProps) {
         narrativeFeedback: narrativeFeedback.trim() || null,
       });
     } catch (error) {
-      console.error("Error creating assessment:", error);
+      // Error creating assessment
     } finally {
       setIsSubmitting(false);
     }
@@ -175,7 +176,7 @@ export default function Feedback360({ onComplete, onCancel }: FeedbackProps) {
         narrativeFeedback: narrativeFeedback.trim() || null,
       });
     } catch (error) {
-      console.error("Error completing assessment:", error);
+      // Error completing assessment
     } finally {
       setIsSubmitting(false);
     }

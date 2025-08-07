@@ -51,7 +51,7 @@ class ResponseCache {
       const data = await fetcher();
       this.set(key, data, ttl);
     } catch (error) {
-      console.error(`Prefetch failed for ${key}:`, error);
+      // Prefetch failed for ${key}
     }
   }
 }

@@ -32,7 +32,7 @@ const AccessibilityFeatures = memo(() => {
       try {
         setSettings(JSON.parse(saved));
       } catch (e) {
-        console.warn('Failed to load accessibility settings');
+        // Failed to load accessibility settings
       }
     }
   }, []);
@@ -182,7 +182,7 @@ const AccessibilityFeatures = memo(() => {
       )}
 
       {/* Accessibility Styles */}
-      <style jsx global>{`
+      <style>{`
         :root {
           --base-font-size: ${settings.fontSize}px;
         }

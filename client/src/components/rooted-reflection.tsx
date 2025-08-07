@@ -93,7 +93,7 @@ export default function RootedReflection({ moduleId, onComplete, onCancel }: Roo
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const createReflectionMutation = useMutation({
-    mutationFn: (reflectionData: any) => apiRequest("POST", "/api/reflections", reflectionData),
+    mutationFn: (reflectionData: any) => apiRequest("/api/reflections", { method: "POST", body: JSON.stringify(reflectionData), headers: { "Content-Type": "application/json" }}),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/reflections/user"] });
       onComplete();
@@ -139,7 +139,7 @@ export default function RootedReflection({ moduleId, onComplete, onCancel }: Roo
       
       await Promise.all(promises);
     } catch (error) {
-      console.error("Error creating reflections:", error);
+      // Error creating reflections
     } finally {
       setIsSubmitting(false);
     }
