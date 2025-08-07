@@ -10,6 +10,7 @@ import { Module, UserProgress } from '@shared/schema';
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scrollbar';
 import leatherTexture from '@assets/image_1754388545134.png';
+import drHardinBartleyImage from '@assets/download_1754606715402.jpg';
 import { getModuleContentData } from "../lib/module-content-data";
 
 // Import plate images from dashboard
@@ -457,14 +458,15 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
 
                 {/* Educator Spotlight Overlay */}
                 {(educator || moduleContent) && selectedModule === module.id && (
-                  <div className="absolute inset-0 z-10 rounded-lg overflow-hidden"
+                  <div className="absolute inset-0 z-10 rounded-lg overflow-auto"
                        style={{
                          backgroundColor: 'rgba(255, 248, 230, 0.98)',
                          border: '3px solid #8B4513',
                          boxShadow: '0 20px 40px rgba(139, 69, 19, 0.8)',
-                         backdropFilter: 'blur(10px)'
+                         backdropFilter: 'blur(10px)',
+                         scrollbarWidth: 'none'
                        }}>
-                    <div className="h-full overflow-y-auto p-6" style={{ scrollbarWidth: 'none' }}>
+                    <div className="p-6">
                       {/* Close Button */}
                       <div className="flex justify-between items-start mb-4">
                         <h2 style={{
@@ -492,8 +494,8 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                         <>
 
                           {/* Educator Info with Image */}
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                            <div>
+                          <div className="flex flex-col md:flex-row gap-4 mb-4">
+                            <div className="flex-1">
                               <h4 style={{
                                 fontSize: '1.5rem',
                                 fontWeight: 'bold',
@@ -531,14 +533,14 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                             </div>
 
                             {/* Image */}
-                            {educator.imageUrl && (
-                              <div className="rounded-lg overflow-hidden">
+                            <div className="flex-shrink-0">
+                              <div className="rounded-lg overflow-hidden" style={{ width: '280px' }}>
                                 <img 
-                                  src={educator.imageUrl} 
+                                  src={module.id === '1.1' ? drHardinBartleyImage : (educator.imageUrl || '')} 
                                   alt={educator.name}
-                                  className="w-full object-contain"
+                                  className="w-full h-auto object-cover"
                                   style={{ 
-                                    maxHeight: '250px',
+                                    maxHeight: '320px',
                                     backgroundColor: '#FFF8E6',
                                     border: '2px solid #8B4513' 
                                   }}
@@ -555,7 +557,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                                   </div>
                                 )}
                               </div>
-                            )}
+                            </div>
                           </div>
 
                           {/* Biography */}
@@ -572,8 +574,6 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                               color: '#5D2E0F',
                               fontSize: '1rem',
                               lineHeight: '1.6',
-                              maxHeight: '150px',
-                              overflow: 'auto',
                               paddingRight: '0.5rem'
                             }}>{educator.bio}</p>
                           </div>
@@ -593,8 +593,6 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                                 color: '#5D2E0F',
                                 fontSize: '1rem',
                                 lineHeight: '1.6',
-                                maxHeight: '120px',
-                                overflow: 'auto',
                                 paddingRight: '0.5rem'
                               }}>{educator.relevance}</p>
                             </div>
