@@ -107,7 +107,7 @@ export default function VideoOptimized({
   }
 
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative overflow-hidden ${className}`}>
       <video
         ref={videoRef}
         src={getOptimizedSrc()}
@@ -123,6 +123,8 @@ export default function VideoOptimized({
         className="w-full h-full object-cover"
         style={{
           filter: 'none',
+          transform: 'scale(1.15)',
+          transformOrigin: 'center center',
         }}
         aria-label="Background video"
       />
