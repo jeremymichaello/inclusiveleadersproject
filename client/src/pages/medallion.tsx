@@ -500,7 +500,7 @@ export default function Medallion() {
               <div className="space-y-4">
                 <div className="p-6 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '2px solid rgba(139, 69, 19, 0.2)' }}>
                   <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.5rem', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
-                    NORTH - Sense (Spiritual Leadership)
+                    NORTH - Sense (Relational Leadership)
                   </h3>
                   <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '1rem', lineHeight: '1.6' }}>
                     Embodies <strong>Equity</strong> through deep awareness and understanding. Leaders develop intuition,
@@ -512,7 +512,7 @@ export default function Medallion() {
 
                 <div className="p-6 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '2px solid rgba(139, 69, 19, 0.2)' }}>
                   <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.5rem', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
-                    EAST - Track (Tactical Leadership)
+                    EAST - Track (Systems Thinking Leadership)
                   </h3>
                   <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '1rem', lineHeight: '1.6' }}>
                     Demonstrates <strong>Commitment</strong> through systematic progress monitoring. Leaders master 
@@ -534,7 +534,7 @@ export default function Medallion() {
 
                 <div className="p-6 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '2px solid rgba(139, 69, 19, 0.2)' }}>
                   <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.5rem', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
-                    WEST - Repair, Restore, Rejoice (Relational Leadership)
+                    WEST - Repair, Restore, Rejoice (Transformative Leadership)
                   </h3>
                   <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '1rem', lineHeight: '1.6' }}>
                     Integrates all three values through healing and celebration. Leaders foster <strong>Equity</strong> 
