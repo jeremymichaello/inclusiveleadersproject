@@ -185,14 +185,47 @@ export default function Medallion() {
             </button>
           </Link>
           
-          <h1 style={{ 
-            fontFamily: 'Playfair Display, serif',
-            fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
-            fontWeight: 700,
-            color: '#FFF8E6',
-            textShadow: '2px 2px 4px rgba(93, 46, 15, 0.8)',
-            letterSpacing: '0.05em'
-          }}>ILP Badge & SSD Star</h1>
+          {/* Table of Contents Navigation */}
+          <div className="flex-1 px-4 overflow-x-auto">
+            <nav className="flex items-center justify-center gap-2 md:gap-4 min-w-max">
+              {pages.map((page, index) => {
+                const IconComponent = page.icon;
+                const isActive = currentPageIndex === index;
+                return (
+                  <button
+                    key={page.id}
+                    onClick={() => handleScroll(index)}
+                    className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1 md:py-2 rounded-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+                    title={page.title}
+                    style={{
+                      backgroundColor: isActive 
+                        ? 'rgba(255, 215, 0, 0.2)' 
+                        : 'rgba(255, 243, 210, 0.9)',
+                      border: isActive 
+                        ? '2px solid #FFD700' 
+                        : '2px solid #8B4513',
+                      color: isActive ? '#FFD700' : '#5D2E0F',
+                      fontFamily: 'Playfair Display, serif',
+                      fontWeight: 600,
+                      boxShadow: isActive 
+                        ? '0 4px 12px rgba(255, 215, 0, 0.4)' 
+                        : '0 2px 8px rgba(139, 69, 19, 0.2)',
+                      fontSize: 'clamp(0.7rem, 1.5vw, 0.9rem)',
+                      textShadow: isActive ? '1px 1px 2px rgba(0, 0, 0, 0.5)' : 'none'
+                    }}
+                  >
+                    <IconComponent className="h-3 w-3 md:h-4 md:w-4 flex-shrink-0" />
+                    <span className="hidden lg:inline whitespace-nowrap text-xs md:text-sm">
+                      {page.title.split(' ').slice(0, 2).join(' ')}
+                    </span>
+                    <span className="hidden sm:inline lg:hidden text-xs">
+                      {index + 1}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
           
           <div style={{ width: '140px' }} /> {/* Spacer for centering */}
         </div>
