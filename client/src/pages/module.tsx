@@ -258,45 +258,48 @@ export default function Module() {
              background: `url(${leatherTexture}) center center / cover no-repeat`,
              borderBottom: '3px solid #8B4513',
              boxShadow: '0 4px 12px rgba(139, 69, 19, 0.4)',
-             minHeight: '160px',
+             minHeight: 'clamp(80px, 20vw, 160px)',
              paddingTop: '0px',
              paddingBottom: '0px'
            }}>
-        <div className="flex items-center justify-between px-6 h-full">
+        <div className="flex items-center justify-between px-2 md:px-6 h-full">
           {/* Back Button */}
-          <div style={{ marginLeft: '1.8in' }}>
+          <div className="flex-shrink-0">
             <Link href={getUnitRoute(module?.unitId || '')}>
-              <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+              <button className="px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-1 md:gap-2"
                     style={{ 
                       backgroundColor: 'rgba(255, 243, 210, 0.9)',
                       border: '2px solid #8B4513',
                       color: '#5D2E0F',
                       fontFamily: 'Playfair Display, serif',
                       fontWeight: 600,
-                      boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)'
+                      boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)',
+                      fontSize: 'clamp(0.75rem, 2vw, 1rem)'
                     }}>
-                <ArrowLeft className="h-4 w-4" />
-                Back to Unit
+                <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
+                <span className="hidden sm:inline">Back to Unit</span>
+                <span className="sm:hidden">Back</span>
               </button>
             </Link>
           </div>
           
           {/* Center Module Plate Image */}
-          <div className="flex items-center">
+          <div className="flex items-center flex-1 justify-center mx-2">
             <img 
               src={plateImage} 
               alt={`Module ${module.id}`} 
-              className="h-32 w-auto object-contain"
+              className="w-auto object-contain"
               style={{
                 filter: 'drop-shadow(0 2px 4px rgba(139, 69, 19, 0.6)) brightness(1.05)',
-                maxWidth: '480px'
+                height: 'clamp(60px, 15vw, 128px)',
+                maxWidth: 'min(480px, 60vw)'
               }}
             />
           </div>
           
           {/* Progress Info and User Controls */}
           {isAuthenticated ? (
-            <div className="flex flex-col gap-2 text-right" style={{ marginRight: '1.5in' }}>
+            <div className="flex flex-col gap-1 md:gap-2 text-right flex-shrink-0">
               {/* Top line: Progress and Logout buttons */}
               <div className="flex items-center gap-3 justify-end">
                 <div 
@@ -385,7 +388,7 @@ export default function Module() {
           ) : (
             <button
               onClick={() => setShowAuthModal(true)}
-              className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+              className="px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-1 md:gap-2"
               style={{
                 backgroundColor: '#8B4513',
                 color: '#FFF8E6',
@@ -393,11 +396,12 @@ export default function Module() {
                 fontWeight: 600,
                 border: '2px solid #5D2E0F',
                 boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)',
-                marginRight: '1.5in'
+                fontSize: 'clamp(0.75rem, 2vw, 1rem)'
               }}
             >
-              <LogIn className="h-4 w-4" />
-              Sign In
+              <LogIn className="h-3 w-3 md:h-4 md:w-4" />
+              <span className="hidden sm:inline">Sign In</span>
+              <span className="sm:hidden">Login</span>
             </button>
           )}
         </div>
@@ -437,9 +441,9 @@ export default function Module() {
               <div
                 className={`relative transition-all transform-gpu`}
                 style={{
-                  width: '90%',
+                  width: 'clamp(95%, 90vw, 90%)',
                   maxWidth: '800px',
-                  height: '75vh',
+                  height: 'clamp(50vh, 70vh, 75vh)',
                   transformStyle: 'preserve-3d',
                   transform: isActive 
                     ? 'rotateY(0deg) scale(1) translateZ(0)' 

@@ -108,49 +108,51 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
              background: `url(${leatherTexture}) center center / cover no-repeat`,
              borderBottom: '3px solid #8B4513',
              boxShadow: '0 4px 12px rgba(139, 69, 19, 0.4)',
-             minHeight: '160px',
+             minHeight: 'clamp(80px, 20vw, 160px)',
              paddingTop: '0px',
              paddingBottom: '0px'
            }}>
-        <div className="flex items-center justify-between px-6 h-full">
+        <div className="flex items-center justify-between px-2 md:px-6 h-full">
           {/* Back Button */}
-          <div style={{ marginLeft: '1.8in' }}>
+          <div className="flex-shrink-0">
             <Link href="/dashboard">
-              <button className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+              <button className="px-2 md:px-4 py-1 md:py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-1 md:gap-2"
                     style={{ 
                       backgroundColor: 'rgba(255, 243, 210, 0.9)',
                       border: '2px solid #8B4513',
                       color: '#5D2E0F',
                       fontFamily: 'Playfair Display, serif',
                       fontWeight: 600,
-                      boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)'
+                      boxShadow: '0 2px 8px rgba(139, 69, 19, 0.2)',
+                      fontSize: 'clamp(0.75rem, 2vw, 1rem)'
                     }}>
-                <ArrowLeft className="h-4 w-4" />
-                Back
+                <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
+                <span className="hidden sm:inline">Back</span>
               </button>
             </Link>
           </div>
           
           {/* Center Unit Plate Image */}
-          <div className="flex items-center">
+          <div className="flex items-center flex-1 justify-center mx-2">
             <img 
               src={plateImage} 
               alt={`${unit.name} - ${unit.description}`} 
-              className="h-32 w-auto object-contain"
+              className="w-auto object-contain"
               style={{
                 filter: 'drop-shadow(0 2px 4px rgba(139, 69, 19, 0.6)) brightness(1.05)',
-                maxWidth: '480px'
+                height: 'clamp(60px, 15vw, 128px)',
+                maxWidth: 'min(480px, 60vw)'
               }}
             />
           </div>
           
           {/* Progress Info and User Controls */}
           {isAuthenticated ? (
-            <div className="flex flex-col gap-2 text-right" style={{ marginRight: '1.5in' }}>
+            <div className="flex flex-col gap-1 md:gap-2 text-right flex-shrink-0">
               {/* Top line: Progress and Logout buttons */}
-              <div className="flex items-center gap-3 justify-end">
+              <div className="flex items-center gap-1 md:gap-3 justify-end">
                 <div 
-                  className="px-3 py-1 rounded-lg text-xs"
+                  className="px-1 md:px-3 py-1 rounded-lg"
                   style={{
                     backgroundColor: 'rgba(255, 248, 230, 0.9)',
                     border: '2px solid #8B4513',
@@ -159,10 +161,11 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                     fontWeight: 600,
                     boxShadow: '0 2px 4px rgba(139, 69, 19, 0.3)',
                     display: 'inline-block',
-                    textAlign: 'center'
+                    textAlign: 'center',
+                    fontSize: 'clamp(0.6rem, 1.5vw, 0.75rem)'
                   }}
                 >
-                  Progress: {completedCount}/8
+                  <span className="hidden sm:inline">Progress: </span>{completedCount}/8
                 </div>
                 <button
                   onClick={() => {
@@ -186,23 +189,25 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                     // Immediately redirect to landing page
                     window.location.replace('/');
                   }}
-                  className="px-3 py-1 rounded-lg text-xs transition-all hover:scale-105"
+                  className="px-1 md:px-3 py-1 rounded-lg transition-all hover:scale-105"
                   style={{
                     backgroundColor: 'rgba(255, 248, 230, 0.9)',
                     border: '2px solid #8B4513',
                     color: '#5D2E0F',
                     fontFamily: 'Playfair Display, serif',
                     fontWeight: 600,
-                    boxShadow: '0 2px 4px rgba(139, 69, 19, 0.3)'
+                    boxShadow: '0 2px 4px rgba(139, 69, 19, 0.3)',
+                    fontSize: 'clamp(0.6rem, 1.5vw, 0.75rem)'
                   }}
                 >
-                  Logout
+                  <span className="hidden sm:inline">Logout</span>
+                  <span className="sm:hidden">×</span>
                 </button>
               </div>
               
               {/* Bottom line: User's name stretched */}
               <div className="flex items-center">
-                <div className="flex items-center gap-2 px-3 py-1 rounded-full" style={{ 
+                <div className="flex items-center gap-1 md:gap-2 px-1 md:px-3 py-1 rounded-full" style={{ 
                   backgroundColor: 'rgba(255, 248, 230, 0.9)', 
                   border: '1px solid #8B4513',
                   width: '100%'

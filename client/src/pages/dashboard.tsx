@@ -98,17 +98,15 @@ export default function Dashboard() {
 
 
         {/* Main Content Area with Compass - Fully Responsive */}
-        <div className="flex-1 flex items-center justify-center relative z-10"
+        <div className="flex-1 flex items-center justify-center relative z-10 px-2 md:px-4"
              style={{
-               paddingLeft: 'clamp(0.5rem, 2vw, 1rem)',
-               paddingRight: 'clamp(0.5rem, 2vw, 1rem)',
                paddingBottom: 'clamp(2rem, 4vw, 4rem)',
-               paddingTop: 'calc(clamp(3rem, 10vw, 5rem) + 0.25in)'
+               paddingTop: 'clamp(1rem, 8vw, 3rem)'
              }}>
           <div className="relative mx-auto aspect-square"
                style={{ 
-                 width: 'min(80vw, 80vh)',
-                 height: 'min(80vw, 80vh)',
+                 width: 'min(90vw, 85vh, 600px)',
+                 height: 'min(90vw, 85vh, 600px)',
                  maxWidth: '600px',
                  maxHeight: '600px'
                }}>
@@ -152,8 +150,8 @@ export default function Dashboard() {
                     alt="ILP - Click for help and guidance" 
                     className="object-contain relative z-10"
                     style={{
-                      width: 'clamp(4.0824rem, 16.362vw, 9.8172rem)',
-                      height: 'clamp(4.0824rem, 16.362vw, 9.8172rem)',
+                      width: 'clamp(3rem, 12vw, 9.8172rem)',
+                      height: 'clamp(3rem, 12vw, 9.8172rem)',
                       filter: 'drop-shadow(0 4px 8px rgba(139,69,19,0.8)) drop-shadow(0 0 12px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent',
                       animation: 'coinFlip 45s ease-in-out infinite'
@@ -165,7 +163,7 @@ export default function Dashboard() {
 
             {/* NORTH Plate - Glowing */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
-                 style={{ top: 'clamp(-3rem, -10%, -2rem)' }}>
+                 style={{ top: 'clamp(-2rem, -8%, -1.5rem)' }}>
               <Link href="/unit/north">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
                   {/* Glowing background layers */}
@@ -189,8 +187,8 @@ export default function Dashboard() {
                     alt="NORTH - Sense" 
                     className="w-auto object-contain relative z-10"
                     style={{
-                      height: 'clamp(3rem, 12vw, 7rem)',
-                      maxWidth: '25vw',
+                      height: 'clamp(2.5rem, 10vw, 7rem)',
+                      maxWidth: '30vw',
                       filter: 'drop-shadow(0 3px 6px rgba(139,69,19,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.8)) brightness(1.1) contrast(1.05)',
                       backgroundColor: 'transparent'
                     }}
@@ -202,8 +200,8 @@ export default function Dashboard() {
             {/* EAST Plate - Glowing */}
             <div className="absolute transform -translate-y-1/2 z-20"
                  style={{ 
-                   top: 'calc(50% - 0.5in + 0.1in)',
-                   right: 'clamp(-0.5rem, calc(-3rem - 1in), calc(-2rem - 1in))' 
+                   top: '50%',
+                   right: 'clamp(-1rem, -8%, -0.5rem)' 
                  }}>
               <Link href="/unit/east">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
@@ -240,7 +238,7 @@ export default function Dashboard() {
 
             {/* SOUTH Plate - Glowing */}
             <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
-                 style={{ bottom: 'calc(clamp(-3rem, -10%, -2rem) + 1in)' }}>
+                 style={{ bottom: 'clamp(-2rem, -8%, -1.5rem)' }}>
               <Link href="/unit/south">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
                   {/* Glowing background layers */}
@@ -277,8 +275,8 @@ export default function Dashboard() {
             {/* WEST Plate - Glowing */}
             <div className="absolute transform -translate-y-1/2 z-20"
                  style={{ 
-                   top: 'calc(50% - 0.5in + 0.1in)',
-                   left: 'clamp(-0.5rem, calc(-3rem - 1in), calc(-2rem - 1in))' 
+                   top: '50%',
+                   left: 'clamp(-1rem, -8%, -0.5rem)' 
                  }}>
               <Link href="/unit/west">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">

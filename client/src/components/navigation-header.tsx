@@ -47,37 +47,39 @@ export default function NavigationHeader() {
            }} />
       
       {/* Content container */}
-      <div className="container mx-auto px-4 relative z-[10]">
-        <div className="flex items-center justify-between h-16">
+      <div className="container mx-auto px-2 md:px-4 relative z-[10]">
+        <div className="flex items-center justify-between h-12 md:h-16">
           {/* Logo/Brand */}
           <Link href="/">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-orange-400 to-yellow-400 rounded-lg flex items-center justify-center">
-                <BookOpen className="h-5 w-5 text-gray-900" />
+            <div className="flex items-center gap-2 md:gap-3">
+              <div className="w-6 h-6 md:w-8 md:h-8 bg-gradient-to-br from-orange-400 to-yellow-400 rounded-lg flex items-center justify-center">
+                <BookOpen className="h-3 w-3 md:h-5 md:w-5 text-gray-900" />
               </div>
-              <span className="font-serif text-xl font-bold text-amber-100 drop-shadow-lg">
-                Inclusive Leader
+              <span className="font-serif text-sm md:text-xl font-bold text-amber-100 drop-shadow-lg">
+                <span className="hidden md:inline">Inclusive Leader</span>
+                <span className="md:hidden">ILP</span>
               </span>
             </div>
           </Link>
 
           {/* Navigation Items */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 md:gap-2">
             {navItems.map(({ href, label, icon: Icon }) => (
               <Link key={href} href={href}>
                 <Button
                   variant={location === href ? "secondary" : "ghost"}
                   size="sm"
-                  className={`flex items-center gap-2 ${
+                  className={`flex items-center gap-1 md:gap-2 px-1 md:px-3 py-1 md:py-2 text-xs md:text-sm ${
                     location === href 
                       ? "bg-amber-200/20 text-amber-200 border-amber-300/40 shadow-lg" 
                       : "text-amber-100 hover:text-amber-50 hover:bg-amber-800/30"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
-                  {label}
+                  <Icon className="h-3 w-3 md:h-4 md:w-4" />
+                  <span className="hidden lg:inline">{label}</span>
+                  <span className="lg:hidden">{label.charAt(0)}</span>
                   {label === "Team" && teams.length > 0 && (
-                    <Badge className="bg-amber-300/30 text-amber-200 text-xs border-amber-400/30">
+                    <Badge className="bg-amber-300/30 text-amber-200 text-xs border-amber-400/30 hidden md:inline-block">
                       {teams[0].code}
                     </Badge>
                   )}
@@ -87,16 +89,16 @@ export default function NavigationHeader() {
           </div>
 
           {/* User Profile */}
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center ring-2 ring-amber-300/50">
+          <div className="flex items-center gap-1 md:gap-3">
+            <div className="w-6 h-6 md:w-8 md:h-8 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center ring-2 ring-amber-300/50">
               {user.profileImageUrl ? (
                 <img
                   src={user.profileImageUrl}
                   alt={`${user.firstName} ${user.lastName}`}
-                  className="w-8 h-8 rounded-full object-cover"
+                  className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover"
                 />
               ) : (
-                <span className="text-sm font-bold text-amber-900">
+                <span className="text-xs md:text-sm font-bold text-amber-900">
                   {user.firstName?.[0]}{user.lastName?.[0]}
                 </span>
               )}
@@ -108,9 +110,10 @@ export default function NavigationHeader() {
               }}
               variant="ghost"
               size="sm"
-              className="text-amber-200 hover:text-amber-100 hover:bg-amber-800/30"
+              className="text-amber-200 hover:text-amber-100 hover:bg-amber-800/30 px-1 md:px-3 py-1 md:py-2 text-xs md:text-sm"
             >
-              Logout
+              <span className="hidden md:inline">Logout</span>
+              <span className="md:hidden">×</span>
             </Button>
           </div>
         </div>

@@ -111,15 +111,15 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   const currentModuleIndex = currentModule;
   
   return (
-    <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 h-40 z-[9999] flex items-center">
-      {/* Left Arrow Control - 160px */}
+    <div className="fixed bottom-2 md:bottom-8 left-1/2 transform -translate-x-1/2 h-20 md:h-40 z-[9999] flex items-center px-2">
+      {/* Left Arrow Control - Responsive sizing */}
       <div 
-        className="flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-110 group mr-8"
+        className="flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-110 group mr-2 md:mr-8"
         onClick={handleLeftArrow}
         title="Previous module"
         style={{
-          width: '160px',
-          height: '160px',
+          width: 'clamp(60px, 12vw, 160px)',
+          height: 'clamp(60px, 12vw, 160px)',
           opacity: currentModule > 0 ? 1 : 0.4,
           pointerEvents: currentModule > 0 ? 'auto' : 'none'
         }}
@@ -137,17 +137,17 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
         />
       </div>
 
-      {/* Main Scrollbar Track - 900px wide */}
+      {/* Main Scrollbar Track - Responsive width */}
       <div 
         ref={trackRef}
-        className="relative h-16"
+        className="relative h-8 md:h-16"
         onClick={handleTrackClick}
         style={{
-          width: '900px',
+          width: 'clamp(200px, 60vw, 900px)',
           cursor: isDragging ? 'grabbing' : 'pointer',
           backgroundColor: 'rgba(255, 248, 230, 0.95)',
-          borderRadius: '12px',
-          border: '4px solid rgba(139, 69, 19, 0.9)',
+          borderRadius: 'clamp(6px, 1.5vw, 12px)',
+          border: 'clamp(2px, 0.5vw, 4px) solid rgba(139, 69, 19, 0.9)',
           boxShadow: '0 10px 20px rgba(0, 0, 0, 0.6)'
         }}
       >
@@ -180,14 +180,14 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
           <span 
             style={{
               fontFamily: '"Playfair Display", serif',
-              fontSize: '22px',
+              fontSize: 'clamp(12px, 3vw, 22px)',
               fontWeight: 700,
               fontStyle: 'italic',
               color: '#5D2E0F',
               letterSpacing: '0.5px',
               textShadow: '2px 2px 4px rgba(139, 69, 19, 0.7)',
               whiteSpace: 'nowrap',
-              lineHeight: '64px'
+              lineHeight: 'clamp(32px, 8vw, 64px)'
             }}
           >
             Welcome to the Inclusive Leaders Project at the Special School District of St. Louis County
@@ -197,14 +197,14 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
       
       {/* Scroll Thumb - Ornate Golden Fountain Pen */}
       <div 
-        className="absolute -top-8 transition-all duration-300 group"
+        className="absolute -top-4 md:-top-8 transition-all duration-300 group"
         onMouseDown={handlePenMouseDown}
         title="Drag to navigate through modules"
         style={{
           left: `${scrollProgress}%`,
           transform: 'translateX(-50%)',
-          width: '120px',
-          height: '80px',
+          width: 'clamp(60px, 15vw, 120px)',
+          height: 'clamp(40px, 10vw, 80px)',
           cursor: isDragging ? 'grabbing' : 'grab',
           pointerEvents: 'auto',
           zIndex: 10
@@ -269,14 +269,14 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
       </div>
       </div>
 
-      {/* Right Arrow Control - 160px */}
+      {/* Right Arrow Control - Responsive sizing */}
       <div 
-        className="flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-110 group ml-8"
+        className="flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-110 group ml-2 md:ml-8"
         onClick={handleRightArrow}
         title="Next module"
         style={{
-          width: '160px',
-          height: '160px',
+          width: 'clamp(60px, 12vw, 160px)',
+          height: 'clamp(60px, 12vw, 160px)',
           opacity: currentModule < totalModules - 1 ? 1 : 0.4,
           pointerEvents: currentModule < totalModules - 1 ? 'auto' : 'none'
         }}
