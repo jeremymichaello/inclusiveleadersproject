@@ -750,10 +750,10 @@ export default function Module() {
                              }}>
                           <h3 style={{ 
                             fontFamily: 'Playfair Display, serif',
-                            fontSize: '1.75rem',
+                            fontSize: '2.5rem',
                             fontWeight: 700,
                             color: '#5D2E0F',
-                            marginBottom: '1.5rem',
+                            marginBottom: '2rem',
                             textAlign: 'center'
                           }}>Educator Spotlight - Part 1</h3>
                           
@@ -762,11 +762,11 @@ export default function Module() {
                             {/* Presenter Name */}
                             <h4 style={{ 
                               fontFamily: 'Playfair Display, serif',
-                              fontSize: '1.5rem',
-                              fontWeight: 600,
+                              fontSize: '2.25rem',
+                              fontWeight: 700,
                               color: '#5D2E0F',
                               textAlign: 'center',
-                              marginBottom: '1rem'
+                              marginBottom: '1.5rem'
                             }}>Dr. Sharonica Hardin-Bartley</h4>
                             
                             {/* Image */}
@@ -778,18 +778,20 @@ export default function Module() {
                                   className="rounded-lg shadow-lg"
                                   style={{
                                     maxWidth: '100%',
+                                    minHeight: '400px',
                                     height: 'auto',
-                                    border: '3px solid #8B4513'
+                                    border: '4px solid #8B4513',
+                                    objectFit: 'cover'
                                   }}
                                 />
                               </div>
                               <p style={{
                                 fontFamily: 'serif',
                                 color: '#8B4513',
-                                fontSize: '0.7rem',
+                                fontSize: '1rem',
                                 fontStyle: 'italic',
                                 textAlign: 'center',
-                                marginTop: '0.5rem'
+                                marginTop: '1rem'
                               }}>
                                 Photo source: <a 
                                   href="https://www.facebook.com/ucityschools/posts/we-are-honored-to-announce-that-our-incredible-superintendent-dr-sharonica-hardi/10159465741568543/"
@@ -812,16 +814,16 @@ export default function Module() {
                                  }}>
                               <h5 style={{ 
                                 fontFamily: 'Playfair Display, serif',
-                                fontSize: '1.1rem',
-                                fontWeight: 600,
+                                fontSize: '1.75rem',
+                                fontWeight: 700,
                                 color: '#5D2E0F',
-                                marginBottom: '0.75rem'
+                                marginBottom: '1.25rem'
                               }}>About Dr. Hardin-Bartley</h5>
                               <p style={{ 
                                 fontFamily: 'serif',
                                 color: '#8B4513',
-                                lineHeight: '1.6',
-                                fontSize: '0.9rem'
+                                lineHeight: '1.8',
+                                fontSize: '1.25rem'
                               }}>
                                 An outspoken advocate for equity, trauma-informed practices and student voice in education, 
                                 Dr. Hardin-Bartley has served as superintendent of The School District of University City since July 2016. 
