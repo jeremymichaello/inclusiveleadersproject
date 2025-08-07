@@ -777,30 +777,142 @@ export default function Module() {
                                 color: '#8B4513',
                                 fontSize: '1rem',
                                 fontStyle: 'italic',
-                                marginBottom: '1rem'
+                                marginBottom: '0.5rem'
                               }}>
-                                Superintendent, University City School District
+                                Superintendent, School District of University City
+                              </p>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '0.85rem'
+                              }}>
+                                Educational Leadership Consultant, McPherson & Jacobson L.L.C.
                               </p>
                             </div>
                             
+                            {/* Biography */}
                             <div className="p-4 rounded-lg"
                                  style={{
                                    backgroundColor: 'rgba(255, 248, 230, 0.9)',
                                    border: '1px solid rgba(139, 69, 19, 0.3)'
                                  }}>
+                              <h5 style={{ 
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                color: '#5D2E0F',
+                                marginBottom: '0.75rem'
+                              }}>About Dr. Hardin-Bartley</h5>
                               <p style={{ 
                                 fontFamily: 'serif',
                                 color: '#8B4513',
                                 lineHeight: '1.6',
-                                fontSize: '0.95rem',
-                                textAlign: 'center',
+                                fontSize: '0.9rem',
+                                marginBottom: '1rem'
+                              }}>
+                                An outspoken advocate for equity, trauma-informed practices and student voice in education, 
+                                Dr. Hardin-Bartley has served as superintendent of The School District of University City since July 2016. 
+                                She is a native of St. Louis who grew up in north city and is a graduate of Lafayette High School. 
+                                She holds an undergraduate degree in elementary education and special education from Harris-Stowe State University, 
+                                an M.A. in Education Administration from Saint Louis University, and a Ph.D. in Educational Leadership and 
+                                Policy Studies from the University of Missouri-St. Louis.
+                              </p>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                lineHeight: '1.6',
+                                fontSize: '0.9rem'
+                              }}>
+                                Dr. Hardin-Bartley is a regional and national speaker on integrating health and well-being, student equity, 
+                                restorative practices, and student voice in the school community. She was a principal writer on state guidelines 
+                                for trauma-informed schools through the Missouri Department of Elementary and Secondary Education. She received 
+                                the New Superintendent of the Year award by the Missouri Association of School Administrators.
+                              </p>
+                            </div>
+                            
+                            {/* Connection to Module */}
+                            <div className="p-4 rounded-lg"
+                                 style={{
+                                   backgroundColor: 'rgba(139, 69, 19, 0.05)',
+                                   border: '1px solid rgba(139, 69, 19, 0.3)'
+                                 }}>
+                              <h5 style={{ 
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                color: '#5D2E0F',
+                                marginBottom: '0.75rem'
+                              }}>Why Dr. Hardin-Bartley for This Module</h5>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                lineHeight: '1.6',
+                                fontSize: '0.9rem'
+                              }}>
+                                Dr. Hardin-Bartley exemplifies the self-awareness principles central to Module 1.1. Her leadership journey 
+                                from growing up in north St. Louis to becoming a superintendent demonstrates deep personal reflection and 
+                                understanding of how one's background shapes leadership perspective. Her advocacy for trauma-informed practices 
+                                requires exceptional self-awareness to recognize how personal and collective trauma impacts educational environments. 
+                                By integrating student voice and equity into every decision, she models how self-aware leaders use their 
+                                understanding of themselves to create inclusive spaces where all stakeholders can thrive.
+                              </p>
+                            </div>
+                            
+                            {/* Video Link */}
+                            <div className="text-center p-4 rounded-lg"
+                                 style={{
+                                   backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                                   border: '2px solid #8B4513'
+                                 }}>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                marginBottom: '1rem',
+                                fontSize: '0.95rem'
+                              }}>Watch Dr. Hardin-Bartley discuss educational leadership:</p>
+                              <a 
+                                href="https://youtu.be/fytMEuJsDaQ?feature=shared" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="inline-block px-6 py-3 rounded-lg transition-all hover:scale-105 hover:brightness-110"
+                                style={{
+                                  backgroundColor: '#8B4513',
+                                  color: '#FFF8E6',
+                                  fontFamily: 'Playfair Display, serif',
+                                  fontWeight: 600,
+                                  textDecoration: 'none',
+                                  border: '2px solid #5D2E0F',
+                                  boxShadow: '0 4px 8px rgba(139, 69, 19, 0.3)',
+                                  fontSize: '1rem'
+                                }}
+                              >
+                                🎬 Watch Video
+                              </a>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '0.8rem',
+                                fontStyle: 'italic',
+                                marginTop: '0.5rem'
+                              }}>Opens in new tab</p>
+                            </div>
+                            
+                            {/* Citation */}
+                            <div className="text-center p-2">
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '0.75rem',
                                 fontStyle: 'italic'
                               }}>
-                                Dr. Hardin-Bartley exemplifies inclusive leadership through her innovative approaches to education 
-                                and community building. As superintendent, she has transformed University City School District by 
-                                implementing equity-centered practices and fostering a culture of belonging for all students. 
-                                Her work demonstrates how the STAR Compass framework can be applied to create lasting positive change 
-                                in educational settings.
+                                Source: <a 
+                                  href="https://www.macnjake.com/consultant/dr-sharonica-hardin/" 
+                                  target="_blank" 
+                                  rel="noopener noreferrer"
+                                  style={{ color: '#8B4513', textDecoration: 'underline' }}
+                                >
+                                  McPherson & Jacobson L.L.C.
+                                </a>
                               </p>
                             </div>
                           </div>
