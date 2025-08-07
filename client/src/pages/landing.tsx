@@ -91,10 +91,12 @@ export default function Landing() {
           }
           
           /* Ensure clean full-screen layout for deployment */
-          body {
-            overflow-x: hidden !important;
+          html, body {
+            overflow: hidden !important;
             margin: 0 !important;
             padding: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
           }
           
           
