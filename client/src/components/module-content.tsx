@@ -54,15 +54,122 @@ export default function ModuleContent({
 
   const handleExportPDF = async () => {
     try {
-      // Placeholder for PDF export functionality
+      // Gather all learning materials for export
+      const exportData = {
+        module: {
+          id: module.id,
+          title: module.title,
+          description: module.description,
+        },
+        progress: {
+          reflections: reflections,
+          milestones: milestones,
+          completed: isCompleted,
+          timestamp: new Date().toISOString(),
+        },
+        content: moduleContent,
+        learningObjectives: moduleContent?.learningPoints || [],
+        phaseActivities: {
+          phase1: "Cultural Artifacts Inventory and Readiness Assessment",
+          phase2: "Values Mapping and Cognitive Restructuring",
+          phase3: "Inclusive Leadership Identity Development",
+          phase4: "Implementation Roadmap and Institutionalization"
+        },
+        collaborativeWork: {
+          teamMembers: teamMembers || [],
+          currentUser: currentUserId,
+          artifacts: milestones,
+          reflectionNotes: reflections
+        }
+      };
+
+      // Create downloadable content
+      const content = `
+# ${module.title} - Learning Artifact
+## Module ${module.id}
+
+### Overview
+${module.description}
+
+### Featured Learning Video
+Edgar Schein on Organizational Culture and Leadership
+https://www.youtube.com/watch?v=6wJaNKIALLw
+
+### Learning Objectives
+${moduleContent?.learningPoints?.map(point => `• ${point}`).join('\n') || '• Understanding organizational culture frameworks\n• Developing inclusive leadership practices\n• Building sustainable cultural change processes'}
+
+### Phase 1: Unfreezing - Creating Readiness for Change
+**Objective:** Create psychological safety and motivation for cultural change by identifying current cultural artifacts.
+
+**Cultural Artifacts Identified:**
+${milestones.length > 0 ? milestones.map(milestone => `• ${milestone}`).join('\n') : '• No artifacts recorded yet'}
+
+### Phase 2: Learning New Concepts
+**Objective:** Develop new mental models about inclusive organizational culture through cognitive restructuring.
+
+**Key Concepts:**
+• Edgar Schein's Three Levels of Culture:
+  - Artifacts: Observable behaviors and structures
+  - Espoused Values: Stated beliefs and strategies  
+  - Basic Assumptions: Unconscious, taken-for-granted beliefs
+• Leadership & Culture Change Process
+• Values Mapping and Practice Alignment
+
+### Phase 3: Internalizing New Concepts
+**Objective:** Develop new identity and relationships through inclusive leadership practice.
+
+**Focus Areas:**
+• Inclusive Leadership Identity Development
+• Relationship Building Strategies
+• Team Collaboration and Support Systems
+
+### Phase 4: Refreezing - Institutionalizing New Culture
+**Objective:** Create sustainable systems that embed inclusive leadership principles permanently.
+
+**Implementation Areas:**
+• Short-term Changes (1-3 months)
+• Medium-term Structural Changes (3-12 months)  
+• Long-term Sustainability Measures (1+ years)
+• Success Metrics and Accountability Systems
+
+### Personal Reflections
+${reflections || 'No reflections recorded yet.'}
+
+### Collaborative Work Summary
+**Team Members:** ${teamMembers?.map(member => member.name).join(', ') || 'Individual work'}
+**Artifacts Created:** ${milestones.length} cultural artifacts documented
+**Completion Status:** ${isCompleted ? 'Completed' : 'In Progress'}
+**Last Updated:** ${new Date().toLocaleDateString()}
+
+### Resources for Continued Learning
+• Schein, E. H. (2017). Organizational Culture and Leadership (5th ed.)
+• Video: Edgar Schein on Organizational Culture - https://www.youtube.com/watch?v=6wJaNKIALLw
+• Module Content: Additional readings and professional spotlights as provided
+
+---
+Generated on ${new Date().toLocaleString()}
+Inclusive Leaders Project - Module ${module.id}
+      `;
+
+      // Create and download the file
+      const blob = new Blob([content], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Module_${module.id}_Learning_Artifact.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
       toast({
-        title: "PDF Export",
-        description: "PDF export functionality will be available soon.",
+        title: "Learning Artifact Downloaded",
+        description: `Module ${module.id} learning materials have been exported successfully.`,
       });
     } catch (error) {
       toast({
         title: "Export Failed",
-        description: "Failed to export PDF. Please try again.",
+        description: "Failed to export learning artifact. Please try again.",
         variant: "destructive",
       });
     }
@@ -130,7 +237,7 @@ export default function ModuleContent({
             />
           )}
           
-          {/* Module Overview Card */}
+          {/* Module Overview Card with Edgar Schein Video */}
           <Card className="content-card border-orange-400/20">
             <CardHeader>
               <CardTitle className="font-serif text-2xl gradient-text">Module Overview</CardTitle>
@@ -139,6 +246,24 @@ export default function ModuleContent({
               <p className="text-gray-300 mb-6">
                 {module.description}
               </p>
+              
+              {/* Featured Video: Edgar Schein on Organizational Culture */}
+              <div className="mb-6">
+                <h4 className="font-semibold text-orange-400 mb-3">Featured Video: Edgar Schein on Organizational Culture</h4>
+                <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                  <iframe
+                    src="https://www.youtube.com/embed/6wJaNKIALLw"
+                    title="Edgar Schein on Organizational Culture and Leadership"
+                    className="w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+                <p className="text-gray-400 text-sm mt-2">
+                  Dr. Edgar Schein discusses the three levels of organizational culture and how leaders can understand and transform their organizations.
+                </p>
+              </div>
+              
               <div className="bg-gray-800/50 p-4 rounded-lg">
                 <h4 className="font-semibold text-orange-400 mb-2">What You'll Learn</h4>
                 <ul className="space-y-2 text-gray-300">
@@ -155,6 +280,75 @@ export default function ModuleContent({
             </CardContent>
           </Card>
 
+          {/* Review Page - Summary of Key Information */}
+          <Card className="content-card border-orange-400/20">
+            <CardHeader>
+              <CardTitle className="font-serif text-2xl gradient-text">Review</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="bg-blue-900/20 border border-blue-400/30 p-4 rounded-lg">
+                <h4 className="font-semibold text-blue-400 mb-3">Key Concepts Summary</h4>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <h5 className="text-orange-400 font-medium mb-2">Edgar Schein's Three Levels of Culture</h5>
+                    <ul className="text-gray-300 text-sm space-y-1">
+                      <li>• <strong>Artifacts:</strong> Observable behaviors and structures</li>
+                      <li>• <strong>Espoused Values:</strong> Stated beliefs and strategies</li>
+                      <li>• <strong>Basic Assumptions:</strong> Unconscious, taken-for-granted beliefs</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h5 className="text-orange-400 font-medium mb-2">Leadership & Culture Change</h5>
+                    <ul className="text-gray-300 text-sm space-y-1">
+                      <li>• Culture is both a dynamic phenomenon and a background structure</li>
+                      <li>• Leaders both embed and are embedded in culture</li>
+                      <li>• Change requires understanding all three levels</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-green-900/20 border border-green-400/30 p-4 rounded-lg">
+                <h4 className="font-semibold text-green-400 mb-3">Module Learning Objectives</h4>
+                <ul className="text-gray-300 space-y-2">
+                  {moduleContent?.learningPoints?.map((point: string, index: number) => (
+                    <li key={index}>• {point}</li>
+                  )) || [
+                    <li>• Understanding organizational culture as a leadership tool</li>,
+                    <li>• Identifying cultural artifacts, values, and assumptions</li>,
+                    <li>• Developing strategies for cultural assessment and change</li>,
+                    <li>• Building inclusive and adaptive organizational cultures</li>
+                  ]}
+                </ul>
+              </div>
+              
+              <div className="bg-purple-900/20 border border-purple-400/30 p-4 rounded-lg">
+                <h4 className="font-semibold text-purple-400 mb-3">Preparation for Phase Activities</h4>
+                <p className="text-gray-300 mb-3">
+                  The following four phases will guide you through a comprehensive organizational culture assessment and transformation process based on Schein's methodology.
+                </p>
+                <div className="grid md:grid-cols-2 gap-3">
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <h6 className="text-orange-400 font-medium">Phase 1: Unfreezing</h6>
+                    <p className="text-gray-400 text-sm">Create readiness for change</p>
+                  </div>
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <h6 className="text-orange-400 font-medium">Phase 2: Learning</h6>
+                    <p className="text-gray-400 text-sm">Acquire new concepts and skills</p>
+                  </div>
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <h6 className="text-orange-400 font-medium">Phase 3: Internalizing</h6>
+                    <p className="text-gray-400 text-sm">Develop new identity and relationships</p>
+                  </div>
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <h6 className="text-orange-400 font-medium">Phase 4: Refreezing</h6>
+                    <p className="text-gray-400 text-sm">Institutionalize new culture</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
           {/* Professional Spotlight */}
           {moduleContent?.professional && (
             <ProfessionalSpotlightCard 
@@ -163,19 +357,229 @@ export default function ModuleContent({
             />
           )}
 
-          {/* Interactive Activity with Team Requirements */}
-          <InteractiveActivityCard
-            title="Interactive Activity"
-            description={moduleContent?.activityDescription || "Engage with the content through this interactive exercise designed to deepen your understanding."}
-            prompts={moduleContent?.activityPrompts || []}
-            milestones={milestones}
-            setMilestones={setMilestones}
-            teamMembers={teamMembers}
-            currentUserId={currentUserId}
-            onAddMilestone={addMilestone}
-            onRemoveMilestone={removeMilestone}
-            starCompassValues={moduleContent?.starCompassValues}
-          />
+          {/* Phase 1: Unfreezing - Creating Readiness for Change */}
+          <Card className="content-card border-orange-400/20">
+            <CardHeader>
+              <CardTitle className="font-serif text-2xl gradient-text">Phase 1: Unfreezing - Creating Readiness for Change</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="bg-red-900/20 border border-red-400/30 p-4 rounded-lg">
+                <h4 className="font-semibold text-red-400 mb-3">Objective</h4>
+                <p className="text-gray-300">
+                  Create psychological safety and motivation for cultural change by identifying current cultural artifacts, 
+                  disconfirming data, and building anxiety about maintaining the status quo.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <h5 className="text-orange-400 font-semibold">Activity 1.1: Cultural Artifacts Inventory</h5>
+                <p className="text-gray-300">Identify and document observable cultural artifacts in your organization:</p>
+                <div className="space-y-3">
+                  <div className="flex gap-3">
+                    <Input
+                      value={newMilestone}
+                      onChange={(e) => setNewMilestone(e.target.value)}
+                      placeholder="Describe a cultural artifact you observe (e.g., meeting rituals, physical spaces, dress codes)..."
+                      className="themed-input flex-1"
+                      onKeyPress={(e) => e.key === 'Enter' && addMilestone()}
+                    />
+                    <Button onClick={addMilestone} className="themed-btn">
+                      Add Artifact
+                    </Button>
+                  </div>
+                  <div className="space-y-2">
+                    {milestones.slice(0, 5).map((milestone, index) => (
+                      <div key={index} className="flex items-center gap-3 p-3 bg-gray-800/50 rounded-lg">
+                        <span className="flex-1 text-gray-300">{milestone}</span>
+                        <button
+                          onClick={() => removeMilestone(index)}
+                          className="text-red-400 hover:text-red-300 text-sm"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-yellow-900/20 border border-yellow-400/30 p-4 rounded-lg">
+                <h5 className="text-yellow-400 font-semibold mb-2">Reflection Questions</h5>
+                <ul className="text-gray-300 space-y-1 text-sm">
+                  <li>• What do these artifacts tell you about your organization's values?</li>
+                  <li>• Which artifacts support or hinder inclusive leadership?</li>
+                  <li>• What contradictions do you notice between stated values and observed behaviors?</li>
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+          
+          {/* Phase 2: Learning New Concepts */}
+          <Card className="content-card border-orange-400/20">
+            <CardHeader>
+              <CardTitle className="font-serif text-2xl gradient-text">Phase 2: Learning New Concepts</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="bg-blue-900/20 border border-blue-400/30 p-4 rounded-lg">
+                <h4 className="font-semibold text-blue-400 mb-3">Objective</h4>
+                <p className="text-gray-300">
+                  Develop new mental models and concepts about inclusive organizational culture through 
+                  cognitive restructuring and semantic redefinition.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <h5 className="text-orange-400 font-semibold">Activity 2.1: Values Mapping Exercise</h5>
+                <p className="text-gray-300">Map the relationship between espoused values and actual practices:</p>
+                
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="bg-gray-800/50 p-4 rounded-lg">
+                    <h6 className="text-green-400 font-medium mb-2">Espoused Values</h6>
+                    <p className="text-gray-400 text-sm mb-2">What your organization officially says it values:</p>
+                    <Textarea
+                      placeholder="List your organization's stated values and mission..."
+                      className="themed-input min-h-24"
+                    />
+                  </div>
+                  <div className="bg-gray-800/50 p-4 rounded-lg">
+                    <h6 className="text-orange-400 font-medium mb-2">Observed Practices</h6>
+                    <p className="text-gray-400 text-sm mb-2">What behaviors and decisions actually get rewarded:</p>
+                    <Textarea
+                      placeholder="Describe actual behaviors that get recognized and rewarded..."
+                      className="themed-input min-h-24"
+                    />
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-green-900/20 border border-green-400/30 p-4 rounded-lg">
+                <h5 className="text-green-400 font-semibold mb-2">Integration Questions</h5>
+                <ul className="text-gray-300 space-y-1 text-sm">
+                  <li>• Where do you see alignment between values and practices?</li>
+                  <li>• What gaps exist that could be addressed through inclusive leadership?</li>
+                  <li>• How might you redefine certain practices to better reflect inclusive values?</li>
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+          
+          {/* Phase 3: Internalizing New Concepts */}
+          <Card className="content-card border-orange-400/20">
+            <CardHeader>
+              <CardTitle className="font-serif text-2xl gradient-text">Phase 3: Internalizing New Concepts</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="bg-purple-900/20 border border-purple-400/30 p-4 rounded-lg">
+                <h4 className="font-semibold text-purple-400 mb-3">Objective</h4>
+                <p className="text-gray-300">
+                  Develop new identity and relationships by practicing inclusive leadership behaviors 
+                  and building new patterns of interaction.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <h5 className="text-orange-400 font-semibold">Activity 3.1: Inclusive Leadership Identity Development</h5>
+                <p className="text-gray-300">Define your personal inclusive leadership identity and action plan:</p>
+                
+                <div className="space-y-4">
+                  <div className="bg-gray-800/50 p-4 rounded-lg">
+                    <h6 className="text-blue-400 font-medium mb-2">My Inclusive Leadership Identity</h6>
+                    <Textarea
+                      placeholder="Describe the inclusive leader you aspire to be. What behaviors, attitudes, and practices will define your leadership?"
+                      className="themed-input min-h-32"
+                    />
+                  </div>
+                  
+                  <div className="bg-gray-800/50 p-4 rounded-lg">
+                    <h6 className="text-green-400 font-medium mb-2">Relationship Building Plan</h6>
+                    <Textarea
+                      placeholder="How will you build new relationships and strengthen existing ones to support inclusive culture? Consider different stakeholder groups."
+                      className="themed-input min-h-32"
+                    />
+                  </div>
+                </div>
+              </div>
+              
+              {teamMembers && teamMembers.length > 0 && (
+                <div className="bg-indigo-900/20 border border-indigo-400/30 p-4 rounded-lg">
+                  <h5 className="text-indigo-400 font-semibold mb-2">Team Collaboration</h5>
+                  <p className="text-gray-300 text-sm mb-3">Share insights with your team members:</p>
+                  <div className="flex flex-wrap gap-2">
+                    {teamMembers.map((member) => (
+                      <span key={member.id} className="px-3 py-1 bg-indigo-600/20 text-indigo-300 rounded-full text-sm">
+                        {member.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+          
+          {/* Phase 4: Refreezing - Institutionalizing New Culture */}
+          <Card className="content-card border-orange-400/20">
+            <CardHeader>
+              <CardTitle className="font-serif text-2xl gradient-text">Phase 4: Refreezing - Institutionalizing New Culture</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="bg-green-900/20 border border-green-400/30 p-4 rounded-lg">
+                <h4 className="font-semibold text-green-400 mb-3">Objective</h4>
+                <p className="text-gray-300">
+                  Create sustainable systems, structures, and processes that embed inclusive leadership 
+                  principles into the organizational culture permanently.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <h5 className="text-orange-400 font-semibold">Activity 4.1: Implementation Roadmap</h5>
+                <p className="text-gray-300">Create a concrete plan for institutionalizing inclusive practices:</p>
+                
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="bg-gray-800/50 p-4 rounded-lg">
+                    <h6 className="text-red-400 font-medium mb-2">Short-term (1-3 months)</h6>
+                    <Textarea
+                      placeholder="What can you implement immediately? (policies, practices, behaviors)"
+                      className="themed-input min-h-20"
+                    />
+                  </div>
+                  <div className="bg-gray-800/50 p-4 rounded-lg">
+                    <h6 className="text-yellow-400 font-medium mb-2">Medium-term (3-12 months)</h6>
+                    <Textarea
+                      placeholder="What structural changes will support long-term culture change?"
+                      className="themed-input min-h-20"
+                    />
+                  </div>
+                  <div className="bg-gray-800/50 p-4 rounded-lg">
+                    <h6 className="text-green-400 font-medium mb-2">Long-term (1+ years)</h6>
+                    <Textarea
+                      placeholder="How will you measure and sustain cultural transformation?"
+                      className="themed-input min-h-20"
+                    />
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-orange-900/20 border border-orange-400/30 p-4 rounded-lg">
+                <h5 className="text-orange-400 font-semibold mb-2">Success Metrics & Accountability</h5>
+                <div className="space-y-3">
+                  <div>
+                    <label className="text-gray-300 text-sm font-medium">How will you measure progress on inclusive culture?</label>
+                    <Textarea
+                      placeholder="Define specific, measurable indicators of cultural change..."
+                      className="themed-input min-h-16 mt-1"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-gray-300 text-sm font-medium">Who will hold you accountable for these changes?</label>
+                    <Input
+                      placeholder="Name specific people or groups who will support your accountability..."
+                      className="themed-input mt-1"
+                    />
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Meaningful Readings */}
           {moduleContent?.readings && moduleContent.readings.length > 0 && (
