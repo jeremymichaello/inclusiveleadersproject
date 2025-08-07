@@ -802,28 +802,7 @@ export default function Module() {
                               </p>
                             </div>
                             
-                            <div className="text-center p-4 rounded-lg"
-                                 style={{
-                                   backgroundColor: 'rgba(255, 248, 230, 0.9)',
-                                   border: '1px solid rgba(139, 69, 19, 0.3)'
-                                 }}>
-                              <p style={{ 
-                                fontFamily: 'serif',
-                                color: '#8B4513',
-                                fontSize: '1rem',
-                                fontStyle: 'italic',
-                                marginBottom: '0.5rem'
-                              }}>
-                                Superintendent, School District of University City
-                              </p>
-                              <p style={{ 
-                                fontFamily: 'serif',
-                                color: '#8B4513',
-                                fontSize: '0.85rem'
-                              }}>
-                                Educational Leadership Consultant, McPherson & Jacobson L.L.C.
-                              </p>
-                            </div>
+                            
                             
                             {/* Biography - First Part */}
                             <div className="p-4 rounded-lg"
