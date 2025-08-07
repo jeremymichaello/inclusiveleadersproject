@@ -42,13 +42,13 @@ export default function Medallion() {
   
   // Pages (formerly sections)
   const pages = [
+    { id: 'team-management', title: 'Team Management', icon: Users },
     { id: 'dr-maclin', title: 'Dr. Maclin on Granitification™', icon: Star },
     { id: 'medallion', title: 'Your Leadership Badge', icon: Award },
     { id: 'ssd-star', title: 'The SSD Star Framework', icon: Star },
     { id: 'core-values', title: 'District Core Values', icon: Heart },
     { id: 'four-directions', title: 'Four Directions of Leadership', icon: Compass },
     { id: 'implementation', title: 'ILP Implementation', icon: BookOpen },
-    { id: 'team-management', title: 'Team Management', icon: Users },
   ];
   
   // Handle horizontal scroll for page navigation
@@ -220,13 +220,13 @@ export default function Medallion() {
                     {/* Get custom button label */}
                     {(() => {
                       const buttonLabels = [
+                        'Create/Join Team',
                         'Dr. Maclin',
                         'Leadership', 
                         'STAR',
                         'Values',
                         'NESW',
-                        'ILP',
-                        'Team Management'
+                        'ILP'
                       ];
                       const label = buttonLabels[index] || `Page ${index + 1}`;
                       
@@ -273,9 +273,9 @@ export default function Medallion() {
           setCurrentPageIndex(newIndex);
         }}
       >
-        {/* Page 1: Dr. Maclin on Granitification™ */}
+        {/* Page 1: Team Management */}
         <div
-          key="dr-maclin"
+          key="team-management"
           data-module-index={0}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
@@ -301,6 +301,229 @@ export default function Medallion() {
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
                    boxShadow: currentPageIndex === 0 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   backfaceVisibility: 'hidden'
+                 }}>
+              <h2 style={{ 
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '2.5rem',
+                fontWeight: 700,
+                color: '#5D2E0F',
+                marginBottom: '2rem',
+                textAlign: 'center',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem'
+              }}>
+                <Users className="h-10 w-10" style={{ color: '#8B4513' }} />
+                Create/Join Team
+              </h2>
+              
+              {isAuthenticated ? (
+                <div className="space-y-6">
+                  {/* Create/Join Team Actions */}
+                  <div className="flex gap-4 justify-center">
+                    <button
+                      onClick={() => setShowCreateTeam(true)}
+                      className="px-6 py-3 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+                      style={{
+                        backgroundColor: '#8B4513',
+                        color: '#FFF8E6',
+                        fontFamily: 'Playfair Display, serif',
+                        fontWeight: 600,
+                        border: '2px solid #5D2E0F',
+                        boxShadow: '0 4px 8px rgba(139, 69, 19, 0.3)'
+                      }}
+                    >
+                      <Plus className="h-5 w-5" />
+                      Create Team
+                    </button>
+                    
+                    <button
+                      onClick={() => setShowJoinTeam(true)}
+                      className="px-6 py-3 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+                      style={{
+                        backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                        color: '#5D2E0F',
+                        fontFamily: 'Playfair Display, serif',
+                        fontWeight: 600,
+                        border: '2px solid #8B4513',
+                        boxShadow: '0 4px 8px rgba(139, 69, 19, 0.2)'
+                      }}
+                    >
+                      <UserPlus className="h-5 w-5" />
+                      Join Team
+                    </button>
+                  </div>
+                  
+                  {/* Your Teams */}
+                  <div>
+                    <h3 style={{
+                      fontFamily: 'Playfair Display, serif',
+                      fontSize: '1.5rem',
+                      fontWeight: 600,
+                      color: '#5D2E0F',
+                      marginBottom: '1rem'
+                    }}>Your Teams</h3>
+                    
+                    {userTeams.length > 0 ? (
+                      <div className="space-y-4">
+                        {userTeams.map((team) => (
+                          <div
+                            key={team.id}
+                            className="p-4 rounded-lg flex items-center justify-between"
+                            style={{
+                              backgroundColor: 'rgba(139, 69, 19, 0.05)',
+                              border: '2px solid rgba(139, 69, 19, 0.2)'
+                            }}
+                          >
+                            <div>
+                              <h4 style={{
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.2rem',
+                                fontWeight: 600,
+                                color: '#5D2E0F'
+                              }}>{team.name}</h4>
+                              <div className="flex items-center gap-4 mt-2">
+                                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem' }}>
+                                  Code: {team.code}
+                                </span>
+                                <button
+                                  onClick={() => handleCopyCode(team.code)}
+                                  className="flex items-center gap-1 text-sm hover:scale-105 transition-all"
+                                  style={{ color: '#8B4513' }}
+                                >
+                                  {copiedCode === team.code ? (
+                                    <>
+                                      <CheckCircle className="h-4 w-4" />
+                                      Copied!
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Copy className="h-4 w-4" />
+                                      Copy
+                                    </>
+                                  )}
+                                </button>
+                              </div>
+                            </div>
+                            
+                            <div className="flex gap-2">
+                              <Link href={`/team/${team.id}`}>
+                                <button
+                                  className="px-3 py-1 rounded-lg transition-all hover:scale-105"
+                                  style={{
+                                    backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                                    color: '#5D2E0F',
+                                    fontFamily: 'serif',
+                                    fontWeight: 600,
+                                    border: '1px solid #8B4513'
+                                  }}
+                                >
+                                  View
+                                </button>
+                              </Link>
+                              
+                              <button
+                                onClick={() => {
+                                  setSelectedTeam(team);
+                                  leaveTeamMutation.mutate(team.id);
+                                }}
+                                className="px-3 py-1 rounded-lg transition-all hover:scale-105"
+                                style={{
+                                  backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                                  color: '#DC2626',
+                                  fontFamily: 'serif',
+                                  fontWeight: 600,
+                                  border: '1px solid #DC2626'
+                                }}
+                              >
+                                Leave
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p style={{
+                        fontFamily: 'serif',
+                        color: '#8B4513',
+                        fontStyle: 'italic',
+                        textAlign: 'center',
+                        padding: '2rem'
+                      }}>
+                        You haven't joined any teams yet. Create a new team or join an existing one to start collaborating!
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="flex-1 flex flex-col items-center justify-center">
+                  <Shield className="h-16 w-16 mb-4" style={{ color: '#8B4513' }} />
+                  <h3 style={{
+                    fontFamily: 'Playfair Display, serif',
+                    fontSize: '1.5rem',
+                    fontWeight: 600,
+                    color: '#5D2E0F',
+                    marginBottom: '0.5rem'
+                  }}>Sign In Required</h3>
+                  <p style={{
+                    fontFamily: 'serif',
+                    color: '#8B4513',
+                    marginBottom: '1.5rem',
+                    textAlign: 'center'
+                  }}>
+                    Please sign in to create or join teams and collaborate with other leaders.
+                  </p>
+                  <Link href="/auth">
+                    <button
+                      className="px-6 py-3 rounded-lg transition-all hover:scale-105"
+                      style={{
+                        backgroundColor: '#8B4513',
+                        color: '#FFF8E6',
+                        fontFamily: 'Playfair Display, serif',
+                        fontWeight: 600,
+                        border: '2px solid #5D2E0F',
+                        boxShadow: '0 4px 8px rgba(139, 69, 19, 0.3)'
+                      }}
+                    >
+                      Sign In to Continue
+                    </button>
+                  </Link>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        
+        {/* Page 2: Dr. Maclin on Granitification™ */}
+        <div
+          key="dr-maclin"
+          data-module-index={1}
+          className="min-w-full snap-center flex items-center justify-center p-8"
+          style={{ perspective: '1000px' }}
+        >
+          <div
+            className="relative transition-all transform-gpu"
+            style={{
+              width: '90%',
+              maxWidth: '800px',
+              height: '75vh',
+              transformStyle: 'preserve-3d',
+              transform: currentPageIndex === 1 
+                ? 'rotateY(0deg) scale(1) translateZ(0)' 
+                : currentPageIndex < 1 
+                  ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
+                  : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
+              opacity: currentPageIndex === 1 ? 1 : 0.5,
+              transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
+            }}
+          >
+            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
+                 style={{
+                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                   border: '3px solid #8B4513',
+                   boxShadow: currentPageIndex === 1 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <div className="text-center">
@@ -414,113 +637,9 @@ export default function Medallion() {
           </div>
         </div>
         
-        {/* Page 2: Your Leadership Badge */}
+        {/* Page 3: Your Leadership Badge */}
         <div
           key="medallion"
-          data-module-index={1}
-          className="min-w-full snap-center flex items-center justify-center p-8"
-          style={{ perspective: '1000px' }}
-        >
-          <div
-            className="relative transition-all transform-gpu"
-            style={{
-              width: '90%',
-              maxWidth: '800px',
-              height: '75vh',
-              transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 1 
-                ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 1 
-                  ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
-                  : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 1 ? 1 : 0.5,
-              transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
-            }}
-          >
-            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
-                 style={{
-                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
-                   border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 1 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
-                   backfaceVisibility: 'hidden'
-                 }}>
-              <div className="text-center">
-                {/* Glowing Medallion */}
-                <div className="relative inline-block mb-6">
-                  <div className="absolute inset-0 rounded-full animate-pulse"
-                       style={{
-                         background: 'radial-gradient(circle, rgba(255,215,0,0.3) 0%, rgba(255,165,0,0.15) 50%, transparent 70%)',
-                         filter: 'blur(12px)',
-                         transform: 'scale(1.6)',
-                       }}
-                  />
-                  <img 
-                    src={ilpLogo}
-                    alt="ILP Badge" 
-                    className="relative z-10"
-                    style={{
-                      width: '12rem',
-                      height: '12rem',
-                      filter: 'drop-shadow(0 4px 12px rgba(139,69,19,0.8)) brightness(1.1)',
-                    }}
-                  />
-                </div>
-                
-                <h2 style={{ 
-                  fontFamily: 'Playfair Display, serif',
-                  fontSize: '2rem',
-                  fontWeight: 700,
-                  color: '#5D2E0F',
-                  marginBottom: '1rem'
-                }}>Your Leadership Badge</h2>
-                
-                <p style={{
-                  fontFamily: 'serif',
-                  color: '#8B4513',
-                  lineHeight: '1.8',
-                  fontSize: '1.1rem',
-                  maxWidth: '800px',
-                  margin: '0 auto'
-                }}>
-                  The ILP Badge represents your journey through the Inclusive Leaders Project. 
-                  As you complete modules and collaborate with your team, your badge grows in prestige 
-                  and recognition, symbolizing your commitment to inclusive leadership rooted in equity, 
-                  commitment, and collaboration.
-                </p>
-                
-                {/* User Stats */}
-                {isAuthenticated && (
-                  <div className="grid md:grid-cols-3 gap-4 mt-6">
-                    <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.1)' }}>
-                      <span style={{ fontFamily: 'serif', color: '#8B4513', display: 'block' }}>Member Since</span>
-                      <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, fontSize: '1.2rem' }}>
-                        {new Date().toLocaleDateString()}
-                      </span>
-                    </div>
-                    
-                    <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.1)' }}>
-                      <span style={{ fontFamily: 'serif', color: '#8B4513', display: 'block' }}>Teams Joined</span>
-                      <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, fontSize: '1.2rem' }}>
-                        {userTeams.length}
-                      </span>
-                    </div>
-                    
-                    <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.1)' }}>
-                      <span style={{ fontFamily: 'serif', color: '#8B4513', display: 'block' }}>Leadership Level</span>
-                      <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, fontSize: '1.2rem' }}>
-                        Emerging Leader
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        {/* Page 3: The SSD Star Framework */}
-        <div
-          key="ssd-star"
           data-module-index={2}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
@@ -925,229 +1044,6 @@ export default function Medallion() {
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-        
-        {/* Page 7: Team Management */}
-        <div
-          key="team-management"
-          data-module-index={6}
-          className="min-w-full snap-center flex items-center justify-center p-8"
-          style={{ perspective: '1000px' }}
-        >
-          <div
-            className="relative transition-all transform-gpu"
-            style={{
-              width: '90%',
-              maxWidth: '800px',
-              height: '75vh',
-              transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 6 
-                ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 6 
-                  ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
-                  : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 6 ? 1 : 0.5,
-              transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
-            }}
-          >
-            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
-                 style={{
-                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
-                   border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 6 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
-                   backfaceVisibility: 'hidden'
-                 }}>
-              <h2 style={{ 
-                fontFamily: 'Playfair Display, serif',
-                fontSize: '2.5rem',
-                fontWeight: 700,
-                color: '#5D2E0F',
-                marginBottom: '2rem',
-                textAlign: 'center',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.5rem'
-              }}>
-                <Users className="h-10 w-10" style={{ color: '#8B4513' }} />
-                Team Management
-              </h2>
-              
-              {isAuthenticated ? (
-                <div className="space-y-6">
-                  {/* Create/Join Team Actions */}
-                  <div className="flex gap-4 justify-center">
-                    <button
-                      onClick={() => setShowCreateTeam(true)}
-                      className="px-6 py-3 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
-                      style={{
-                        backgroundColor: '#8B4513',
-                        color: '#FFF8E6',
-                        fontFamily: 'Playfair Display, serif',
-                        fontWeight: 600,
-                        border: '2px solid #5D2E0F',
-                        boxShadow: '0 4px 8px rgba(139, 69, 19, 0.3)'
-                      }}
-                    >
-                      <Plus className="h-5 w-5" />
-                      Create Team
-                    </button>
-                    
-                    <button
-                      onClick={() => setShowJoinTeam(true)}
-                      className="px-6 py-3 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
-                      style={{
-                        backgroundColor: 'rgba(139, 69, 19, 0.1)',
-                        color: '#5D2E0F',
-                        fontFamily: 'Playfair Display, serif',
-                        fontWeight: 600,
-                        border: '2px solid #8B4513',
-                        boxShadow: '0 4px 8px rgba(139, 69, 19, 0.2)'
-                      }}
-                    >
-                      <UserPlus className="h-5 w-5" />
-                      Join Team
-                    </button>
-                  </div>
-                  
-                  {/* Your Teams */}
-                  <div>
-                    <h3 style={{
-                      fontFamily: 'Playfair Display, serif',
-                      fontSize: '1.5rem',
-                      fontWeight: 600,
-                      color: '#5D2E0F',
-                      marginBottom: '1rem'
-                    }}>Your Teams</h3>
-                    
-                    {userTeams.length > 0 ? (
-                      <div className="space-y-4">
-                        {userTeams.map((team) => (
-                          <div
-                            key={team.id}
-                            className="p-4 rounded-lg flex items-center justify-between"
-                            style={{
-                              backgroundColor: 'rgba(139, 69, 19, 0.05)',
-                              border: '2px solid rgba(139, 69, 19, 0.2)'
-                            }}
-                          >
-                            <div>
-                              <h4 style={{
-                                fontFamily: 'Playfair Display, serif',
-                                fontSize: '1.2rem',
-                                fontWeight: 600,
-                                color: '#5D2E0F'
-                              }}>{team.name}</h4>
-                              <div className="flex items-center gap-4 mt-2">
-                                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem' }}>
-                                  Code: {team.code}
-                                </span>
-                                <button
-                                  onClick={() => handleCopyCode(team.code)}
-                                  className="flex items-center gap-1 text-sm hover:scale-105 transition-all"
-                                  style={{ color: '#8B4513' }}
-                                >
-                                  {copiedCode === team.code ? (
-                                    <>
-                                      <CheckCircle className="h-4 w-4" />
-                                      Copied!
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Copy className="h-4 w-4" />
-                                      Copy
-                                    </>
-                                  )}
-                                </button>
-                              </div>
-                            </div>
-                            
-                            <div className="flex gap-2">
-                              <Link href={`/team/${team.id}`}>
-                                <button
-                                  className="px-3 py-1 rounded-lg transition-all hover:scale-105"
-                                  style={{
-                                    backgroundColor: 'rgba(139, 69, 19, 0.1)',
-                                    color: '#5D2E0F',
-                                    fontFamily: 'serif',
-                                    fontWeight: 600,
-                                    border: '1px solid #8B4513'
-                                  }}
-                                >
-                                  View
-                                </button>
-                              </Link>
-                              
-                              <button
-                                onClick={() => {
-                                  setSelectedTeam(team);
-                                  leaveTeamMutation.mutate(team.id);
-                                }}
-                                className="px-3 py-1 rounded-lg transition-all hover:scale-105"
-                                style={{
-                                  backgroundColor: 'rgba(220, 38, 38, 0.1)',
-                                  color: '#DC2626',
-                                  fontFamily: 'serif',
-                                  fontWeight: 600,
-                                  border: '1px solid #DC2626'
-                                }}
-                              >
-                                Leave
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p style={{
-                        fontFamily: 'serif',
-                        color: '#8B4513',
-                        fontStyle: 'italic',
-                        textAlign: 'center',
-                        padding: '2rem'
-                      }}>
-                        You haven't joined any teams yet. Create a new team or join an existing one to start collaborating!
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <div className="flex-1 flex flex-col items-center justify-center">
-                  <Shield className="h-16 w-16 mb-4" style={{ color: '#8B4513' }} />
-                  <h3 style={{
-                    fontFamily: 'Playfair Display, serif',
-                    fontSize: '1.5rem',
-                    fontWeight: 600,
-                    color: '#5D2E0F',
-                    marginBottom: '0.5rem'
-                  }}>Sign In Required</h3>
-                  <p style={{
-                    fontFamily: 'serif',
-                    color: '#8B4513',
-                    marginBottom: '1.5rem',
-                    textAlign: 'center'
-                  }}>
-                    Please sign in to create or join teams and collaborate with other leaders.
-                  </p>
-                  <Link href="/auth">
-                    <button
-                      className="px-6 py-3 rounded-lg transition-all hover:scale-105"
-                      style={{
-                        backgroundColor: '#8B4513',
-                        color: '#FFF8E6',
-                        fontFamily: 'Playfair Display, serif',
-                        fontWeight: 600,
-                        border: '2px solid #5D2E0F',
-                        boxShadow: '0 4px 8px rgba(139, 69, 19, 0.3)'
-                      }}
-                    >
-                      Sign In to Continue
-                    </button>
-                  </Link>
-                </div>
-              )}
             </div>
           </div>
         </div>
