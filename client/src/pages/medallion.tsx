@@ -617,6 +617,34 @@ export default function Medallion() {
                     but celebrate them, and who not only lead teams but elevate every member within them."
                   </p>
                 </div>
+                
+                {/* Dr. Maclin Quote on Granitification */}
+                <div className="mt-8 p-6 rounded-lg text-center"
+                     style={{ 
+                       backgroundColor: 'rgba(255, 215, 0, 0.08)', 
+                       border: '2px solid rgba(255, 215, 0, 0.3)',
+                       boxShadow: '0 4px 12px rgba(255, 215, 0, 0.2)'
+                     }}>
+                  <p style={{
+                    fontFamily: 'Playfair Display, serif',
+                    fontSize: '1.2rem',
+                    fontStyle: 'italic',
+                    color: '#5D2E0F',
+                    lineHeight: '1.8',
+                    marginBottom: '0.5rem'
+                  }}>
+                    "Our organizational systems are missing an essential process ... They do not have Granitification™ – 
+                    the process of creating a composite group of synergistic people in which individuals retain their identities."
+                  </p>
+                  <p style={{
+                    fontFamily: 'serif',
+                    color: '#8B4513',
+                    fontSize: '1rem',
+                    fontWeight: 600
+                  }}>
+                    — Dr. Maclin
+                  </p>
+                </div>
               </div>
             </div>
           </div>
