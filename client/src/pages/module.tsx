@@ -757,6 +757,11 @@ export default function Module() {
                           
                           {/* Display Video Content */}
                           {(() => {
+                            console.log('=== DEBUG INFO ===');
+                            console.log('Module:', module);
+                            console.log('Module content:', module?.content);
+                            console.log('Module content type:', typeof module?.content);
+                            
                             try {
                               let content = null;
                               
@@ -768,6 +773,10 @@ export default function Module() {
                                   content = module.content;
                                 }
                               }
+                              
+                              console.log('Parsed content:', content);
+                              console.log('Has videoUrl:', content?.videoUrl);
+                              console.log('Has videoTitle:', content?.videoTitle);
                               
                               if (content && content.videoUrl && content.videoTitle) {
                                 return (
