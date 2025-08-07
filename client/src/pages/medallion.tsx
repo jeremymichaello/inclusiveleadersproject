@@ -217,22 +217,35 @@ export default function Medallion() {
                     }}
                   >
                     <IconComponent className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
-                    {/* Desktop: Show abbreviated title */}
-                    <span className="hidden xl:inline whitespace-nowrap text-xs leading-tight">
-                      {page.title.split(' ').slice(0, 2).join(' ')}
-                    </span>
-                    {/* Tablet: Show first word only */}
-                    <span className="hidden lg:inline xl:hidden text-xs leading-tight">
-                      {page.title.split(' ')[0]}
-                    </span>
-                    {/* Mobile: Show page number below icon */}
-                    <span className="inline sm:hidden text-xs leading-none" style={{ fontSize: '10px' }}>
-                      {index + 1}
-                    </span>
-                    {/* Small tablet: Show page number beside icon */}
-                    <span className="hidden sm:inline lg:hidden text-xs">
-                      {index + 1}
-                    </span>
+                    {/* Get custom button label */}
+                    {(() => {
+                      const buttonLabels = [
+                        'Dr. Maclin',
+                        'Leadership', 
+                        'STAR',
+                        'Values',
+                        'NESW',
+                        'ILP',
+                        'Team Management'
+                      ];
+                      const label = buttonLabels[index] || `Page ${index + 1}`;
+                      
+                      return (
+                        <>
+                          {/* Desktop: Show full custom label */}
+                          <span className="hidden lg:inline whitespace-nowrap text-xs leading-tight">
+                            {label}
+                          </span>
+                          {/* Mobile/Tablet: Show abbreviated label or page number */}
+                          <span className="inline sm:hidden text-xs leading-none" style={{ fontSize: '10px' }}>
+                            {index + 1}
+                          </span>
+                          <span className="hidden sm:inline lg:hidden text-xs">
+                            {label.length <= 4 ? label : (index + 1)}
+                          </span>
+                        </>
+                      );
+                    })()}
                   </button>
                 );
               })}
