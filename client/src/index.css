@@ -266,6 +266,48 @@ body::-webkit-scrollbar {
   }
 }
 
+@keyframes auraColorShift {
+  0% {
+    background: radial-gradient(circle, rgba(255,215,0,0.2) 0%, rgba(255,165,0,0.1) 50%, transparent 70%);
+  }
+  20% {
+    background: radial-gradient(circle, rgba(255,193,7,0.2) 0%, rgba(255,152,0,0.1) 50%, transparent 70%);
+  }
+  40% {
+    background: radial-gradient(circle, rgba(255,171,64,0.2) 0%, rgba(255,138,101,0.1) 50%, transparent 70%);
+  }
+  60% {
+    background: radial-gradient(circle, rgba(255,179,71,0.2) 0%, rgba(255,146,109,0.1) 50%, transparent 70%);
+  }
+  80% {
+    background: radial-gradient(circle, rgba(255,202,40,0.2) 0%, rgba(255,159,64,0.1) 50%, transparent 70%);
+  }
+  100% {
+    background: radial-gradient(circle, rgba(255,215,0,0.2) 0%, rgba(255,165,0,0.1) 50%, transparent 70%);
+  }
+}
+
+@keyframes auraColorShiftInner {
+  0% {
+    background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, rgba(255,165,0,0.15) 40%, transparent 60%);
+  }
+  20% {
+    background: radial-gradient(circle, rgba(255,193,7,0.3) 0%, rgba(255,152,0,0.15) 40%, transparent 60%);
+  }
+  40% {
+    background: radial-gradient(circle, rgba(255,171,64,0.3) 0%, rgba(255,138,101,0.15) 40%, transparent 60%);
+  }
+  60% {
+    background: radial-gradient(circle, rgba(255,179,71,0.3) 0%, rgba(255,146,109,0.15) 40%, transparent 60%);
+  }
+  80% {
+    background: radial-gradient(circle, rgba(255,202,40,0.3) 0%, rgba(255,159,64,0.15) 40%, transparent 60%);
+  }
+  100% {
+    background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, rgba(255,165,0,0.15) 40%, transparent 60%);
+  }
+}
+
 /* Animation utilities */
 .animate-twinkle {
   animation: twinkle 3s ease-in-out infinite;

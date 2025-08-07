@@ -134,7 +134,8 @@ export default function Dashboard() {
                        style={{
                          background: 'radial-gradient(circle, rgba(255,215,0,0.2) 0%, rgba(255,165,0,0.1) 50%, transparent 70%)',
                          filter: 'blur(8px)',
-                         transform: 'scale(1.5)'
+                         transform: 'scale(1.5)',
+                         animation: 'auraColorShift 45s ease-in-out infinite, pulse 2s ease-in-out infinite alternate'
                        }}
                   />
                   <div className="absolute inset-0 rounded-full"
@@ -142,7 +143,7 @@ export default function Dashboard() {
                          background: 'radial-gradient(circle, rgba(255,215,0,0.3) 0%, rgba(255,165,0,0.15) 40%, transparent 60%)',
                          filter: 'blur(4px)',
                          transform: 'scale(1.2)',
-                         animation: 'pulse 2s ease-in-out infinite alternate'
+                         animation: 'auraColorShiftInner 45s ease-in-out infinite, pulse 2s ease-in-out infinite alternate'
                        }}
                   />
                   <img 
