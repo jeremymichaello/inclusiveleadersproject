@@ -1,3 +1,4 @@
+import VideoBackground from "@/components/video-background";
 import TestVideoRotation from "@/components/test-video-rotation";
 import { Link } from "wouter";
 import enterStarImage from "@assets/16b98688-f8e8-450c-932d-220d1dcfb058_1754406272490.png";
@@ -6,6 +7,9 @@ import enterStarImage from "@assets/16b98688-f8e8-450c-932d-220d1dcfb058_1754406
 export default function Landing() {
   return (
     <div className="relative min-h-screen">
+      {/* Video Background */}
+      <VideoBackground />
+      
       {/* Test Video Rotation - Remove this in production */}
       {process.env.NODE_ENV === 'development' && <TestVideoRotation />}
       
