@@ -42,7 +42,7 @@ export default function Medallion() {
   
   // Table of Contents sections
   const sections = [
-    { id: 'medallion', title: 'Your Leadership Medallion', icon: Award },
+    { id: 'medallion', title: 'Your Leadership Badge', icon: Award },
     { id: 'ssd-star', title: 'The SSD Star Framework', icon: Star },
     { id: 'core-values', title: 'District Core Values', icon: Heart },
     { id: 'four-directions', title: 'Four Directions of Leadership', icon: Compass },
@@ -207,7 +207,7 @@ export default function Medallion() {
               color: '#FFF8E6',
               textShadow: '2px 2px 4px rgba(93, 46, 15, 0.8)',
               letterSpacing: '0.05em'
-            }}>ILP Medallion & SSD Star</h1>
+            }}>ILP Badge & SSD Star</h1>
             
             <div style={{ width: '140px' }} /> {/* Spacer for centering */}
           </div>
@@ -245,7 +245,7 @@ export default function Medallion() {
       <div className="pt-32 pb-40" ref={contentRef}>
         <div className="max-w-6xl mx-auto px-4 space-y-8">
           
-          {/* Section 1: Your Leadership Medallion */}
+          {/* Section 1: Your Leadership Badge */}
           <div ref={el => sectionRefs.current[0] = el} id="medallion" className="scroll-mt-32">
             <div className="p-8 rounded-lg"
                  style={{
@@ -265,7 +265,7 @@ export default function Medallion() {
                   />
                   <img 
                     src={ilpLogo}
-                    alt="ILP Medallion" 
+                    alt="ILP Badge" 
                     className="relative z-10"
                     style={{
                       width: '12rem',
@@ -281,7 +281,7 @@ export default function Medallion() {
                   fontWeight: 700,
                   color: '#5D2E0F',
                   marginBottom: '1rem'
-                }}>Your Leadership Medallion</h2>
+                }}>Your Leadership Badge</h2>
                 
                 <p style={{
                   fontFamily: 'serif',
@@ -291,8 +291,8 @@ export default function Medallion() {
                   maxWidth: '800px',
                   margin: '0 auto'
                 }}>
-                  The ILP Medallion represents your journey through the Inclusive Leaders Project. 
-                  As you complete modules and collaborate with your team, your medallion grows in prestige 
+                  The ILP Badge represents your journey through the Inclusive Leaders Project. 
+                  As you complete modules and collaborate with your team, your badge grows in prestige 
                   and recognition, symbolizing your commitment to inclusive leadership rooted in equity, 
                   commitment, and collaboration.
                 </p>

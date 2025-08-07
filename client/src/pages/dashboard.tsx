@@ -148,7 +148,7 @@ export default function Dashboard() {
                   />
                   <img 
                     src={ilpLogo}
-                    alt="ILP Medallion - Manage Teams" 
+                    alt="ILP Badge - Manage Teams" 
                     className="object-contain relative z-10"
                     style={{
                       width: 'clamp(3rem, 12vw, 9.8172rem)',
