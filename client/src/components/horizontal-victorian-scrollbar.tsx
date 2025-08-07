@@ -21,7 +21,8 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   // Show only on unit pages per user requirements  
   const isUnitPage = (location.startsWith('/unit/') || location === '/north' || location === '/east' || location === '/south' || location === '/west');
   const isModulePage = location.startsWith('/module/');
-  const shouldShow = isUnitPage || isModulePage; // Only show on unit and module pages
+  const isMedallionPage = location === '/medallion';
+  const shouldShow = isUnitPage || isModulePage || isMedallionPage; // Show on unit, module, and medallion pages
   
   useEffect(() => {
     if (!shouldShow) return;
