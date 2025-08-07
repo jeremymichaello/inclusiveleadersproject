@@ -109,7 +109,7 @@ export default function HorizontalVictorianScrollbar({ totalModules, currentModu
   const currentModuleIndex = currentModule;
   
   return (
-    <div className="fixed bottom-0 md:bottom-2 left-1/2 transform -translate-x-1/2 h-20 md:h-40 z-[100] flex items-center px-2">
+    <div className="fixed left-1/2 transform -translate-x-1/2 h-20 md:h-40 z-[100] flex items-center px-2" style={{ bottom: '-20px' }}>
       {/* Left Arrow Control - Responsive sizing */}
       <div 
         className="flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-110 group mr-2 md:mr-8"
