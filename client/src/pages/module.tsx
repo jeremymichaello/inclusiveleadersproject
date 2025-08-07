@@ -144,17 +144,19 @@ export default function Module() {
     });
   };
 
-  // Module content sections for horizontal scrolling
+  // Module content sections following STAR Compass framework
   const getModuleSections = () => {
     if (!module) return [];
     
     return [
-      { name: "Introduction", component: "introduction" },
+      { name: "Welcome & Onboarding", component: "grounding-ritual" },
+      { name: "Educator Spotlight", component: "educator-spotlight" },
       { name: "Overview", component: "overview" },
-      { name: "Learning Objectives", component: "objectives" },
-      { name: "Content", component: "content" },
-      { name: "Activities", component: "activities" },
-      { name: "Reflection", component: "reflection" },
+      { name: "Phase 1: Sensing", component: "sensing" },
+      { name: "Phase 2: Tracking", component: "tracking" },
+      { name: "Phase 3: Aligning", component: "aligning" },
+      { name: "Phase 4: Restoring", component: "restoring" },
+      { name: "Module Artifact", component: "artifact" },
       { name: "Completion", component: "completion" }
     ];
   };
@@ -488,7 +490,7 @@ export default function Module() {
                   
                   {/* Section Content */}
                   <div className="flex-1 overflow-y-auto">
-                    {section.component === "introduction" && (
+                    {section.component === "grounding-ritual" && (
                       <div className="space-y-6">
                         <div className="text-center space-y-6">
                           <h1 style={{ 
@@ -541,17 +543,120 @@ export default function Module() {
                             fontWeight: 600,
                             color: '#5D2E0F',
                             marginBottom: '1rem'
-                          }}>Welcome to this Module</h4>
+                          }}>Grounding Ritual</h4>
                           <p style={{ 
                             fontFamily: 'serif',
                             color: '#8B4513',
                             lineHeight: '1.6',
-                            fontSize: '1rem'
+                            fontSize: '1rem',
+                            marginBottom: '1.5rem'
                           }}>
-                            This module will guide you through essential leadership concepts with interactive content, 
-                            practical activities, and reflective exercises. Navigate through each section using the Victorian 
-                            scrollbar below to explore different aspects of the material at your own pace.
+                            Welcome to {module?.title}. This module guides your team through interactive activities 
+                            to create practical tools you can use in your work.
                           </p>
+                          <div className="space-y-4">
+                            <div>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Team Name</h5>
+                              <input 
+                                type="text" 
+                                placeholder="Enter your team name"
+                                className="w-full p-3 rounded-lg"
+                                style={{
+                                  backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                                  border: '2px solid #8B4513',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif'
+                                }}
+                              />
+                            </div>
+                            <div>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem', fontStyle: 'italic' }}>
+                                💡 Your work is automatically saved to your browser. You can return anytime to continue.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {section.component === "educator-spotlight" && (
+                      <div className="space-y-6">
+                        <div className="p-6 rounded-lg"
+                             style={{
+                               backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                               border: '2px solid rgba(139, 69, 19, 0.3)'
+                             }}>
+                          <h3 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.75rem',
+                            fontWeight: 700,
+                            color: '#5D2E0F',
+                            marginBottom: '1.5rem',
+                            textAlign: 'center'
+                          }}>Educator Spotlight</h3>
+                          
+                          <div className="text-center mb-6">
+                            <div className="inline-block p-4 rounded-full"
+                                 style={{
+                                   backgroundColor: 'rgba(255, 215, 0, 0.2)',
+                                   border: '3px solid #8B4513'
+                                 }}>
+                              <div style={{
+                                width: '120px',
+                                height: '120px',
+                                borderRadius: '50%',
+                                backgroundColor: '#8B4513',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                color: '#FFF8E6',
+                                fontSize: '3rem',
+                                fontWeight: 'bold'
+                              }}>
+                                👤
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <h4 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.5rem',
+                            fontWeight: 600,
+                            color: '#5D2E0F',
+                            textAlign: 'center',
+                            marginBottom: '1rem'
+                          }}>Featured Leader</h4>
+                          
+                          <p style={{ 
+                            fontFamily: 'serif',
+                            color: '#8B4513',
+                            lineHeight: '1.8',
+                            fontSize: '1rem',
+                            textAlign: 'center',
+                            fontStyle: 'italic',
+                            marginBottom: '2rem'
+                          }}>
+                            "Leadership is about making others better as a result of your presence and 
+                            making sure that impact lasts in your absence."
+                          </p>
+                          
+                          <div className="p-4 rounded-lg"
+                               style={{
+                                 backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                                 border: '1px solid rgba(139, 69, 19, 0.3)'
+                               }}>
+                            <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Biography</h5>
+                            <p style={{ 
+                              fontFamily: 'serif',
+                              color: '#8B4513',
+                              lineHeight: '1.6',
+                              fontSize: '0.95rem'
+                            }}>
+                              This leader exemplifies the principles of inclusive leadership through their innovative 
+                              approaches to education and community building. Their work demonstrates how the STAR Compass 
+                              framework can be applied to create lasting positive change in educational settings.
+                            </p>
+                          </div>
                         </div>
                       </div>
                     )}
@@ -605,91 +710,156 @@ export default function Module() {
                       </div>
                     )}
                     
-                    {section.component === "objectives" && (
+                    {section.component === "sensing" && (
                       <div className="space-y-6">
                         <div className="p-6 rounded-lg"
                              style={{
                                backgroundColor: 'rgba(139, 69, 19, 0.1)',
                                border: '2px solid rgba(139, 69, 19, 0.3)'
                              }}>
-                          <h4 style={{ 
+                          <h3 style={{ 
                             fontFamily: 'Playfair Display, serif',
-                            fontSize: '1.25rem',
-                            fontWeight: 600,
+                            fontSize: '1.5rem',
+                            fontWeight: 700,
                             color: '#5D2E0F',
-                            marginBottom: '1rem'
-                          }}>Learning Objectives</h4>
-                          <ul className="space-y-3">
-                            {[
-                              "Develop deeper awareness of personal leadership style",
-                              "Practice inclusive communication techniques", 
-                              "Build understanding of team dynamics",
-                              "Apply leadership concepts to real-world scenarios"
-                            ].map((objective, i) => (
-                              <li key={i} style={{ 
-                                fontFamily: 'serif',
-                                color: '#8B4513',
-                                fontSize: '1rem',
-                                lineHeight: '1.6'
-                              }}>
-                                • {objective}
-                              </li>
-                            ))}
-                          </ul>
+                            marginBottom: '1.5rem'
+                          }}>Phase 1: Sensing 🌱</h3>
+                          
+                          <div className="space-y-4">
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Participants will be able to identify and map the key stakeholders in their ecosystem.</p>
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Theoretical Anchor</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>The sensing phase helps us gather initial information and understand our environment through observation and inquiry.</p>
+                            </div>
+                            
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Stakeholder Mapping 🗺️</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Add your key stakeholders to the map below.</p>
+                              <textarea 
+                                placeholder="List your stakeholders here..."
+                                className="w-full p-3 rounded-lg"
+                                rows={6}
+                                style={{
+                                  backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"How might understanding your stakeholder ecosystem help you create more inclusive practices?"</p>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     )}
                     
-                    {section.component === "content" && (
-                      <div className="space-y-6">
-                        <ModuleContent
-                          module={module}
-                          progress={currentProgress}
-                          onSaveProgress={handleSaveProgress}
-                          onComplete={handleComplete}
-                          isCompleted={isCompleted}
-                          isSaving={updateProgressMutation.isPending}
-                        />
-                      </div>
-                    )}
-                    
-                    {section.component === "activities" && (
+                    {section.component === "tracking" && (
                       <div className="space-y-6">
                         <div className="p-6 rounded-lg"
                              style={{
                                backgroundColor: 'rgba(139, 69, 19, 0.1)',
                                border: '2px solid rgba(139, 69, 19, 0.3)'
                              }}>
-                          <h4 style={{ 
+                          <h3 style={{ 
                             fontFamily: 'Playfair Display, serif',
-                            fontSize: '1.25rem',
-                            fontWeight: 600,
+                            fontSize: '1.5rem',
+                            fontWeight: 700,
                             color: '#5D2E0F',
-                            marginBottom: '1rem'
-                          }}>Interactive Activities</h4>
-                          <p style={{ 
-                            fontFamily: 'serif',
-                            color: '#8B4513',
-                            lineHeight: '1.6',
                             marginBottom: '1.5rem'
-                          }}>
-                            Engage with the content through practical exercises and team-based activities.
-                          </p>
+                          }}>Phase 2: Tracking 📊</h3>
                           
                           <div className="space-y-4">
-                            <div className="p-4 rounded border-2 border-dashed border-amber-600/40">
-                              <h5 style={{ 
-                                fontFamily: 'Playfair Display, serif',
-                                fontWeight: 600,
-                                color: '#5D2E0F',
-                                marginBottom: '0.5rem'
-                              }}>Discussion Prompt</h5>
-                              <p style={{ 
-                                fontFamily: 'serif',
-                                color: '#8B4513',
-                                fontSize: '0.95rem'
-                              }}>
-                                How does your leadership style adapt when working with diverse teams?
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Participants will analyze patterns and track progress toward inclusive goals.</p>
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Theoretical Anchor</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Tracking involves monitoring patterns, measuring progress, and documenting evidence of change over time.</p>
+                            </div>
+                            
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Progress Tracker 📈</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Document your observations and track key metrics.</p>
+                              <textarea 
+                                placeholder="Record your tracking data here..."
+                                className="w-full p-3 rounded-lg"
+                                rows={6}
+                                style={{
+                                  backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"What patterns do you notice in your data? How might these inform your next steps?"</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {section.component === "aligning" && (
+                      <div className="space-y-6">
+                        <div className="p-6 rounded-lg"
+                             style={{
+                               backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                               border: '2px solid rgba(139, 69, 19, 0.3)'
+                             }}>
+                          <h3 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.5rem',
+                            fontWeight: 700,
+                            color: '#5D2E0F',
+                            marginBottom: '1.5rem'
+                          }}>Phase 3: Aligning 🎯</h3>
+                          
+                          <div className="space-y-4">
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Participants will align their actions with inclusive values and organizational goals.</p>
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Theoretical Anchor</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Alignment ensures that individual actions contribute to collective goals and shared vision.</p>
+                            </div>
+                            
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Values Alignment 🧭</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Map your actions to your core values and goals.</p>
+                              <textarea 
+                                placeholder="Describe how your actions align with inclusive values..."
+                                className="w-full p-3 rounded-lg"
+                                rows={6}
+                                style={{
+                                  backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"How can you ensure your daily practices align with your commitment to inclusion?"
                               </p>
                             </div>
                             
@@ -713,12 +883,120 @@ export default function Module() {
                       </div>
                     )}
                     
-                    {section.component === "reflection" && (
+                    {section.component === "restoring" && (
                       <div className="space-y-6">
-                        <NoteTaking
-                          moduleId={module?.id || ''}
-                          onSave={(notes) => handleSaveProgress({ reflections: notes })}
-                        />
+                        <div className="p-6 rounded-lg"
+                             style={{
+                               backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                               border: '2px solid rgba(139, 69, 19, 0.3)'
+                             }}>
+                          <h3 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.5rem',
+                            fontWeight: 700,
+                            color: '#5D2E0F',
+                            marginBottom: '1.5rem'
+                          }}>Phase 4: Restoring 🌟</h3>
+                          
+                          <div className="space-y-4">
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Participants will identify restorative practices that repair harm and rebuild trust.</p>
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Theoretical Anchor</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Restoration focuses on healing, repairing relationships, and celebrating progress toward inclusive communities.</p>
+                            </div>
+                            
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Restorative Practices 💝</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Identify actions to repair, restore, and rejoice in your community.</p>
+                              <textarea 
+                                placeholder="Describe restorative practices for your context..."
+                                className="w-full p-3 rounded-lg"
+                                rows={6}
+                                style={{
+                                  backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"How can restorative practices strengthen inclusive leadership in your organization?"</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {section.component === "artifact" && (
+                      <div className="space-y-6">
+                        <div className="p-6 rounded-lg"
+                             style={{
+                               backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                               border: '3px solid #8B4513',
+                               boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
+                             }}>
+                          <h3 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.75rem',
+                            fontWeight: 700,
+                            color: '#5D2E0F',
+                            marginBottom: '1.5rem',
+                            textAlign: 'center'
+                          }}>Module Artifact 📄</h3>
+                          
+                          <h4 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.25rem',
+                            fontWeight: 600,
+                            color: '#5D2E0F',
+                            marginBottom: '1rem'
+                          }}>Your Team's Work Summary</h4>
+                          
+                          <div className="space-y-4">
+                            <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.25rem' }}>Sensing Insights</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem' }}>Your stakeholder mapping results...</p>
+                            </div>
+                            
+                            <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.25rem' }}>Tracking Data</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem' }}>Your progress tracking findings...</p>
+                            </div>
+                            
+                            <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.25rem' }}>Alignment Actions</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem' }}>Your values alignment plan...</p>
+                            </div>
+                            
+                            <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.25rem' }}>Restorative Practices</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem' }}>Your restoration strategies...</p>
+                            </div>
+                          </div>
+                          
+                          <button 
+                            className="w-full mt-6 px-4 py-3 rounded-lg transition-all hover:scale-105"
+                            style={{ 
+                              backgroundColor: '#8B4513',
+                              color: '#FFF8E6',
+                              fontFamily: 'Playfair Display, serif',
+                              fontSize: '1.125rem',
+                              fontWeight: 600,
+                              border: '2px solid #5D2E0F',
+                              boxShadow: '0 2px 4px rgba(93, 46, 15, 0.3)'
+                            }}
+                          >
+                            Download Artifact (PDF)
+                          </button>
+                        </div>
                       </div>
                     )}
                     
