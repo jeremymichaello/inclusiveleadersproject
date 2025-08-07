@@ -750,23 +750,23 @@ export default function Module() {
                              }}>
                           <h3 style={{ 
                             fontFamily: 'Playfair Display, serif',
-                            fontSize: '2.5rem',
+                            fontSize: '2.25rem',
                             fontWeight: 700,
                             color: '#5D2E0F',
-                            marginBottom: '2rem',
+                            marginBottom: '1.5rem',
                             textAlign: 'center'
-                          }}>Educator Spotlight - Part 1</h3>
+                          }}>Educator Spotlight</h3>
                           
                           {/* Dr. Sharonica Hardin-Bartley */}
                           <div className="space-y-4">
                             {/* Presenter Name */}
                             <h4 style={{ 
                               fontFamily: 'Playfair Display, serif',
-                              fontSize: '2.25rem',
+                              fontSize: '2rem',
                               fontWeight: 700,
                               color: '#5D2E0F',
                               textAlign: 'center',
-                              marginBottom: '1.5rem'
+                              marginBottom: '1.25rem'
                             }}>Dr. Sharonica Hardin-Bartley</h4>
                             
                             {/* Image */}
@@ -778,9 +778,9 @@ export default function Module() {
                                   className="rounded-lg shadow-lg"
                                   style={{
                                     maxWidth: '100%',
-                                    minHeight: '400px',
+                                    maxHeight: '350px',
                                     height: 'auto',
-                                    border: '4px solid #8B4513',
+                                    border: '3px solid #8B4513',
                                     objectFit: 'cover'
                                   }}
                                 />
@@ -814,16 +814,16 @@ export default function Module() {
                                  }}>
                               <h5 style={{ 
                                 fontFamily: 'Playfair Display, serif',
-                                fontSize: '1.75rem',
+                                fontSize: '1.5rem',
                                 fontWeight: 700,
                                 color: '#5D2E0F',
-                                marginBottom: '1.25rem'
+                                marginBottom: '1rem'
                               }}>About Dr. Hardin-Bartley</h5>
                               <p style={{ 
                                 fontFamily: 'serif',
                                 color: '#8B4513',
-                                lineHeight: '1.8',
-                                fontSize: '1.25rem'
+                                lineHeight: '1.7',
+                                fontSize: '1.15rem'
                               }}>
                                 An outspoken advocate for equity, trauma-informed practices and student voice in education, 
                                 Dr. Hardin-Bartley has served as superintendent of The School District of University City since July 2016. 
@@ -831,38 +831,15 @@ export default function Module() {
                               </p>
                             </div>
                             
-                            
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                    
-                    {section.component === "educator-spotlight-2" && (
-                      <div className="space-y-6">
-                        <div className="p-6 rounded-lg"
-                             style={{
-                               backgroundColor: 'rgba(139, 69, 19, 0.1)',
-                               border: '2px solid rgba(139, 69, 19, 0.3)'
-                             }}>
-                          <h3 style={{ 
-                            fontFamily: 'Playfair Display, serif',
-                            fontSize: '1.75rem',
-                            fontWeight: 700,
-                            color: '#5D2E0F',
-                            marginBottom: '1.5rem',
-                            textAlign: 'center'
-                          }}>Educator Spotlight - Part 2</h3>
-                          
-                          <div className="space-y-4">
                             {/* Education & Achievements */}
-                            <div className="p-4 rounded-lg"
+                            <div className="p-3 rounded-lg"
                                  style={{
                                    backgroundColor: 'rgba(255, 248, 230, 0.9)',
                                    border: '1px solid rgba(139, 69, 19, 0.3)'
                                  }}>
                               <h5 style={{ 
                                 fontFamily: 'Playfair Display, serif',
-                                fontSize: '1.1rem',
+                                fontSize: '1.3rem',
                                 fontWeight: 600,
                                 color: '#5D2E0F',
                                 marginBottom: '0.75rem'
@@ -871,36 +848,24 @@ export default function Module() {
                                 fontFamily: 'serif',
                                 color: '#8B4513',
                                 lineHeight: '1.6',
-                                fontSize: '0.9rem',
-                                marginBottom: '1rem'
+                                fontSize: '1rem',
+                                marginBottom: '0.5rem'
                               }}>
-                                Dr. Hardin-Bartley holds an undergraduate degree in elementary education and special education from Harris-Stowe State University, 
-                                an M.A. in Education Administration from Saint Louis University, and a Ph.D. in Educational Leadership and 
-                                Policy Studies from the University of Missouri-St. Louis.
-                              </p>
-                              <p style={{ 
-                                fontFamily: 'serif',
-                                color: '#8B4513',
-                                lineHeight: '1.6',
-                                fontSize: '0.9rem'
-                              }}>
-                                She is a regional and national speaker on integrating health and well-being, student equity, 
-                                restorative practices, and student voice in the school community. She was a principal writer on state guidelines 
-                                for trauma-informed schools through the Missouri Department of Elementary and Secondary Education. She received 
-                                the New Superintendent of the Year award by the Missouri Association of School Administrators.
+                                Dr. Hardin-Bartley holds degrees from Harris-Stowe State University, Saint Louis University, and University of Missouri-St. Louis.
+                                She is a regional and national speaker on student equity, restorative practices, and student voice in the school community.
                               </p>
                             </div>
                             
                             {/* Connection to Module */}
-                            <div className="p-4 rounded-lg"
+                            <div className="p-3 rounded-lg"
                                  style={{
                                    backgroundColor: 'rgba(139, 69, 19, 0.05)',
                                    border: '1px solid rgba(139, 69, 19, 0.3)'
                                  }}>
                               <h5 style={{ 
                                 fontFamily: 'Playfair Display, serif',
-                                fontSize: '1.1rem',
-                                fontWeight: 600,
+                                fontSize: '1.3rem',
+                                fontWeight: 700,
                                 color: '#5D2E0F',
                                 marginBottom: '0.75rem'
                               }}>Why Dr. Hardin-Bartley for This Module</h5>
@@ -908,19 +873,17 @@ export default function Module() {
                                 fontFamily: 'serif',
                                 color: '#8B4513',
                                 lineHeight: '1.6',
-                                fontSize: '0.9rem'
+                                fontSize: '1rem'
                               }}>
                                 Dr. Hardin-Bartley exemplifies the self-awareness principles central to this module. Her leadership journey 
                                 from growing up in north St. Louis to becoming a superintendent demonstrates deep personal reflection and 
                                 understanding of how one's background shapes leadership perspective. Her advocacy for trauma-informed practices 
-                                requires exceptional self-awareness to recognize how personal and collective trauma impacts educational environments. 
-                                By integrating student voice and equity into every decision, she models how self-aware leaders use their 
-                                understanding of themselves to create inclusive spaces where all stakeholders can thrive.
+                                requires exceptional self-awareness to recognize how personal and collective trauma impacts educational environments.
                               </p>
                             </div>
                             
                             {/* Video Link */}
-                            <div className="text-center p-4 rounded-lg"
+                            <div className="text-center p-3 rounded-lg"
                                  style={{
                                    backgroundColor: 'rgba(255, 248, 230, 0.9)',
                                    border: '2px solid #8B4513'
@@ -928,14 +891,14 @@ export default function Module() {
                               <p style={{ 
                                 fontFamily: 'serif',
                                 color: '#8B4513',
-                                marginBottom: '1rem',
+                                marginBottom: '0.75rem',
                                 fontSize: '0.95rem'
                               }}>Watch Dr. Hardin-Bartley discuss educational leadership:</p>
                               <a 
                                 href="https://youtu.be/fytMEuJsDaQ?feature=shared" 
                                 target="_blank" 
                                 rel="noopener noreferrer"
-                                className="inline-block px-6 py-3 rounded-lg transition-all hover:scale-105 hover:brightness-110"
+                                className="inline-block px-4 py-2 rounded-lg transition-all hover:scale-105 hover:brightness-110"
                                 style={{
                                   backgroundColor: '#8B4513',
                                   color: '#FFF8E6',
@@ -944,7 +907,7 @@ export default function Module() {
                                   textDecoration: 'none',
                                   border: '2px solid #5D2E0F',
                                   boxShadow: '0 4px 8px rgba(139, 69, 19, 0.3)',
-                                  fontSize: '1rem'
+                                  fontSize: '0.95rem'
                                 }}
                               >
                                 🎬 Watch Video
@@ -952,30 +915,12 @@ export default function Module() {
                               <p style={{ 
                                 fontFamily: 'serif',
                                 color: '#8B4513',
-                                fontSize: '0.8rem',
+                                fontSize: '0.75rem',
                                 fontStyle: 'italic',
                                 marginTop: '0.5rem'
                               }}>Opens in new tab</p>
                             </div>
                             
-                            {/* Citation */}
-                            <div className="text-center p-2">
-                              <p style={{ 
-                                fontFamily: 'serif',
-                                color: '#8B4513',
-                                fontSize: '0.75rem',
-                                fontStyle: 'italic'
-                              }}>
-                                Source: <a 
-                                  href="https://www.macnjake.com/consultant/dr-sharonica-hardin/" 
-                                  target="_blank" 
-                                  rel="noopener noreferrer"
-                                  style={{ color: '#8B4513', textDecoration: 'underline' }}
-                                >
-                                  McPherson & Jacobson L.L.C.
-                                </a>
-                              </p>
-                            </div>
                           </div>
                         </div>
                       </div>
