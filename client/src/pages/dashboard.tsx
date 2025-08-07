@@ -203,7 +203,7 @@ export default function Dashboard() {
                  style={{ 
                    top: '50%',
                    right: 'clamp(-1rem, -8%, -0.5rem)',
-                   transform: 'translateY(-50%)'
+                   transform: 'translateY(calc(-50% - 10px))'
                  }}>
               <Link href="/unit/east">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
@@ -279,7 +279,7 @@ export default function Dashboard() {
                  style={{ 
                    top: '50%',
                    left: 'clamp(-1rem, -8%, -0.5rem)',
-                   transform: 'translateY(-50%)'
+                   transform: 'translateY(calc(-50% - 10px))'
                  }}>
               <Link href="/unit/west">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
