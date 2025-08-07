@@ -829,20 +829,7 @@ export default function Module() {
                               </p>
                             </div>
                             
-                            <div className="text-center p-3 rounded-lg"
-                                 style={{
-                                   backgroundColor: 'rgba(139, 69, 19, 0.05)',
-                                   border: '1px solid rgba(139, 69, 19, 0.2)'
-                                 }}>
-                              <p style={{ 
-                                fontFamily: 'serif',
-                                color: '#8B4513',
-                                fontSize: '1rem',
-                                fontStyle: 'italic'
-                              }}>
-                                Continue to Part 2 to learn more about Dr. Hardin-Bartley's educational philosophy and leadership approach.
-                              </p>
-                            </div>
+                            
                           </div>
                         </div>
                       </div>
