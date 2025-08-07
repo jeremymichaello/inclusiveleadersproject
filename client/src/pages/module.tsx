@@ -759,9 +759,6 @@ export default function Module() {
                           {(() => {
                             try {
                               let content = null;
-                              console.log('Module data:', module);
-                              console.log('Module content:', module?.content);
-                              console.log('Module content type:', typeof module?.content);
                               
                               if (module?.content) {
                                 // Handle both string and object content
@@ -772,19 +769,7 @@ export default function Module() {
                                 }
                               }
                               
-                              console.log('Parsed content:', content);
-                              
                               if (content && content.videoUrl && content.videoTitle) {
-                                // Convert YouTube watch URLs to embed URLs
-                                let embedUrl = content.videoUrl;
-                                if (content.videoUrl.includes('youtube.com/watch?v=')) {
-                                  const videoId = content.videoUrl.split('v=')[1].split('&')[0];
-                                  embedUrl = `https://www.youtube.com/embed/${videoId}`;
-                                } else if (content.videoUrl.includes('ted.com/talks/')) {
-                                  // For TED talks, we'll link directly since they don't always embed well
-                                  embedUrl = null;
-                                }
-                                
                                 return (
                                   <div className="space-y-4">
                                     {/* Presenter Name */}
@@ -797,48 +782,48 @@ export default function Module() {
                                       marginBottom: '1rem'
                                     }}>{content.videoTitle}</h4>
                                     
-                                    {/* Video Embed or Link */}
-                                    {embedUrl ? (
-                                      <div className="relative w-full" style={{ paddingBottom: '56.25%', height: 0 }}>
-                                        <iframe 
-                                          src={embedUrl}
-                                          title={content.videoTitle}
-                                          className="absolute top-0 left-0 w-full h-full rounded-lg"
-                                          frameBorder="0"
-                                          allowFullScreen
-                                          style={{ border: '3px solid #8B4513' }}
-                                        />
-                                      </div>
-                                    ) : (
-                                      <div className="text-center p-6 rounded-lg"
-                                           style={{
-                                             backgroundColor: 'rgba(255, 248, 230, 0.9)',
-                                             border: '2px solid #8B4513'
-                                           }}>
-                                        <p style={{ 
-                                          fontFamily: 'serif',
-                                          color: '#8B4513',
-                                          marginBottom: '1rem'
-                                        }}>Watch this presentation:</p>
-                                        <a 
-                                          href={content.videoUrl} 
-                                          target="_blank" 
-                                          rel="noopener noreferrer"
-                                          className="inline-block px-6 py-3 rounded-lg transition-all hover:scale-105"
-                                          style={{
-                                            backgroundColor: '#8B4513',
-                                            color: '#FFF8E6',
-                                            fontFamily: 'Playfair Display, serif',
-                                            fontWeight: 600,
-                                            textDecoration: 'none',
-                                            border: '2px solid #5D2E0F',
-                                            boxShadow: '0 4px 8px rgba(139, 69, 19, 0.3)'
-                                          }}
-                                        >
-                                          Watch Video →
-                                        </a>
-                                      </div>
-                                    )}
+                                    {/* Video Link Button - Always use direct links for better compatibility */}
+                                    <div className="text-center p-6 rounded-lg"
+                                         style={{
+                                           backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                                           border: '2px solid #8B4513'
+                                         }}>
+                                      <p style={{ 
+                                        fontFamily: 'serif',
+                                        color: '#8B4513',
+                                        marginBottom: '1rem',
+                                        fontSize: '1rem'
+                                      }}>Click to watch this presentation:</p>
+                                      <a 
+                                        href={content.videoUrl} 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        className="inline-block px-8 py-4 rounded-lg transition-all hover:scale-105 hover:brightness-110"
+                                        style={{
+                                          backgroundColor: '#8B4513',
+                                          color: '#FFF8E6',
+                                          fontFamily: 'Playfair Display, serif',
+                                          fontWeight: 600,
+                                          textDecoration: 'none',
+                                          border: '3px solid #5D2E0F',
+                                          boxShadow: '0 6px 12px rgba(139, 69, 19, 0.4)',
+                                          fontSize: '1.1rem',
+                                          display: 'flex',
+                                          alignItems: 'center',
+                                          justifyContent: 'center',
+                                          gap: '0.5rem'
+                                        }}
+                                      >
+                                        🎬 Watch Video
+                                      </a>
+                                      <p style={{ 
+                                        fontFamily: 'serif',
+                                        color: '#8B4513',
+                                        fontSize: '0.85rem',
+                                        fontStyle: 'italic',
+                                        marginTop: '0.5rem'
+                                      }}>Opens in new tab</p>
+                                    </div>
                                     
                                     <div className="p-4 rounded-lg"
                                          style={{
