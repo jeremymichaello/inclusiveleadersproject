@@ -228,14 +228,6 @@ Inclusive Leaders Project - Module ${module.id}
               moduleId={module.id} 
             />
           )}
-
-          {/* Educator Spotlight */}
-          {moduleContent?.educator && (
-            <EducatorSpotlightCard 
-              educator={moduleContent.educator} 
-              moduleId={module.id} 
-            />
-          )}
           
           {/* Module Overview Card with Edgar Schein Video */}
           <Card className="content-card border-orange-400/20">
