@@ -414,7 +414,7 @@ export default function Module() {
         ref={containerRef}
         className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide relative"
         style={{
-          height: 'calc(100vh - 180px)',
+          height: 'calc(100vh - clamp(140px, 20vw, 180px))',
           scrollBehavior: 'smooth',
           perspective: '2000px',
           perspectiveOrigin: 'center center'

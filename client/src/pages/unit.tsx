@@ -261,7 +261,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
         ref={containerRef}
         className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide relative"
         style={{
-          height: 'calc(100vh - 240px)',
+          height: 'calc(100vh - clamp(180px, 25vw, 240px))',
           scrollBehavior: 'smooth',
           perspective: '2000px',
           perspectiveOrigin: 'center center'

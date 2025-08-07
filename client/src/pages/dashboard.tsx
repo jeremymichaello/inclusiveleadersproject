@@ -112,7 +112,7 @@ export default function Dashboard() {
                }}>
             {/* Center - Compass Rose Star */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
-                 style={{ transform: 'translateY(-0.5in)' }}>
+                 style={{ transform: 'translateY(clamp(-2rem, -8vh, -1rem))' }}>
               <img 
                 src={compassRoseImage} 
                 alt="SSD Compass Rose" 
@@ -125,7 +125,7 @@ export default function Dashboard() {
 
             {/* ILP Logo in Center - Glowing Medallion */}
             <div className="absolute inset-0 flex items-center justify-center z-20"
-                 style={{ transform: 'translateY(-0.5in)' }}>
+                 style={{ transform: 'translateY(clamp(-2rem, -8vh, -1rem))' }}>
               <Link href="/help">
                 <button className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-full relative"
                         style={{ padding: 'clamp(0.25rem, 0.5vw, 0.5rem)' }}>
