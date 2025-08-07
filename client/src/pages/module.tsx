@@ -758,7 +758,22 @@ export default function Module() {
                           {/* Display Video Content */}
                           {(() => {
                             try {
-                              const content = module?.content ? JSON.parse(module.content) : null;
+                              let content = null;
+                              console.log('Module data:', module);
+                              console.log('Module content:', module?.content);
+                              console.log('Module content type:', typeof module?.content);
+                              
+                              if (module?.content) {
+                                // Handle both string and object content
+                                if (typeof module.content === 'string') {
+                                  content = JSON.parse(module.content);
+                                } else {
+                                  content = module.content;
+                                }
+                              }
+                              
+                              console.log('Parsed content:', content);
+                              
                               if (content && content.videoUrl && content.videoTitle) {
                                 // Convert YouTube watch URLs to embed URLs
                                 let embedUrl = content.videoUrl;
