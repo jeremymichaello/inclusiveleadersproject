@@ -46,11 +46,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const loginMutation = useMutation({
     mutationFn: async (credentials: LoginData) => {
-      const res = await apiRequest("/api/login", {
+      return await apiRequest("/api/login", {
         method: "POST",
         body: JSON.stringify(credentials),
       });
-      return await res.json();
     },
     onSuccess: (user: User) => {
       queryClient.setQueryData(["/api/user"], user);
@@ -78,11 +77,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const registerMutation = useMutation({
     mutationFn: async (credentials: RegisterData) => {
-      const res = await apiRequest("/api/register", {
+      return await apiRequest("/api/register", {
         method: "POST",
         body: JSON.stringify(credentials),
       });
-      return await res.json();
     },
     onSuccess: (user: User) => {
       queryClient.setQueryData(["/api/user"], user);
@@ -148,8 +146,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
+  if (context === null || context === undefined) {
+    throw new Error("useAuth must be used within an AuthProvider. Make sure AuthProvider is wrapping your component.");
   }
+  return context;
+}
+
+// Alternative safe version for components that need to handle potential null context
+export function useAuthSafe() {
+  const context = useContext(AuthContext);
   return context;
 }
