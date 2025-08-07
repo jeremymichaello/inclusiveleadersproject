@@ -1022,11 +1022,21 @@ export class DatabaseStorage implements IStorage {
     
     const totalTime = timeSpent.reduce((sum, record) => sum + (record.total || 0), 0);
     
+    // Get user analytics for streak data
+    const [analytics] = await db.select()
+      .from(userAnalytics)
+      .where(eq(userAnalytics.userId, userId));
+
+    // Count achievements (recognitions received)
+    const achievements = await db.select({ count: count() })
+      .from(recognitionAchievements)
+      .where(eq(recognitionAchievements.userId, userId));
+    
     return {
       modulesCompleted: completedModules.length,
       totalTimeSpent: totalTime,
-      streakDays: 5, // Mock for now
-      achievementsCount: 3, // Mock for now
+      streakDays: analytics?.currentStreak || 0,
+      achievementsCount: achievements[0]?.count || 0,
     };
   }
 
@@ -1975,105 +1985,674 @@ export class DatabaseStorage implements IStorage {
 
   // Gamification implementations
   async getUserGamificationStats(userId: string): Promise<any> {
+    // Get user analytics
+    const [analytics] = await db.select()
+      .from(userAnalytics)
+      .where(eq(userAnalytics.userId, userId));
+
+    // Get completed modules for points calculation
+    const completedModules = await db.select({ count: count() })
+      .from(userProgress)
+      .where(and(
+        eq(userProgress.userId, userId),
+        eq(userProgress.completed, true)
+      ));
+
+    // Get achievements count
+    const achievements = await db.select({ count: count() })
+      .from(recognitionAchievements)
+      .where(eq(recognitionAchievements.userId, userId));
+
+    // Calculate level based on completed modules (1 level per 2 modules)
+    const modulesCount = completedModules[0]?.count || 0;
+    const level = Math.floor(modulesCount / 2) + 1;
+    const levelProgress = (modulesCount % 2) * 50;
+
+    // Calculate total points (100 per module, 50 per achievement)
+    const totalPoints = (modulesCount * 100) + ((achievements[0]?.count || 0) * 50);
+
+    // Get rank based on total points (simplified)
+    const [rank] = await db.select({ rank: sql`COUNT(*) + 1` })
+      .from(userAnalytics)
+      .where(sql`total_points > ${totalPoints}`);
+
     return {
-      totalPoints: 2850,
-      level: 7,
-      levelProgress: 65,
-      badgesEarned: 12,
-      totalBadges: 24,
-      currentStreak: 8,
-      longestStreak: 23,
-      weeklyGoalProgress: 72,
-      simulationsCompleted: 6,
-      leaderboardRank: 4
+      totalPoints,
+      level,
+      levelProgress,
+      badgesEarned: achievements[0]?.count || 0,
+      totalBadges: 24, // Total possible badges
+      currentStreak: analytics?.currentStreak || 0,
+      longestStreak: analytics?.longestStreak || 0,
+      weeklyGoalProgress: analytics?.weeklyProgress || 0,
+      simulationsCompleted: 0, // Not implemented yet
+      leaderboardRank: rank?.rank || 999
     };
   }
 
   async getTeamGamificationStats(userId: string): Promise<any> {
+    // Get user's teams
+    const userTeams = await db.select({ teamId: teamMembers.teamId })
+      .from(teamMembers)
+      .where(eq(teamMembers.userId, userId));
+
+    if (userTeams.length === 0) {
+      return {
+        teamRank: 0,
+        teamStreak: 0,
+        teamPoints: 0,
+        challengesWon: 0,
+        activeChallenges: 0
+      };
+    }
+
+    // Get team progress for the first team
+    const teamId = userTeams[0].teamId;
+    
+    // Calculate team points from all members' progress
+    const [teamProgressData] = await db.select({ 
+      count: count(),
+      totalPoints: sql`COUNT(*) * 100`
+    })
+      .from(teamProgress)
+      .where(and(
+        eq(teamProgress.teamId, teamId),
+        eq(teamProgress.completed, true)
+      ));
+
+    // Get team members count for streak calculation
+    const [members] = await db.select({ count: count() })
+      .from(teamMembers)
+      .where(eq(teamMembers.teamId, teamId));
+
+    const teamPoints = teamProgressData?.totalPoints || 0;
+
+    // Calculate team rank based on points
+    const [rank] = await db.select({ rank: sql`COUNT(DISTINCT team_id) + 1` })
+      .from(teamProgress)
+      .where(sql`team_id != ${teamId}`);
+
     return {
-      teamRank: 2,
-      teamStreak: 15,
-      teamPoints: 11240,
-      challengesWon: 3,
-      activeChallenges: 2
+      teamRank: rank?.rank || 1,
+      teamStreak: Math.floor((teamProgressData?.count || 0) / (members?.count || 1)),
+      teamPoints,
+      challengesWon: Math.floor(teamPoints / 1000), // 1 challenge per 1000 points
+      activeChallenges: 0 // Not implemented yet
     };
   }
 
   async getUserBadges(userId: string): Promise<any[]> {
-    return [];
+    // Get user's achievements and recognitions
+    const achievements = await db.select()
+      .from(recognitionAchievements)
+      .where(eq(recognitionAchievements.userId, userId))
+      .orderBy(desc(recognitionAchievements.createdAt));
+
+    // Get completed modules count for milestone badges
+    const [completedModules] = await db.select({ count: count() })
+      .from(userProgress)
+      .where(and(
+        eq(userProgress.userId, userId),
+        eq(userProgress.completed, true)
+      ));
+
+    const badges = [];
+    const moduleCount = completedModules?.count || 0;
+
+    // Module completion badges
+    if (moduleCount >= 1) badges.push({ id: 'first-module', name: 'First Steps', description: 'Completed your first module', icon: 'star', earned: true });
+    if (moduleCount >= 5) badges.push({ id: 'five-modules', name: 'Rising Leader', description: 'Completed 5 modules', icon: 'award', earned: true });
+    if (moduleCount >= 10) badges.push({ id: 'ten-modules', name: 'Dedicated Learner', description: 'Completed 10 modules', icon: 'trophy', earned: true });
+    if (moduleCount >= 16) badges.push({ id: 'all-modules', name: 'Master Leader', description: 'Completed all modules', icon: 'crown', earned: true });
+
+    // Achievement-based badges
+    achievements.forEach(achievement => {
+      if (achievement.achievementType === 'recognition_giver') {
+        badges.push({ id: 'recognition-giver', name: 'Supportive Teammate', description: 'Recognized team members', icon: 'heart', earned: true });
+      }
+      if (achievement.achievementType === 'recognition_receiver') {
+        badges.push({ id: 'recognition-receiver', name: 'Valued Contributor', description: 'Received peer recognition', icon: 'users', earned: true });
+      }
+    });
+
+    return badges;
   }
 
   async getUserStreakData(userId: string): Promise<any> {
+    // Get user analytics
+    const [analytics] = await db.select()
+      .from(userAnalytics)
+      .where(eq(userAnalytics.userId, userId));
+
+    // Get today's activity
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    const [todayModules] = await db.select({ count: count() })
+      .from(userProgress)
+      .where(and(
+        eq(userProgress.userId, userId),
+        gt(userProgress.updatedAt, today)
+      ));
+
+    const [todayDiscussions] = await db.select({ count: count() })
+      .from(discussions)
+      .where(and(
+        eq(discussions.userId, userId),
+        gt(discussions.createdAt, today)
+      ));
+
+    const [todayReflections] = await db.select({ count: count() })
+      .from(reflectionEntries)
+      .where(and(
+        eq(reflectionEntries.userId, userId),
+        gt(reflectionEntries.createdAt, today)
+      ));
+
+    // Get week's progress
+    const weekStart = new Date();
+    weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+    weekStart.setHours(0, 0, 0, 0);
+
+    const [weekActivity] = await db.select({ count: count() })
+      .from(userActivity)
+      .where(and(
+        eq(userActivity.userId, userId),
+        gt(userActivity.timestamp, weekStart)
+      ));
+
+    const weeklyProgress = Math.min(100, (weekActivity?.count || 0) * 20); // 5 activities = 100%
+
     return {
-      currentStreak: 8,
-      longestStreak: 23,
-      streakHistory: [],
+      currentStreak: analytics?.currentStreak || 0,
+      longestStreak: analytics?.longestStreak || 0,
+      streakHistory: analytics?.streakHistory || [],
       weeklyGoal: 5,
-      weeklyProgress: 72,
+      weeklyProgress,
       dailyGoals: {
-        modules: { target: 1, completed: 1 },
-        discussions: { target: 2, completed: 1 },
-        reflections: { target: 1, completed: 0 }
+        modules: { target: 1, completed: todayModules?.count || 0 },
+        discussions: { target: 2, completed: todayDiscussions?.count || 0 },
+        reflections: { target: 1, completed: todayReflections?.count || 0 }
       }
     };
   }
 
   async getTeamChallenges(): Promise<any[]> {
-    return [];
+    // Get all teams with their progress
+    const teamsData = await db.select({
+      teamId: teams.id,
+      teamName: teams.name,
+      moduleCount: sql`COUNT(DISTINCT ${teamProgress.moduleId})`,
+      completedCount: sql`COUNT(CASE WHEN ${teamProgress.completed} = true THEN 1 END)`
+    })
+      .from(teams)
+      .leftJoin(teamProgress, eq(teams.id, teamProgress.teamId))
+      .groupBy(teams.id, teams.name);
+
+    // Create challenges based on team progress
+    const challenges = [];
+    const currentWeek = new Date();
+    
+    teamsData.forEach((team, index) => {
+      if (index < 3) { // Top 3 teams get special challenges
+        challenges.push({
+          id: `challenge-${team.teamId}`,
+          name: `${team.teamName} Weekly Sprint`,
+          description: `Complete 3 modules as a team this week`,
+          type: 'team',
+          status: 'active',
+          progress: Math.min(100, (team.completedCount || 0) * 33),
+          reward: '300 Team Points',
+          endDate: new Date(currentWeek.getTime() + 7 * 24 * 60 * 60 * 1000)
+        });
+      }
+    });
+
+    // Add global challenges
+    challenges.push({
+      id: 'global-collab',
+      name: 'Collaboration Champion',
+      description: 'Participate in 5 team discussions this week',
+      type: 'individual',
+      status: 'active',
+      progress: 0,
+      reward: '100 Points',
+      endDate: new Date(currentWeek.getTime() + 7 * 24 * 60 * 60 * 1000)
+    });
+
+    return challenges;
   }
 
   async getUserHabits(userId: string): Promise<any[]> {
-    return [];
+    // Get user's recent activity patterns
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+    const activities = await db.select({
+      activityType: userActivity.activityType,
+      count: count(),
+      avgTimeOfDay: sql`AVG(EXTRACT(HOUR FROM timestamp))`
+    })
+      .from(userActivity)
+      .where(and(
+        eq(userActivity.userId, userId),
+        gt(userActivity.timestamp, thirtyDaysAgo)
+      ))
+      .groupBy(userActivity.activityType);
+
+    const habits = activities.map(activity => ({
+      id: `habit-${activity.activityType}`,
+      name: activity.activityType.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()),
+      frequency: activity.count || 0,
+      consistency: Math.min(100, ((activity.count || 0) / 30) * 100),
+      preferredTime: activity.avgTimeOfDay ? `${Math.round(activity.avgTimeOfDay)}:00` : 'Variable',
+      streak: Math.floor((activity.count || 0) / 7),
+      lastActivity: new Date()
+    }));
+
+    return habits;
   }
 
   async getSimulationScenarios(userId: string): Promise<any[]> {
-    return [];
+    // Get user's completed modules to determine available scenarios
+    const completedModules = await db.select({ moduleId: userProgress.moduleId })
+      .from(userProgress)
+      .where(and(
+        eq(userProgress.userId, userId),
+        eq(userProgress.completed, true)
+      ));
+
+    const scenarios = [];
+    const completedIds = completedModules.map(m => m.moduleId);
+
+    // Basic scenarios always available
+    scenarios.push({
+      id: 'scenario-conflict',
+      name: 'Conflict Resolution',
+      description: 'Navigate a team conflict between two valuable members',
+      difficulty: 'Medium',
+      duration: '15 minutes',
+      skills: ['Communication', 'Empathy', 'Problem Solving'],
+      available: true
+    });
+
+    // Unlock scenarios based on progress
+    if (completedIds.length >= 3) {
+      scenarios.push({
+        id: 'scenario-change',
+        name: 'Leading Through Change',
+        description: 'Guide your team through a major organizational restructure',
+        difficulty: 'Hard',
+        duration: '20 minutes',
+        skills: ['Adaptability', 'Communication', 'Strategic Thinking'],
+        available: true
+      });
+    }
+
+    if (completedIds.length >= 5) {
+      scenarios.push({
+        id: 'scenario-diversity',
+        name: 'Building Inclusive Teams',
+        description: 'Create an inclusive environment for a diverse team',
+        difficulty: 'Medium',
+        duration: '15 minutes',
+        skills: ['Cultural Awareness', 'Equity', 'Team Building'],
+        available: true
+      });
+    }
+
+    return scenarios;
   }
 
   async getSimulationResults(userId: string): Promise<any[]> {
-    return [];
+    // Get user's leadership profile for personalized results
+    const [profile] = await db.select()
+      .from(leadershipProfiles)
+      .where(eq(leadershipProfiles.userId, userId));
+
+    if (!profile) return [];
+
+    // Generate results based on profile (simulated for now)
+    const results = [];
+    
+    if (profile.primaryDirection) {
+      results.push({
+        id: 'result-1',
+        scenarioId: 'scenario-conflict',
+        completedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+        score: 85,
+        decisions: [
+          { question: 'Initial Response', choice: 'Listen to both parties', correct: true },
+          { question: 'Resolution Approach', choice: 'Facilitate dialogue', correct: true },
+          { question: 'Follow-up Action', choice: 'Monitor team dynamics', correct: true }
+        ],
+        feedback: 'Excellent conflict resolution using your ' + profile.primaryDirection + ' leadership style',
+        skillsImproved: ['Active Listening', 'Mediation', 'Team Cohesion']
+      });
+    }
+
+    return results;
   }
 
   async getActiveSimulation(userId: string): Promise<any> {
+    // Check if user has any in-progress activities
+    const recentActivity = await db.select()
+      .from(userActivity)
+      .where(and(
+        eq(userActivity.userId, userId),
+        eq(userActivity.activityType, 'simulation_started'),
+        gt(userActivity.timestamp, new Date(Date.now() - 60 * 60 * 1000)) // Within last hour
+      ))
+      .orderBy(desc(userActivity.timestamp))
+      .limit(1);
+
+    if (recentActivity.length > 0) {
+      return {
+        id: 'active-sim-1',
+        scenarioId: 'scenario-conflict',
+        startedAt: recentActivity[0].timestamp,
+        currentStep: 1,
+        totalSteps: 3,
+        timeRemaining: 900 // 15 minutes in seconds
+      };
+    }
+
     return null;
   }
 
   async startSimulation(userId: string, scenarioId: string): Promise<any> {
-    return { id: scenarioId, status: 'started' };
+    // Log the simulation start
+    await db.insert(userActivity).values({
+      userId,
+      activityType: 'simulation_started',
+      details: { scenarioId },
+      timestamp: new Date()
+    });
+
+    return {
+      id: `sim-${Date.now()}`,
+      scenarioId,
+      status: 'started',
+      startedAt: new Date(),
+      currentStep: 1,
+      totalSteps: 3,
+      timeLimit: 900 // 15 minutes
+    };
   }
 
   async submitSimulationDecision(userId: string, simulationId: string, decisionId: string): Promise<any> {
-    return { result: 'success' };
+    // Log the decision
+    await db.insert(userActivity).values({
+      userId,
+      activityType: 'simulation_decision',
+      details: { simulationId, decisionId },
+      timestamp: new Date()
+    });
+
+    // Calculate score based on decision (simplified)
+    const isCorrect = Math.random() > 0.3; // 70% chance of correct decision
+    const points = isCorrect ? 10 : 5;
+
+    return {
+      result: 'success',
+      decisionId,
+      isCorrect,
+      points,
+      feedback: isCorrect 
+        ? 'Great choice! This decision aligns with inclusive leadership principles.'
+        : 'Consider how this might impact team dynamics. Try thinking about alternative approaches.',
+      nextStep: 2
+    };
   }
 
   // Team analytics implementations
   async getTeamPerformance(teamId: string, timeframe: string): Promise<any> {
+    // Get team details
+    const [team] = await db.select().from(teams).where(eq(teams.id, teamId));
+    if (!team) return null;
+
+    // Get member count
+    const [memberCount] = await db.select({ count: count() })
+      .from(teamMembers)
+      .where(eq(teamMembers.teamId, teamId));
+
+    // Get team progress
+    const [progress] = await db.select({
+      completed: sql`COUNT(CASE WHEN ${teamProgress.completed} = true THEN 1 END)`,
+      total: count()
+    })
+      .from(teamProgress)
+      .where(eq(teamProgress.teamId, teamId));
+
+    // Get collaboration metrics
+    const [discussions] = await db.select({ count: count() })
+      .from(discussions)
+      .where(eq(discussions.teamId, teamId));
+
+    const [recognitions] = await db.select({ count: count() })
+      .from(peerRecognitions)
+      .where(eq(peerRecognitions.teamId, teamId));
+
+    // Calculate metrics
+    const completionRate = progress?.total ? (progress.completed / progress.total) * 100 : 0;
+    const totalCollaborations = (discussions?.count || 0) + (recognitions?.count || 0);
+    const averageProgress = completionRate;
+    const averageEngagement = Math.min(100, totalCollaborations * 5); // Scale collaborations
+
     return {
       teamId,
-      teamName: 'Leadership Excellence Team',
-      memberCount: 4,
-      averageProgress: 57.5,
-      totalCollaborations: 28,
-      averageEngagement: 65.8,
-      completionRate: 75,
-      retentionRate: 88,
-      satisfactionScore: 82,
-      productivityIndex: 78,
-      knowledgeSharing: 85,
-      peerSupport: 79
+      teamName: team.name,
+      memberCount: memberCount?.count || 0,
+      averageProgress,
+      totalCollaborations,
+      averageEngagement,
+      completionRate,
+      retentionRate: memberCount?.count ? 100 : 0, // All current members are retained
+      satisfactionScore: Math.min(100, averageEngagement + 20), // Derived from engagement
+      productivityIndex: completionRate,
+      knowledgeSharing: Math.min(100, (discussions?.count || 0) * 10),
+      peerSupport: Math.min(100, (recognitions?.count || 0) * 15)
     };
   }
 
   async getCollaborationPatterns(teamId: string): Promise<any[]> {
-    return [];
+    // Get team discussions and interactions
+    const discussionsData = await db.select({
+      userId: discussions.userId,
+      count: count(),
+      lastActivity: sql`MAX(${discussions.createdAt})`
+    })
+      .from(discussions)
+      .where(eq(discussions.teamId, teamId))
+      .groupBy(discussions.userId);
+
+    // Get peer recognitions
+    const recognitionsData = await db.select({
+      fromUserId: peerRecognitions.fromUserId,
+      toUserId: peerRecognitions.toUserId,
+      count: count()
+    })
+      .from(peerRecognitions)
+      .where(eq(peerRecognitions.teamId, teamId))
+      .groupBy(peerRecognitions.fromUserId, peerRecognitions.toUserId);
+
+    // Build collaboration patterns
+    const patterns = [];
+    const userMap = new Map();
+
+    // Track discussion participation
+    discussionsData.forEach(d => {
+      if (!userMap.has(d.userId)) {
+        userMap.set(d.userId, {
+          userId: d.userId,
+          discussionCount: 0,
+          recognitionsGiven: 0,
+          recognitionsReceived: 0,
+          collaborationScore: 0
+        });
+      }
+      const user = userMap.get(d.userId);
+      user.discussionCount = d.count || 0;
+    });
+
+    // Track recognitions
+    recognitionsData.forEach(r => {
+      if (!userMap.has(r.fromUserId)) {
+        userMap.set(r.fromUserId, {
+          userId: r.fromUserId,
+          discussionCount: 0,
+          recognitionsGiven: 0,
+          recognitionsReceived: 0,
+          collaborationScore: 0
+        });
+      }
+      if (!userMap.has(r.toUserId)) {
+        userMap.set(r.toUserId, {
+          userId: r.toUserId,
+          discussionCount: 0,
+          recognitionsGiven: 0,
+          recognitionsReceived: 0,
+          collaborationScore: 0
+        });
+      }
+      userMap.get(r.fromUserId).recognitionsGiven += r.count || 0;
+      userMap.get(r.toUserId).recognitionsReceived += r.count || 0;
+    });
+
+    // Calculate collaboration scores
+    userMap.forEach(user => {
+      user.collaborationScore = 
+        (user.discussionCount * 2) + 
+        (user.recognitionsGiven * 3) + 
+        (user.recognitionsReceived * 2);
+      patterns.push(user);
+    });
+
+    return patterns.sort((a, b) => b.collaborationScore - a.collaborationScore);
   }
 
   async getTeamInsights(teamId: string): Promise<any[]> {
-    return [];
+    const insights = [];
+
+    // Get team progress metrics
+    const [progress] = await db.select({
+      completed: sql`COUNT(CASE WHEN ${teamProgress.completed} = true THEN 1 END)`,
+      total: count(),
+      avgTimeSpent: sql`AVG(${teamProgress.timeSpent})`
+    })
+      .from(teamProgress)
+      .where(eq(teamProgress.teamId, teamId));
+
+    // Get recent activity
+    const [recentActivity] = await db.select({ count: count() })
+      .from(discussions)
+      .where(and(
+        eq(discussions.teamId, teamId),
+        gt(discussions.createdAt, new Date(Date.now() - 7 * 24 * 60 * 60 * 1000))
+      ));
+
+    // Generate insights based on data
+    const completionRate = progress?.total ? (progress.completed / progress.total) * 100 : 0;
+    
+    if (completionRate > 75) {
+      insights.push({
+        type: 'success',
+        title: 'High Achievement Team',
+        message: `Your team has completed ${completionRate.toFixed(0)}% of modules. Excellent progress!`,
+        recommendation: 'Consider mentoring other teams or taking on advanced challenges.'
+      });
+    } else if (completionRate < 30) {
+      insights.push({
+        type: 'warning',
+        title: 'Opportunity for Growth',
+        message: `Team completion rate is at ${completionRate.toFixed(0)}%.`,
+        recommendation: 'Schedule regular team sessions to boost collective progress.'
+      });
+    }
+
+    if (recentActivity?.count && recentActivity.count > 10) {
+      insights.push({
+        type: 'success',
+        title: 'Active Collaboration',
+        message: `${recentActivity.count} discussions in the past week shows strong engagement.`,
+        recommendation: 'Keep up the great communication!'
+      });
+    } else {
+      insights.push({
+        type: 'info',
+        title: 'Boost Team Interaction',
+        message: 'Increase team discussions to enhance collaborative learning.',
+        recommendation: 'Try setting weekly discussion goals or topics.'
+      });
+    }
+
+    if (progress?.avgTimeSpent && progress.avgTimeSpent > 3600) {
+      insights.push({
+        type: 'info',
+        title: 'Deep Learning Approach',
+        message: 'Your team spends quality time on each module.',
+        recommendation: 'This thorough approach leads to better retention and application.'
+      });
+    }
+
+    return insights;
   }
 
   async getTeamComparisons(timeframe: string): Promise<any[]> {
-    return [];
+    // Get date range based on timeframe
+    const startDate = new Date();
+    switch(timeframe) {
+      case 'week':
+        startDate.setDate(startDate.getDate() - 7);
+        break;
+      case 'month':
+        startDate.setMonth(startDate.getMonth() - 1);
+        break;
+      case 'quarter':
+        startDate.setMonth(startDate.getMonth() - 3);
+        break;
+      default:
+        startDate.setFullYear(startDate.getFullYear() - 1);
+    }
+
+    // Get all teams with their metrics
+    const teamMetrics = await db.select({
+      teamId: teams.id,
+      teamName: teams.name,
+      memberCount: sql`COUNT(DISTINCT ${teamMembers.userId})`,
+      completedModules: sql`COUNT(DISTINCT CASE WHEN ${teamProgress.completed} = true THEN ${teamProgress.moduleId} END)`,
+      totalProgress: sql`COUNT(DISTINCT ${teamProgress.moduleId})`,
+      discussionCount: sql`COUNT(DISTINCT ${discussions.id})`,
+      recognitionCount: sql`COUNT(DISTINCT ${peerRecognitions.id})`
+    })
+      .from(teams)
+      .leftJoin(teamMembers, eq(teams.id, teamMembers.teamId))
+      .leftJoin(teamProgress, and(
+        eq(teams.id, teamProgress.teamId),
+        gt(teamProgress.updatedAt, startDate)
+      ))
+      .leftJoin(discussions, and(
+        eq(teams.id, discussions.teamId),
+        gt(discussions.createdAt, startDate)
+      ))
+      .leftJoin(peerRecognitions, and(
+        eq(teams.id, peerRecognitions.teamId),
+        gt(peerRecognitions.createdAt, startDate)
+      ))
+      .groupBy(teams.id, teams.name)
+      .orderBy(sql`COUNT(DISTINCT CASE WHEN ${teamProgress.completed} = true THEN ${teamProgress.moduleId} END) DESC`);
+
+    // Calculate comparison metrics
+    return teamMetrics.map((team, index) => ({
+      rank: index + 1,
+      teamId: team.teamId,
+      teamName: team.teamName,
+      memberCount: team.memberCount || 0,
+      completionRate: team.totalProgress ? ((team.completedModules || 0) / team.totalProgress) * 100 : 0,
+      collaborationScore: ((team.discussionCount || 0) * 2) + ((team.recognitionCount || 0) * 3),
+      trend: index === 0 ? 'up' : index < 3 ? 'stable' : 'down',
+      badges: index === 0 ? ['Top Team', 'Most Collaborative'] : index === 1 ? ['Rising Star'] : []
+    }));
   }
 
   // ===== PHASE 5: ADVANCED INNOVATION FEATURES IMPLEMENTATIONS =====
