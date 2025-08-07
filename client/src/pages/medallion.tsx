@@ -186,8 +186,8 @@ export default function Medallion() {
           </Link>
           
           {/* Table of Contents Navigation */}
-          <div className="flex-1 px-4 overflow-x-auto">
-            <nav className="flex items-center justify-center gap-2 md:gap-4 min-w-max">
+          <div className="flex-1 px-2 md:px-4 overflow-x-auto">
+            <nav className="flex items-center justify-center gap-1 sm:gap-2 lg:gap-3 min-w-max py-1">
               {pages.map((page, index) => {
                 const IconComponent = page.icon;
                 const isActive = currentPageIndex === index;
@@ -195,7 +195,7 @@ export default function Medallion() {
                   <button
                     key={page.id}
                     onClick={() => handleScroll(index)}
-                    className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1 md:py-2 rounded-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+                    className="flex flex-col sm:flex-row items-center gap-0 sm:gap-1 px-1 sm:px-2 lg:px-3 py-1 sm:py-2 rounded-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-amber-400/50 flex-shrink-0"
                     title={page.title}
                     style={{
                       backgroundColor: isActive 
@@ -210,14 +210,26 @@ export default function Medallion() {
                       boxShadow: isActive 
                         ? '0 4px 12px rgba(255, 215, 0, 0.4)' 
                         : '0 2px 8px rgba(139, 69, 19, 0.2)',
-                      fontSize: 'clamp(0.7rem, 1.5vw, 0.9rem)',
-                      textShadow: isActive ? '1px 1px 2px rgba(0, 0, 0, 0.5)' : 'none'
+                      fontSize: 'clamp(0.6rem, 1.2vw, 0.8rem)',
+                      textShadow: isActive ? '1px 1px 2px rgba(0, 0, 0, 0.5)' : 'none',
+                      minWidth: 'clamp(28px, 6vw, 48px)',
+                      maxWidth: 'clamp(100px, 12vw, 160px)'
                     }}
                   >
-                    <IconComponent className="h-3 w-3 md:h-4 md:w-4 flex-shrink-0" />
-                    <span className="hidden lg:inline whitespace-nowrap text-xs md:text-sm">
+                    <IconComponent className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
+                    {/* Desktop: Show abbreviated title */}
+                    <span className="hidden xl:inline whitespace-nowrap text-xs leading-tight">
                       {page.title.split(' ').slice(0, 2).join(' ')}
                     </span>
+                    {/* Tablet: Show first word only */}
+                    <span className="hidden lg:inline xl:hidden text-xs leading-tight">
+                      {page.title.split(' ')[0]}
+                    </span>
+                    {/* Mobile: Show page number below icon */}
+                    <span className="inline sm:hidden text-xs leading-none" style={{ fontSize: '10px' }}>
+                      {index + 1}
+                    </span>
+                    {/* Small tablet: Show page number beside icon */}
                     <span className="hidden sm:inline lg:hidden text-xs">
                       {index + 1}
                     </span>
