@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useLocation } from "wouter";
-import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap, X, Target, FileText } from "lucide-react";
+import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap, X, Target, FileText, ClipboardList } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { AuthModal } from "@/components/auth-modal";
@@ -393,6 +393,26 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                         </p>
                       </div>
                     )}
+
+                    {/* Description Box (Empty for now) */}
+                    <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                      <h4 className="flex items-center gap-2 mb-2" style={{
+                        fontSize: '1rem',
+                        fontWeight: 'bold',
+                        color: '#8B4513'
+                      }}>
+                        <ClipboardList className="h-4 w-4" />
+                        Description
+                      </h4>
+                      <div style={{
+                        color: '#5D2E0F',
+                        fontSize: '0.85rem',
+                        lineHeight: '1.5',
+                        minHeight: '40px'
+                      }}>
+                        {/* Empty for now - to be filled when module is complete */}
+                      </div>
+                    </div>
 
                     {/* Learning Objectives */}
                     {moduleContent?.learningPoints && (
