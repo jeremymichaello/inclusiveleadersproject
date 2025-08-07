@@ -350,7 +350,7 @@ export default function Medallion() {
                   maxWidth: '800px',
                   margin: '0 auto'
                 }}>
-                  The Student Success Department (SSD) Star represents a transformative approach to inclusive leadership,
+                  The Special School District (SSD) Star represents a transformative approach to inclusive leadership,
                   built upon the foundational pillars of our district's core values. This framework guides every aspect
                   of the Inclusive Leaders Project, ensuring that participants develop skills aligned with our mission
                   of creating equitable, committed, and collaborative educational environments.
