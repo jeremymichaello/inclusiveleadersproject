@@ -243,7 +243,7 @@ export default function Dashboard() {
             {/* SOUTH Plate - Glowing */}
             <div className="absolute left-1/2 flex items-center justify-center z-20"
                  style={{ 
-                   bottom: 'clamp(3rem, -1.5vw, 4rem)',
+                   bottom: 'clamp(1.5rem, -3vw, 2.5rem)',
                    transform: 'translateX(-50%)'
                  }}>
               <Link href="/unit/south">
