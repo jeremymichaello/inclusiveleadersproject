@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { Users, Plus, Shield, Crown, UserPlus, Copy, CheckCircle, ArrowLeft, Settings, LogOut, Trash2 } from "lucide-react";
+import { Users, Plus, Shield, Crown, UserPlus, Copy, CheckCircle, ArrowLeft, Settings, LogOut, Trash2, Star, Heart, Handshake, Target } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { Team, User } from '@shared/schema';
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import leatherTexture from '@assets/image_1754388545134.png';
 import ilpLogo from '@assets/0e4e55e8-5a75-4756-b9ab-d000f5b7ff9b_1754412669526.png';
+import compassRoseImage from '@assets/image_1754383520211.png';
 
 export default function Medallion() {
   const { toast } = useToast();
@@ -168,6 +169,248 @@ export default function Medallion() {
       
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-4 py-8">
+        {/* SSD Star and Core Values Section */}
+        <div className="mb-8 p-8 rounded-lg"
+             style={{
+               backgroundColor: 'rgba(255, 248, 230, 0.95)',
+               border: '3px solid #8B4513',
+               boxShadow: '0 8px 24px rgba(139, 69, 19, 0.3)'
+             }}>
+          <div className="text-center mb-8">
+            <h2 style={{ 
+              fontFamily: 'Playfair Display, serif',
+              fontSize: '2.5rem',
+              fontWeight: 700,
+              color: '#5D2E0F',
+              marginBottom: '1rem'
+            }}>The SSD Star Framework</h2>
+            <p style={{
+              fontFamily: 'serif',
+              color: '#8B4513',
+              fontSize: '1.2rem',
+              lineHeight: '1.8',
+              maxWidth: '800px',
+              margin: '0 auto'
+            }}>
+              The Student Success Department (SSD) Star represents a transformative approach to inclusive leadership,
+              built upon the foundational pillars of our district's core values.
+            </p>
+          </div>
+
+          {/* Core Values Grid */}
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {/* Equity */}
+            <div className="p-6 rounded-lg text-center"
+                 style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '2px solid rgba(139, 69, 19, 0.2)' }}>
+              <Heart className="h-12 w-12 mx-auto mb-3" style={{ color: '#8B4513' }} />
+              <h3 style={{ 
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '1.5rem',
+                fontWeight: 600,
+                color: '#5D2E0F',
+                marginBottom: '0.5rem'
+              }}>Equity</h3>
+              <p style={{
+                fontFamily: 'serif',
+                color: '#8B4513',
+                fontSize: '1rem',
+                lineHeight: '1.6'
+              }}>
+                Ensuring every individual has access to the resources, opportunities, and support they need to succeed.
+                The SSD Star framework recognizes that true leadership means understanding and addressing the unique 
+                needs of each team member, creating pathways for all to thrive regardless of their starting point.
+              </p>
+            </div>
+
+            {/* Commitment */}
+            <div className="p-6 rounded-lg text-center"
+                 style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '2px solid rgba(139, 69, 19, 0.2)' }}>
+              <Target className="h-12 w-12 mx-auto mb-3" style={{ color: '#8B4513' }} />
+              <h3 style={{ 
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '1.5rem',
+                fontWeight: 600,
+                color: '#5D2E0F',
+                marginBottom: '0.5rem'
+              }}>Commitment</h3>
+              <p style={{
+                fontFamily: 'serif',
+                color: '#8B4513',
+                fontSize: '1rem',
+                lineHeight: '1.6'
+              }}>
+                Dedication to continuous growth and unwavering support for our community's success. Through the 
+                ILP program, we foster leaders who persist through challenges, honor their responsibilities, and 
+                maintain steadfast dedication to inclusive excellence.
+              </p>
+            </div>
+
+            {/* Collaboration */}
+            <div className="p-6 rounded-lg text-center"
+                 style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '2px solid rgba(139, 69, 19, 0.2)' }}>
+              <Handshake className="h-12 w-12 mx-auto mb-3" style={{ color: '#8B4513' }} />
+              <h3 style={{ 
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '1.5rem',
+                fontWeight: 600,
+                color: '#5D2E0F',
+                marginBottom: '0.5rem'
+              }}>Collaboration</h3>
+              <p style={{
+                fontFamily: 'serif',
+                color: '#8B4513',
+                fontSize: '1rem',
+                lineHeight: '1.6'
+              }}>
+                Working together across differences to achieve shared goals. The SSD Star emphasizes that 
+                inclusive leadership emerges through collective wisdom, shared experiences, and the synergy 
+                created when diverse perspectives unite in common purpose.
+              </p>
+            </div>
+          </div>
+
+          {/* The SSD Star Detailed Explanation */}
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h3 style={{ 
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '2rem',
+                fontWeight: 600,
+                color: '#5D2E0F',
+                marginBottom: '1rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.5rem'
+              }}>
+                <Star className="h-8 w-8" style={{ color: '#FFD700' }} />
+                The Four Directions of Leadership
+              </h3>
+              
+              <div className="space-y-4">
+                <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                  <h4 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
+                    NORTH - Sense (Spiritual Leadership)
+                  </h4>
+                  <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                    Embodies <strong>Equity</strong> through deep awareness and understanding. Leaders develop intuition,
+                    cultural responsiveness, and the ability to sense unspoken needs within their communities.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                  <h4 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
+                    EAST - Track (Tactical Leadership)
+                  </h4>
+                  <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                    Demonstrates <strong>Commitment</strong> through systematic progress monitoring. Leaders master 
+                    data-driven decision making, goal setting, and strategic planning to ensure measurable outcomes.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                  <h4 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
+                    SOUTH - Align (Adaptive Leadership)
+                  </h4>
+                  <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                    Manifests <strong>Collaboration</strong> through flexibility and responsiveness. Leaders learn to 
+                    navigate change, align diverse perspectives, and create harmony amidst complexity.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                  <h4 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
+                    WEST - Repair, Restore, Rejoice (Relational Leadership)
+                  </h4>
+                  <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                    Integrates all three values through healing and celebration. Leaders foster <strong>Equity</strong> 
+                    by repairing harm, show <strong>Commitment</strong> through restorative practices, and build 
+                    <strong>Collaboration</strong> through shared joy and community building.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative flex items-center justify-center">
+              {/* SSD Star Visual */}
+              <div className="relative" style={{ width: '300px', height: '300px' }}>
+                <img 
+                  src={compassRoseImage} 
+                  alt="SSD Star Compass" 
+                  className="w-full h-full object-contain"
+                  style={{
+                    filter: 'drop-shadow(0 4px 12px rgba(139,69,19,0.6))'
+                  }}
+                />
+                
+                {/* Core Values Labels */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center">
+                    <p style={{
+                      fontFamily: 'Playfair Display, serif',
+                      fontSize: '1.2rem',
+                      fontWeight: 700,
+                      color: '#5D2E0F',
+                      textShadow: '2px 2px 4px rgba(255,248,230,0.8)'
+                    }}>Core Values</p>
+                    <p style={{
+                      fontFamily: 'serif',
+                      fontSize: '0.9rem',
+                      color: '#8B4513',
+                      marginTop: '0.25rem'
+                    }}>United in Purpose</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Implementation in ILP */}
+          <div className="mt-8 p-6 rounded-lg" 
+               style={{ backgroundColor: 'rgba(255, 215, 0, 0.05)', border: '2px solid rgba(255, 215, 0, 0.3)' }}>
+            <h3 style={{ 
+              fontFamily: 'Playfair Display, serif',
+              fontSize: '1.75rem',
+              fontWeight: 600,
+              color: '#5D2E0F',
+              marginBottom: '1rem'
+            }}>How the ILP Embodies These Values</h3>
+            
+            <div className="space-y-3">
+              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8' }}>
+                <strong>Through Equity:</strong> Every module is designed with accessibility at its core, featuring 
+                multiple learning modalities, sensory regulation tools, and adaptable pacing. No learner is left behind.
+              </p>
+              
+              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8' }}>
+                <strong>Through Commitment:</strong> The program's structured progression through 16 comprehensive modules 
+                ensures sustained engagement and continuous development. Each participant's journey is tracked, celebrated, 
+                and supported from beginning to end.
+              </p>
+              
+              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8' }}>
+                <strong>Through Collaboration:</strong> Team-based learning is woven throughout the experience. From shared 
+                reflections to collaborative activities, participants learn that inclusive leadership is never a solitary journey. 
+                The team management system enables real-time collaboration, ensuring collective growth and shared wisdom.
+              </p>
+            </div>
+
+            <div className="mt-6 p-4 rounded-lg text-center" 
+                 style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+              <p style={{ 
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '1.1rem',
+                fontStyle: 'italic',
+                color: '#5D2E0F',
+                lineHeight: '1.8'
+              }}>
+                "The SSD Star illuminates the path where Equity, Commitment, and Collaboration converge, 
+                creating leaders who not only understand diversity but champion it, who not only see differences 
+                but celebrate them, and who not only lead teams but elevate every member within them."
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="grid md:grid-cols-2 gap-8">
           
           {/* Left Column - Medallion and Info */}
