@@ -18,6 +18,7 @@ import ExitPage from "@/pages/exit";
 // Lazy load all other pages for better performance
 const Dashboard = lazy(() => import("@/pages/dashboard"));
 const TeamSetup = lazy(() => import("@/pages/team-setup"));
+const Medallion = lazy(() => import("@/pages/medallion"));
 const MyNotes = lazy(() => import("@/pages/my-notes"));
 const Team = lazy(() => import("@/pages/team"));
 const Analytics = lazy(() => import("@/pages/analytics"));
@@ -67,6 +68,19 @@ function Router() {
       <Route path="/my-notes">
         <Suspense fallback={LoadingFallback}>
           <ProtectedRoute path="/my-notes" component={() => <MyNotes />} />
+        </Suspense>
+      </Route>
+      {/* Medallion Page */}
+      <Route path="/medallion">
+        <Suspense fallback={LoadingFallback}>
+          <Medallion />
+        </Suspense>
+      </Route>
+      
+      {/* Team Pages */}
+      <Route path="/team/:teamId">
+        <Suspense fallback={LoadingFallback}>
+          <Team />
         </Suspense>
       </Route>
       <Route path="/team">

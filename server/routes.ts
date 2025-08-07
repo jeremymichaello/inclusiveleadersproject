@@ -142,6 +142,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to fetch team members" });
     }
   });
+  
+  app.post('/api/teams/:teamId/leave', isAuthenticated, async (req: any, res) => {
+    try {
+      const { teamId } = req.params;
+      const userId = req.user.id;
+      
+      // Check if user is in the team
+      const members = await storage.getTeamMembers(teamId);
+      const isMember = members.some(m => m.userId === userId);
+      
+      if (!isMember) {
+        return res.status(400).json({ message: "You are not a member of this team" });
+      }
+      
+      // Remove user from team
+      await storage.removeTeamMember(teamId, userId);
+      
+      res.json({ message: "Successfully left the team" });
+    } catch (error) {
+      // Error leaving team
+      res.status(500).json({ message: "Failed to leave team" });
+    }
+  });
 
   // Learning content routes
   app.get('/api/units', async (req, res) => {

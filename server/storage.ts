@@ -160,6 +160,7 @@ export interface IStorage {
   getTeamByCode(code: string): Promise<Team | undefined>;
   getUserTeams(userId: string): Promise<Team[]>;
   addTeamMember(teamMember: InsertTeamMember): Promise<TeamMember>;
+  removeTeamMember(teamId: string, userId: string): Promise<void>;
   getTeamMembers(teamId: string): Promise<(TeamMember & { user: User })[]>;
   getTeamMember(teamId: string, userId: string): Promise<TeamMember | undefined>;
   
@@ -587,6 +588,14 @@ export class DatabaseStorage implements IStorage {
   async addTeamMember(teamMemberData: InsertTeamMember): Promise<TeamMember> {
     const [teamMember] = await db.insert(teamMembers).values(teamMemberData).returning();
     return teamMember;
+  }
+  
+  async removeTeamMember(teamId: string, userId: string): Promise<void> {
+    await db.delete(teamMembers)
+      .where(and(
+        eq(teamMembers.teamId, teamId),
+        eq(teamMembers.userId, userId)
+      ));
   }
 
   async getTeamMembers(teamId: string): Promise<(TeamMember & { user: User })[]> {
