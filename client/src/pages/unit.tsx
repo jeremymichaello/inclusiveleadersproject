@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useLocation } from "wouter";
-import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap } from "lucide-react";
+import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap, X, Target, Info } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { AuthModal } from "@/components/auth-modal";
@@ -308,8 +308,6 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                   opacity: isActive ? 1 : 0.5,
                   transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
                 }}
-                onMouseEnter={() => setHoveredModule(module.id)}
-                onMouseLeave={() => setHoveredModule(null)}
               >
                 {/* Module Card */}
                 <div
@@ -325,11 +323,13 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                 >
                   {/* Module Header */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className={`w-16 h-16 rounded-full flex items-center justify-center`}
+                    <div className={`w-16 h-16 rounded-full flex items-center justify-center cursor-pointer transition-all hover:scale-110`}
                          style={{
                            backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
                            border: '3px solid #5D2E0F'
-                         }}>
+                         }}
+                         onMouseEnter={() => setHoveredModule(module.id)}
+                         onMouseLeave={() => setHoveredModule(null)}>
                       {isCompleted ? (
                         <CheckCircle className="h-8 w-8" style={{ color: '#FFF8E6' }} />
                       ) : (
@@ -406,7 +406,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                 </div>
 
                 {/* Educator Spotlight Hover Overlay */}
-                {educator && hoveredModule === module.id && (
+                {(educator || moduleContent) && hoveredModule === module.id && (
                   <div className="absolute inset-0 z-10 rounded-lg overflow-hidden"
                        style={{
                          backgroundColor: 'rgba(255, 248, 230, 0.98)',
@@ -415,129 +415,191 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                          backdropFilter: 'blur(10px)'
                        }}>
                     <div className="h-full overflow-y-auto p-6" style={{ scrollbarWidth: 'none' }}>
-                      {/* Close hint */}
-                      <div className="text-right mb-2">
-                        <span style={{
-                          fontSize: '0.75rem',
-                          color: '#8B4513',
-                          fontStyle: 'italic'
-                        }}>Move mouse away to close</span>
-                      </div>
-
-                      {/* Educator Header */}
-                      <div className="flex items-center gap-2 mb-4">
-                        <User className="h-6 w-6" style={{ color: '#8B4513' }} />
-                        <h3 style={{
+                      {/* Close Button */}
+                      <div className="flex justify-between items-start mb-4">
+                        <h2 style={{
                           fontFamily: 'Playfair Display, serif',
-                          fontSize: '1.5rem',
+                          fontSize: '1.75rem',
                           fontWeight: 700,
                           color: '#5D2E0F'
-                        }}>Educator Spotlight</h3>
+                        }}>Module {modulePrefix}.{index + 1}: {module.title}</h2>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setHoveredModule(null);
+                          }}
+                          className="p-2 rounded-full transition-all hover:scale-110"
+                          style={{
+                            backgroundColor: '#8B4513',
+                            color: '#FFF8E6'
+                          }}>
+                          <X className="h-5 w-5" />
+                        </button>
                       </div>
 
-                      {/* Educator Info with Image */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        <div>
+                      {/* Module Description and Objectives */}
+                      <div className="mb-4 p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Info className="h-5 w-5" style={{ color: '#8B4513' }} />
                           <h4 style={{
                             fontSize: '1.25rem',
                             fontWeight: 'bold',
-                            color: '#8B4513',
-                            marginBottom: '0.5rem'
-                          }}>{educator.name}</h4>
-                          <p style={{
-                            color: '#5D2E0F',
-                            fontSize: '0.9rem',
-                            marginBottom: '0.25rem'
-                          }}>{educator.title}</p>
-                          <p style={{
-                            color: '#5D2E0F',
-                            fontSize: '0.9rem',
-                            marginBottom: '1rem'
-                          }}>{educator.school}</p>
-
-                          {/* Video Link */}
-                          <a 
-                            href={educator.videoUrl} 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-3 py-2 rounded transition-all hover:scale-105"
-                            style={{
-                              backgroundColor: '#8B4513',
-                              color: '#FFF8E6',
-                              fontSize: '0.875rem',
-                              fontWeight: 600
-                            }}
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <Video className="h-4 w-4" />
-                            Watch Video
-                          </a>
+                            color: '#8B4513'
+                          }}>Module Overview</h4>
                         </div>
-
-                        {/* Image */}
-                        {educator.imageUrl && (
-                          <div className="rounded-lg overflow-hidden">
-                            <img 
-                              src={educator.imageUrl} 
-                              alt={educator.name}
-                              className="w-full h-48 object-cover"
-                              style={{ border: '2px solid #8B4513' }}
-                            />
-                            {educator.imageCitation && (
-                              <div style={{
-                                padding: '0.25rem 0.5rem',
-                                backgroundColor: 'rgba(139, 69, 19, 0.1)',
-                                fontSize: '0.7rem',
-                                color: '#8B4513',
-                                fontStyle: 'italic'
-                              }}>
-                                Source: {educator.imageCitation}
-                              </div>
-                            )}
+                        <p style={{
+                          color: '#5D2E0F',
+                          fontSize: '1rem',
+                          lineHeight: '1.6',
+                          marginBottom: '1rem'
+                        }}>{module.description}</p>
+                        
+                        {moduleContent?.learningPoints && (
+                          <div>
+                            <div className="flex items-center gap-2 mb-2">
+                              <Target className="h-5 w-5" style={{ color: '#8B4513' }} />
+                              <h5 style={{
+                                fontSize: '1.125rem',
+                                fontWeight: 'bold',
+                                color: '#8B4513'
+                              }}>Learning Objectives</h5>
+                            </div>
+                            <ul style={{
+                              color: '#5D2E0F',
+                              fontSize: '0.95rem',
+                              lineHeight: '1.6',
+                              paddingLeft: '1.5rem'
+                            }}>
+                              {moduleContent.learningPoints.map((point: string, idx: number) => (
+                                <li key={idx} style={{ marginBottom: '0.25rem' }}>• {point}</li>
+                              ))}
+                            </ul>
                           </div>
                         )}
                       </div>
 
-                      {/* Biography */}
-                      <div className="mb-4">
-                        <h5 className="flex items-center gap-2 mb-2" style={{
-                          fontSize: '1rem',
-                          fontWeight: 'bold',
-                          color: '#8B4513'
-                        }}>
-                          <BookOpen className="h-4 w-4" />
-                          Biography
-                        </h5>
-                        <p style={{
-                          color: '#5D2E0F',
-                          fontSize: '0.85rem',
-                          lineHeight: '1.5',
-                          maxHeight: '100px',
-                          overflow: 'auto',
-                          paddingRight: '0.5rem'
-                        }}>{educator.bio}</p>
-                      </div>
+                      {/* Educator Header */}
+                      {educator && (
+                        <>
+                          <div className="flex items-center gap-2 mb-4">
+                            <User className="h-6 w-6" style={{ color: '#8B4513' }} />
+                            <h3 style={{
+                              fontFamily: 'Playfair Display, serif',
+                              fontSize: '1.5rem',
+                              fontWeight: 700,
+                              color: '#5D2E0F'
+                            }}>Educator Spotlight</h3>
+                          </div>
 
-                      {/* Relevance */}
-                      {educator.relevance && (
-                        <div>
-                          <h5 className="flex items-center gap-2 mb-2" style={{
-                            fontSize: '1rem',
-                            fontWeight: 'bold',
-                            color: '#8B4513'
-                          }}>
-                            <GraduationCap className="h-4 w-4" />
-                            Why {educator.name.split(' ')[1]} for This Module
-                          </h5>
-                          <p style={{
-                            color: '#5D2E0F',
-                            fontSize: '0.85rem',
-                            lineHeight: '1.5',
-                            maxHeight: '80px',
-                            overflow: 'auto',
-                            paddingRight: '0.5rem'
-                          }}>{educator.relevance}</p>
-                        </div>
+                          {/* Educator Info with Image */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                              <h4 style={{
+                                fontSize: '1.5rem',
+                                fontWeight: 'bold',
+                                color: '#8B4513',
+                                marginBottom: '0.5rem'
+                              }}>{educator.name}</h4>
+                              <p style={{
+                                color: '#5D2E0F',
+                                fontSize: '1.1rem',
+                                marginBottom: '0.25rem'
+                              }}>{educator.title}</p>
+                              <p style={{
+                                color: '#5D2E0F',
+                                fontSize: '1.1rem',
+                                marginBottom: '1rem'
+                              }}>{educator.school}</p>
+
+                              {/* Video Link */}
+                              <a 
+                                href={educator.videoUrl} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded transition-all hover:scale-105"
+                                style={{
+                                  backgroundColor: '#8B4513',
+                                  color: '#FFF8E6',
+                                  fontSize: '1rem',
+                                  fontWeight: 600
+                                }}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <Video className="h-5 w-5" />
+                                Watch Video
+                              </a>
+                            </div>
+
+                            {/* Image */}
+                            {educator.imageUrl && (
+                              <div className="rounded-lg overflow-hidden">
+                                <img 
+                                  src={educator.imageUrl} 
+                                  alt={educator.name}
+                                  className="w-full object-contain"
+                                  style={{ 
+                                    maxHeight: '250px',
+                                    backgroundColor: '#FFF8E6',
+                                    border: '2px solid #8B4513' 
+                                  }}
+                                />
+                                {educator.imageCitation && (
+                                  <div style={{
+                                    padding: '0.5rem',
+                                    backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                                    fontSize: '0.8rem',
+                                    color: '#8B4513',
+                                    fontStyle: 'italic'
+                                  }}>
+                                    Source: {educator.imageCitation}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Biography */}
+                          <div className="mb-4">
+                            <h5 className="flex items-center gap-2 mb-2" style={{
+                              fontSize: '1.25rem',
+                              fontWeight: 'bold',
+                              color: '#8B4513'
+                            }}>
+                              <BookOpen className="h-5 w-5" />
+                              Biography
+                            </h5>
+                            <p style={{
+                              color: '#5D2E0F',
+                              fontSize: '1rem',
+                              lineHeight: '1.6',
+                              maxHeight: '150px',
+                              overflow: 'auto',
+                              paddingRight: '0.5rem'
+                            }}>{educator.bio}</p>
+                          </div>
+
+                          {/* Relevance */}
+                          {educator.relevance && (
+                            <div>
+                              <h5 className="flex items-center gap-2 mb-2" style={{
+                                fontSize: '1.25rem',
+                                fontWeight: 'bold',
+                                color: '#8B4513'
+                              }}>
+                                <GraduationCap className="h-5 w-5" />
+                                Why {educator.name.split(' ')[1]} for This Module
+                              </h5>
+                              <p style={{
+                                color: '#5D2E0F',
+                                fontSize: '1rem',
+                                lineHeight: '1.6',
+                                maxHeight: '120px',
+                                overflow: 'auto',
+                                paddingRight: '0.5rem'
+                              }}>{educator.relevance}</p>
+                            </div>
+                          )}
+                        </>
                       )}
                     </div>
                   </div>
