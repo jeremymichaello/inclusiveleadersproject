@@ -54,10 +54,10 @@ function Router() {
       <Route path="/west" component={() => <UnitPage unitId="west" />} />
       <ProtectedRoute path="/unit/:unitId" component={UnitPage} />
       
-      {/* Protected dashboard and feature routes */}
+      {/* Dashboard - now public access */}
       <Route path="/dashboard">
         <Suspense fallback={LoadingFallback}>
-          <ProtectedRoute path="/dashboard" component={() => <Dashboard />} />
+          <Dashboard />
         </Suspense>
       </Route>
       <Route path="/team-setup">

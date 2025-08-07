@@ -11,6 +11,7 @@ import { Loader2 } from "lucide-react";
 import { LeadershipTest } from "@/components/auth/leadership-test";
 import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
 import { queryClient } from "@/lib/queryClient";
+import { useAuth } from "@/hooks/use-auth";
 
 const loginSchema = z.object({
   username: z.string().min(1, "Username is required"),
@@ -35,8 +36,10 @@ interface AuthFormProps {
 export function AuthForm({ onSuccess }: AuthFormProps) {
   const [mode, setMode] = useState<"login" | "register" | "leadership-test" | "forgot-password">("login");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
   const [pendingUserId, setPendingUserId] = useState<string | null>(null);
+  
+  // Use the auth hook for proper context management
+  const { loginMutation, registerMutation } = useAuth();
 
   const loginForm = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
@@ -47,80 +50,41 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
   });
 
   const handleLogin = async (data: LoginData) => {
-    setLoading(true);
     setError("");
-
-    try {
-      const response = await fetch("/api/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        setError(result.message || "Login failed");
-        return;
-      }
-
-      // Invalidate queries to refresh auth state
-      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
-      // Small delay to ensure auth state is updated
-      setTimeout(() => {
+    
+    loginMutation.mutate(data, {
+      onSuccess: () => {
+        // Auth context will be automatically updated by the mutation
         onSuccess();
-      }, 100);
-    } catch (error) {
-      setError("Network error. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+      },
+      onError: (error: Error) => {
+        setError(error.message || "Login failed");
+      }
+    });
   };
 
   const handleRegister = async (data: RegisterData) => {
-    setLoading(true);
     setError("");
-
-    try {
-      const response = await fetch("/api/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        setError(result.message || "Registration failed");
-        return;
-      }
-
-      if (result.requiresLeadershipTest) {
-        setPendingUserId(result.userId);
-        setMode("leadership-test");
-      } else {
-        // Invalidate queries to refresh auth state
-        queryClient.invalidateQueries({ queryKey: ["/api/user"] });
-        // Small delay to ensure auth state is updated
-        setTimeout(() => {
+    
+    registerMutation.mutate(data, {
+      onSuccess: (result: any) => {
+        if (result.requiresLeadershipTest) {
+          setPendingUserId(result.userId);
+          setMode("leadership-test");
+        } else {
+          // Auth context will be automatically updated by the mutation
           onSuccess();
-        }, 100);
+        }
+      },
+      onError: (error: Error) => {
+        setError(error.message || "Registration failed");
       }
-    } catch (error) {
-      setError("Network error. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+    });
   };
 
   const handleLeadershipTestComplete = async (responses: Record<number, string>) => {
     if (!pendingUserId) return;
 
-    setLoading(true);
     setError("");
 
     try {
@@ -142,20 +106,16 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
         return;
       }
 
-      // Account is now active, redirect to login
+      // Account is now active, redirect to success
       setMode("login");
       setPendingUserId(null);
       setError("");
-      // Invalidate queries to refresh auth state
-      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
-      // Show success message or automatically log in
+      // Navigate to dashboard after successful test completion
       setTimeout(() => {
         onSuccess();
       }, 1000);
     } catch (error) {
       setError("Network error. Please try again.");
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -172,7 +132,7 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
       <div className="w-full max-w-2xl mx-auto">
         <LeadershipTest 
           onComplete={handleLeadershipTestComplete}
-          loading={loading}
+          loading={false}
           error={error}
         />
       </div>
@@ -207,7 +167,7 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                 <Input
                   id="username"
                   {...loginForm.register("username")}
-                  disabled={loading}
+                  disabled={loginMutation.isPending}
                 />
                 {loginForm.formState.errors.username && (
                   <p className="text-sm text-red-500 mt-1">
@@ -221,7 +181,7 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                   id="password"
                   type="password"
                   {...loginForm.register("password")}
-                  disabled={loading}
+                  disabled={loginMutation.isPending}
                 />
                 {loginForm.formState.errors.password && (
                   <p className="text-sm text-red-500 mt-1">
@@ -229,8 +189,8 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                   </p>
                 )}
               </div>
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button type="submit" className="w-full" disabled={loginMutation.isPending}>
+                {loginMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Sign In
               </Button>
               
@@ -252,7 +212,7 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                   <Input
                     id="firstName"
                     {...registerForm.register("firstName")}
-                    disabled={loading}
+                    disabled={registerMutation.isPending}
                   />
                   {registerForm.formState.errors.firstName && (
                     <p className="text-sm text-red-500 mt-1">
@@ -265,7 +225,7 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                   <Input
                     id="lastName"
                     {...registerForm.register("lastName")}
-                    disabled={loading}
+                    disabled={registerMutation.isPending}
                   />
                   {registerForm.formState.errors.lastName && (
                     <p className="text-sm text-red-500 mt-1">
@@ -280,7 +240,7 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                   id="email"
                   type="email"
                   {...registerForm.register("email")}
-                  disabled={loading}
+                  disabled={registerMutation.isPending}
                 />
                 {registerForm.formState.errors.email && (
                   <p className="text-sm text-red-500 mt-1">
@@ -293,7 +253,7 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                 <Input
                   id="username"
                   {...registerForm.register("username")}
-                  disabled={loading}
+                  disabled={registerMutation.isPending}
                 />
                 {registerForm.formState.errors.username && (
                   <p className="text-sm text-red-500 mt-1">
@@ -307,7 +267,7 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                   id="password"
                   type="password"
                   {...registerForm.register("password")}
-                  disabled={loading}
+                  disabled={registerMutation.isPending}
                 />
                 {registerForm.formState.errors.password && (
                   <p className="text-sm text-red-500 mt-1">
@@ -315,8 +275,8 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                   </p>
                 )}
               </div>
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button type="submit" className="w-full" disabled={registerMutation.isPending}>
+                {registerMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Create Account & Take Leadership Test
               </Button>
             </form>
@@ -331,7 +291,7 @@ export function AuthForm({ onSuccess }: AuthFormProps) {
                 loginForm.reset();
                 registerForm.reset();
               }}
-              disabled={loading}
+              disabled={loginMutation.isPending || registerMutation.isPending}
             >
               {mode === "login" 
                 ? "Don't have an account? Sign up"
