@@ -418,18 +418,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                       </div>
                     )}
                     
-                    <div className="space-y-2">
-                      <div className="flex justify-between" style={{ fontSize: '0.9rem', color: '#8B4513' }}>
-                        <span style={{ fontWeight: 600 }}>Duration:</span>
-                        <span>{module.estimatedDuration || 60} minutes</span>
-                      </div>
-                      {progress?.timeSpent && (
-                        <div className="flex justify-between" style={{ fontSize: '0.9rem', color: '#8B4513' }}>
-                          <span style={{ fontWeight: 600 }}>Time spent:</span>
-                          <span>{progress.timeSpent} minutes</span>
-                        </div>
-                      )}
-                    </div>
+                    
                   </div>
                   
                   {/* Module Action Button */}
