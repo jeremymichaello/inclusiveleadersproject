@@ -1,5 +1,5 @@
 import { useState, memo } from "react";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { ArrowLeft, BookOpen, Search, Filter, ExternalLink, Calendar } from "lucide-react";

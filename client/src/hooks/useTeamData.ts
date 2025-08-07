@@ -4,7 +4,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { Team as TeamType, TeamMember } from '@shared/schema';
-import { useAuth } from '@/hooks/useAuth';
+import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
 // Authentication utilities removed
 

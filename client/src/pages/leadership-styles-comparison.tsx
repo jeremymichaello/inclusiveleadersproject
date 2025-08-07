@@ -3,7 +3,7 @@
    ========================================================================== */
 
 import { useEffect } from "react";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/use-auth";
 import { Link } from "wouter";
 import { ArrowLeft, Star, Users, Brain, Target, Compass, Lightbulb, Shield, Zap } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { Home, Users, BookOpen, User, FileText, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
