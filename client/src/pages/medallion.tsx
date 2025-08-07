@@ -370,12 +370,12 @@ export default function Medallion() {
               maxWidth: '800px',
               height: '75vh',
               transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 0 
+              transform: currentPageIndex === 1 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex > 0 
-                  ? 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)' 
-                  : 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)',
-              opacity: currentPageIndex === 0 ? 1 : 0.5,
+                : currentPageIndex < 1 
+                  ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
+                  : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
+              opacity: currentPageIndex === 1 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
@@ -383,7 +383,7 @@ export default function Medallion() {
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 0 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   boxShadow: currentPageIndex === 1 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <div className="text-center">
@@ -463,7 +463,7 @@ export default function Medallion() {
         {/* Page 2: The SSD Star Framework */}
         <div
           key="ssd-star"
-          data-page-index={1}
+          data-page-index={2}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -474,12 +474,12 @@ export default function Medallion() {
               maxWidth: '800px',
               height: '75vh',
               transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 2 
+              transform: currentPageIndex === 3 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 2 
+                : currentPageIndex < 3 
                   ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
                   : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 2 ? 1 : 0.5,
+              opacity: currentPageIndex === 3 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
@@ -487,7 +487,7 @@ export default function Medallion() {
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 1 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   boxShadow: currentPageIndex === 3 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <div className="text-center">
@@ -543,7 +543,7 @@ export default function Medallion() {
         {/* Page 3: District Core Values */}
         <div
           key="core-values"
-          data-page-index={2}
+          data-page-index={3}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -554,12 +554,12 @@ export default function Medallion() {
               maxWidth: '800px',
               height: '75vh',
               transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 2 
+              transform: currentPageIndex === 3 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 2 
+                : currentPageIndex < 3 
                   ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
                   : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 2 ? 1 : 0.5,
+              opacity: currentPageIndex === 3 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
@@ -567,7 +567,7 @@ export default function Medallion() {
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 2 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   boxShadow: currentPageIndex === 3 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <h2 style={{ 
@@ -656,7 +656,7 @@ export default function Medallion() {
         {/* Page 4: Four Directions of Leadership */}
         <div
           key="four-directions"
-          data-page-index={3}
+          data-page-index={4}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -667,12 +667,12 @@ export default function Medallion() {
               maxWidth: '800px',
               height: '75vh',
               transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 3 
+              transform: currentPageIndex === 4 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 3 
+                : currentPageIndex < 4 
                   ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
                   : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 3 ? 1 : 0.5,
+              opacity: currentPageIndex === 4 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
@@ -680,7 +680,7 @@ export default function Medallion() {
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 3 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   boxShadow: currentPageIndex === 4 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <h2 style={{ 
@@ -752,7 +752,7 @@ export default function Medallion() {
         {/* Page 5: ILP Implementation Philosophy */}
         <div
           key="implementation"
-          data-page-index={4}
+          data-page-index={5}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -763,12 +763,12 @@ export default function Medallion() {
               maxWidth: '800px',
               height: '75vh',
               transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 4 
+              transform: currentPageIndex === 5 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 4 
+                : currentPageIndex < 5 
                   ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
                   : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 4 ? 1 : 0.5,
+              opacity: currentPageIndex === 5 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
@@ -776,7 +776,7 @@ export default function Medallion() {
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 4 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   boxShadow: currentPageIndex === 5 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <h2 style={{ 
@@ -881,7 +881,7 @@ export default function Medallion() {
         {/* Page 6: Team Management */}
         <div
           key="team-management"
-          data-page-index={5}
+          data-page-index={6}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -892,12 +892,12 @@ export default function Medallion() {
               maxWidth: '800px',
               height: '75vh',
               transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 5 
+              transform: currentPageIndex === 6 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 5 
+                : currentPageIndex < 6 
                   ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
                   : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 5 ? 1 : 0.5,
+              opacity: currentPageIndex === 6 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
@@ -905,7 +905,7 @@ export default function Medallion() {
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 5 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   boxShadow: currentPageIndex === 6 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <h2 style={{ 
