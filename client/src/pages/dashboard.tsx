@@ -239,8 +239,11 @@ export default function Dashboard() {
             </div>
 
             {/* SOUTH Plate - Glowing */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 z-20"
-                 style={{ bottom: 'clamp(-2rem, -8%, -1.5rem)' }}>
+            <div className="absolute left-1/2 flex items-center justify-center z-20"
+                 style={{ 
+                   bottom: 'clamp(-1.5rem, -6vw, -0.5rem)',
+                   transform: 'translateX(-50%)'
+                 }}>
               <Link href="/unit/south">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
                   {/* Glowing background layers */}
