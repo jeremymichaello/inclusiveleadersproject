@@ -50,21 +50,21 @@ export default function EducatorSpotlightCard({ educator, moduleId }: EducatorSp
         {currentPage === 0 && (
           <div className="space-y-4">
             <div className="text-center">
-              <h3 className="text-2xl font-semibold text-orange-400 mb-2">{educator.name}</h3>
-              <p className="text-gray-400 text-lg">{educator.title}</p>
-              <p className="text-gray-400">{educator.school}</p>
+              <h3 className="text-3xl font-bold text-orange-400 mb-3">{educator.name}</h3>
+              <p className="text-gray-400 text-xl">{educator.title}</p>
+              <p className="text-gray-400 text-lg">{educator.school}</p>
             </div>
 
             {educator.imageUrl && (
               <div className="flex justify-center">
-                <div className="rounded-lg overflow-hidden bg-gray-800 max-w-md">
+                <div className="rounded-lg overflow-hidden bg-gray-800 max-w-2xl w-full">
                   <img 
                     src={educator.imageUrl} 
                     alt={educator.name}
                     className="w-full h-auto object-cover"
                   />
                   {educator.imageCitation && (
-                    <div className="p-2 bg-gray-900 text-xs text-gray-400">
+                    <div className="p-3 bg-gray-900 text-sm text-gray-400">
                       <span className="italic">Source: {educator.imageCitation}</span>
                     </div>
                   )}
@@ -78,19 +78,19 @@ export default function EducatorSpotlightCard({ educator, moduleId }: EducatorSp
         {currentPage === 1 && (
           <div className="space-y-6">
             <div>
-              <h4 className="text-lg font-semibold text-orange-400 mb-3">Biography</h4>
-              <p className="text-gray-300 leading-relaxed">{educator.bio}</p>
+              <h4 className="text-xl font-bold text-orange-400 mb-4">Biography</h4>
+              <p className="text-gray-300 text-lg leading-relaxed">{educator.bio}</p>
             </div>
 
             {educator.relevance && (
               <div>
-                <h4 className="text-lg font-semibold text-orange-400 mb-3">Relevance to This Module</h4>
-                <p className="text-gray-300 leading-relaxed">{educator.relevance}</p>
+                <h4 className="text-xl font-bold text-orange-400 mb-4">Relevance to This Module</h4>
+                <p className="text-gray-300 text-lg leading-relaxed">{educator.relevance}</p>
               </div>
             )}
 
             <div>
-              <h4 className="text-lg font-semibold text-orange-400 mb-3">Featured Video</h4>
+              <h4 className="text-xl font-bold text-orange-400 mb-4">Featured Video</h4>
               <div className="text-center">
                 <a 
                   href={educator.videoUrl} 
