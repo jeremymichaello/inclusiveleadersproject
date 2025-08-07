@@ -247,7 +247,7 @@ export default function Module() {
       { name: "Phase 1: Sensing", component: "sensing" },
       { name: "Phase 2: Tracking", component: "tracking" },
       { name: "Phase 3: Aligning", component: "aligning" },
-      { name: "Phase 4: Restoring", component: "restoring" },
+      { name: "Phase 4: Repairing, Restoring, Rejoicing", component: "restoring" },
       { name: "Module Artifact", component: "artifact" },
       { name: "Completion", component: "completion" }
     ];
@@ -1072,24 +1072,24 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 4: Restoring 🌟</h3>
+                          }}>Phase 4: Repairing, Restoring, Rejoicing 🌟</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Participants will identify restorative practices that repair harm and rebuild trust.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Participants will engage in practices of repairing harm, restoring relationships, and rejoicing in progress.</p>
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Theoretical Anchor</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Restoration focuses on healing, repairing relationships, and celebrating progress toward inclusive communities.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>This phase focuses on repairing harm, restoring relationships, and rejoicing in progress toward inclusive communities. Modules may emphasize one, two, or all three elements depending on the content.</p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Restorative Practices 💝</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Identify actions to repair, restore, and rejoice in your community.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Repairing, Restoring, Rejoicing 💝</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Identify actions to repair harm, restore relationships, and rejoice in progress within your community.</p>
                               <textarea 
-                                placeholder={selectedTeam ? "Describe restorative practices for your team..." : "Describe restorative practices for your context..."}
+                                placeholder={selectedTeam ? "Describe how your team will repair, restore, and rejoice..." : "Describe how you will repair, restore, and rejoice..."}
                                 className="w-full p-3 rounded-lg"
                                 rows={6}
                                 value={teamContributions['restorative-practices'] || ''}
@@ -1111,7 +1111,7 @@ export default function Module() {
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"How can restorative practices strengthen inclusive leadership in your organization?"</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"How can practices of repairing, restoring, and rejoicing strengthen inclusive leadership in your organization?"</p>
                             </div>
                           </div>
                         </div>
@@ -1167,9 +1167,9 @@ export default function Module() {
                               </div>
                               
                               <div className="p-3 rounded" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                                <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Restorative Practices</h5>
+                                <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Repairing, Restoring, Rejoicing</h5>
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.85rem', lineHeight: '1.4' }}>
-                                  {teamContributions['restorative-practices'] || 'No restorative practices data yet...'}
+                                  {teamContributions['restorative-practices'] || 'No repairing, restoring, rejoicing data yet...'}
                                 </p>
                               </div>
                             </div>
