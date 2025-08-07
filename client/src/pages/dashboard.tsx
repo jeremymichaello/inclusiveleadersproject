@@ -198,10 +198,11 @@ export default function Dashboard() {
             </div>
 
             {/* EAST Plate - Glowing */}
-            <div className="absolute transform -translate-y-1/2 z-20"
+            <div className="absolute flex items-center justify-center z-20"
                  style={{ 
                    top: '50%',
-                   right: 'clamp(-1rem, -8%, -0.5rem)' 
+                   right: 'clamp(-1rem, -8%, -0.5rem)',
+                   transform: 'translateY(-50%)'
                  }}>
               <Link href="/unit/east">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
@@ -273,10 +274,11 @@ export default function Dashboard() {
             </div>
 
             {/* WEST Plate - Glowing */}
-            <div className="absolute transform -translate-y-1/2 z-20"
+            <div className="absolute flex items-center justify-center z-20"
                  style={{ 
                    top: '50%',
-                   left: 'clamp(-1rem, -8%, -0.5rem)' 
+                   left: 'clamp(-1rem, -8%, -0.5rem)',
+                   transform: 'translateY(-50%)'
                  }}>
               <Link href="/unit/west">
                 <button className="transition-all duration-200 hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded relative">
