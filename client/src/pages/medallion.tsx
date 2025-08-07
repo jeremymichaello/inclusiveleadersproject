@@ -460,7 +460,7 @@ export default function Medallion() {
           </div>
         </div>
         
-        {/* Page 2: The SSD Star Framework */}
+        {/* Page 3: The SSD Star Framework */}
         <div
           key="ssd-star"
           data-module-index={2}
@@ -474,12 +474,12 @@ export default function Medallion() {
               maxWidth: '800px',
               height: '75vh',
               transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 3 
+              transform: currentPageIndex === 2 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 3 
+                : currentPageIndex < 2 
                   ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
                   : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 3 ? 1 : 0.5,
+              opacity: currentPageIndex === 2 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
@@ -487,7 +487,7 @@ export default function Medallion() {
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 3 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   boxShadow: currentPageIndex === 2 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <div className="text-center">
@@ -540,7 +540,7 @@ export default function Medallion() {
           </div>
         </div>
         
-        {/* Page 3: District Core Values */}
+        {/* Page 4: District Core Values */}
         <div
           key="core-values"
           data-module-index={3}
@@ -653,7 +653,7 @@ export default function Medallion() {
           </div>
         </div>
         
-        {/* Page 4: Four Directions of Leadership */}
+        {/* Page 5: Four Directions of Leadership */}
         <div
           key="four-directions"
           data-module-index={4}
@@ -749,7 +749,7 @@ export default function Medallion() {
           </div>
         </div>
         
-        {/* Page 5: ILP Implementation Philosophy */}
+        {/* Page 6: ILP Implementation Philosophy */}
         <div
           key="implementation"
           data-module-index={5}
@@ -878,7 +878,7 @@ export default function Medallion() {
           </div>
         </div>
         
-        {/* Page 6: Team Management */}
+        {/* Page 7: Team Management */}
         <div
           key="team-management"
           data-module-index={6}
