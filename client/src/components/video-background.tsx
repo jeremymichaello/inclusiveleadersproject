@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import VideoOptimized from "@/components/video-optimized";
+import videoSrc1 from "@assets/Video_Generated_Link_Provided_wzxb4f_1754405250778.mp4";
 import videoSrc2 from "@assets/Forest_Video_Ready_Now__1754472650379.mp4";
 import videoSrc3 from "@assets/Make_the_star_shine_and_glow_1754472650380.mp4";
 import videoSrc4 from "@assets/Autumn_Castle_and_River_Spin_1754561753667.mp4";
-import videoSrc5 from "@assets/Castle_Doors_Open_to_St_Louis_Park_1754561753667.mp4";
 
 // Video rotation system
-const VIDEO_SOURCES = [videoSrc2, videoSrc3, videoSrc4, videoSrc5];
+const VIDEO_SOURCES = [videoSrc1, videoSrc2, videoSrc3, videoSrc4];
 
 export default function VideoBackground({ brightOverlay = false }: { brightOverlay?: boolean }) {
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
