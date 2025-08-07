@@ -126,6 +126,16 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, asc, count, inArray, gt, lt, isNull, notInArray, sql } from "drizzle-orm";
+import { scrypt, randomBytes } from "crypto";
+import { promisify } from "util";
+
+const scryptAsync = promisify(scrypt);
+
+async function hashPassword(password: string) {
+  const salt = randomBytes(16).toString("hex");
+  const buf = (await scryptAsync(password, salt, 64)) as Buffer;
+  return `${buf.toString("hex")}.${salt}`;
+}
 
 export interface IStorage {
   // User operations - for local authentication
@@ -863,6 +873,37 @@ export class DatabaseStorage implements IStorage {
         estimatedDuration: 60, // Default 60 minutes
         content: {}, // Empty content for now
       });
+    }
+
+    // Create demo user for testing
+    try {
+      const existingDemoUser = await this.getUserByUsername('demo');
+      if (!existingDemoUser) {
+        const hashedPassword = await hashPassword('demo123');
+        const demoUserData: InsertUser = {
+          email: 'demo@example.com',
+          username: 'demo',
+          password: hashedPassword,
+          firstName: 'Demo',
+          lastName: 'User',
+          accountStatus: "active",
+          hasCompletedLeadershipTest: true,
+          leadershipTestScore: 85,
+          leadershipTestData: {
+            profile: {
+              profileType: "N/E",
+              primaryDirection: "NORTH",
+              secondaryDirection: "EAST",
+              scores: { north: 18, east: 15, south: 12, west: 10 },
+              totalScore: 85
+            }
+          }
+        };
+        await this.createUser(demoUserData);
+        console.log('Demo user created: username=demo, password=demo123');
+      }
+    } catch (error) {
+      console.log('Demo user already exists or creation failed:', error);
     }
   }
 
