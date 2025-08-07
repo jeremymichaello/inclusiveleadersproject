@@ -755,7 +755,7 @@ export default function Module() {
                             textAlign: 'center'
                           }}>Educator Spotlight</h3>
                           
-                          {/* Embedded Simon Sinek TED Talk */}
+                          {/* Dr. Sharonica Hardin-Bartley */}
                           <div className="space-y-4">
                             {/* Presenter Name */}
                             <h4 style={{ 
@@ -765,23 +765,22 @@ export default function Module() {
                               color: '#5D2E0F',
                               textAlign: 'center',
                               marginBottom: '1rem'
-                            }}>Simon Sinek: How Great Leaders Inspire Action</h4>
+                            }}>Dr. Sharonica Hardin-Bartley</h4>
                             
-                            {/* Embedded TED Video */}
-                            <div className="p-6 rounded-lg"
+                            <div className="text-center p-4 rounded-lg"
                                  style={{
                                    backgroundColor: 'rgba(255, 248, 230, 0.9)',
-                                   border: '2px solid #8B4513'
+                                   border: '1px solid rgba(139, 69, 19, 0.3)'
                                  }}>
-                              <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
-                                <iframe
-                                  src="https://embed.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
-                                  title="Simon Sinek: How Great Leaders Inspire Action"
-                                  className="w-full h-full"
-                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                  allowFullScreen
-                                />
-                              </div>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '1rem',
+                                fontStyle: 'italic',
+                                marginBottom: '1rem'
+                              }}>
+                                Superintendent, University City School District
+                              </p>
                             </div>
                             
                             <div className="p-4 rounded-lg"
@@ -797,9 +796,11 @@ export default function Module() {
                                 textAlign: 'center',
                                 fontStyle: 'italic'
                               }}>
-                                Simon Sinek explains how great leaders inspire everyone to take action by starting with WHY. 
-                                This foundational concept demonstrates how the Golden Circle framework can transform leadership 
-                                and create lasting positive change in organizations.
+                                Dr. Hardin-Bartley exemplifies inclusive leadership through her innovative approaches to education 
+                                and community building. As superintendent, she has transformed University City School District by 
+                                implementing equity-centered practices and fostering a culture of belonging for all students. 
+                                Her work demonstrates how the STAR Compass framework can be applied to create lasting positive change 
+                                in educational settings.
                               </p>
                             </div>
                           </div>
@@ -847,11 +848,42 @@ export default function Module() {
                           <p style={{ 
                             fontFamily: 'serif',
                             color: '#8B4513',
-                            lineHeight: '1.6'
+                            lineHeight: '1.6',
+                            marginBottom: '1.5rem'
                           }}>
                             This module is designed to guide you through key leadership concepts with interactive content, 
                             practical activities, and reflective exercises. Navigate through each section using the scrollbar below.
                           </p>
+                          
+                          {/* Simon Sinek TED Talk */}
+                          <div className="mt-4">
+                            <h5 style={{ 
+                              fontFamily: 'Playfair Display, serif',
+                              fontSize: '1.1rem',
+                              fontWeight: 600,
+                              color: '#5D2E0F',
+                              marginBottom: '1rem'
+                            }}>Featured Video: How Great Leaders Inspire Action</h5>
+                            <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                              <iframe
+                                src="https://embed.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
+                                title="Simon Sinek: How Great Leaders Inspire Action"
+                                className="w-full h-full"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowFullScreen
+                              />
+                            </div>
+                            <p style={{ 
+                              fontFamily: 'serif',
+                              color: '#8B4513',
+                              fontSize: '0.9rem',
+                              fontStyle: 'italic',
+                              marginTop: '0.75rem'
+                            }}>
+                              Simon Sinek explains how great leaders inspire everyone to take action by starting with WHY. 
+                              This foundational concept demonstrates how the Golden Circle framework can transform leadership.
+                            </p>
+                          </div>
                         </div>
                       </div>
                     )}
