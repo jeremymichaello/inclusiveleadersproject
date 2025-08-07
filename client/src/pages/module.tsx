@@ -770,17 +770,36 @@ export default function Module() {
                             }}>Dr. Sharonica Hardin-Bartley</h4>
                             
                             {/* Image */}
-                            <div className="flex justify-center mb-4">
-                              <img 
-                                src={educatorImage}
-                                alt="Dr. Sharonica Hardin-Bartley with students"
-                                className="rounded-lg shadow-lg"
-                                style={{
-                                  maxWidth: '100%',
-                                  height: 'auto',
-                                  border: '3px solid #8B4513'
-                                }}
-                              />
+                            <div className="mb-4">
+                              <div className="flex justify-center">
+                                <img 
+                                  src={educatorImage}
+                                  alt="Dr. Sharonica Hardin-Bartley with students"
+                                  className="rounded-lg shadow-lg"
+                                  style={{
+                                    maxWidth: '100%',
+                                    height: 'auto',
+                                    border: '3px solid #8B4513'
+                                  }}
+                                />
+                              </div>
+                              <p style={{
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '0.7rem',
+                                fontStyle: 'italic',
+                                textAlign: 'center',
+                                marginTop: '0.5rem'
+                              }}>
+                                Photo source: <a 
+                                  href="https://www.facebook.com/ucityschools/posts/we-are-honored-to-announce-that-our-incredible-superintendent-dr-sharonica-hardi/10159465741568543/"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  style={{ color: '#8B4513', textDecoration: 'underline' }}
+                                >
+                                  University City School District Facebook
+                                </a>
+                              </p>
                             </div>
                             
                             <div className="text-center p-4 rounded-lg"
