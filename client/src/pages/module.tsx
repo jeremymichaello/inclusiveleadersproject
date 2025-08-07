@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { AuthModal } from "@/components/auth-modal";
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import leatherTexture from '@assets/image_1754388545134.png';
+import educatorImage from '@assets/download_1754606715402.jpg';
 
 // Import plate images for modules
 import northPlate from '@assets/image_1754357215697.png';
@@ -242,7 +243,8 @@ export default function Module() {
     
     return [
       { name: "Welcome & Onboarding", component: "grounding-ritual" },
-      { name: "Educator Spotlight", component: "educator-spotlight" },
+      { name: "Educator Spotlight - Part 1", component: "educator-spotlight" },
+      { name: "Educator Spotlight - Part 2", component: "educator-spotlight-2" },
       { name: "Overview", component: "overview" },
       { name: "Phase 1: Sensing", component: "sensing" },
       { name: "Phase 2: Tracking", component: "tracking" },
@@ -753,7 +755,7 @@ export default function Module() {
                             color: '#5D2E0F',
                             marginBottom: '1.5rem',
                             textAlign: 'center'
-                          }}>Educator Spotlight</h3>
+                          }}>Educator Spotlight - Part 1</h3>
                           
                           {/* Dr. Sharonica Hardin-Bartley */}
                           <div className="space-y-4">
@@ -766,6 +768,20 @@ export default function Module() {
                               textAlign: 'center',
                               marginBottom: '1rem'
                             }}>Dr. Sharonica Hardin-Bartley</h4>
+                            
+                            {/* Image */}
+                            <div className="flex justify-center mb-4">
+                              <img 
+                                src={educatorImage}
+                                alt="Dr. Sharonica Hardin-Bartley with students"
+                                className="rounded-lg shadow-lg"
+                                style={{
+                                  maxWidth: '100%',
+                                  height: 'auto',
+                                  border: '3px solid #8B4513'
+                                }}
+                              />
+                            </div>
                             
                             <div className="text-center p-4 rounded-lg"
                                  style={{
@@ -790,7 +806,7 @@ export default function Module() {
                               </p>
                             </div>
                             
-                            {/* Biography */}
+                            {/* Biography - First Part */}
                             <div className="p-4 rounded-lg"
                                  style={{
                                    backgroundColor: 'rgba(255, 248, 230, 0.9)',
@@ -807,13 +823,71 @@ export default function Module() {
                                 fontFamily: 'serif',
                                 color: '#8B4513',
                                 lineHeight: '1.6',
-                                fontSize: '0.9rem',
-                                marginBottom: '1rem'
+                                fontSize: '0.9rem'
                               }}>
                                 An outspoken advocate for equity, trauma-informed practices and student voice in education, 
                                 Dr. Hardin-Bartley has served as superintendent of The School District of University City since July 2016. 
-                                She is a native of St. Louis who grew up in north city and is a graduate of Lafayette High School. 
-                                She holds an undergraduate degree in elementary education and special education from Harris-Stowe State University, 
+                                She is a native of St. Louis who grew up in north city and is a graduate of Lafayette High School.
+                              </p>
+                            </div>
+                            
+                            <div className="text-center p-3 rounded-lg"
+                                 style={{
+                                   backgroundColor: 'rgba(139, 69, 19, 0.05)',
+                                   border: '1px solid rgba(139, 69, 19, 0.2)'
+                                 }}>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '1rem',
+                                fontStyle: 'italic'
+                              }}>
+                                Continue to Part 2 to learn more about Dr. Hardin-Bartley's educational philosophy and leadership approach.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {section.component === "educator-spotlight-2" && (
+                      <div className="space-y-6">
+                        <div className="p-6 rounded-lg"
+                             style={{
+                               backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                               border: '2px solid rgba(139, 69, 19, 0.3)'
+                             }}>
+                          <h3 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.75rem',
+                            fontWeight: 700,
+                            color: '#5D2E0F',
+                            marginBottom: '1.5rem',
+                            textAlign: 'center'
+                          }}>Educator Spotlight - Part 2</h3>
+                          
+                          <div className="space-y-4">
+                            {/* Education & Achievements */}
+                            <div className="p-4 rounded-lg"
+                                 style={{
+                                   backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                                   border: '1px solid rgba(139, 69, 19, 0.3)'
+                                 }}>
+                              <h5 style={{ 
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                color: '#5D2E0F',
+                                marginBottom: '0.75rem'
+                              }}>Education & Achievements</h5>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                lineHeight: '1.6',
+                                fontSize: '0.9rem',
+                                marginBottom: '1rem'
+                              }}>
+                                Dr. Hardin-Bartley holds an undergraduate degree in elementary education and special education from Harris-Stowe State University, 
                                 an M.A. in Education Administration from Saint Louis University, and a Ph.D. in Educational Leadership and 
                                 Policy Studies from the University of Missouri-St. Louis.
                               </p>
@@ -823,7 +897,7 @@ export default function Module() {
                                 lineHeight: '1.6',
                                 fontSize: '0.9rem'
                               }}>
-                                Dr. Hardin-Bartley is a regional and national speaker on integrating health and well-being, student equity, 
+                                She is a regional and national speaker on integrating health and well-being, student equity, 
                                 restorative practices, and student voice in the school community. She was a principal writer on state guidelines 
                                 for trauma-informed schools through the Missouri Department of Elementary and Secondary Education. She received 
                                 the New Superintendent of the Year award by the Missouri Association of School Administrators.
@@ -849,7 +923,7 @@ export default function Module() {
                                 lineHeight: '1.6',
                                 fontSize: '0.9rem'
                               }}>
-                                Dr. Hardin-Bartley exemplifies the self-awareness principles central to Module 1.1. Her leadership journey 
+                                Dr. Hardin-Bartley exemplifies the self-awareness principles central to this module. Her leadership journey 
                                 from growing up in north St. Louis to becoming a superintendent demonstrates deep personal reflection and 
                                 understanding of how one's background shapes leadership perspective. Her advocacy for trauma-informed practices 
                                 requires exceptional self-awareness to recognize how personal and collective trauma impacts educational environments. 
