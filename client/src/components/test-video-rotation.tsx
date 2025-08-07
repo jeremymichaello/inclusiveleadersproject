@@ -40,7 +40,7 @@ export default function TestVideoRotation() {
   return (
     <div className="fixed top-4 left-4 z-50 bg-black/80 text-white p-4 rounded-lg">
       <h3 className="text-sm font-bold mb-2">Video Rotation Test</h3>
-      <p className="text-xs">Current Video: {currentIndex + 1} of 2</p>
+      <p className="text-xs">Current Video: {currentIndex + 1} of 4</p>
       <p className="text-xs">Login Events: {loginCount}</p>
       <Button 
         onClick={simulateLogin}
