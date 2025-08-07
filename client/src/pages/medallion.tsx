@@ -218,7 +218,7 @@ export default function Medallion() {
         {/* Page 1: Dr. Maclin on Granitification™ */}
         <div
           key="dr-maclin"
-          data-page-index={0}
+          data-module-index={0}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -231,9 +231,9 @@ export default function Medallion() {
               transformStyle: 'preserve-3d',
               transform: currentPageIndex === 0 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex > 0 
-                  ? 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)' 
-                  : 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)',
+                : currentPageIndex < 0 
+                  ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
+                  : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
               opacity: currentPageIndex === 0 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
@@ -359,7 +359,7 @@ export default function Medallion() {
         {/* Page 2: Your Leadership Badge */}
         <div
           key="medallion"
-          data-page-index={1}
+          data-module-index={1}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -463,7 +463,7 @@ export default function Medallion() {
         {/* Page 2: The SSD Star Framework */}
         <div
           key="ssd-star"
-          data-page-index={2}
+          data-module-index={2}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -543,7 +543,7 @@ export default function Medallion() {
         {/* Page 3: District Core Values */}
         <div
           key="core-values"
-          data-page-index={3}
+          data-module-index={3}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -656,7 +656,7 @@ export default function Medallion() {
         {/* Page 4: Four Directions of Leadership */}
         <div
           key="four-directions"
-          data-page-index={4}
+          data-module-index={4}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -752,7 +752,7 @@ export default function Medallion() {
         {/* Page 5: ILP Implementation Philosophy */}
         <div
           key="implementation"
-          data-page-index={5}
+          data-module-index={5}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -881,7 +881,7 @@ export default function Medallion() {
         {/* Page 6: Team Management */}
         <div
           key="team-management"
-          data-page-index={6}
+          data-module-index={6}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
