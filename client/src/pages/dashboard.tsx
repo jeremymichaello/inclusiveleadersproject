@@ -172,7 +172,8 @@ export default function Dashboard() {
                        style={{
                          background: 'radial-gradient(ellipse, rgba(255,215,0,0.2) 0%, rgba(255,165,0,0.1) 50%, transparent 70%)',
                          filter: 'blur(6px)',
-                         transform: 'scale(1.4)'
+                         transform: 'scale(1.4)',
+                         animation: 'auraColorShift 45s ease-in-out infinite, pulse 2s ease-in-out infinite alternate'
                        }}
                   />
                   <div className="absolute inset-0 rounded"
@@ -180,7 +181,7 @@ export default function Dashboard() {
                          background: 'radial-gradient(ellipse, rgba(255,215,0,0.3) 0%, rgba(255,165,0,0.15) 40%, transparent 60%)',
                          filter: 'blur(3px)',
                          transform: 'scale(1.2)',
-                         animation: 'pulse 2.5s ease-in-out infinite alternate'
+                         animation: 'auraColorShiftInner 45s ease-in-out infinite, pulse 2.5s ease-in-out infinite alternate'
                        }}
                   />
                   <img 
@@ -212,7 +213,8 @@ export default function Dashboard() {
                        style={{
                          background: 'radial-gradient(ellipse, rgba(255,215,0,0.2) 0%, rgba(255,165,0,0.1) 50%, transparent 70%)',
                          filter: 'blur(6px)',
-                         transform: 'scale(1.4)'
+                         transform: 'scale(1.4)',
+                         animation: 'auraColorShift 45s ease-in-out infinite, pulse 2s ease-in-out infinite alternate'
                        }}
                   />
                   <div className="absolute inset-0 rounded"
@@ -220,7 +222,7 @@ export default function Dashboard() {
                          background: 'radial-gradient(ellipse, rgba(255,215,0,0.3) 0%, rgba(255,165,0,0.15) 40%, transparent 60%)',
                          filter: 'blur(3px)',
                          transform: 'scale(1.2)',
-                         animation: 'pulse 2.5s ease-in-out infinite alternate'
+                         animation: 'auraColorShiftInner 45s ease-in-out infinite, pulse 2.5s ease-in-out infinite alternate'
                        }}
                   />
                   <img 
@@ -251,7 +253,8 @@ export default function Dashboard() {
                        style={{
                          background: 'radial-gradient(ellipse, rgba(255,215,0,0.2) 0%, rgba(255,165,0,0.1) 50%, transparent 70%)',
                          filter: 'blur(6px)',
-                         transform: 'scale(1.4)'
+                         transform: 'scale(1.4)',
+                         animation: 'auraColorShift 45s ease-in-out infinite, pulse 2s ease-in-out infinite alternate'
                        }}
                   />
                   <div className="absolute inset-0 rounded"
@@ -259,7 +262,7 @@ export default function Dashboard() {
                          background: 'radial-gradient(ellipse, rgba(255,215,0,0.3) 0%, rgba(255,165,0,0.15) 40%, transparent 60%)',
                          filter: 'blur(3px)',
                          transform: 'scale(1.2)',
-                         animation: 'pulse 2.5s ease-in-out infinite alternate'
+                         animation: 'auraColorShiftInner 45s ease-in-out infinite, pulse 2.5s ease-in-out infinite alternate'
                        }}
                   />
                   <img 
@@ -291,7 +294,8 @@ export default function Dashboard() {
                        style={{
                          background: 'radial-gradient(ellipse, rgba(255,215,0,0.2) 0%, rgba(255,165,0,0.1) 50%, transparent 70%)',
                          filter: 'blur(6px)',
-                         transform: 'scale(1.4)'
+                         transform: 'scale(1.4)',
+                         animation: 'auraColorShift 45s ease-in-out infinite, pulse 2s ease-in-out infinite alternate'
                        }}
                   />
                   <div className="absolute inset-0 rounded"
@@ -299,7 +303,7 @@ export default function Dashboard() {
                          background: 'radial-gradient(ellipse, rgba(255,215,0,0.3) 0%, rgba(255,165,0,0.15) 40%, transparent 60%)',
                          filter: 'blur(3px)',
                          transform: 'scale(1.2)',
-                         animation: 'pulse 2.5s ease-in-out infinite alternate'
+                         animation: 'auraColorShiftInner 45s ease-in-out infinite, pulse 2.5s ease-in-out infinite alternate'
                        }}
                   />
                   <img 
