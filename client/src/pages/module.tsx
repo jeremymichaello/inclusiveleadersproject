@@ -755,68 +755,118 @@ export default function Module() {
                             textAlign: 'center'
                           }}>Educator Spotlight</h3>
                           
-                          <div className="text-center mb-6">
-                            <div className="inline-block p-4 rounded-full"
-                                 style={{
-                                   backgroundColor: 'rgba(255, 215, 0, 0.2)',
-                                   border: '3px solid #8B4513'
-                                 }}>
-                              <div style={{
-                                width: '120px',
-                                height: '120px',
-                                borderRadius: '50%',
-                                backgroundColor: '#8B4513',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                color: '#FFF8E6',
-                                fontSize: '3rem',
-                                fontWeight: 'bold'
-                              }}>
-                                👤
+                          {/* Display Video Content */}
+                          {(() => {
+                            try {
+                              const content = module?.content ? JSON.parse(module.content) : null;
+                              if (content && content.videoUrl && content.videoTitle) {
+                                // Convert YouTube watch URLs to embed URLs
+                                let embedUrl = content.videoUrl;
+                                if (content.videoUrl.includes('youtube.com/watch?v=')) {
+                                  const videoId = content.videoUrl.split('v=')[1].split('&')[0];
+                                  embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                                } else if (content.videoUrl.includes('ted.com/talks/')) {
+                                  // For TED talks, we'll link directly since they don't always embed well
+                                  embedUrl = null;
+                                }
+                                
+                                return (
+                                  <div className="space-y-4">
+                                    {/* Presenter Name */}
+                                    <h4 style={{ 
+                                      fontFamily: 'Playfair Display, serif',
+                                      fontSize: '1.5rem',
+                                      fontWeight: 600,
+                                      color: '#5D2E0F',
+                                      textAlign: 'center',
+                                      marginBottom: '1rem'
+                                    }}>{content.videoTitle}</h4>
+                                    
+                                    {/* Video Embed or Link */}
+                                    {embedUrl ? (
+                                      <div className="relative w-full" style={{ paddingBottom: '56.25%', height: 0 }}>
+                                        <iframe 
+                                          src={embedUrl}
+                                          title={content.videoTitle}
+                                          className="absolute top-0 left-0 w-full h-full rounded-lg"
+                                          frameBorder="0"
+                                          allowFullScreen
+                                          style={{ border: '3px solid #8B4513' }}
+                                        />
+                                      </div>
+                                    ) : (
+                                      <div className="text-center p-6 rounded-lg"
+                                           style={{
+                                             backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                                             border: '2px solid #8B4513'
+                                           }}>
+                                        <p style={{ 
+                                          fontFamily: 'serif',
+                                          color: '#8B4513',
+                                          marginBottom: '1rem'
+                                        }}>Watch this presentation:</p>
+                                        <a 
+                                          href={content.videoUrl} 
+                                          target="_blank" 
+                                          rel="noopener noreferrer"
+                                          className="inline-block px-6 py-3 rounded-lg transition-all hover:scale-105"
+                                          style={{
+                                            backgroundColor: '#8B4513',
+                                            color: '#FFF8E6',
+                                            fontFamily: 'Playfair Display, serif',
+                                            fontWeight: 600,
+                                            textDecoration: 'none',
+                                            border: '2px solid #5D2E0F',
+                                            boxShadow: '0 4px 8px rgba(139, 69, 19, 0.3)'
+                                          }}
+                                        >
+                                          Watch Video →
+                                        </a>
+                                      </div>
+                                    )}
+                                    
+                                    <div className="p-4 rounded-lg"
+                                         style={{
+                                           backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                                           border: '1px solid rgba(139, 69, 19, 0.3)'
+                                         }}>
+                                      <p style={{ 
+                                        fontFamily: 'serif',
+                                        color: '#8B4513',
+                                        lineHeight: '1.6',
+                                        fontSize: '0.95rem',
+                                        textAlign: 'center',
+                                        fontStyle: 'italic'
+                                      }}>
+                                        This educator exemplifies the principles of inclusive leadership through their innovative 
+                                        approaches to education and community building. Their work demonstrates how the STAR Compass 
+                                        framework can be applied to create lasting positive change in educational settings.
+                                      </p>
+                                    </div>
+                                  </div>
+                                );
+                              }
+                            } catch (e) {
+                              console.log('Error parsing module content:', e);
+                            }
+                            
+                            // Fallback content if no video data
+                            return (
+                              <div className="text-center p-6 rounded-lg"
+                                   style={{
+                                     backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                                     border: '2px solid #8B4513'
+                                   }}>
+                                <p style={{ 
+                                  fontFamily: 'serif',
+                                  color: '#8B4513',
+                                  lineHeight: '1.6'
+                                }}>
+                                  Video content will be available soon for this module.
+                                </p>
                               </div>
-                            </div>
-                          </div>
-                          
-                          <h4 style={{ 
-                            fontFamily: 'Playfair Display, serif',
-                            fontSize: '1.5rem',
-                            fontWeight: 600,
-                            color: '#5D2E0F',
-                            textAlign: 'center',
-                            marginBottom: '1rem'
-                          }}>Featured Leader</h4>
-                          
-                          <p style={{ 
-                            fontFamily: 'serif',
-                            color: '#8B4513',
-                            lineHeight: '1.8',
-                            fontSize: '1rem',
-                            textAlign: 'center',
-                            fontStyle: 'italic',
-                            marginBottom: '2rem'
-                          }}>
-                            "Leadership is about making others better as a result of your presence and 
-                            making sure that impact lasts in your absence."
-                          </p>
-                          
-                          <div className="p-4 rounded-lg"
-                               style={{
-                                 backgroundColor: 'rgba(255, 248, 230, 0.9)',
-                                 border: '1px solid rgba(139, 69, 19, 0.3)'
-                               }}>
-                            <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Biography</h5>
-                            <p style={{ 
-                              fontFamily: 'serif',
-                              color: '#8B4513',
-                              lineHeight: '1.6',
-                              fontSize: '0.95rem'
-                            }}>
-                              This leader exemplifies the principles of inclusive leadership through their innovative 
-                              approaches to education and community building. Their work demonstrates how the STAR Compass 
-                              framework can be applied to create lasting positive change in educational settings.
-                            </p>
-                          </div>
+                            );
+                          })()}
                         </div>
                       </div>
                     )}
