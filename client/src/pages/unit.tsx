@@ -31,7 +31,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
   const isAuthenticated = !!user;
   const [currentModuleIndex, setCurrentModuleIndex] = useState(0);
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [hoveredModule, setHoveredModule] = useState<string | null>(null);
+  const [selectedModule, setSelectedModule] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [, setLocation] = useLocation();
 
@@ -328,8 +328,10 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                            backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
                            border: '3px solid #5D2E0F'
                          }}
-                         onMouseEnter={() => setHoveredModule(module.id)}
-                         onMouseLeave={() => setHoveredModule(null)}>
+                         onClick={(e) => {
+                           e.stopPropagation();
+                           setSelectedModule(module.id);
+                         }}>
                       {isCompleted ? (
                         <CheckCircle className="h-8 w-8" style={{ color: '#FFF8E6' }} />
                       ) : (
@@ -453,8 +455,8 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                   </div>
                 </div>
 
-                {/* Educator Spotlight Hover Overlay */}
-                {(educator || moduleContent) && hoveredModule === module.id && (
+                {/* Educator Spotlight Overlay */}
+                {(educator || moduleContent) && selectedModule === module.id && (
                   <div className="absolute inset-0 z-10 rounded-lg overflow-hidden"
                        style={{
                          backgroundColor: 'rgba(255, 248, 230, 0.98)',
@@ -474,7 +476,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
-                            setHoveredModule(null);
+                            setSelectedModule(null);
                           }}
                           className="p-2 rounded-full transition-all hover:scale-110"
                           style={{
