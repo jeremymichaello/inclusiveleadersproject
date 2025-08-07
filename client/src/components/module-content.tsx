@@ -280,6 +280,195 @@ Inclusive Leaders Project - Module ${module.id}
             </CardContent>
           </Card>
 
+          {/* The Golden Circle Framework - Complete Overview */}
+          <Card className="content-card border-orange-400/20">
+            <CardHeader>
+              <CardTitle className="font-serif text-2xl gradient-text">The Golden Circle Framework</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {/* Introduction */}
+              <div className="text-gray-300 space-y-3">
+                <p className="text-lg font-medium text-orange-400">
+                  "People don't buy WHAT you do, they buy WHY you do it."
+                </p>
+                <p>
+                  The Golden Circle provides compelling evidence of how much more we can achieve if we start everything 
+                  we do by first asking a simple question: "Why?" This framework, developed by Simon Sinek, helps us 
+                  understand why we do what we do and finds order and predictability in human behavior.
+                </p>
+              </div>
+              
+              {/* Visual Representation of The Golden Circle */}
+              <div className="flex justify-center my-8">
+                <div className="relative" style={{ width: '320px', height: '320px' }}>
+                  {/* WHY - Inner Circle */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="rounded-full flex items-center justify-center"
+                         style={{
+                           width: '120px',
+                           height: '120px',
+                           backgroundColor: 'rgba(251, 146, 60, 0.9)',
+                           border: '3px solid #f97316',
+                           zIndex: 3
+                         }}>
+                      <span style={{
+                        fontFamily: 'Playfair Display, serif',
+                        fontSize: '1.5rem',
+                        fontWeight: 700,
+                        color: '#FFF8E6'
+                      }}>WHY</span>
+                    </div>
+                  </div>
+                  
+                  {/* HOW - Middle Circle */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="rounded-full flex items-center justify-center"
+                         style={{
+                           width: '200px',
+                           height: '200px',
+                           backgroundColor: 'rgba(251, 146, 60, 0.5)',
+                           border: '3px solid #fb923c',
+                           zIndex: 2
+                         }}>
+                      <span style={{
+                        fontFamily: 'Playfair Display, serif',
+                        fontSize: '1.25rem',
+                        fontWeight: 600,
+                        color: '#FFF8E6',
+                        position: 'absolute',
+                        top: '20px'
+                      }}>HOW</span>
+                    </div>
+                  </div>
+                  
+                  {/* WHAT - Outer Circle */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="rounded-full flex items-center justify-center"
+                         style={{
+                           width: '320px',
+                           height: '320px',
+                           backgroundColor: 'rgba(251, 146, 60, 0.2)',
+                           border: '3px solid #fed7aa',
+                           zIndex: 1
+                         }}>
+                      <span style={{
+                        fontFamily: 'Playfair Display, serif',
+                        fontSize: '1.25rem',
+                        fontWeight: 600,
+                        color: '#8B4513',
+                        position: 'absolute',
+                        top: '40px'
+                      }}>WHAT</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Detailed Explanations */}
+              <div className="space-y-6">
+                {/* WHY Section */}
+                <div className="bg-orange-900/20 border border-orange-400/30 p-5 rounded-lg">
+                  <h4 className="text-orange-400 font-bold text-lg mb-3 flex items-center gap-2">
+                    <span className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-white text-sm">1</span>
+                    WHY - Your Purpose, Cause, or Belief
+                  </h4>
+                  <p className="text-gray-300 mb-3">
+                    Very few people or companies can clearly articulate WHY they do what they do. Your WHY is not about 
+                    making money—that's a result. Your WHY is your purpose, cause, or belief.
+                  </p>
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <p className="text-sm text-gray-400"><strong className="text-gray-300">Key Questions:</strong></p>
+                    <ul className="text-sm text-gray-300 mt-2 space-y-1">
+                      <li>• WHY does your organization exist?</li>
+                      <li>• WHY do you get out of bed every morning?</li>
+                      <li>• WHY should anyone care about the work you do?</li>
+                    </ul>
+                  </div>
+                </div>
+                
+                {/* HOW Section */}
+                <div className="bg-green-900/20 border border-green-400/30 p-5 rounded-lg">
+                  <h4 className="text-green-400 font-bold text-lg mb-3 flex items-center gap-2">
+                    <span className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm">2</span>
+                    HOW - Your Process and Values
+                  </h4>
+                  <p className="text-gray-300 mb-3">
+                    HOWs are the actions you take when you are at your natural best and living out your WHY. 
+                    It's HOW you bring your WHY to life that makes you and your organization unique. The combination 
+                    of your WHY and HOWs is like your organization's fingerprint.
+                  </p>
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <p className="text-sm text-gray-400"><strong className="text-gray-300">Examples of HOWs:</strong></p>
+                    <ul className="text-sm text-gray-300 mt-2 space-y-1">
+                      <li>• Keep offerings simple</li>
+                      <li>• Adopt an infinite mindset</li>
+                      <li>• See things from unconventional perspectives</li>
+                      <li>• Always find the silver lining</li>
+                    </ul>
+                  </div>
+                </div>
+                
+                {/* WHAT Section */}
+                <div className="bg-blue-900/20 border border-blue-400/30 p-5 rounded-lg">
+                  <h4 className="text-blue-400 font-bold text-lg mb-3 flex items-center gap-2">
+                    <span className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm">3</span>
+                    WHAT - Your Products and Services
+                  </h4>
+                  <p className="text-gray-300 mb-3">
+                    Every single company and organization knows WHAT they do. This includes the products or services 
+                    they provide or the job functions within the system. WHATs are easy to identify and important to have, 
+                    but are less impactful than the WHY.
+                  </p>
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <p className="text-sm text-gray-400"><strong className="text-gray-300">Remember:</strong></p>
+                    <p className="text-sm text-gray-300 mt-2">
+                      Most organizations communicate from the outside in (WHAT → HOW → WHY), but inspired leaders 
+                      think, act, and communicate from the inside out (WHY → HOW → WHAT).
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Practical Application */}
+              <div className="bg-purple-900/20 border border-purple-400/30 p-5 rounded-lg">
+                <h4 className="text-purple-400 font-bold text-lg mb-3">Applying The Golden Circle</h4>
+                <p className="text-gray-300 mb-4">
+                  The Golden Circle can be used as a guide to improve every aspect of your organization:
+                </p>
+                <div className="grid md:grid-cols-2 gap-3">
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <h5 className="text-orange-400 font-medium mb-1">Leadership & Hiring</h5>
+                    <p className="text-gray-300 text-sm">Attract people who believe what you believe</p>
+                  </div>
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <h5 className="text-orange-400 font-medium mb-1">Product Development</h5>
+                    <p className="text-gray-300 text-sm">Create offerings aligned with your purpose</p>
+                  </div>
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <h5 className="text-orange-400 font-medium mb-1">Sales & Marketing</h5>
+                    <p className="text-gray-300 text-sm">Connect with customers through shared beliefs</p>
+                  </div>
+                  <div className="bg-gray-800/50 p-3 rounded">
+                    <h5 className="text-orange-400 font-medium mb-1">Building Loyalty</h5>
+                    <p className="text-gray-300 text-sm">Create lasting relationships based on WHY</p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Key Takeaway */}
+              <div className="bg-gradient-to-r from-orange-900/30 to-red-900/30 border border-orange-400/50 p-6 rounded-lg text-center">
+                <h4 className="text-2xl font-bold text-orange-400 mb-3">The Power of Starting with WHY</h4>
+                <p className="text-gray-200 text-lg italic">
+                  "When we start with WHY, we go from the inside out of the circle. WHY → HOW → WHAT. 
+                  This is where inspired leaders and organizations operate."
+                </p>
+                <p className="text-gray-300 mt-4">
+                  Every inspired leader thinks, acts, and communicates from the inside out.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+          
           {/* Review Page - Summary of Key Information */}
           <Card className="content-card border-orange-400/20">
             <CardHeader>
@@ -290,19 +479,19 @@ Inclusive Leaders Project - Module ${module.id}
                 <h4 className="font-semibold text-blue-400 mb-3">Key Concepts Summary</h4>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <h5 className="text-orange-400 font-medium mb-2">Edgar Schein's Three Levels of Culture</h5>
+                    <h5 className="text-orange-400 font-medium mb-2">The Golden Circle</h5>
                     <ul className="text-gray-300 text-sm space-y-1">
-                      <li>• <strong>Artifacts:</strong> Observable behaviors and structures</li>
-                      <li>• <strong>Espoused Values:</strong> Stated beliefs and strategies</li>
-                      <li>• <strong>Basic Assumptions:</strong> Unconscious, taken-for-granted beliefs</li>
+                      <li>• <strong>WHY:</strong> Your purpose, cause, or belief</li>
+                      <li>• <strong>HOW:</strong> Your unique process and values</li>
+                      <li>• <strong>WHAT:</strong> Your products and services</li>
                     </ul>
                   </div>
                   <div>
-                    <h5 className="text-orange-400 font-medium mb-2">Leadership & Culture Change</h5>
+                    <h5 className="text-orange-400 font-medium mb-2">Leadership Principles</h5>
                     <ul className="text-gray-300 text-sm space-y-1">
-                      <li>• Culture is both a dynamic phenomenon and a background structure</li>
-                      <li>• Leaders both embed and are embedded in culture</li>
-                      <li>• Change requires understanding all three levels</li>
+                      <li>• Start with WHY, not WHAT</li>
+                      <li>• Inspire through purpose and belief</li>
+                      <li>• Build loyalty through shared values</li>
                     </ul>
                   </div>
                 </div>
