@@ -755,127 +755,54 @@ export default function Module() {
                             textAlign: 'center'
                           }}>Educator Spotlight</h3>
                           
-                          {/* Display Video Content */}
-                          {(() => {
-                            console.log('=== DEBUG INFO ===');
-                            console.log('Module:', module);
-                            console.log('Module content:', module?.content);
-                            console.log('Module content type:', typeof module?.content);
+                          {/* Embedded Simon Sinek TED Talk */}
+                          <div className="space-y-4">
+                            {/* Presenter Name */}
+                            <h4 style={{ 
+                              fontFamily: 'Playfair Display, serif',
+                              fontSize: '1.5rem',
+                              fontWeight: 600,
+                              color: '#5D2E0F',
+                              textAlign: 'center',
+                              marginBottom: '1rem'
+                            }}>Simon Sinek: How Great Leaders Inspire Action</h4>
                             
-                            try {
-                              let content = null;
-                              
-                              if (module?.content) {
-                                // Handle both string and object content
-                                if (typeof module.content === 'string') {
-                                  content = JSON.parse(module.content);
-                                } else {
-                                  content = module.content;
-                                }
-                              }
-                              
-                              console.log('Parsed content:', content);
-                              console.log('Has videoUrl:', content?.videoUrl);
-                              console.log('Has videoTitle:', content?.videoTitle);
-                              
-                              if (content && content.videoUrl && content.videoTitle) {
-                                return (
-                                  <div className="space-y-4">
-                                    {/* Presenter Name */}
-                                    <h4 style={{ 
-                                      fontFamily: 'Playfair Display, serif',
-                                      fontSize: '1.5rem',
-                                      fontWeight: 600,
-                                      color: '#5D2E0F',
-                                      textAlign: 'center',
-                                      marginBottom: '1rem'
-                                    }}>{content.videoTitle}</h4>
-                                    
-                                    {/* Video Link Button - Always use direct links for better compatibility */}
-                                    <div className="text-center p-6 rounded-lg"
-                                         style={{
-                                           backgroundColor: 'rgba(255, 248, 230, 0.9)',
-                                           border: '2px solid #8B4513'
-                                         }}>
-                                      <p style={{ 
-                                        fontFamily: 'serif',
-                                        color: '#8B4513',
-                                        marginBottom: '1rem',
-                                        fontSize: '1rem'
-                                      }}>Click to watch this presentation:</p>
-                                      <a 
-                                        href={content.videoUrl} 
-                                        target="_blank" 
-                                        rel="noopener noreferrer"
-                                        className="inline-block px-8 py-4 rounded-lg transition-all hover:scale-105 hover:brightness-110"
-                                        style={{
-                                          backgroundColor: '#8B4513',
-                                          color: '#FFF8E6',
-                                          fontFamily: 'Playfair Display, serif',
-                                          fontWeight: 600,
-                                          textDecoration: 'none',
-                                          border: '3px solid #5D2E0F',
-                                          boxShadow: '0 6px 12px rgba(139, 69, 19, 0.4)',
-                                          fontSize: '1.1rem',
-                                          display: 'flex',
-                                          alignItems: 'center',
-                                          justifyContent: 'center',
-                                          gap: '0.5rem'
-                                        }}
-                                      >
-                                        🎬 Watch Video
-                                      </a>
-                                      <p style={{ 
-                                        fontFamily: 'serif',
-                                        color: '#8B4513',
-                                        fontSize: '0.85rem',
-                                        fontStyle: 'italic',
-                                        marginTop: '0.5rem'
-                                      }}>Opens in new tab</p>
-                                    </div>
-                                    
-                                    <div className="p-4 rounded-lg"
-                                         style={{
-                                           backgroundColor: 'rgba(255, 248, 230, 0.9)',
-                                           border: '1px solid rgba(139, 69, 19, 0.3)'
-                                         }}>
-                                      <p style={{ 
-                                        fontFamily: 'serif',
-                                        color: '#8B4513',
-                                        lineHeight: '1.6',
-                                        fontSize: '0.95rem',
-                                        textAlign: 'center',
-                                        fontStyle: 'italic'
-                                      }}>
-                                        This educator exemplifies the principles of inclusive leadership through their innovative 
-                                        approaches to education and community building. Their work demonstrates how the STAR Compass 
-                                        framework can be applied to create lasting positive change in educational settings.
-                                      </p>
-                                    </div>
-                                  </div>
-                                );
-                              }
-                            } catch (e) {
-                              console.log('Error parsing module content:', e);
-                            }
-                            
-                            // Fallback content if no video data
-                            return (
-                              <div className="text-center p-6 rounded-lg"
-                                   style={{
-                                     backgroundColor: 'rgba(255, 248, 230, 0.9)',
-                                     border: '2px solid #8B4513'
-                                   }}>
-                                <p style={{ 
-                                  fontFamily: 'serif',
-                                  color: '#8B4513',
-                                  lineHeight: '1.6'
-                                }}>
-                                  Video content will be available soon for this module.
-                                </p>
+                            {/* Embedded TED Video */}
+                            <div className="p-6 rounded-lg"
+                                 style={{
+                                   backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                                   border: '2px solid #8B4513'
+                                 }}>
+                              <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                                <iframe
+                                  src="https://embed.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
+                                  title="Simon Sinek: How Great Leaders Inspire Action"
+                                  className="w-full h-full"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                  allowFullScreen
+                                />
                               </div>
-                            );
-                          })()}
+                            </div>
+                            
+                            <div className="p-4 rounded-lg"
+                                 style={{
+                                   backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                                   border: '1px solid rgba(139, 69, 19, 0.3)'
+                                 }}>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                lineHeight: '1.6',
+                                fontSize: '0.95rem',
+                                textAlign: 'center',
+                                fontStyle: 'italic'
+                              }}>
+                                Simon Sinek explains how great leaders inspire everyone to take action by starting with WHY. 
+                                This foundational concept demonstrates how the Golden Circle framework can transform leadership 
+                                and create lasting positive change in organizations.
+                              </p>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     )}
