@@ -741,21 +741,7 @@ export default function Medallion() {
                    boxShadow: currentPageIndex === 4 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
-              <h2 style={{ 
-                fontFamily: 'Playfair Display, serif',
-                fontSize: '2.5rem',
-                fontWeight: 700,
-                color: '#5D2E0F',
-                marginBottom: '2rem',
-                textAlign: 'center',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.5rem'
-              }}>
-                <Star className="h-10 w-10" style={{ color: '#FFD700' }} />
-                The Four Directions of Leadership
-              </h2>
+              
               
               <div className="space-y-4">
                 <div className="p-6 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '2px solid rgba(139, 69, 19, 0.2)' }}>
