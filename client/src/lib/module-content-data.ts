@@ -118,14 +118,27 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       relevance: "Susan Colangelo's work with Story Stitchers exemplifies the power of personal narratives in leadership, central to Module 1.2. Her dedication to elevating youth voices demonstrates how sharing authentic stories builds empathy, creates connections, and drives meaningful change. Through her leadership, she shows how vulnerability and storytelling become powerful tools for community transformation and inclusive leadership development."
     },
     professional: {
-      name: "Brené Brown",
-      title: "Research Professor",
-      expertise: "Vulnerability and Courage",
-      description: "Dr. Brown's research on vulnerability, courage, and empathy provides essential insights for leaders seeking to build inclusive environments.",
-      videoUrl: "https://www.youtube.com/watch?v=iCvmsMzlF7o",
-      videoTitle: "The Power of Vulnerability"
+      name: "Marshall Ganz",
+      title: "Senior Lecturer in Public Policy",
+      expertise: "Public Narrative and Organizing",
+      description: "Marshall Ganz teaches leadership, organizing, and civil society at Harvard Kennedy School. His framework of 'Public Narrative' - Story of Self, Story of Us, and Story of Now - has transformed how leaders use storytelling to inspire action and build movements for social change.",
+      videoUrl: "https://youtu.be/g7CW_10C7lQ?feature=shared",
+      videoTitle: "The Power of Story in Social Movements"
     },
     readings: [
+      {
+        title: "Public Narrative, Collective Action, and Power",
+        author: "Marshall Ganz",
+        source: "Harvard Kennedy School",
+        type: "article",
+        url: "https://dash.harvard.edu/server/api/core/bitstreams/7312037d-c817-6bd4-e053-0100007fdf3b/content",
+        description: "Marshall Ganz's foundational framework for using narrative as a leadership practice to motivate urgent action. Learn how Story of Self, Story of Us, and Story of Now create the emotional foundation for collective action.",
+        discussionPrompts: [
+          "How does your Story of Self connect to your leadership purpose?",
+          "What shared values emerge when we explore our Story of Us?",
+          "How can we use Story of Now to inspire urgent action?"
+        ]
+      },
       {
         title: "Daring to Lead",
         author: "Brené Brown",
