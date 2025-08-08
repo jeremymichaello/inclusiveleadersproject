@@ -921,35 +921,87 @@ export default function Module() {
                             practical activities, and reflective exercises. Navigate through each section using the scrollbar below.
                           </p>
                           
-                          {/* Simon Sinek TED Talk */}
-                          <div className="mt-4">
-                            <h5 style={{ 
-                              fontFamily: 'Playfair Display, serif',
-                              fontSize: '1.1rem',
-                              fontWeight: 600,
-                              color: '#5D2E0F',
-                              marginBottom: '1rem'
-                            }}>Featured Video: How Great Leaders Inspire Action</h5>
-                            <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
-                              <iframe
-                                src="https://embed.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
-                                title="Simon Sinek: How Great Leaders Inspire Action"
-                                className="w-full h-full"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                              />
+                          {/* Module-specific Featured Video */}
+                          {module.id === '1.1' ? (
+                            // Simon Sinek for Module 1.1 only
+                            <div className="mt-4">
+                              <h5 style={{ 
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                color: '#5D2E0F',
+                                marginBottom: '1rem'
+                              }}>Featured Video: How Great Leaders Inspire Action</h5>
+                              <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                                <iframe
+                                  src="https://embed.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
+                                  title="Simon Sinek: How Great Leaders Inspire Action"
+                                  className="w-full h-full"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                  allowFullScreen
+                                />
+                              </div>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '0.9rem',
+                                fontStyle: 'italic',
+                                marginTop: '0.75rem'
+                              }}>
+                                Simon Sinek explains how great leaders inspire everyone to take action by starting with WHY. 
+                                This foundational concept demonstrates how the Golden Circle framework can transform leadership.
+                              </p>
                             </div>
-                            <p style={{ 
-                              fontFamily: 'serif',
-                              color: '#8B4513',
-                              fontSize: '0.9rem',
-                              fontStyle: 'italic',
-                              marginTop: '0.75rem'
-                            }}>
-                              Simon Sinek explains how great leaders inspire everyone to take action by starting with WHY. 
-                              This foundational concept demonstrates how the Golden Circle framework can transform leadership.
-                            </p>
-                          </div>
+                          ) : module.id === '1.2' ? (
+                            // Marshall Ganz for Module 1.2
+                            <div className="mt-4">
+                              <h5 style={{ 
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                color: '#5D2E0F',
+                                marginBottom: '1rem'
+                              }}>Featured Video: The Power of Story in Social Movements</h5>
+                              <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                                <iframe
+                                  src="https://www.youtube.com/embed/g7CW_10C7lQ"
+                                  title="Marshall Ganz: The Power of Story in Social Movements"
+                                  className="w-full h-full"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                  allowFullScreen
+                                />
+                              </div>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '0.9rem',
+                                fontStyle: 'italic',
+                                marginTop: '0.75rem'
+                              }}>
+                                Marshall Ganz teaches how narrative structures - Story of Self, Story of Us, and Story of Now - 
+                                create the emotional foundation for collective action and social change.
+                              </p>
+                            </div>
+                          ) : (
+                            // Generic for other modules
+                            <div className="mt-4">
+                              <h5 style={{ 
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                color: '#5D2E0F',
+                                marginBottom: '1rem'
+                              }}>Featured Learning Video</h5>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '0.9rem',
+                                marginTop: '0.75rem'
+                              }}>
+                                Explore key leadership concepts and frameworks in this module.
+                              </p>
+                            </div>
+                          )}
                         </div>
                       </div>
                     )}
@@ -967,40 +1019,88 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 1: WHY - Discovering Your Purpose</h3>
+                          }}>{module.id === '1.1' ? 'Phase 1: WHY - Discovering Your Purpose' : module.id === '1.2' ? 'Phase 1: Story of Self - Your Leadership Journey' : 'Phase 1: Sensing - Understanding the Current State'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Discover your personal and organizational WHY - the purpose, cause, or belief that drives everything you do.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                {module.id === '1.1' ? 'Discover your personal and organizational WHY - the purpose, cause, or belief that drives everything you do.' :
+                                 module.id === '1.2' ? 'Craft your Story of Self - the narrative of why you were called to leadership, rooted in your values and experiences.' :
+                                 'Assess and understand the current state of your organization and leadership context.'}
+                              </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>The Science of Purpose</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
-                                Great leaders don't start with WHAT they do - they start with WHY (Sinek, 2009). This isn't just philosophy; it's biology. The human brain is literally wired to respond to purpose. Your limbic brain, which controls feelings and decision-making, doesn't understand language - it responds to beliefs and emotions. This is why we say "it just feels right" when something aligns with our values.
-                              </p>
-                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
-                                <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🎯 The Apple Difference</p>
-                                <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
-                                  While Dell sells WHAT they make ("We make great computers"), Apple starts with WHY ("We believe in challenging the status quo and thinking differently"). This fundamental difference explains why people camp outside Apple stores but view Dell as just another computer company. Your WHY creates loyal followers, not just customers (Sinek, 2009, pp. 41-44).
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
+                                {module.id === '1.1' ? 'The Science of Purpose' : module.id === '1.2' ? 'The Power of Narrative' : 'Key Concepts'}
+                              </h5>
+                              {module.id === '1.1' ? (
+                                // Simon Sinek content for Module 1.1
+                                <>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Great leaders don't start with WHAT they do - they start with WHY (Sinek, 2009). This isn't just philosophy; it's biology. The human brain is literally wired to respond to purpose. Your limbic brain, which controls feelings and decision-making, doesn't understand language - it responds to beliefs and emotions. This is why we say "it just feels right" when something aligns with our values.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🎯 The Apple Difference</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      While Dell sells WHAT they make ("We make great computers"), Apple starts with WHY ("We believe in challenging the status quo and thinking differently"). This fundamental difference explains why people camp outside Apple stores but view Dell as just another computer company. Your WHY creates loyal followers, not just customers (Sinek, 2009, pp. 41-44).
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "People don't buy what you do; they buy why you do it. And what you do simply proves what you believe" (Sinek, 2009, p. 41). When you lead with WHY, you attract those who believe what you believe - creating movements, not just transactions.
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Sinek, S. (2009). <em>Start with why: How great leaders inspire everyone to take action</em>. Portfolio.</p>
+                                  </div>
+                                </>
+                              ) : module.id === '1.2' ? (
+                                // Marshall Ganz content for Module 1.2
+                                <>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Marshall Ganz teaches that public narrative is the art of translating values into action through stories. Stories not only teach us how to act—they inspire us to act. Through narrative, we can communicate our values, create shared identity, and move people to action.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>📖 The Three Stories Framework</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      <strong>Story of Self:</strong> Why you were called to what you do<br/>
+                                      <strong>Story of Us:</strong> What your community, organization, or team has been called to<br/>
+                                      <strong>Story of Now:</strong> The urgent challenge requiring action now
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "Stories are how we learn to make choices. They teach us how to live our values. Public narrative is how we communicate our values through stories to motivate others to join us in action."
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Ganz, M. (2011). <em>Public Narrative, Collective Action, and Power</em>. Harvard Kennedy School.</p>
+                                  </div>
+                                </>
+                              ) : (
+                                // Generic content for other modules
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                  This phase explores foundational concepts that shape effective leadership and organizational transformation.
                                 </p>
-                              </div>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
-                                "People don't buy what you do; they buy why you do it. And what you do simply proves what you believe" (Sinek, 2009, p. 41). When you lead with WHY, you attract those who believe what you believe - creating movements, not just transactions.
-                              </p>
-                              <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
-                                <p style={{ fontWeight: 600 }}>References:</p>
-                                <p>Sinek, S. (2009). <em>Start with why: How great leaders inspire everyone to take action</em>. Portfolio.</p>
-                              </div>
+                              )}
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Discovering Your WHY</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>In collaboration with your team, explore these questions to uncover your shared purpose:</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
+                                {module.id === '1.1' ? 'Core Activity: Discovering Your WHY' : module.id === '1.2' ? 'Core Activity: Crafting Your Story of Self' : 'Core Activity'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.1' ? 'In collaboration with your team, explore these questions to uncover your shared purpose:' :
+                                 module.id === '1.2' ? 'Develop your Story of Self using Marshall Ganz\'s framework. Focus on choice points that shaped your values:' :
+                                 'Explore these reflective questions with your team:'}
+                              </p>
                               <div className="space-y-3">
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>1. What gets you out of bed every morning?</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.1' ? '1. What gets you out of bed every morning?' :
+                                     module.id === '1.2' ? '1. What life experience first called you to leadership?' :
+                                     '1. What is your current leadership context?'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "Share your team's morning motivations..." : "What motivates you each morning..."}
                                     className="w-full p-3 rounded-lg"
@@ -1017,7 +1117,11 @@ export default function Module() {
                                   />
                                 </div>
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>2. What impact do you want to have on the world?</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.1' ? '2. What impact do you want to have on the world?' :
+                                     module.id === '1.2' ? '2. What values emerged from that experience?' :
+                                     '2. What challenges are you facing?'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "Describe your team's desired impact..." : "What impact do you want to create..."}
                                     className="w-full p-3 rounded-lg"
@@ -1034,7 +1138,11 @@ export default function Module() {
                                   />
                                 </div>
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>3. What do you believe that others might not?</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.1' ? '3. What do you believe that others might not?' :
+                                     module.id === '1.2' ? '3. How do those values guide your leadership today?' :
+                                     '3. What opportunities do you see?'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "Share your team's unique beliefs..." : "What unique beliefs do you hold..."}
                                     className="w-full p-3 rounded-lg"
@@ -1059,8 +1167,14 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: WHY Stories</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Share a story from your life that illustrates your WHY. Listen to your team members' stories and identify common themes.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
+                                {module.id === '1.1' ? 'Collaborative Exercise: WHY Stories' : module.id === '1.2' ? 'Collaborative Exercise: Shared Values' : 'Collaborative Exercise'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.1' ? 'Share a story from your life that illustrates your WHY. Listen to your team members\' stories and identify common themes.' :
+                                 module.id === '1.2' ? 'Share stories of when you felt most connected to your community. What values and experiences bind you together?' :
+                                 'Work together to identify key insights and learnings from this phase.'}
+                              </p>
                               <textarea 
                                 placeholder={selectedTeam ? "Share your team's WHY stories and common themes..." : "Write your WHY story here..."}
                                 className="w-full p-3 rounded-lg"
@@ -1113,12 +1227,16 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 2: HOW - Building Your Process</h3>
+                          }}>{module.id === '1.1' ? 'Phase 2: HOW - Building Your Process' : module.id === '1.2' ? 'Phase 2: Story of Us - Building Community' : 'Phase 2: Tracking - Monitoring Progress'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Define HOW you bring your WHY to life - the specific actions, values, and principles that guide your behavior.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                {module.id === '1.1' ? 'Define HOW you bring your WHY to life - the specific actions, values, and principles that guide your behavior.' :
+                                 module.id === '1.2' ? 'Build your Story of Us - the narrative that creates shared identity and collective purpose within your community.' :
+                                 'Monitor and track your progress, adjusting strategies based on data and feedback.'}
+                              </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1243,33 +1361,56 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 3: WHAT - Creating Your Impact</h3>
+                          }}>{module.id === '1.1' ? 'Phase 3: WHAT - Creating Your Impact' : module.id === '1.2' ? 'Phase 3: Story of Now - Urgent Call to Action' : 'Phase 3: Aligning - Creating Coherence'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Identify WHAT you do - the tangible products, services, and results that prove your WHY.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                {module.id === '1.1' ? 'Identify WHAT you do - the tangible products, services, and results that prove your WHY.' :
+                                 module.id === '1.2' ? 'Craft your Story of Now - the urgent challenge that requires immediate collective action.' :
+                                 'Create alignment between values, actions, and outcomes across your organization.'}
+                              </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>The Proof is in the WHAT</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
-                                Your WHAT is the tangible proof of your WHY (Sinek, 2009). It's not just what you produce - it's how every product, service, and interaction demonstrates your deeper purpose. When WHAT you do consistently proves WHY you do it, you build unshakeable trust. Your WHATs should be so aligned with your beliefs that people can reverse-engineer your WHY just by observing what you create.
-                              </p>
-                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
-                                <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🏔️ Patagonia's Living Proof</p>
-                                <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
-                                  Patagonia's WHY is to save our home planet (Chouinard, 2016). Every WHAT proves it: They repair old gear instead of pushing new sales. They sue the government to protect public lands. They give away profits to environmental causes. Their products aren't just outdoor gear - they're proof of their environmental commitment. Customers don't just buy jackets; they join a movement.
-                                </p>
-                              </div>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
-                                "Authenticity happens when WHAT you do serves as proof of WHAT you believe" (Sinek, 2009, p. 166). Every decision, product, and communication should scream your WHY without saying a word about it.
-                              </p>
-                              <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
-                                <p style={{ fontWeight: 600 }}>References:</p>
-                                <p>Chouinard, Y. (2016). <em>Let my people go surfing: The education of a reluctant businessman</em> (2nd ed.). Penguin Books.</p>
-                                <p>Sinek, S. (2009). <em>Start with why: How great leaders inspire everyone to take action</em>. Portfolio.</p>
-                              </div>
+                              {module.id === '1.1' ? (
+                                // Simon Sinek content for Module 1.1
+                                <>
+                                  <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>The Proof is in the WHAT</h5>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Your WHAT is the tangible proof of your WHY (Sinek, 2009). It's not just what you produce - it's how every product, service, and interaction demonstrates your deeper purpose. When WHAT you do consistently proves WHY you do it, you build unshakeable trust.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🏔️ Patagonia's Living Proof</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      Patagonia's WHY is to save our home planet. Every WHAT proves it: They repair old gear instead of pushing new sales. They sue the government to protect public lands. Customers don't just buy jackets; they join a movement.
+                                    </p>
+                                  </div>
+                                </>
+                              ) : module.id === '1.2' ? (
+                                // Marshall Ganz content for Module 1.2
+                                <>
+                                  <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Creating Urgency Through Story</h5>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    The Story of Now articulates the urgent challenge we face, the hope that we can meet it, and the choice we must make to act. It transforms values into action by presenting a clear call that demands immediate response.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🔥 The Moment of Choice</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      Every successful movement creates a moment of urgency where the audience must choose: Will you act now, or let this moment pass? The Story of Now makes the stakes clear and the path forward tangible.
+                                    </p>
+                                  </div>
+                                </>
+                              ) : (
+                                // Generic content for other modules
+                                <>
+                                  <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Key Concepts</h5>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    This phase focuses on creating alignment and coherence across all aspects of your leadership practice.
+                                  </p>
+                                </>
+                              )}
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
@@ -1390,34 +1531,56 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 4: Integration - Living the Golden Circle</h3>
+                          }}>{module.id === '1.1' ? 'Phase 4: Integration - Living the Golden Circle' : module.id === '1.2' ? 'Phase 4: Integration - Weaving Your Complete Narrative' : 'Phase 4: Restoring - Sustaining Your Leadership'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Integrate WHY, HOW, and WHAT into a cohesive leadership framework that inspires authentic action.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                {module.id === '1.1' ? 'Integrate WHY, HOW, and WHAT into a cohesive leadership framework that inspires authentic action.' :
+                                 module.id === '1.2' ? 'Weave your Story of Self, Story of Us, and Story of Now into a compelling public narrative.' :
+                                 'Build sustainable practices that restore and maintain your leadership energy.'}
+                              </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Living the Complete Golden Circle</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
-                                True leadership emerges when WHY, HOW, and WHAT work in perfect harmony (Sinek, 2009). Like a golden circle, each element reinforces the others, creating an unbreakable framework for decision-making and action. Leaders who live their complete Golden Circle don't just inspire - they create environments where others can discover and live their own purpose.
-                              </p>
-                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
-                                <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>💡 Microsoft's Renaissance</p>
-                                <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
-                                  When Satya Nadella became CEO, he didn't just change Microsoft's products - he rediscovered their WHY: "To empower every person and organization on the planet to achieve more" (Nadella & Shaw, 2017, p. 66). This clarity transformed HOW they operated (collaborative, growth mindset, customer-obsessed) and WHAT they built (cloud services, accessibility features, open-source contributions). The result? A trillion-dollar renaissance built on purpose.
-                                </p>
-                              </div>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
-                                "Leaders eat last because the true purpose of leadership is not to be in charge, but to take care of those in our charge" (Sinek, 2014, p. 83). When your Golden Circle is complete, you create a circle of safety where people feel inspired, valued, and empowered to do their best work.
-                              </p>
-                              <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
-                                <p style={{ fontWeight: 600 }}>References:</p>
-                                <p>Nadella, S., & Shaw, G. (2017). <em>Hit refresh: The quest to rediscover Microsoft's soul</em>. HarperBusiness.</p>
-                                <p>Sinek, S. (2009). <em>Start with why: How great leaders inspire everyone to take action</em>. Portfolio.</p>
-                                <p>Sinek, S. (2014). <em>Leaders eat last: Why some teams pull together and others don't</em>. Portfolio.</p>
-                              </div>
+                              {module.id === '1.1' ? (
+                                // Simon Sinek content for Module 1.1
+                                <>
+                                  <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Living the Complete Golden Circle</h5>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    True leadership emerges when WHY, HOW, and WHAT work in perfect harmony. Like a golden circle, each element reinforces the others, creating an unbreakable framework for decision-making and action.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>💡 Microsoft's Renaissance</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      When Satya Nadella became CEO, he rediscovered their WHY: "To empower every person and organization on the planet to achieve more." This clarity transformed HOW they operated and WHAT they built.
+                                    </p>
+                                  </div>
+                                </>
+                              ) : module.id === '1.2' ? (
+                                // Marshall Ganz content for Module 1.2
+                                <>
+                                  <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>The Complete Public Narrative</h5>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    When Story of Self, Story of Us, and Story of Now work together, they create a powerful narrative arc that moves people from values to action. This complete narrative transforms individual purpose into collective power.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🌎 Movement Building</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      Great social movements succeed when leaders weave personal stories into collective identity and urgent action. From civil rights to climate action, narrative has been the catalyst for change.
+                                    </p>
+                                  </div>
+                                </>
+                              ) : (
+                                // Generic content for other modules
+                                <>
+                                  <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Integration and Sustainability</h5>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Effective leadership requires integrating learning into sustainable practices that can be maintained over time.
+                                  </p>
+                                </>
+                              )}
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
