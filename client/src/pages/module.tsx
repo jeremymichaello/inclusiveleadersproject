@@ -722,11 +722,11 @@ export default function Module() {
                             </div>
                             {/* Deep Reflection Section */}
                             <div className="space-y-6">
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, fontSize: '1.3rem', color: '#5D2E0F', marginBottom: '1rem' }}>🌟 Comprehensive Grounding & Reflection</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, fontSize: '1.3rem', color: '#5D2E0F', marginBottom: '1rem' }}>Comprehensive Grounding & Reflection</h5>
                               
                               {/* Breathing Exercise */}
                               <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '1px solid rgba(139, 69, 19, 0.3)' }}>
-                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>🌬️ Centering Breath</h6>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Centering Breath</h6>
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
                                   Take 3 deep breaths: Inhale for 4 counts, hold for 4, exhale for 6, pause for 2.
                                 </p>
@@ -741,7 +741,7 @@ export default function Module() {
                               
                               {/* Body Scan */}
                               <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>🧘 Body Awareness Check</h6>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Body Awareness Check</h6>
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
                                   Notice your physical presence. Release tension from your shoulders, jaw, and hands.
                                 </p>
@@ -762,7 +762,7 @@ export default function Module() {
                               
                               {/* Intention Setting */}
                               <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '1px solid rgba(139, 69, 19, 0.3)' }}>
-                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>🎯 Learning Intention</h6>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Intention</h6>
                                 <textarea 
                                   placeholder="What do you hope to learn or discover in this module?"
                                   className="w-full p-2 rounded"
@@ -780,7 +780,7 @@ export default function Module() {
                               
                               {/* Gratitude */}
                               <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💝 Gratitude Practice</h6>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Gratitude Practice</h6>
                                 <div className="space-y-2">
                                   <input 
                                     type="text"
@@ -811,7 +811,7 @@ export default function Module() {
                               
                               {/* Deep Reflection Questions */}
                               <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '1px solid rgba(139, 69, 19, 0.3)' }}>
-                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.75rem' }}>📝 Deep Reflection Prompts</h6>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.75rem' }}>Deep Reflection Prompts</h6>
                                 <div className="space-y-3">
                                   <div>
                                     <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontSize: '0.9rem', fontWeight: 600, marginBottom: '0.25rem' }}>
@@ -869,7 +869,7 @@ export default function Module() {
                               
                               {/* Affirmation */}
                               <div className="p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(139, 69, 19, 0.1)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
-                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>✨ Closing Affirmation</h6>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Closing Affirmation</h6>
                                 <p style={{ 
                                   fontFamily: 'Playfair Display, serif',
                                   color: '#8B4513',
@@ -884,7 +884,7 @@ export default function Module() {
                             </div>
                             <div>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem', fontStyle: 'italic' }}>
-                                💡 Your work is automatically saved to your browser. You can return anytime to continue.
+                                Your work is automatically saved to your browser. You can return anytime to continue.
                               </p>
                             </div>
                           </div>
@@ -985,7 +985,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 1: WHY - Discovering Your Purpose 🌟</h3>
+                          }}>Phase 1: WHY - Discovering Your Purpose</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -994,7 +994,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>📚 Required Reading</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Required Reading</h5>
                               <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
                                 <li>Simon Sinek - "Start With Why" (Chapters 1-3)</li>
                                 <li>Article: "The Biology of Purpose" - How WHY Drives Human Behavior</li>
@@ -1003,7 +1003,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>🎯 Core Activity: Discovering Your WHY</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Discovering Your WHY</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>In collaboration with your team, explore these questions to uncover your shared purpose:</p>
                               <div className="space-y-3">
                                 <div>
@@ -1060,13 +1060,13 @@ export default function Module() {
                               </div>
                               {selectedTeam && (
                                 <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
-                                  💾 Team data saves automatically • All team members can see and edit
+                                  Team data saves automatically • All team members can see and edit
                                 </p>
                               )}
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>👥 Collaborative Exercise: WHY Stories</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: WHY Stories</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Share a story from your life that illustrates your WHY. Listen to your team members' stories and identify common themes.</p>
                               <textarea 
                                 placeholder={selectedTeam ? "Share your team's WHY stories and common themes..." : "Write your WHY story here..."}
@@ -1085,8 +1085,22 @@ export default function Module() {
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💡 Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"Great leaders don't talk about what they do or how they do it. They talk about WHY they do it. How can your WHY inspire others to action?"</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>"Great leaders don't talk about what they do or how they do it. They talk about WHY they do it. How can your WHY inspire others to action?"</p>
+                              <textarea 
+                                placeholder={selectedTeam ? "Share your team's reflection on this question..." : "Write your reflection here..."}
+                                className="w-full p-3 rounded-lg"
+                                rows={3}
+                                value={teamContributions['why-reflection'] || ''}
+                                onChange={(e) => handleTeamContributionChange('why-reflection', e.target.value)}
+                                style={{
+                                  backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
                             </div>
                           </div>
                         </div>
@@ -1106,7 +1120,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 2: HOW - Building Your Process 🔧</h3>
+                          }}>Phase 2: HOW - Building Your Process</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1115,7 +1129,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>📚 Required Reading</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Required Reading</h5>
                               <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
                                 <li>Simon Sinek - "Start With Why" (Chapters 4-6)</li>
                                 <li>Article: "From Purpose to Practice" - Operationalizing Your WHY</li>
@@ -1124,7 +1138,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>🔧 Core Activity: Defining Your HOW - Guiding Principles</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Defining Your HOW - Guiding Principles</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>With your team, identify the key principles and values that guide HOW you achieve your WHY:</p>
                               <div className="space-y-3">
                                 <div>
@@ -1164,13 +1178,13 @@ export default function Module() {
                               </div>
                               {selectedTeam && (
                                 <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
-                                  💾 Team data saves automatically • All team members can see and edit
+                                  Team data saves automatically • All team members can see and edit
                                 </p>
                               )}
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>👥 Collaborative Exercise: Values in Action</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: Values in Action</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Share specific examples of when you've lived these principles. Discuss challenges and successes.</p>
                               <textarea 
                                 placeholder={selectedTeam ? "Document your team's examples of living your principles..." : "Share examples of living your principles..."}
@@ -1189,8 +1203,22 @@ export default function Module() {
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💡 Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"Your HOWs are your values or principles that guide HOW to bring your cause to life. How do your HOWs differentiate you from others with a similar WHY?"</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>"Your HOWs are your values or principles that guide HOW to bring your cause to life. How do your HOWs differentiate you from others with a similar WHY?"</p>
+                              <textarea 
+                                placeholder={selectedTeam ? "Share your team's reflection on this question..." : "Write your reflection here..."}
+                                className="w-full p-3 rounded-lg"
+                                rows={3}
+                                value={teamContributions['how-reflection'] || ''}
+                                onChange={(e) => handleTeamContributionChange('how-reflection', e.target.value)}
+                                style={{
+                                  backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
                             </div>
                           </div>
                         </div>
@@ -1210,7 +1238,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 3: WHAT - Creating Your Impact 💯</h3>
+                          }}>Phase 3: WHAT - Creating Your Impact</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1219,7 +1247,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>📚 Required Reading</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Required Reading</h5>
                               <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
                                 <li>Simon Sinek - "Start With Why" (Chapters 7-9)</li>
                                 <li>Article: "The Proof is in the WHAT" - Tangible Results of Purpose</li>
@@ -1228,7 +1256,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>💯 Core Activity: Defining Your WHAT - Tangible Impact</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Defining Your WHAT - Tangible Impact</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Collaborate to identify the concrete results and offerings that demonstrate your WHY and HOW:</p>
                               <div className="space-y-3">
                                 <div>
@@ -1285,13 +1313,13 @@ export default function Module() {
                               </div>
                               {selectedTeam && (
                                 <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
-                                  💾 Team data saves automatically • All team members can see and edit
+                                  Team data saves automatically • All team members can see and edit
                                 </p>
                               )}
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>👥 Collaborative Exercise: Alignment Check</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: Alignment Check</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>As a team, evaluate: Does every WHAT clearly connect back to your WHY through your HOW?</p>
                               <textarea 
                                 placeholder={selectedTeam ? "Document how each WHAT connects to your WHY and HOW..." : "Explain the connections..."}
@@ -1310,8 +1338,22 @@ export default function Module() {
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💡 Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"WHAT you do serves as the proof of WHAT you believe. Everything you say and do must prove what you believe. A WHY is just a belief, HOWs are the actions you take to realize that belief, and WHATs are the results of those actions."</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>"WHAT you do serves as the proof of WHAT you believe. Everything you say and do must prove what you believe. A WHY is just a belief, HOWs are the actions you take to realize that belief, and WHATs are the results of those actions."</p>
+                              <textarea 
+                                placeholder={selectedTeam ? "Share your team's reflection on this question..." : "Write your reflection here..."}
+                                className="w-full p-3 rounded-lg"
+                                rows={3}
+                                value={teamContributions['what-reflection'] || ''}
+                                onChange={(e) => handleTeamContributionChange('what-reflection', e.target.value)}
+                                style={{
+                                  backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
                             </div>
                           </div>
                         </div>
@@ -1331,7 +1373,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 4: Integration - Living the Golden Circle 🔄</h3>
+                          }}>Phase 4: Integration - Living the Golden Circle</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1340,7 +1382,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>📚 Required Reading</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Required Reading</h5>
                               <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
                                 <li>Simon Sinek - "Leaders Eat Last" (Introduction)</li>
                                 <li>Article: "The Complete Golden Circle" - Integration in Practice</li>
@@ -1349,7 +1391,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>🔄 Core Activity: Your Complete Golden Circle</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Your Complete Golden Circle</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Synthesize your work into a complete Golden Circle statement:</p>
                               <div className="space-y-3">
                                 <div>
@@ -1406,13 +1448,13 @@ export default function Module() {
                               </div>
                               {selectedTeam && (
                                 <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
-                                  💾 Team data saves automatically • All team members can see and edit
+                                  Team data saves automatically • All team members can see and edit
                                 </p>
                               )}
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>👥 Collaborative Exercise: Consistency Check</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: Consistency Check</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Review with your team: Is there perfect alignment between all three levels? Where might there be gaps?</p>
                               <textarea 
                                 placeholder={selectedTeam ? "Document your team's consistency analysis and improvement areas..." : "Analyze your consistency..."}
@@ -1431,8 +1473,22 @@ export default function Module() {
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💡 Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"When WHY, HOW, and WHAT are in balance, authenticity happens. The Golden Circle provides a way to communicate that is in complete alignment with how individuals and organizations actually act."</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>"When WHY, HOW, and WHAT are in balance, authenticity happens. The Golden Circle provides a way to communicate that is in complete alignment with how individuals and organizations actually act."</p>
+                              <textarea 
+                                placeholder={selectedTeam ? "Share your team's reflection on this question..." : "Write your reflection here..."}
+                                className="w-full p-3 rounded-lg"
+                                rows={3}
+                                value={teamContributions['integration-reflection'] || ''}
+                                onChange={(e) => handleTeamContributionChange('integration-reflection', e.target.value)}
+                                style={{
+                                  backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
                             </div>
                           </div>
                         </div>
@@ -1452,7 +1508,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 5: Application - Leading from Inside Out 🚀</h3>
+                          }}>Phase 5: Application - Leading from Inside Out</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1461,7 +1517,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>📚 Required Reading</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Required Reading</h5>
                               <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
                                 <li>Simon Sinek - "Find Your Why" (Practical Guide)</li>
                                 <li>Article: "Inspiring Action Through WHY" - Communication Strategies</li>
@@ -1470,7 +1526,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>🚀 Core Activity: Real-World Application</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Real-World Application</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Design a real initiative or project using the Golden Circle framework:</p>
                               <div className="space-y-3">
                                 <div>
@@ -1544,13 +1600,13 @@ export default function Module() {
                               </div>
                               {selectedTeam && (
                                 <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
-                                  💾 Team data saves automatically • All team members can see and edit
+                                  Team data saves automatically • All team members can see and edit
                                 </p>
                               )}
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>👥 Collaborative Exercise: Elevator Pitch</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: Elevator Pitch</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Create a 60-second pitch for your initiative that starts with WHY. Practice with your team and refine based on feedback.</p>
                               <textarea 
                                 placeholder={selectedTeam ? "Write your team's 60-second pitch starting with WHY..." : "Write your elevator pitch..."}
@@ -1569,7 +1625,7 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>🎯 Final Challenge: Inspire Action</h5>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Final Challenge: Inspire Action</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>How will you use the Golden Circle to inspire your team, organization, or community? Document your action plan:</p>
                               <textarea 
                                 placeholder={selectedTeam ? "Describe your team's plan to inspire others through the Golden Circle..." : "Describe your inspiration plan..."}
@@ -1588,8 +1644,22 @@ export default function Module() {
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💡 Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"People don't buy WHAT you do, they buy WHY you do it. The goal is not to do business with everybody who needs what you have. The goal is to do business with people who believe what you believe."</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>"People don't buy WHAT you do, they buy WHY you do it. The goal is not to do business with everybody who needs what you have. The goal is to do business with people who believe what you believe."</p>
+                              <textarea 
+                                placeholder={selectedTeam ? "Share your team's reflection on this question..." : "Write your reflection here..."}
+                                className="w-full p-3 rounded-lg"
+                                rows={3}
+                                value={teamContributions['application-reflection'] || ''}
+                                onChange={(e) => handleTeamContributionChange('application-reflection', e.target.value)}
+                                style={{
+                                  backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
                             </div>
                           </div>
                         </div>
@@ -1611,7 +1681,7 @@ export default function Module() {
                             color: '#5D2E0F',
                             marginBottom: '1.5rem',
                             textAlign: 'center'
-                          }}>Module Artifact 📄</h3>
+                          }}>Module Artifact</h3>
                           
                           <h4 style={{ 
                             fontFamily: 'Playfair Display, serif',
