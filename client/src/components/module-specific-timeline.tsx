@@ -8,130 +8,158 @@ interface ModuleTimelineProps {
 export default function ModuleSpecificTimeline({ moduleId, moduleTitle }: ModuleTimelineProps) {
   const getModuleTimeline = () => {
     return {
-      overview: `This journey through Module ${moduleId}: ${moduleTitle} is designed for teams to work through together, balancing individual reflection with collaborative learning. It is broken into chunks that you may assign over days, weeks, or months as necessary for your schedule.`,
+      overview: `This journey through Module ${moduleId}: ${moduleTitle} focuses on understanding and building value networks - interconnected systems where stakeholders create and exchange value for mutual benefit. Through five progressive phases, you'll learn to map, build, and sustain value networks that amplify collective impact. This module is designed for teams to work through together, balancing individual network analysis with collaborative value creation.`,
       phases: [
         {
-          title: "Phase 1: Individual Preparation",
+          title: "Phase 1: Understanding Value Networks",
           duration: "Complete before team meeting",
           color: "from-gray-700/30 to-gray-800/30",
           activities: [
             {
               icon: <Video className="h-4 w-4" />,
-              title: "Watch Module Video",
+              title: "Introduction to Value Networks",
               duration: "20 minutes",
-              description: "View the module introduction video to understand core concepts",
+              description: "Learn how value networks create mutual benefit through interconnected relationships and shared value creation",
               type: "individual"
             },
             {
               icon: <BookOpen className="h-4 w-4" />,
-              title: "Read Embedded Content",
+              title: "Map Your Current Network",
               duration: "30 minutes",
-              description: "Review the module's embedded readings and case studies",
+              description: "Identify existing value exchanges in your professional and community networks",
               type: "individual"
             },
             {
               icon: <Target className="h-4 w-4" />,
-              title: "Complete Self-Assessment",
+              title: "Value Network Assessment",
               duration: "15 minutes",
-              description: "Reflect on your current understanding and set personal goals",
+              description: "Evaluate the strength and reciprocity of your current value network connections",
               type: "individual"
             }
           ]
         },
         {
-          title: "Phase 2: WHY - Discover Your Purpose",
+          title: "Phase 2: Identifying Value Exchanges",
           duration: "Flexible timeline",
           color: "from-blue-700/30 to-blue-800/30",
           activities: [
             {
               icon: <Users className="h-4 w-4" />,
-              title: "Team Kickoff Meeting",
+              title: "Team Value Mapping Session",
               duration: "60 minutes",
-              description: "Gather to share insights from pre-work and explore the WHY together",
+              description: "Collectively identify value flows within your team and organization's network",
               type: "team"
             },
             {
               icon: <BookOpen className="h-4 w-4" />,
-              title: "Individual WHY Exercises",
+              title: "Value Creation Analysis",
               duration: "45 min/day",
-              description: "Complete WHY activities and reflection questions",
+              description: "Analyze how different stakeholders create and exchange value in your network",
               type: "individual"
             },
             {
               icon: <MessageSquare className="h-4 w-4" />,
-              title: "Peer Discussion",
+              title: "Network Dialogue",
               duration: "30 minutes",
-              description: "Share your WHY discoveries in team forum or chat",
+              description: "Discuss hidden value exchanges and untapped network potential with peers",
               type: "team"
             },
             {
               icon: <Coffee className="h-4 w-4" />,
-              title: "Reflection & Integration",
+              title: "Value Pattern Reflection",
               duration: "20 minutes",
-              description: "Journal your insights and prepare for next phase",
+              description: "Journal insights about value creation patterns in your networks",
               type: "individual"
             }
           ]
         },
         {
-          title: "Phase 3: HOW - Build Your Process",
+          title: "Phase 3: Building Reciprocal Connections",
           duration: "Flexible timeline",
           color: "from-green-700/30 to-green-800/30",
           activities: [
             {
               icon: <Users className="h-4 w-4" />,
-              title: "Team Check-in",
+              title: "Reciprocity Check-in",
               duration: "30 minutes",
-              description: "Share Phase 2 reflections and align on HOW principles",
+              description: "Share discoveries about balanced value exchange in your networks",
               type: "team"
             },
             {
               icon: <Target className="h-4 w-4" />,
-              title: "Process Development",
+              title: "Connection Strategy Development",
               duration: "40 min/day",
-              description: "Work through HOW exercises on values and principles",
+              description: "Design strategies for creating mutually beneficial network relationships",
               type: "individual"
             },
             {
               icon: <Lightbulb className="h-4 w-4" />,
-              title: "Team Workshop",
+              title: "Network Building Workshop",
               duration: "90 minutes",
-              description: "Collaborative session to practice and refine your HOWs together",
+              description: "Practice techniques for fostering reciprocal value creation in networks",
               type: "team"
             }
           ]
         },
         {
-          title: "Phase 4: WHAT - Create Your Impact",
+          title: "Phase 4: Expanding Network Impact",
           duration: "Flexible timeline",
           color: "from-orange-700/30 to-orange-800/30",
           activities: [
             {
               icon: <BookOpen className="h-4 w-4" />,
-              title: "Impact Exercises",
+              title: "Network Growth Exercises",
               duration: "45 min/day",
-              description: "Complete WHAT activities on tangible outcomes",
+              description: "Identify opportunities to expand your value network's reach and impact",
               type: "individual"
             },
             {
               icon: <Users className="h-4 w-4" />,
-              title: "Peer Coaching",
+              title: "Cross-Network Collaboration",
               duration: "60 minutes",
-              description: "Partner sessions for feedback and support",
+              description: "Connect different value networks to create new synergies",
               type: "team"
             },
             {
               icon: <Target className="h-4 w-4" />,
-              title: "Create Module Artifact",
+              title: "Network Impact Plan",
               duration: "60 minutes",
-              description: "Develop your personal artifact representing module learnings",
+              description: "Create a strategic plan for leveraging value networks for collective impact",
+              type: "individual"
+            }
+          ]
+        },
+        {
+          title: "Phase 5: Sustaining Value Networks",
+          duration: "Flexible timeline",
+          color: "from-purple-700/30 to-purple-800/30",
+          activities: [
+            {
+              icon: <Lightbulb className="h-4 w-4" />,
+              title: "Network Health Assessment",
+              duration: "30 minutes",
+              description: "Evaluate the sustainability and resilience of your value networks",
+              type: "individual"
+            },
+            {
+              icon: <Users className="h-4 w-4" />,
+              title: "Value Network Governance",
+              duration: "60 minutes",
+              description: "Establish principles and practices for maintaining healthy value networks",
+              type: "team"
+            },
+            {
+              icon: <Target className="h-4 w-4" />,
+              title: "Create Network Artifact",
+              duration: "60 minutes",
+              description: "Develop a visual representation of your value network ecosystem",
               type: "individual"
             },
             {
               icon: <MessageSquare className="h-4 w-4" />,
-              title: "Celebration & Completion",
+              title: "Network Celebration",
               duration: "60 minutes",
-              description: "Present artifacts, celebrate achievements, complete module",
+              description: "Share network artifacts and celebrate value creation achievements",
               type: "team"
             }
           ]

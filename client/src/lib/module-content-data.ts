@@ -75,21 +75,21 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       }
     ],
     learningPoints: [
-      "Understanding the foundations of self-awareness",
-      "Recognizing emotional patterns and triggers",
-      "Building a practice of mindful reflection",
-      "Connecting self-awareness to inclusive leadership"
+      "Understanding value networks as interconnected systems of mutual benefit",
+      "Mapping value flows between stakeholders in your professional ecosystem",
+      "Identifying hidden value exchanges and untapped network potential",
+      "Building reciprocal relationships that amplify collective impact"
     ],
-    activityDescription: "Create a personal awareness map identifying your leadership strengths, growth areas, and emotional patterns.",
+    activityDescription: "Create a comprehensive value network map identifying stakeholders, value exchanges, and opportunities for mutual benefit in your professional ecosystem.",
     activityPrompts: [
-      "What situations trigger strong emotional responses in you?",
-      "When do you feel most effective as a leader?",
-      "What feedback have you received that surprised you?"
+      "Who are the key stakeholders in your value network and what value do they contribute?",
+      "What value do you provide to different parts of your network?",
+      "Where are the gaps or imbalances in your current value exchanges?"
     ],
     reflectionPrompts: [
-      "How has your understanding of self-awareness evolved through this module?",
-      "What specific practices will you implement to maintain awareness?",
-      "How might increased self-awareness impact your leadership?"
+      "How has mapping your value network changed your understanding of professional relationships?",
+      "What opportunities for creating mutual value have you discovered?",
+      "How can you strengthen reciprocal value exchanges in your network?"
     ],
     starCompassValues: ["Self-Awareness", "Emotional Intelligence", "Mindfulness", "Growth Mindset"],
     narrativeContent: [
@@ -158,21 +158,21 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       }
     ],
     learningPoints: [
-      "Marshall Ganz's Public Narrative framework: Story of Self, Story of Us, Story of Now",
-      "Crafting compelling leadership narratives that inspire action",
-      "Building collective identity through shared storytelling",
-      "Using narrative structure to mobilize communities for change"
+      "Analyzing value creation patterns in professional networks",
+      "Understanding network effects and how value multiplies through connections",
+      "Identifying strategic network positions that maximize value flow",
+      "Leveraging weak ties to access diverse resources and opportunities"
     ],
-    activityDescription: "Using Marshall Ganz's Public Narrative framework, craft your Story of Self, Story of Us, and Story of Now to create a compelling leadership narrative that inspires action.",
+    activityDescription: "Analyze your value network to identify strategic connections, value multipliers, and opportunities to strengthen reciprocal exchanges that benefit all stakeholders.",
     activityPrompts: [
-      "Story of Self: What pivotal moments shaped your values and leadership calling?",
-      "Story of Us: What shared values and experiences connect you with your community?",
-      "Story of Now: What urgent challenges require collective action today?"
+      "Which connections in your network serve as value multipliers or bridges?",
+      "How can you strengthen weak ties to access new resources and perspectives?",
+      "What value exchanges could be rebalanced for greater mutual benefit?"
     ],
     reflectionPrompts: [
-      "What patterns emerged from examining your leadership journey?",
-      "How do your experiences influence your current leadership approach?",
-      "What stories will you carry forward to inspire others?"
+      "How has analyzing value flows changed your approach to professional relationships?",
+      "What network positions could amplify your ability to create value?",
+      "How can you foster more reciprocal value exchanges in your network?"
     ],
     starCompassValues: ["Courage", "Authenticity", "Empathy", "Connection"],
     narrativeContent: [
@@ -243,21 +243,21 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       }
     ],
     learningPoints: [
-      "Understanding the Cynefin Framework's five domains: Simple, Complicated, Complex, Chaotic, and Disorder",
-      "Matching leadership approaches to contextual demands",
-      "Navigating complexity through probe-sense-respond strategies",
-      "Building adaptive capacity in uncertain environments"
+      "Building collaborative value networks across organizational boundaries",
+      "Creating network governance structures that ensure equitable value distribution",
+      "Facilitating value co-creation between diverse stakeholders",
+      "Measuring network health through reciprocity and trust indicators"
     ],
-    activityDescription: "Apply the Cynefin Framework to categorize current challenges in your organization and develop context-appropriate response strategies.",
+    activityDescription: "Design a collaborative value network that connects diverse stakeholders around shared goals, ensuring equitable value distribution and mutual benefit.",
     activityPrompts: [
-      "Map 5 current challenges to Cynefin domains",
-      "Identify which domain most of your work occurs in",
-      "Design probe-sense-respond experiments for complex challenges"
+      "How can you connect previously isolated stakeholders to create new value?",
+      "What governance structures would ensure fair value distribution in your network?",
+      "Where are opportunities for value co-creation between unlikely partners?"
     ],
     reflectionPrompts: [
-      "How does understanding complexity change your approach to problem-solving?",
-      "What patterns emerge when you examine failed initiatives through the Cynefin lens?",
-      "How can you build your team's capacity to navigate different domains?"
+      "How has thinking about collaborative value networks changed your leadership approach?",
+      "What barriers to value sharing have you identified in your organization?",
+      "How can you measure the health and reciprocity of your value networks?"
     ],
     starCompassValues: ["Adaptability", "Systems Thinking", "Pattern Recognition", "Contextual Intelligence"],
     narrativeContent: [
@@ -325,21 +325,21 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       }
     ],
     learningPoints: [
-      "Understanding the three steps to transformative gatherings",
-      "Creating specific, disputable purposes for meetings",
-      "Designing generous authority in leadership gatherings",
-      "Building meaningful connections through intentional structure"
+      "Activating dormant ties in your value network for innovation",
+      "Creating value through network diversity and bridging connections",
+      "Developing network resilience through redundant value pathways",
+      "Fostering generative value exchanges that create emergent opportunities"
     ],
-    activityDescription: "Design a transformative gathering for your school community using Priya Parker's three-step framework: Embrace a specific purpose, create generous authority, and never start with logistics.",
+    activityDescription: "Map and activate dormant ties in your value network, identifying untapped resources and creating new pathways for value exchange and innovation.",
     activityPrompts: [
-      "Identify a routine gathering that needs transformation",
-      "Define a specific, disputable purpose for this gathering",
-      "How will you exercise generous authority as the host?"
+      "Which dormant connections in your network hold untapped value?",
+      "How can you bridge different value networks to create innovation?",
+      "What redundant pathways can ensure network resilience?"
     ],
     reflectionPrompts: [
-      "How can transformative gatherings change your school culture?",
-      "What gatherings have been most meaningful in your experience?",
-      "How will you apply these principles to your next meeting?"
+      "How has activating dormant ties revealed new opportunities?",
+      "What value emerged from connecting previously separate networks?",
+      "How can you maintain network resilience while fostering innovation?"
     ],
     starCompassValues: ["Connection", "Purpose", "Generosity", "Transformation"],
     narrativeContent: [
@@ -1361,16 +1361,16 @@ export function getModuleContentData(moduleId: string): ModuleContentData {
   // Return specific content if available, otherwise return default structure
   return moduleContentMap[moduleId] || {
     learningPoints: [
-      "Core concepts and theoretical frameworks",
-      "Practical tools and actionable techniques", 
-      "Real-world application examples",
-      "Effective team collaboration strategies"
+      "Understanding value networks and their role in creating mutual benefit",
+      "Mapping tangible and intangible value flows in your ecosystem", 
+      "Building reciprocal relationships that amplify collective impact",
+      "Leveraging network effects for sustainable value creation"
     ],
-    activityDescription: "Engage with the content through this interactive exercise designed to deepen your understanding and build connections with your team.",
+    activityDescription: "Map your value network to identify key stakeholders, value exchanges, and opportunities for creating mutual benefit through strategic connections.",
     reflectionPrompts: [
-      "What insights or questions emerged for you during this module?",
-      "How will you apply these concepts in your leadership practice?",
-      "What connections do you see between this content and your experiences?"
+      "What hidden value exchanges did you discover in your network?",
+      "How can you strengthen reciprocal value flows with key stakeholders?",
+      "What opportunities exist for connecting different parts of your value network?"
     ]
   };
 }
