@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { AuthModal } from "@/components/auth-modal";
 import { Button } from "@/components/ui/button";
 import { Module, UserProgress } from '@shared/schema';
+import { getModuleContentData } from "@/lib/module-content-data";
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scrollbar';
 import leatherTexture from '@assets/image_1754388545134.png';
@@ -346,24 +347,64 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                   </div>
                   
                   {/* Module Content */}
-                  <div className="flex-1 flex flex-col">
+                  <div className="flex-1 flex flex-col overflow-y-auto custom-vertical-scrollbar" style={{ maxHeight: 'calc(65vh - 180px)' }}>
                     <h2 style={{ 
                       fontFamily: 'Playfair Display, serif',
                       fontSize: '1.75rem',
                       fontWeight: 700,
                       color: '#5D2E0F',
-                      marginBottom: '0.75rem',
+                      marginBottom: '1rem',
                       textAlign: 'center'
                     }}>{module.title}</h2>
                     
-                    <p style={{ 
-                      fontFamily: 'serif',
-                      fontSize: '1rem',
-                      color: '#8B4513',
-                      fontStyle: 'italic',
-                      lineHeight: '1.6',
-                      textAlign: 'center'
-                    }}>{module.description}</p>
+                    {/* Module Purpose */}
+                    <div className="mb-3">
+                      <h4 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.1rem', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Purpose</h4>
+                      <p style={{ fontFamily: 'serif', fontSize: '0.95rem', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>
+                        {(() => {
+                          const content = getModuleContentData(module.id);
+                          const narrativeIntro = content?.narrativeContent?.[0];
+                          if (narrativeIntro) {
+                            const sentences = narrativeIntro.split('. ');
+                            return sentences.slice(0, 2).join('. ') + '.';
+                          }
+                          return module?.description || 'To develop essential leadership skills and foster inclusive practices.';
+                        })()}
+                      </p>
+                    </div>
+
+                    {/* Learning Objectives */}
+                    <div className="mb-3">
+                      <h4 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.1rem', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Objectives</h4>
+                      <div className="space-y-1" style={{ fontSize: '0.9rem' }}>
+                        {(() => {
+                          const content = getModuleContentData(module.id);
+                          const objectives = content?.learningPoints || [];
+                          if (objectives.length > 0) {
+                            return objectives.slice(0, 4).map((objective, index) => (
+                              <div key={index} className="flex items-start gap-2">
+                                <span style={{ color: '#8B4513', fontWeight: 600, minWidth: '16px' }}>{index + 1}.</span>
+                                <p style={{ fontFamily: 'serif', fontSize: '0.9rem', color: '#5D2E0F', lineHeight: '1.4' }}>
+                                  {objective}
+                                </p>
+                              </div>
+                            ));
+                          }
+                          return <p style={{ fontFamily: 'serif', fontSize: '0.9rem', color: '#8B4513', fontStyle: 'italic' }}>Learning objectives will be revealed in the module.</p>;
+                        })()}
+                      </div>
+                    </div>
+
+                    {/* Module Description */}
+                    <div className="mb-3">
+                      <h4 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.1rem', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Description</h4>
+                      <p style={{ 
+                        fontFamily: 'serif',
+                        fontSize: '0.95rem',
+                        color: '#8B4513',
+                        lineHeight: '1.6'
+                      }}>{module.description}</p>
+                    </div>
                   </div>
                   
                   {/* Module Action Button */}
