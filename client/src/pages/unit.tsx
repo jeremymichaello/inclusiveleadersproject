@@ -321,20 +321,20 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                 >
                   {/* Module Header */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className={`w-16 h-16 rounded-full flex items-center justify-center transition-all hover:scale-110 ${isLocked ? 'opacity-50' : ''}`}
-                         style={{
-                           backgroundColor: isCompleted ? '#10b981' : isLocked ? '#6b7280' : '#f39c12',
-                           border: '3px solid',
-                           borderColor: isCompleted ? '#059669' : isLocked ? '#4b5563' : '#e67e22'
-                         }}>
-                      {isCompleted ? (
-                        <CheckCircle className="h-8 w-8 text-white" />
-                      ) : isLocked ? (
-                        <Lock className="h-8 w-8 text-white" />
-                      ) : (
-                        <PlayCircle className="h-8 w-8 text-white" />
-                      )}
-                    </div>
+                    <button 
+                      onClick={() => {
+                        setSelectedModuleId(module.id);
+                        setShowEducatorSpotlight(true);
+                      }}
+                      className={`w-16 h-16 rounded-full flex items-center justify-center transition-all hover:scale-110 cursor-pointer ${isLocked ? 'opacity-50' : ''}`}
+                      style={{
+                        backgroundColor: '#8B4513',
+                        border: '3px solid #5D2E0F'
+                      }}
+                      title="Educator Spotlight"
+                    >
+                      <PlayCircle className="h-8 w-8 text-white" />
+                    </button>
                     <span style={{
                       fontFamily: 'Playfair Display, serif',
                       fontSize: '1.5rem',
@@ -366,29 +366,8 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                     }}>{module.description}</p>
                   </div>
                   
-                  {/* Module Action Buttons */}
+                  {/* Module Action Button */}
                   <div className="flex flex-col items-center gap-3 mt-4">
-                    {/* Educator Spotlight Button */}
-                    <button 
-                      onClick={() => {
-                        setSelectedModuleId(module.id);
-                        setShowEducatorSpotlight(true);
-                      }}
-                      className="px-6 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
-                      style={{
-                        backgroundColor: 'rgba(139, 69, 19, 0.1)',
-                        color: '#8B4513',
-                        fontFamily: 'Playfair Display, serif',
-                        fontWeight: 600,
-                        border: '2px solid #8B4513',
-                        boxShadow: '0 2px 4px rgba(139, 69, 19, 0.2)',
-                        fontSize: '0.95rem'
-                      }}
-                    >
-                      <PlayCircle className="h-4 w-4" />
-                      Educator Spotlight
-                    </button>
-                    
                     {/* Start Module Button */}
                     <button 
                       onClick={() => {
