@@ -1,6 +1,7 @@
 // Module content data following the comprehensive ILP template
 import sharonicaImage from '@assets/download_1754606715402.jpg';
 import susanColongeloImage from '@assets/download_1754669391272.jpg';
+import kelvinAdamsImage from '@assets/download_1754673144530.jpg';
 
 interface ModuleContentData {
   educator?: {
@@ -201,8 +202,8 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       school: "St. Louis Public Schools",
       bio: "Kelvin Adams serves as Superintendent of St. Louis Public Schools, bringing transformative leadership focused on equity, innovation, and student success. His leadership philosophy centers on creating systems that serve all students effectively while building strong community partnerships. Adams champions data-driven decision-making and values-based leadership to drive systemic change in urban education.",
       videoUrl: "https://www.youtube.com/watch?v=mX5icEy1Nyk",
-      imageUrl: "/assets/educator-placeholder.jpg",
-      imageCitation: "St. Louis Public Schools",
+      imageUrl: kelvinAdamsImage,
+      imageCitation: "St. Louis Community Foundation",
       relevance: "Kelvin Adams exemplifies the complexity navigation skills central to Module 1.3. His work leading a large urban school district demonstrates how leaders must make decisions in complex environments with multiple stakeholders, competing priorities, and uncertain outcomes. His approach to navigating these complexities while maintaining clear values provides practical insights for educational leaders working in challenging contexts."
     },
     professional: {
