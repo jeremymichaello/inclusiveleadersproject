@@ -317,7 +317,7 @@ Inclusive Leaders Project - Module ${module.id}
             </CardContent>
           </Card>
 
-          {/* The Golden Circle Framework for Module 1.1, Activity for others */}
+          {/* Special Framework Content Based on Module */}
           {module.id === '1.1' ? (
             // Simon Sinek's Golden Circle for Module 1.1
             <Card className="content-card border-orange-400/20">
@@ -530,6 +530,196 @@ Inclusive Leaders Project - Module ${module.id}
                     </div>
                   </div>
                 )}
+              </CardContent>
+            </Card>
+          ) : module.id === '1.3' ? (
+            // Cynefin Framework for Module 1.3
+            <Card className="content-card border-orange-400/20">
+              <CardHeader>
+                <CardTitle className="font-serif text-2xl gradient-text">The Cynefin Framework for Decision-Making</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Introduction */}
+                <div className="text-gray-300 space-y-3">
+                  <p className="text-lg font-medium text-orange-400">
+                    "The Cynefin Framework helps leaders navigate different contexts, from the simple to the chaotic."
+                  </p>
+                  <p>
+                    Developed by Dave Snowden, the Cynefin Framework is a decision-making framework that recognizes the 
+                    causal differences between system types and proposes new approaches to decision-making in complex 
+                    social environments. It helps leaders identify how to perceive situations and make sense of behavior, 
+                    matching actions to context.
+                  </p>
+                </div>
+                
+                {/* Visual Representation of Cynefin Framework */}
+                <div className="bg-gray-800/50 p-6 rounded-lg">
+                  <div className="grid grid-cols-2 gap-4">
+                    {/* Complex Domain - Top Left */}
+                    <div className="bg-purple-900/30 border-2 border-purple-400 p-4 rounded-lg">
+                      <h4 className="text-purple-400 font-bold text-lg mb-2">Complex</h4>
+                      <p className="text-gray-300 text-sm mb-2">Unknown Unknowns</p>
+                      <div className="bg-gray-800/70 p-2 rounded">
+                        <p className="text-xs text-gray-400 font-semibold">Approach:</p>
+                        <p className="text-xs text-gray-300">Probe → Sense → Respond</p>
+                      </div>
+                      <p className="text-xs text-gray-400 mt-2">Emergent Practice</p>
+                    </div>
+                    
+                    {/* Complicated Domain - Top Right */}
+                    <div className="bg-blue-900/30 border-2 border-blue-400 p-4 rounded-lg">
+                      <h4 className="text-blue-400 font-bold text-lg mb-2">Complicated</h4>
+                      <p className="text-gray-300 text-sm mb-2">Known Unknowns</p>
+                      <div className="bg-gray-800/70 p-2 rounded">
+                        <p className="text-xs text-gray-400 font-semibold">Approach:</p>
+                        <p className="text-xs text-gray-300">Sense → Analyze → Respond</p>
+                      </div>
+                      <p className="text-xs text-gray-400 mt-2">Good Practice</p>
+                    </div>
+                    
+                    {/* Chaotic Domain - Bottom Left */}
+                    <div className="bg-red-900/30 border-2 border-red-400 p-4 rounded-lg">
+                      <h4 className="text-red-400 font-bold text-lg mb-2">Chaotic</h4>
+                      <p className="text-gray-300 text-sm mb-2">Unknowables</p>
+                      <div className="bg-gray-800/70 p-2 rounded">
+                        <p className="text-xs text-gray-400 font-semibold">Approach:</p>
+                        <p className="text-xs text-gray-300">Act → Sense → Respond</p>
+                      </div>
+                      <p className="text-xs text-gray-400 mt-2">Novel Practice</p>
+                    </div>
+                    
+                    {/* Clear/Simple Domain - Bottom Right */}
+                    <div className="bg-green-900/30 border-2 border-green-400 p-4 rounded-lg">
+                      <h4 className="text-green-400 font-bold text-lg mb-2">Clear (Simple)</h4>
+                      <p className="text-gray-300 text-sm mb-2">Known Knowns</p>
+                      <div className="bg-gray-800/70 p-2 rounded">
+                        <p className="text-xs text-gray-400 font-semibold">Approach:</p>
+                        <p className="text-xs text-gray-300">Sense → Categorize → Respond</p>
+                      </div>
+                      <p className="text-xs text-gray-400 mt-2">Best Practice</p>
+                    </div>
+                  </div>
+                  
+                  {/* Disorder - Center */}
+                  <div className="mt-4 bg-gray-700/50 border-2 border-gray-500 p-3 rounded-lg text-center">
+                    <h4 className="text-gray-300 font-bold mb-1">Disorder</h4>
+                    <p className="text-xs text-gray-400">Not knowing which domain applies</p>
+                    <p className="text-xs text-gray-300 mt-1">Gather information to move to appropriate domain</p>
+                  </div>
+                </div>
+                
+                {/* Detailed Domain Explanations */}
+                <div className="space-y-4">
+                  {/* Complex Domain Details */}
+                  <div className="bg-purple-900/20 border border-purple-400/30 p-4 rounded-lg">
+                    <h4 className="text-purple-400 font-bold text-lg mb-2 flex items-center gap-2">
+                      <span className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm">1</span>
+                      Complex Domain: Probe-Sense-Respond
+                    </h4>
+                    <p className="text-gray-300 mb-3">
+                      In complex contexts, right answers can't be predicted. Instructive patterns emerge from experimentation. 
+                      This is the domain of emergence and innovation.
+                    </p>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <p className="text-sm text-gray-400"><strong className="text-gray-300">Educational Examples:</strong></p>
+                      <ul className="text-sm text-gray-300 mt-2 space-y-1">
+                        <li>• Changing school culture</li>
+                        <li>• Addressing systemic achievement gaps</li>
+                        <li>• Building community partnerships</li>
+                        <li>• Fostering innovation in teaching</li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  {/* Complicated Domain Details */}
+                  <div className="bg-blue-900/20 border border-blue-400/30 p-4 rounded-lg">
+                    <h4 className="text-blue-400 font-bold text-lg mb-2 flex items-center gap-2">
+                      <span className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm">2</span>
+                      Complicated Domain: Sense-Analyze-Respond
+                    </h4>
+                    <p className="text-gray-300 mb-3">
+                      Complicated contexts contain multiple right answers. Though clear relationship between cause and effect exists, 
+                      not everyone can see it. This is the domain of experts.
+                    </p>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <p className="text-sm text-gray-400"><strong className="text-gray-300">Educational Examples:</strong></p>
+                      <ul className="text-sm text-gray-300 mt-2 space-y-1">
+                        <li>• Curriculum design and alignment</li>
+                        <li>• Budget planning and allocation</li>
+                        <li>• Technology implementation</li>
+                        <li>• Assessment system development</li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  {/* Clear Domain Details */}
+                  <div className="bg-green-900/20 border border-green-400/30 p-4 rounded-lg">
+                    <h4 className="text-green-400 font-bold text-lg mb-2 flex items-center gap-2">
+                      <span className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm">3</span>
+                      Clear Domain: Sense-Categorize-Respond
+                    </h4>
+                    <p className="text-gray-300 mb-3">
+                      Clear contexts are characterized by stability and clear cause-and-effect relationships evident to everyone. 
+                      The right answer is self-evident and undisputed.
+                    </p>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <p className="text-sm text-gray-400"><strong className="text-gray-300">Educational Examples:</strong></p>
+                      <ul className="text-sm text-gray-300 mt-2 space-y-1">
+                        <li>• Following safety protocols</li>
+                        <li>• Processing routine paperwork</li>
+                        <li>• Implementing mandated procedures</li>
+                        <li>• Recording attendance</li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  {/* Chaotic Domain Details */}
+                  <div className="bg-red-900/20 border border-red-400/30 p-4 rounded-lg">
+                    <h4 className="text-red-400 font-bold text-lg mb-2 flex items-center gap-2">
+                      <span className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white text-sm">4</span>
+                      Chaotic Domain: Act-Sense-Respond
+                    </h4>
+                    <p className="text-gray-300 mb-3">
+                      In chaotic contexts, searching for right answers is pointless. The relationships between cause and effect 
+                      are impossible to determine. This is the realm of crisis management.
+                    </p>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <p className="text-sm text-gray-400"><strong className="text-gray-300">Educational Examples:</strong></p>
+                      <ul className="text-sm text-gray-300 mt-2 space-y-1">
+                        <li>• Active shooter situations</li>
+                        <li>• Natural disaster response</li>
+                        <li>• Sudden pandemic closures</li>
+                        <li>• Community crisis events</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Practical Application */}
+                <div className="bg-orange-900/20 border border-orange-400/30 p-5 rounded-lg">
+                  <h4 className="text-orange-400 font-bold text-lg mb-3">Applying Cynefin in Educational Leadership</h4>
+                  <p className="text-gray-300 mb-4">
+                    The Cynefin Framework transforms how you approach challenges by matching your response to the context:
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-3">
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <h5 className="text-orange-400 font-medium mb-1">Context Recognition</h5>
+                      <p className="text-gray-300 text-sm">Learn to quickly identify which domain you're operating in</p>
+                    </div>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <h5 className="text-orange-400 font-medium mb-1">Adaptive Leadership</h5>
+                      <p className="text-gray-300 text-sm">Shift your approach based on the situation's complexity</p>
+                    </div>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <h5 className="text-orange-400 font-medium mb-1">Safe-to-Fail Experiments</h5>
+                      <p className="text-gray-300 text-sm">Design small probes in complex situations</p>
+                    </div>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <h5 className="text-orange-400 font-medium mb-1">Pattern Recognition</h5>
+                      <p className="text-gray-300 text-sm">Identify emerging patterns in complex systems</p>
+                    </div>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           ) : (

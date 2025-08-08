@@ -196,71 +196,84 @@ const moduleContentMap: Record<string, ModuleContentData> = {
 
   "1.3": {
     educator: {
-      name: "Dr. James Wilson",
-      title: "Principal",
-      school: "Clayton High School",
-      bio: "Dr. Wilson has spent over 20 years transforming school cultures through values-based leadership. He holds a doctorate in Educational Leadership from Washington University and has been recognized nationally for his work in creating inclusive learning environments.",
-      videoUrl: "https://www.youtube.com/watch?v=QhXf1JXn7Xo",
+      name: "Kelvin Adams",
+      title: "Superintendent",
+      school: "St. Louis Public Schools",
+      bio: "Kelvin Adams serves as Superintendent of St. Louis Public Schools, bringing transformative leadership focused on equity, innovation, and student success. His leadership philosophy centers on creating systems that serve all students effectively while building strong community partnerships. Adams champions data-driven decision-making and values-based leadership to drive systemic change in urban education.",
+      videoUrl: "https://www.youtube.com/watch?v=mX5icEy1Nyk",
       imageUrl: "/assets/educator-placeholder.jpg",
-      imageCitation: "Clayton School District",
-      relevance: "Dr. Wilson's approach to values-driven leadership aligns perfectly with this module's focus on identifying and living core values. His practical experience in aligning school operations with clearly articulated values provides real-world examples of how values translate into daily practice."
+      imageCitation: "St. Louis Public Schools",
+      relevance: "Kelvin Adams exemplifies the complexity navigation skills central to Module 1.3. His work leading a large urban school district demonstrates how leaders must make decisions in complex environments with multiple stakeholders, competing priorities, and uncertain outcomes. His approach to navigating these complexities while maintaining clear values provides practical insights for educational leaders working in challenging contexts."
     },
     professional: {
-      name: "Jim Collins",
-      title: "Business Researcher and Author",
-      expertise: "Core Values and Organizational Excellence",
-      description: "Jim Collins' research on what makes organizations great reveals the critical role of core values in sustaining excellence over time.",
-      videoUrl: "https://www.youtube.com/watch?v=oosE2BYigdg",
-      videoTitle: "Core Values: The Bedrock of Great Organizations"
+      name: "Dave Snowden",
+      title: "Founder and Chief Scientific Officer",
+      expertise: "Cynefin Framework and Complexity Science",
+      description: "Dave Snowden created the Cynefin Framework, a revolutionary decision-making framework that helps leaders navigate different contexts - from simple to chaotic. His work transforms how we understand and respond to complexity in organizations.",
+      videoUrl: "https://www.youtube.com/watch?v=N7oz366X0-8",
+      videoTitle: "The Cynefin Framework for Decision-Making"
     },
     readings: [
       {
-        title: "Core Values Are What We Believe",
-        author: "Patrick Lencioni",
+        title: "A Leader's Framework for Decision Making",
+        author: "David J. Snowden and Mary E. Boone",
         source: "Harvard Business Review",
         type: "article",
-        url: "https://hbr.org/2002/07/make-your-values-mean-something",
-        description: "Explore how authentic core values shape organizational culture and drive decision-making at every level.",
+        url: "https://hbr.org/2007/11/a-leaders-framework-for-decision-making",
+        description: "Learn how the Cynefin Framework helps leaders match their actions to the context - simple, complicated, complex, chaotic, or disorder. Essential reading for navigating uncertainty in educational leadership.",
         discussionPrompts: [
-          "How do your personal values align with your organization's stated values?",
-          "What happens when values conflict with practical pressures?"
+          "Which domain does most of your daily work fall into?",
+          "How do you shift your leadership approach across different domains?",
+          "What happens when we apply simple solutions to complex problems?"
+        ]
+      },
+      {
+        title: "Managing Complexity in Schools",
+        author: "Michael Fullan",
+        source: "Educational Leadership",
+        type: "article",
+        url: "https://www.michaelfullan.ca/wp-content/uploads/2016/06/13396052090.pdf",
+        description: "Practical strategies for leading in complex educational environments where cause and effect are not always clear.",
+        discussionPrompts: [
+          "How do you balance accountability with innovation?",
+          "What emergent patterns do you see in your organization?"
         ]
       }
     ],
     learningPoints: [
-      "Identifying personal and organizational core values",
-      "Aligning decisions with values",
-      "Communicating values effectively",
-      "Building value-based cultures"
+      "Understanding the Cynefin Framework's five domains: Simple, Complicated, Complex, Chaotic, and Disorder",
+      "Matching leadership approaches to contextual demands",
+      "Navigating complexity through probe-sense-respond strategies",
+      "Building adaptive capacity in uncertain environments"
     ],
-    activityDescription: "Conduct a values audit comparing your personal values with your organization's stated and lived values.",
+    activityDescription: "Apply the Cynefin Framework to categorize current challenges in your organization and develop context-appropriate response strategies.",
     activityPrompts: [
-      "List your top 5 personal core values",
-      "Identify examples of when you've lived these values",
-      "Where do you see alignment or misalignment with organizational values?"
+      "Map 5 current challenges to Cynefin domains",
+      "Identify which domain most of your work occurs in",
+      "Design probe-sense-respond experiments for complex challenges"
     ],
     reflectionPrompts: [
-      "How have your values evolved throughout your leadership journey?",
-      "What values tensions do you experience most frequently?",
-      "How can you better model your core values daily?"
+      "How does understanding complexity change your approach to problem-solving?",
+      "What patterns emerge when you examine failed initiatives through the Cynefin lens?",
+      "How can you build your team's capacity to navigate different domains?"
     ],
-    starCompassValues: ["Integrity", "Authenticity", "Purpose", "Alignment"],
+    starCompassValues: ["Adaptability", "Systems Thinking", "Pattern Recognition", "Contextual Intelligence"],
     narrativeContent: [
-      "Module 1.3: Values Clarification and Alignment explores the fundamental principles that guide your leadership decisions and shape your organizational culture. This module helps you identify, articulate, and align your core values with your leadership practice, creating consistency and authenticity in your approach.",
+      "Module 1.3: Navigating Complexity with the Cynefin Framework introduces a revolutionary approach to decision-making in complex educational environments. This module equips you with Dave Snowden's Cynefin Framework, enabling you to recognize different types of problems and match your leadership response to the context, moving beyond one-size-fits-all solutions.",
       
-      "Values are the bedrock of effective leadership, serving as the internal compass that guides decisions when the path forward is unclear. In educational settings, where leaders face countless daily decisions affecting students, staff, and communities, a clear understanding of core values becomes essential. This module delves into the process of identifying, articulating, and operationalizing values in ways that transform abstract principles into concrete actions.",
+      "Educational leadership operates in an increasingly complex world where simple cause-and-effect relationships rarely exist. The Cynefin Framework, developed by Dave Snowden, provides a powerful lens for understanding five distinct domains of problems: Simple (now called Clear), Complicated, Complex, Chaotic, and Disorder. Each domain requires fundamentally different approaches to leadership, decision-making, and action. This module teaches you to recognize which domain you're operating in and adjust your leadership accordingly.",
       
-      "The journey begins with personal values clarification. Many leaders have never explicitly identified their core values, operating instead on intuition and inherited assumptions. Through structured exercises, you'll excavate your deepest beliefs about what matters most in education and leadership. You'll distinguish between aspirational values (what you wish to embody), permission-to-play values (minimum standards), and true core values (non-negotiables that define who you are).",
+      "In the Simple domain, best practices exist and can be applied universally. These are situations where cause and effect are obvious to all - like following established safety protocols or implementing standardized testing procedures. Here, leaders can sense, categorize, and respond with known solutions. However, the danger lies in assuming all problems are simple when many educational challenges are far more nuanced.",
       
-      "Understanding the difference between stated and lived values is crucial for authentic leadership. Organizations often display impressive value statements on walls and websites, yet daily practices may tell a different story. This module teaches you to conduct a values audit, examining where your organization's proclaimed values align with actual behaviors, policies, and resource allocations. This honest assessment reveals the gap between intention and reality.",
+      "The Complicated domain involves problems where cause and effect exist but require analysis or expertise to understand - like designing a new curriculum or implementing a district-wide technology system. Multiple right answers may exist, and leaders must sense, analyze, and respond by engaging appropriate experts. Good practices, rather than best practices, guide action in this space.",
       
-      "Values conflicts represent one of the most challenging aspects of educational leadership. What happens when equity conflicts with excellence? When innovation challenges tradition? When individual needs clash with collective goals? Rather than viewing these tensions as problems to solve, this module reframes them as polarities to manage, teaching you to leverage the creative tension between competing values.",
+      "The Complex domain - where most transformational educational work occurs - is characterized by unknown unknowns. Cause and effect can only be perceived in retrospect, not predicted in advance. Examples include changing school culture, addressing achievement gaps, or fostering innovation. In complexity, leaders must probe first with safe-to-fail experiments, sense emerging patterns, and then respond by amplifying what works and dampening what doesn't. This is the realm of emergent practice.",
       
-      "The module also addresses how to build values-based cultures that extend beyond individual leadership. You'll learn strategies for engaging stakeholders in values conversations, facilitating community-wide values identification processes, and creating accountability systems that reinforce desired values. Special attention is given to inclusive processes that honor diverse perspectives while building shared commitment.",
+      "The Chaotic domain represents crisis situations where no cause-and-effect relationships are perceivable - like responding to a school shooting, sudden pandemic, or community tragedy. Here, leaders must act first to establish order, then sense where stability emerges, and finally respond to transform chaos into complexity. This requires decisive action and crisis leadership skills that prioritize immediate safety and stability.",
       
-      "Communication of values requires more than words; it demands consistent modeling and storytelling. This module explores how leaders can embody values through visible actions, difficult decisions, and daily interactions. You'll learn to identify and share values-in-action stories that make abstract principles tangible and inspiring for your community.",
+      "Disorder, the fifth domain, occurs when it's unclear which of the other four domains applies. This is often where leaders find themselves initially when confronting new challenges. The priority is gathering information to determine which domain you're actually operating in, breaking the situation down into constituent parts where different domains might apply to different aspects of the problem.",
       
-      "The culminating activity—conducting a comprehensive values audit—integrates all module learning into practical application. You'll assess personal-organizational values alignment, identify values gaps, and develop an action plan for strengthening values-based leadership in your context. This audit becomes a tool for ongoing reflection and adjustment as you continue your leadership journey."
+      "This module transforms how you approach leadership challenges by providing a meta-framework for decision-making. You'll learn to recognize the signs of each domain, understand the dangers of applying the wrong approach, and develop the contextual intelligence to shift fluidly between domains as situations demand. The Cynefin Framework becomes particularly powerful when leading change initiatives, as it helps you identify which aspects require expertise (complicated), which need experimentation (complex), and which demand immediate action (chaotic). By module's end, you'll possess a sophisticated understanding of complexity that enables more nuanced, effective leadership in the uncertain landscape of modern education."
     ]
   },
 
