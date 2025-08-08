@@ -110,11 +110,12 @@ const moduleContentMap: Record<string, ModuleContentData> = {
   
   "1.2": {
     educator: {
-      name: "Michael Chen",
-      title: "Assistant Superintendent",
-      school: "St. Louis Public Schools",
-      bio: "Michael Chen champions narrative-based learning and believes that sharing our stories builds stronger, more inclusive communities. His work focuses on creating safe spaces for authentic dialogue.",
-      videoUrl: "https://www.youtube.com/watch?v=iCvmsMzlF7o",
+      name: "Susan Colangelo",
+      title: "Founder and Executive Director",
+      school: "Story Stitchers",
+      bio: "Susan Colangelo founded Story Stitchers, an organization that amplifies the voices of youth through storytelling, film, and art. Her innovative approach to narrative leadership has transformed how young people share their experiences and build community connections. Through Story Stitchers, she creates platforms for authentic youth voices to drive social change and foster understanding across diverse communities.",
+      videoUrl: "https://www.youtube.com/watch?v=rH_6uY4FsaY",
+      relevance: "Susan Colangelo's work with Story Stitchers exemplifies the power of personal narratives in leadership, central to Module 1.2. Her dedication to elevating youth voices demonstrates how sharing authentic stories builds empathy, creates connections, and drives meaningful change. Through her leadership, she shows how vulnerability and storytelling become powerful tools for community transformation and inclusive leadership development."
     },
     professional: {
       name: "Brené Brown",
