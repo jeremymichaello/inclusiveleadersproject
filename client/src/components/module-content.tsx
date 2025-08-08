@@ -92,8 +92,8 @@ export default function ModuleContent({
 ${module.description}
 
 ### Featured Learning Video
-${moduleContent?.professional?.name || 'Professional Expert'}: ${moduleContent?.professional?.videoTitle || 'Professional Insights'}
-${moduleContent?.professional?.videoUrl || ''}
+${module.id === '1.1' ? 'Simon Sinek: How Great Leaders Inspire Action' : moduleContent?.professional ? `${moduleContent.professional.name}: ${moduleContent.professional.videoTitle}` : 'Leadership Excellence'}
+${module.id === '1.1' ? 'https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action' : moduleContent?.professional?.videoUrl || ''}
 
 ### Learning Objectives
 ${moduleContent?.learningPoints?.map(point => `• ${point}`).join('\n') || '• Understanding organizational culture frameworks\n• Developing inclusive leadership practices\n• Building sustainable cultural change processes'}
@@ -142,8 +142,8 @@ ${reflections || 'No reflections recorded yet.'}
 **Last Updated:** ${new Date().toLocaleDateString()}
 
 ### Resources for Continued Learning
-• ${moduleContent?.readings?.[0]?.title || 'Primary Reading'} - ${moduleContent?.readings?.[0]?.url || ''}
-• Video: ${moduleContent?.professional?.videoTitle || 'Professional Insights'} - ${moduleContent?.professional?.videoUrl || ''}
+• ${module.id === '1.1' ? 'The Golden Circle - https://simonsinek.com/golden-circle/' : moduleContent?.readings?.[0] ? `${moduleContent.readings[0].title} - ${moduleContent.readings[0].url}` : 'Key Readings'}
+• Video: ${module.id === '1.1' ? 'How Great Leaders Inspire Action - https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action' : moduleContent?.professional ? `${moduleContent.professional.videoTitle} - ${moduleContent.professional.videoUrl}` : 'Leadership Video'}
 • Module Content: Additional readings and professional spotlights as provided
 
 ---
@@ -245,24 +245,61 @@ Inclusive Leaders Project - Module ${module.id}
                 {module.description}
               </p>
               
-              {/* Featured Video from Professional Expert */}
-              {moduleContent?.professional && (
-                <div className="mb-6">
-                  <h4 className="font-semibold text-orange-400 mb-3">Featured Video: {moduleContent.professional.videoTitle}</h4>
-                  <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
-                    <iframe
-                      src={moduleContent.professional.videoUrl.replace('youtu.be', 'www.youtube.com/embed').replace('youtube.com/watch?v=', 'youtube.com/embed/').replace('?feature=shared', '')}
-                      title={moduleContent.professional.videoTitle}
-                      className="w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                  <p className="text-gray-400 text-sm mt-2">
-                    {moduleContent.professional.name} - {moduleContent.professional.expertise}: {moduleContent.professional.description}
-                  </p>
-                </div>
-              )}
+              {/* Featured Video - Module Specific for 1.1, 1.2 or Generic */}
+              <div className="mb-6">
+                {module.id === '1.1' ? (
+                  // Simon Sinek for Module 1.1
+                  <>
+                    <h4 className="font-semibold text-orange-400 mb-3">Featured Video: How Great Leaders Inspire Action</h4>
+                    <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                      <iframe
+                        src="https://embed.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
+                        title="Simon Sinek: How Great Leaders Inspire Action"
+                        className="w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                    <p className="text-gray-400 text-sm mt-2">
+                      Simon Sinek explains how great leaders inspire everyone to take action by starting with why - the Golden Circle framework.
+                    </p>
+                  </>
+                ) : moduleContent?.professional ? (
+                  // Module-specific professional content for other modules
+                  <>
+                    <h4 className="font-semibold text-orange-400 mb-3">Featured Video: {moduleContent.professional.videoTitle}</h4>
+                    <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                      <iframe
+                        src={moduleContent.professional.videoUrl.replace('youtu.be', 'www.youtube.com/embed').replace('youtube.com/watch?v=', 'youtube.com/embed/').replace('?feature=shared', '')}
+                        title={moduleContent.professional.videoTitle}
+                        className="w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                    <p className="text-gray-400 text-sm mt-2">
+                      {moduleContent.professional.name} - {moduleContent.professional.expertise}: {moduleContent.professional.description}
+                    </p>
+                  </>
+                ) : (
+                  // Generic template video for modules without specific content
+                  <>
+                    <h4 className="font-semibold text-orange-400 mb-3">Featured Video: Leadership Excellence</h4>
+                    <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                      <iframe
+                        src="https://embed.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
+                        title="Leadership Excellence"
+                        className="w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                    <p className="text-gray-400 text-sm mt-2">
+                      Explore key leadership concepts and frameworks that drive organizational success.
+                    </p>
+                  </>
+                )}
+              </div>
               
               <div className="bg-gray-800/50 p-4 rounded-lg">
                 <h4 className="font-semibold text-orange-400 mb-2">What You'll Learn</h4>
@@ -280,23 +317,197 @@ Inclusive Leaders Project - Module ${module.id}
             </CardContent>
           </Card>
 
-          {/* Module-Specific Framework or Activity */}
-          {moduleContent?.activityDescription && (
+          {/* The Golden Circle Framework for Module 1.1, Activity for others */}
+          {module.id === '1.1' ? (
+            // Simon Sinek's Golden Circle for Module 1.1
+            <Card className="content-card border-orange-400/20">
+              <CardHeader>
+                <CardTitle className="font-serif text-2xl gradient-text">The Golden Circle Framework</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Introduction */}
+                <div className="text-gray-300 space-y-3">
+                  <p className="text-lg font-medium text-orange-400">
+                    "People don't buy WHAT you do, they buy WHY you do it."
+                  </p>
+                  <p>
+                    The Golden Circle provides compelling evidence of how much more we can achieve if we start everything 
+                    we do by first asking a simple question: "Why?" This framework, developed by Simon Sinek, helps us 
+                    understand why we do what we do and finds order and predictability in human behavior.
+                  </p>
+                </div>
+                
+                {/* Visual Representation of The Golden Circle */}
+                <div className="flex justify-center my-8">
+                  <div className="relative" style={{ width: '320px', height: '320px' }}>
+                    {/* WHY - Inner Circle */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="rounded-full flex items-center justify-center"
+                           style={{
+                             width: '120px',
+                             height: '120px',
+                             backgroundColor: 'rgba(251, 146, 60, 0.9)',
+                             border: '3px solid #f97316',
+                             zIndex: 3
+                           }}>
+                        <span style={{
+                          fontFamily: 'Playfair Display, serif',
+                          fontSize: '1.5rem',
+                          fontWeight: 700,
+                          color: '#FFF8E6'
+                        }}>WHY</span>
+                      </div>
+                    </div>
+                    
+                    {/* HOW - Middle Circle */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="rounded-full flex items-center justify-center"
+                           style={{
+                             width: '200px',
+                             height: '200px',
+                             backgroundColor: 'rgba(251, 146, 60, 0.5)',
+                             border: '3px solid #fb923c',
+                             zIndex: 2
+                           }}>
+                        <span style={{
+                          fontFamily: 'Playfair Display, serif',
+                          fontSize: '1.25rem',
+                          fontWeight: 600,
+                          color: '#FFF8E6',
+                          position: 'absolute',
+                          top: '20px'
+                        }}>HOW</span>
+                      </div>
+                    </div>
+                    
+                    {/* WHAT - Outer Circle */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="rounded-full flex items-center justify-center"
+                           style={{
+                             width: '320px',
+                             height: '320px',
+                             backgroundColor: 'rgba(251, 146, 60, 0.2)',
+                             border: '3px solid #fed7aa',
+                             zIndex: 1
+                           }}>
+                        <span style={{
+                          fontFamily: 'Playfair Display, serif',
+                          fontSize: '1.25rem',
+                          fontWeight: 600,
+                          color: '#8B4513',
+                          position: 'absolute',
+                          top: '40px'
+                        }}>WHAT</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Detailed Explanations */}
+                <div className="space-y-6">
+                  {/* WHY Section */}
+                  <div className="bg-orange-900/20 border border-orange-400/30 p-5 rounded-lg">
+                    <h4 className="text-orange-400 font-bold text-lg mb-3 flex items-center gap-2">
+                      <span className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-white text-sm">1</span>
+                      WHY - Your Purpose, Cause, or Belief
+                    </h4>
+                    <p className="text-gray-300 mb-3">
+                      Very few people or companies can clearly articulate WHY they do what they do. Your WHY is not about 
+                      making money—that's a result. Your WHY is your purpose, cause, or belief.
+                    </p>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <p className="text-sm text-gray-400"><strong className="text-gray-300">Key Questions:</strong></p>
+                      <ul className="text-sm text-gray-300 mt-2 space-y-1">
+                        <li>• WHY does your organization exist?</li>
+                        <li>• WHY do you get out of bed every morning?</li>
+                        <li>• WHY should anyone care about the work you do?</li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  {/* HOW Section */}
+                  <div className="bg-green-900/20 border border-green-400/30 p-5 rounded-lg">
+                    <h4 className="text-green-400 font-bold text-lg mb-3 flex items-center gap-2">
+                      <span className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm">2</span>
+                      HOW - Your Process and Values
+                    </h4>
+                    <p className="text-gray-300 mb-3">
+                      HOWs are the actions you take when you are at your natural best and living out your WHY. 
+                      It's HOW you bring your WHY to life that makes you and your organization unique.
+                    </p>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <p className="text-sm text-gray-400"><strong className="text-gray-300">Examples of HOWs:</strong></p>
+                      <ul className="text-sm text-gray-300 mt-2 space-y-1">
+                        <li>• Keep offerings simple</li>
+                        <li>• Adopt an infinite mindset</li>
+                        <li>• See things from unconventional perspectives</li>
+                        <li>• Always find the silver lining</li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  {/* WHAT Section */}
+                  <div className="bg-blue-900/20 border border-blue-400/30 p-5 rounded-lg">
+                    <h4 className="text-blue-400 font-bold text-lg mb-3 flex items-center gap-2">
+                      <span className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm">3</span>
+                      WHAT - Your Products and Services
+                    </h4>
+                    <p className="text-gray-300 mb-3">
+                      Every single company and organization knows WHAT they do. This includes the products or services 
+                      they provide or the job functions within the system.
+                    </p>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <p className="text-sm text-gray-400"><strong className="text-gray-300">Remember:</strong></p>
+                      <p className="text-sm text-gray-300 mt-2">
+                        Most organizations communicate from the outside in (WHAT → HOW → WHY), but inspired leaders 
+                        think, act, and communicate from the inside out (WHY → HOW → WHAT).
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Practical Application */}
+                <div className="bg-purple-900/20 border border-purple-400/30 p-5 rounded-lg">
+                  <h4 className="text-purple-400 font-bold text-lg mb-3">Applying The Golden Circle</h4>
+                  <p className="text-gray-300 mb-4">
+                    The Golden Circle can be used as a guide to improve every aspect of your organization:
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-3">
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <h5 className="text-orange-400 font-medium mb-1">Leadership & Hiring</h5>
+                      <p className="text-gray-300 text-sm">Attract people who believe what you believe</p>
+                    </div>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <h5 className="text-orange-400 font-medium mb-1">Product Development</h5>
+                      <p className="text-gray-300 text-sm">Create offerings aligned with your purpose</p>
+                    </div>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <h5 className="text-orange-400 font-medium mb-1">Sales & Marketing</h5>
+                      <p className="text-gray-300 text-sm">Connect with customers through shared beliefs</p>
+                    </div>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <h5 className="text-orange-400 font-medium mb-1">Building Loyalty</h5>
+                      <p className="text-gray-300 text-sm">Create lasting relationships based on WHY</p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ) : moduleContent?.activityDescription ? (
+            // Module-specific activity for modules with content
             <Card className="content-card border-orange-400/20">
               <CardHeader>
                 <CardTitle className="font-serif text-2xl gradient-text">Module Activity</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
-                {/* Activity Description */}
                 <div className="text-gray-300 space-y-3">
                   <p className="text-lg font-medium text-orange-400">
                     Activity Focus
                   </p>
                   <p>
-                    {moduleContent?.activityDescription}
+                    {moduleContent.activityDescription}
                   </p>
                 </div>
-                {/* Activity Prompts */}
                 {moduleContent?.activityPrompts && moduleContent.activityPrompts.length > 0 && (
                   <div className="bg-gray-800/50 p-4 rounded-lg">
                     <h4 className="font-semibold text-orange-400 mb-3">Reflection Questions</h4>
@@ -307,8 +518,6 @@ Inclusive Leaders Project - Module ${module.id}
                     </ul>
                   </div>
                 )}
-
-                {/* Star Compass Values */}
                 {moduleContent?.starCompassValues && moduleContent.starCompassValues.length > 0 && (
                   <div className="bg-purple-900/20 border border-purple-400/30 p-5 rounded-lg">
                     <h4 className="text-purple-400 font-bold text-lg mb-3">Core Values for This Module</h4>
@@ -321,6 +530,32 @@ Inclusive Leaders Project - Module ${module.id}
                     </div>
                   </div>
                 )}
+              </CardContent>
+            </Card>
+          ) : (
+            // Generic template activity for modules without specific content
+            <Card className="content-card border-orange-400/20">
+              <CardHeader>
+                <CardTitle className="font-serif text-2xl gradient-text">Module Framework</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="text-gray-300 space-y-3">
+                  <p className="text-lg font-medium text-orange-400">
+                    Leadership Development Framework
+                  </p>
+                  <p>
+                    This module explores essential leadership competencies through interactive exercises and real-world applications.
+                  </p>
+                </div>
+                <div className="bg-gray-800/50 p-4 rounded-lg">
+                  <h4 className="font-semibold text-orange-400 mb-3">Key Learning Areas</h4>
+                  <ul className="space-y-2 text-gray-300">
+                    <li>• Understanding organizational dynamics</li>
+                    <li>• Building inclusive leadership practices</li>
+                    <li>• Developing strategic thinking capabilities</li>
+                    <li>• Fostering team collaboration</li>
+                  </ul>
+                </div>
               </CardContent>
             </Card>
           )}
