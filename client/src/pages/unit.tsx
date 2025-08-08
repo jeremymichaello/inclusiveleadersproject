@@ -381,15 +381,69 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                       </div>
                     </div>
 
-                    {/* Module Description */}
+                    {/* Module Description - What You'll Do */}
                     <div className="mb-3">
-                      <h4 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.1rem', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Description</h4>
-                      <p style={{ 
+                      <h4 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.1rem', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>What You'll Do</h4>
+                      <div style={{ 
                         fontFamily: 'serif',
                         fontSize: '0.95rem',
                         color: '#8B4513',
                         lineHeight: '1.6'
-                      }}>{module.description}</p>
+                      }}>
+                        {(() => {
+                          const content = getModuleContentData(module.id);
+                          const activityDesc = content?.activityDescription;
+                          const activityPrompts = content?.activityPrompts;
+                          
+                          if (activityDesc || activityPrompts) {
+                            return (
+                              <div className="space-y-2">
+                                {activityDesc && (
+                                  <p style={{ marginBottom: '0.5rem' }}>
+                                    <strong style={{ color: '#5D2E0F' }}>Main Activity:</strong> {activityDesc}
+                                  </p>
+                                )}
+                                {activityPrompts && activityPrompts.length > 0 && (
+                                  <div>
+                                    <p style={{ fontWeight: 600, color: '#5D2E0F', marginBottom: '0.25rem' }}>You will explore:</p>
+                                    <ul style={{ paddingLeft: '1.25rem', listStyle: 'disc' }}>
+                                      {activityPrompts.slice(0, 3).map((prompt, idx) => (
+                                        <li key={idx} style={{ fontSize: '0.9rem', marginBottom: '0.25rem' }}>
+                                          {prompt}
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          }
+                          
+                          // Fallback to enhanced description based on module
+                          const descriptions: Record<string, string> = {
+                            '1.1': 'You will complete a self-awareness assessment, create your personal leadership map, and engage in guided reflection exercises to identify your core values and emotional patterns.',
+                            '1.2': 'You will craft your leadership story, identify pivotal moments that shaped your approach, and share experiences with your team to build deeper connections.',
+                            '1.3': 'You will conduct a comprehensive values audit, align personal and organizational values, and develop strategies for values-based decision making.',
+                            '1.4': 'You will practice emotional regulation techniques, map your emotional triggers, and develop your emotional intelligence action plan using the RULER framework.',
+                            '2.1': 'You will assess your current systems, identify inefficiencies, and design streamlined processes that enhance productivity and team effectiveness.',
+                            '2.2': 'You will create performance metrics, establish tracking systems, and develop dashboards to monitor progress toward your goals.',
+                            '2.3': 'You will analyze workflow patterns, implement optimization strategies, and establish continuous improvement practices.',
+                            '2.4': 'You will evaluate data systems, implement quality controls, and develop protocols for maintaining data integrity.',
+                            '3.1': 'You will map stakeholder relationships, develop engagement strategies, and create communication plans for alignment.',
+                            '3.2': 'You will conduct resource assessments, optimize allocation strategies, and develop sustainable resource management plans.',
+                            '3.3': 'You will design change initiatives, build coalition support, and implement transformation strategies with measurable outcomes.',
+                            '3.4': 'You will establish impact metrics, measure program effectiveness, and create sustainability plans for long-term success.',
+                            '4.1': 'You will conduct retrospective analysis, identify lessons learned, and develop improvement strategies based on experience.',
+                            '4.2': 'You will assess team wellness, implement restoration practices, and create balance between productivity and wellbeing.',
+                            '4.3': 'You will document achievements, celebrate milestones, and establish recognition systems that motivate continued excellence.',
+                            '4.4': 'You will synthesize learnings, plan future initiatives, and create roadmaps for sustained growth and development.'
+                          };
+                          
+                          return (
+                            <p>{descriptions[module.id] || module.description}</p>
+                          );
+                        })()}
+                      </div>
                     </div>
                   </div>
                   
