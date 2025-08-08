@@ -236,37 +236,6 @@ export default function EducatorSpotlightModal({ moduleId, onClose }: EducatorSp
             </div>
           )}
 
-          {/* Additional Professional Resources */}
-          {moduleContent?.professional && (
-            <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.03)' }}>
-              <h4 className="mb-3" style={{
-                fontSize: '1.25rem',
-                fontWeight: 'bold',
-                color: '#8B4513',
-                fontFamily: 'Playfair Display, serif'
-              }}>
-                Additional Expert Resource
-              </h4>
-              <p style={{
-                color: '#5D2E0F',
-                fontSize: '0.95rem',
-                lineHeight: '1.7',
-                fontFamily: 'serif',
-                marginBottom: '0.75rem'
-              }}>
-                <strong>{moduleContent.professional.name}</strong> - {moduleContent.professional.title}
-              </p>
-              <p style={{
-                color: '#8B4513',
-                fontSize: '0.9rem',
-                lineHeight: '1.6',
-                fontFamily: 'serif',
-                fontStyle: 'italic'
-              }}>
-                Expertise: {moduleContent.professional.expertise}
-              </p>
-            </div>
-          )}
         </div>
       </div>
     </div>
