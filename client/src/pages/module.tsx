@@ -243,10 +243,11 @@ export default function Module() {
     return [
       { name: "Welcome & Onboarding", component: "grounding-ritual" },
       { name: "Overview", component: "overview" },
-      { name: "Phase 1: Sensing", component: "sensing" },
-      { name: "Phase 2: Tracking", component: "tracking" },
-      { name: "Phase 3: Aligning", component: "aligning" },
-      { name: "Phase 4: Repairing, Restoring, Rejoicing", component: "restoring" },
+      { name: "Phase 1: WHY - Your Purpose", component: "sensing" },
+      { name: "Phase 2: HOW - Your Process", component: "tracking" },
+      { name: "Phase 3: WHAT - Your Impact", component: "aligning" },
+      { name: "Phase 4: Integration", component: "restoring" },
+      { name: "Phase 5: Application", component: "application" },
       { name: "Module Artifact", component: "artifact" },
       { name: "Completion", component: "completion" }
     ];
@@ -984,28 +985,95 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 1: Sensing 🌱</h3>
+                          }}>Phase 1: WHY - Discovering Your Purpose 🌟</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Participants will be able to identify and map the key stakeholders in their ecosystem.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Discover your personal and organizational WHY - the purpose, cause, or belief that drives everything you do.</p>
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Theoretical Anchor</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>The sensing phase helps us gather initial information and understand our environment through observation and inquiry.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>📚 Required Reading</h5>
+                              <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
+                                <li>Simon Sinek - "Start With Why" (Chapters 1-3)</li>
+                                <li>Article: "The Biology of Purpose" - How WHY Drives Human Behavior</li>
+                                <li>Case Study: Apple's WHY vs. Dell's WHAT</li>
+                              </ul>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Stakeholder Mapping 🗺️</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Add your key stakeholders to the map below.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>🎯 Core Activity: Discovering Your WHY</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>In collaboration with your team, explore these questions to uncover your shared purpose:</p>
+                              <div className="space-y-3">
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>1. What gets you out of bed every morning?</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "Share your team's morning motivations..." : "What motivates you each morning..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['why-morning'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('why-morning', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>2. What impact do you want to have on the world?</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "Describe your team's desired impact..." : "What impact do you want to create..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['why-impact'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('why-impact', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>3. What do you believe that others might not?</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "Share your team's unique beliefs..." : "What unique beliefs do you hold..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['why-beliefs'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('why-beliefs', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                              {selectedTeam && (
+                                <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
+                                  💾 Team data saves automatically • All team members can see and edit
+                                </p>
+                              )}
+                            </div>
+                            
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>👥 Collaborative Exercise: WHY Stories</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Share a story from your life that illustrates your WHY. Listen to your team members' stories and identify common themes.</p>
                               <textarea 
-                                placeholder={selectedTeam ? "List your team's stakeholders here..." : "List your stakeholders here..."}
+                                placeholder={selectedTeam ? "Share your team's WHY stories and common themes..." : "Write your WHY story here..."}
                                 className="w-full p-3 rounded-lg"
-                                rows={6}
-                                value={teamContributions['stakeholder-mapping'] || ''}
-                                onChange={(e) => handleTeamContributionChange('stakeholder-mapping', e.target.value)}
+                                rows={4}
+                                value={teamContributions['why-stories'] || ''}
+                                onChange={(e) => handleTeamContributionChange('why-stories', e.target.value)}
                                 style={{
                                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
                                   border: '1px solid rgba(139, 69, 19, 0.3)',
@@ -1014,16 +1082,11 @@ export default function Module() {
                                   resize: 'vertical'
                                 }}
                               />
-                              {selectedTeam && (
-                                <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
-                                  💾 Team data saves automatically • All team members can see and edit
-                                </p>
-                              )}
                             </div>
                             
-                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"How might understanding your stakeholder ecosystem help you create more inclusive practices?"</p>
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💡 Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"Great leaders don't talk about what they do or how they do it. They talk about WHY they do it. How can your WHY inspire others to action?"</p>
                             </div>
                           </div>
                         </div>
@@ -1043,28 +1106,78 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 2: Tracking 📊</h3>
+                          }}>Phase 2: HOW - Building Your Process 🔧</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Participants will analyze patterns and track progress toward inclusive goals.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Define HOW you bring your WHY to life - the specific actions, values, and principles that guide your behavior.</p>
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Theoretical Anchor</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Tracking involves monitoring patterns, measuring progress, and documenting evidence of change over time.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>📚 Required Reading</h5>
+                              <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
+                                <li>Simon Sinek - "Start With Why" (Chapters 4-6)</li>
+                                <li>Article: "From Purpose to Practice" - Operationalizing Your WHY</li>
+                                <li>Case Study: Southwest Airlines' HOW in Action</li>
+                              </ul>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Progress Tracker 📈</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Document your observations and track key metrics.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>🔧 Core Activity: Defining Your HOW - Guiding Principles</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>With your team, identify the key principles and values that guide HOW you achieve your WHY:</p>
+                              <div className="space-y-3">
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Top 3 Guiding Principles:</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "List your team's 3 core principles (e.g., 'We always put people first', 'We embrace transparency', 'We innovate with purpose')..." : "List your 3 core principles..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={4}
+                                    value={teamContributions['how-principles'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('how-principles', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Decision-Making Framework:</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "Describe how your team makes decisions aligned with your WHY..." : "How do you make decisions that align with your WHY..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['how-decisions'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('how-decisions', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                              {selectedTeam && (
+                                <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
+                                  💾 Team data saves automatically • All team members can see and edit
+                                </p>
+                              )}
+                            </div>
+                            
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>👥 Collaborative Exercise: Values in Action</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Share specific examples of when you've lived these principles. Discuss challenges and successes.</p>
                               <textarea 
-                                placeholder={selectedTeam ? "Record your team's tracking data here..." : "Record your tracking data here..."}
+                                placeholder={selectedTeam ? "Document your team's examples of living your principles..." : "Share examples of living your principles..."}
                                 className="w-full p-3 rounded-lg"
-                                rows={6}
-                                value={teamContributions['progress-tracking'] || ''}
-                                onChange={(e) => handleTeamContributionChange('progress-tracking', e.target.value)}
+                                rows={4}
+                                value={teamContributions['how-examples'] || ''}
+                                onChange={(e) => handleTeamContributionChange('how-examples', e.target.value)}
                                 style={{
                                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
                                   border: '1px solid rgba(139, 69, 19, 0.3)',
@@ -1073,16 +1186,11 @@ export default function Module() {
                                   resize: 'vertical'
                                 }}
                               />
-                              {selectedTeam && (
-                                <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
-                                  💾 Team data saves automatically • All team members can see and edit
-                                </p>
-                              )}
                             </div>
                             
-                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"What patterns do you notice in your data? How might these inform your next steps?"</p>
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💡 Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"Your HOWs are your values or principles that guide HOW to bring your cause to life. How do your HOWs differentiate you from others with a similar WHY?"</p>
                             </div>
                           </div>
                         </div>
@@ -1102,28 +1210,95 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 3: Aligning 🎯</h3>
+                          }}>Phase 3: WHAT - Creating Your Impact 💯</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Participants will align their actions with inclusive values and organizational goals.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Identify WHAT you do - the tangible products, services, and results that prove your WHY.</p>
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Theoretical Anchor</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Alignment ensures that individual actions contribute to collective goals and shared vision.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>📚 Required Reading</h5>
+                              <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
+                                <li>Simon Sinek - "Start With Why" (Chapters 7-9)</li>
+                                <li>Article: "The Proof is in the WHAT" - Tangible Results of Purpose</li>
+                                <li>Case Study: Patagonia's WHAT Proves Their WHY</li>
+                              </ul>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Values Alignment 🧭</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Map your actions to your core values and goals.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>💯 Core Activity: Defining Your WHAT - Tangible Impact</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Collaborate to identify the concrete results and offerings that demonstrate your WHY and HOW:</p>
+                              <div className="space-y-3">
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Products/Services (WHAT we offer):</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "List your team's tangible offerings that embody your WHY..." : "List your tangible offerings..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['what-offerings'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('what-offerings', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Measurable Results (Proof of our WHY):</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "Describe measurable outcomes that prove your team is living its WHY..." : "Describe your measurable outcomes..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['what-results'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('what-results', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Success Stories (WHAT in action):</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "Share specific examples where your WHAT proved your WHY..." : "Share your success stories..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['what-stories'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('what-stories', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                              {selectedTeam && (
+                                <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
+                                  💾 Team data saves automatically • All team members can see and edit
+                                </p>
+                              )}
+                            </div>
+                            
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>👥 Collaborative Exercise: Alignment Check</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>As a team, evaluate: Does every WHAT clearly connect back to your WHY through your HOW?</p>
                               <textarea 
-                                placeholder={selectedTeam ? "Describe how your team's actions align with inclusive values..." : "Describe how your actions align with inclusive values..."}
+                                placeholder={selectedTeam ? "Document how each WHAT connects to your WHY and HOW..." : "Explain the connections..."}
                                 className="w-full p-3 rounded-lg"
-                                rows={6}
-                                value={teamContributions['values-alignment'] || ''}
-                                onChange={(e) => handleTeamContributionChange('values-alignment', e.target.value)}
+                                rows={4}
+                                value={teamContributions['what-alignment'] || ''}
+                                onChange={(e) => handleTeamContributionChange('what-alignment', e.target.value)}
                                 style={{
                                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
                                   border: '1px solid rgba(139, 69, 19, 0.3)',
@@ -1134,26 +1309,9 @@ export default function Module() {
                               />
                             </div>
                             
-                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"How can you ensure your daily practices align with your commitment to inclusion?"
-                              </p>
-                            </div>
-                            
-                            <div className="p-4 rounded border-2 border-dashed border-amber-600/40">
-                              <h5 style={{ 
-                                fontFamily: 'Playfair Display, serif',
-                                fontWeight: 600,
-                                color: '#5D2E0F',
-                                marginBottom: '0.5rem'
-                              }}>Practical Exercise</h5>
-                              <p style={{ 
-                                fontFamily: 'serif',
-                                color: '#8B4513',
-                                fontSize: '0.95rem'
-                              }}>
-                                Complete the leadership assessment and identify your primary and secondary strengths.
-                              </p>
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💡 Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"WHAT you do serves as the proof of WHAT you believe. Everything you say and do must prove what you believe. A WHY is just a belief, HOWs are the actions you take to realize that belief, and WHATs are the results of those actions."</p>
                             </div>
                           </div>
                         </div>
@@ -1173,28 +1331,95 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 4: Repairing, Restoring, Rejoicing 🌟</h3>
+                          }}>Phase 4: Integration - Living the Golden Circle 🔄</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Participants will engage in practices of repairing harm, restoring relationships, and rejoicing in progress.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Integrate WHY, HOW, and WHAT into a cohesive leadership framework that inspires authentic action.</p>
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Theoretical Anchor</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>This phase focuses on repairing harm, restoring relationships, and rejoicing in progress toward inclusive communities. Modules may emphasize one, two, or all three elements depending on the content.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>📚 Required Reading</h5>
+                              <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
+                                <li>Simon Sinek - "Leaders Eat Last" (Introduction)</li>
+                                <li>Article: "The Complete Golden Circle" - Integration in Practice</li>
+                                <li>Case Study: Microsoft's Transformation Through WHY</li>
+                              </ul>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Repairing, Restoring, Rejoicing 💝</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Instructions: Identify actions to repair harm, restore relationships, and rejoice in progress within your community.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>🔄 Core Activity: Your Complete Golden Circle</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Synthesize your work into a complete Golden Circle statement:</p>
+                              <div className="space-y-3">
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our WHY Statement (one clear sentence):</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "Write your team's complete WHY statement..." : "Write your WHY statement..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={2}
+                                    value={teamContributions['integration-why'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('integration-why', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our HOW Principles (3-5 key principles):</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "List your team's HOW principles..." : "List your HOW principles..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['integration-how'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('integration-how', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our WHAT Results (tangible proof):</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "List your team's WHAT results..." : "List your WHAT results..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['integration-what'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('integration-what', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                              {selectedTeam && (
+                                <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
+                                  💾 Team data saves automatically • All team members can see and edit
+                                </p>
+                              )}
+                            </div>
+                            
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>👥 Collaborative Exercise: Consistency Check</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Review with your team: Is there perfect alignment between all three levels? Where might there be gaps?</p>
                               <textarea 
-                                placeholder={selectedTeam ? "Describe how your team will repair, restore, and rejoice..." : "Describe how you will repair, restore, and rejoice..."}
+                                placeholder={selectedTeam ? "Document your team's consistency analysis and improvement areas..." : "Analyze your consistency..."}
                                 className="w-full p-3 rounded-lg"
-                                rows={6}
-                                value={teamContributions['restorative-practices'] || ''}
-                                onChange={(e) => handleTeamContributionChange('restorative-practices', e.target.value)}
+                                rows={4}
+                                value={teamContributions['integration-consistency'] || ''}
+                                onChange={(e) => handleTeamContributionChange('integration-consistency', e.target.value)}
                                 style={{
                                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
                                   border: '1px solid rgba(139, 69, 19, 0.3)',
@@ -1203,6 +1428,120 @@ export default function Module() {
                                   resize: 'vertical'
                                 }}
                               />
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💡 Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"When WHY, HOW, and WHAT are in balance, authenticity happens. The Golden Circle provides a way to communicate that is in complete alignment with how individuals and organizations actually act."</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {section.component === "application" && (
+                      <div className="space-y-6">
+                        <div className="p-6 rounded-lg"
+                             style={{
+                               backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                               border: '2px solid rgba(139, 69, 19, 0.3)'
+                             }}>
+                          <h3 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.5rem',
+                            fontWeight: 700,
+                            color: '#5D2E0F',
+                            marginBottom: '1.5rem'
+                          }}>Phase 5: Application - Leading from Inside Out 🚀</h3>
+                          
+                          <div className="space-y-4">
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Apply the Golden Circle framework to real-world leadership challenges and inspire others through purpose-driven action.</p>
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>📚 Required Reading</h5>
+                              <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
+                                <li>Simon Sinek - "Find Your Why" (Practical Guide)</li>
+                                <li>Article: "Inspiring Action Through WHY" - Communication Strategies</li>
+                                <li>Case Study: Starbucks' Howard Schultz - Leading with WHY</li>
+                              </ul>
+                            </div>
+                            
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>🚀 Core Activity: Real-World Application</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Design a real initiative or project using the Golden Circle framework:</p>
+                              <div className="space-y-3">
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Initiative/Project Name:</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "Name your team's initiative..." : "Name your initiative..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={2}
+                                    value={teamContributions['application-name'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('application-name', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>WHY we're doing this (Purpose):</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "Explain your team's WHY for this initiative..." : "Explain your WHY..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['application-why'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('application-why', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>HOW we'll achieve it (Process):</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "Describe your team's HOW approach..." : "Describe your HOW..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['application-how'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('application-how', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                                <div>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>WHAT we'll deliver (Results):</p>
+                                  <textarea 
+                                    placeholder={selectedTeam ? "List your team's deliverables..." : "List your deliverables..."}
+                                    className="w-full p-3 rounded-lg"
+                                    rows={3}
+                                    value={teamContributions['application-what'] || ''}
+                                    onChange={(e) => handleTeamContributionChange('application-what', e.target.value)}
+                                    style={{
+                                      backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      resize: 'vertical'
+                                    }}
+                                  />
+                                </div>
+                              </div>
                               {selectedTeam && (
                                 <p style={{ fontSize: '0.8rem', color: '#8B4513', fontStyle: 'italic', marginTop: '0.5rem' }}>
                                   💾 Team data saves automatically • All team members can see and edit
@@ -1210,9 +1549,47 @@ export default function Module() {
                               )}
                             </div>
                             
-                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"How can practices of repairing, restoring, and rejoicing strengthen inclusive leadership in your organization?"</p>
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>👥 Collaborative Exercise: Elevator Pitch</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Create a 60-second pitch for your initiative that starts with WHY. Practice with your team and refine based on feedback.</p>
+                              <textarea 
+                                placeholder={selectedTeam ? "Write your team's 60-second pitch starting with WHY..." : "Write your elevator pitch..."}
+                                className="w-full p-3 rounded-lg"
+                                rows={4}
+                                value={teamContributions['application-pitch'] || ''}
+                                onChange={(e) => handleTeamContributionChange('application-pitch', e.target.value)}
+                                style={{
+                                  backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
+                            </div>
+                            
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>🎯 Final Challenge: Inspire Action</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>How will you use the Golden Circle to inspire your team, organization, or community? Document your action plan:</p>
+                              <textarea 
+                                placeholder={selectedTeam ? "Describe your team's plan to inspire others through the Golden Circle..." : "Describe your inspiration plan..."}
+                                className="w-full p-3 rounded-lg"
+                                rows={4}
+                                value={teamContributions['application-inspire'] || ''}
+                                onChange={(e) => handleTeamContributionChange('application-inspire', e.target.value)}
+                                style={{
+                                  backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                                  border: '1px solid rgba(139, 69, 19, 0.3)',
+                                  color: '#5D2E0F',
+                                  fontFamily: 'serif',
+                                  resize: 'vertical'
+                                }}
+                              />
+                            </div>
+                            
+                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💡 Reflective Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic' }}>"People don't buy WHAT you do, they buy WHY you do it. The goal is not to do business with everybody who needs what you have. The goal is to do business with people who believe what you believe."</p>
                             </div>
                           </div>
                         </div>
