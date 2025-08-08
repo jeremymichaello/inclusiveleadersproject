@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 // Authentication removed - public access enabled
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { BookOpen, Eye, ChevronLeft, ChevronRight, Brain, BarChart3, Compass, Sun, Users, Star } from "lucide-react";
+import { BookOpen, Eye, ChevronLeft, ChevronRight, Brain, BarChart3, Compass, Sun, Users, Star, Calendar } from "lucide-react";
 // Auth utilities removed - no longer needed
 import { useToast } from "@/hooks/use-toast";
 import AccessibilityMenu from "@/components/accessibility-menu";
@@ -38,6 +38,7 @@ import westPlate from "@assets/image_1754395035321.png";
 
 
 import TeamCodeModal from "@/components/team-code-modal";
+import ModuleTimeline from "@/components/module-timeline";
 
 import { User, Team } from '@/types/dashboard';
 import { Unit } from '@shared/schema';
@@ -52,6 +53,7 @@ export default function Dashboard() {
   const [showRetakeConfirmation, setShowRetakeConfirmation] = useState(false);
 
   const [showJoinTeam, setShowJoinTeam] = useState(false);
+  const [showTimeline, setShowTimeline] = useState(false);
   
 
   const { data: units = [] } = useQuery<Unit[]>({
@@ -121,6 +123,35 @@ export default function Dashboard() {
                   backgroundColor: 'transparent'
                 }}
               />
+            </div>
+
+            {/* Timeline Button - Top Right of Compass */}
+            <div className="absolute top-0 right-0 z-20" style={{ transform: 'translate(10%, -10%)' }}>
+              <button 
+                onClick={() => setShowTimeline(true)}
+                className="transition-all duration-200 hover:scale-110 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-lg relative group"
+                style={{ 
+                  padding: 'clamp(0.5rem, 1vw, 0.75rem)',
+                  background: 'linear-gradient(135deg, rgba(139,69,19,0.9), rgba(101,47,9,0.9))',
+                  border: '2px solid #8B4513',
+                  boxShadow: '0 4px 8px rgba(139,69,19,0.4)'
+                }}>
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-5 w-5 text-amber-200" />
+                  <span style={{
+                    fontFamily: 'Playfair Display, serif',
+                    fontSize: 'clamp(0.75rem, 1.5vw, 1rem)',
+                    fontWeight: 600,
+                    color: '#FFF8E6'
+                  }}>Timeline Guide</span>
+                </div>
+                <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                     style={{
+                       background: 'radial-gradient(ellipse at center, rgba(255,215,0,0.1) 0%, transparent 70%)',
+                       pointerEvents: 'none'
+                     }}
+                />
+              </button>
             </div>
 
             {/* ILP Logo in Center - Glowing Medallion */}
@@ -381,6 +412,11 @@ export default function Dashboard() {
           isOpen={showJoinTeam} 
           onClose={() => setShowJoinTeam(false)}
         />
+        
+        {/* Module Timeline Modal */}
+        {showTimeline && (
+          <ModuleTimeline onClose={() => setShowTimeline(false)} />
+        )}
       </div>
     </div>
   );
