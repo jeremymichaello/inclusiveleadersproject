@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useLocation } from "wouter";
-import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap, X, Target, FileText, ClipboardList, Award } from "lucide-react";
+import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Lock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { AuthModal } from "@/components/auth-modal";
@@ -10,8 +10,7 @@ import { Module, UserProgress } from '@shared/schema';
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scrollbar';
 import leatherTexture from '@assets/image_1754388545134.png';
-import drHardinBartleyImage from '@assets/download_1754606715402.jpg';
-import { getModuleContentData } from "../lib/module-content-data";
+import EducatorSpotlightModal from '@/components/educator-spotlight-modal';
 
 // Import plate images from dashboard
 import northPlate from "@assets/image_1754395008335.png";
@@ -32,6 +31,8 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
   const isAuthenticated = !!user;
   const [currentModuleIndex, setCurrentModuleIndex] = useState(0);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showEducatorSpotlight, setShowEducatorSpotlight] = useState(false);
+  const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [, setLocation] = useLocation();
 
@@ -281,9 +282,6 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
           const isLocked = false; // Public access - no modules are locked  
           const isActive = index === currentModuleIndex;
 
-          const moduleContent = getModuleContentData(module.id);
-          const educator = moduleContent?.educator;
-
           return (
             <div
               key={module.id}
@@ -321,14 +319,21 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                     borderImage: 'linear-gradient(135deg, #8B4513, #5D2E0F) 1'
                   }}
                 >
-                  {/* Educator Spotlight Header */}
+                  {/* Module Header */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className={`w-16 h-16 rounded-full flex items-center justify-center transition-all hover:scale-110`}
+                    <div className={`w-16 h-16 rounded-full flex items-center justify-center transition-all hover:scale-110 ${isLocked ? 'opacity-50' : ''}`}
                          style={{
-                           backgroundColor: '#8B4513',
-                           border: '3px solid #5D2E0F'
+                           backgroundColor: isCompleted ? '#10b981' : isLocked ? '#6b7280' : '#f39c12',
+                           border: '3px solid',
+                           borderColor: isCompleted ? '#059669' : isLocked ? '#4b5563' : '#e67e22'
                          }}>
-                      <User className="h-8 w-8" style={{ color: '#FFF8E6' }} />
+                      {isCompleted ? (
+                        <CheckCircle className="h-8 w-8 text-white" />
+                      ) : isLocked ? (
+                        <Lock className="h-8 w-8 text-white" />
+                      ) : (
+                        <PlayCircle className="h-8 w-8 text-white" />
+                      )}
                     </div>
                     <span style={{
                       fontFamily: 'Playfair Display, serif',
@@ -336,207 +341,55 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                       fontWeight: 700,
                       color: '#5D2E0F'
                     }}>
-                      Educator Spotlight
+                      Module {modulePrefix}.{index + 1}
                     </span>
                   </div>
                   
-                  {/* Educator Spotlight Content with Vertical Scrollbar */}
-                  <div className="flex-1 overflow-y-auto custom-vertical-scrollbar" 
-                       style={{ 
-                         maxHeight: 'calc(100vh - 280px)',
-                         paddingRight: '10px',
-                         marginRight: '5px'
-                       }}>
-                    {educator ? (
-                      <>
-                        {/* Educator Name and Title */}
-                        <h2 style={{ 
-                          fontFamily: 'Playfair Display, serif',
-                          fontSize: '1.75rem',
-                          fontWeight: 700,
-                          color: '#5D2E0F',
-                          marginBottom: '0.25rem',
-                          textAlign: 'center'
-                        }}>{educator.name}</h2>
-                        
-                        <p style={{ 
-                          fontFamily: 'serif',
-                          fontSize: '1rem',
-                          color: '#8B4513',
-                          fontStyle: 'italic',
-                          marginBottom: '0.5rem',
-                          textAlign: 'center',
-                          lineHeight: '1.4'
-                        }}>{educator.title}</p>
-                        
-                        <p style={{ 
-                          fontFamily: 'serif',
-                          fontSize: '0.9rem',
-                          color: '#8B4513',
-                          marginBottom: '1rem',
-                          textAlign: 'center',
-                          lineHeight: '1.4'
-                        }}>{educator.school}</p>
-
-                        {/* Educator Image if available */}
-                        {educator.imageUrl && (
-                          <div className="mb-3 rounded-lg overflow-hidden" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                            <img 
-                              src={educator.imageUrl}
-                              alt={educator.name}
-                              className="w-full h-auto object-cover"
-                              style={{ maxHeight: '200px' }}
-                            />
-                            {educator.imageCitation && (
-                              <p style={{
-                                padding: '0.5rem',
-                                fontSize: '0.7rem',
-                                color: '#8B7355',
-                                fontStyle: 'italic',
-                                textAlign: 'right'
-                              }}>
-                                Source: {educator.imageCitation}
-                              </p>
-                            )}
-                          </div>
-                        )}
-
-                        {/* Biography */}
-                        <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.03)' }}>
-                          <h4 className="flex items-center gap-2 mb-2" style={{
-                            fontSize: '1rem',
-                            fontWeight: 'bold',
-                            color: '#8B4513'
-                          }}>
-                            <GraduationCap className="h-4 w-4" />
-                            Biography
-                          </h4>
-                          <p style={{
-                            color: '#5D2E0F',
-                            fontSize: '0.85rem',
-                            lineHeight: '1.5'
-                          }}>
-                            {educator.bio}
-                          </p>
-                        </div>
-
-                        {/* Relevance to Module */}
-                        {educator.relevance && (
-                          <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                            <h4 className="flex items-center gap-2 mb-2" style={{
-                              fontSize: '1rem',
-                              fontWeight: 'bold',
-                              color: '#8B4513'
-                            }}>
-                              <Award className="h-4 w-4" />
-                              Relevance to Module {modulePrefix}.{index + 1}
-                            </h4>
-                            <p style={{
-                              color: '#5D2E0F',
-                              fontSize: '0.85rem',
-                              lineHeight: '1.5'
-                            }}>
-                              {educator.relevance}
-                            </p>
-                          </div>
-                        )}
-
-                        {/* Module Information */}
-                        <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.03)' }}>
-                          <h4 className="flex items-center gap-2 mb-2" style={{
-                            fontSize: '1rem',
-                            fontWeight: 'bold',
-                            color: '#8B4513'
-                          }}>
-                            <Target className="h-4 w-4" />
-                            Module: {module.title}
-                          </h4>
-                          <p style={{
-                            color: '#5D2E0F',
-                            fontSize: '0.85rem',
-                            lineHeight: '1.5',
-                            marginBottom: '0.5rem'
-                          }}>
-                            {module.description}
-                          </p>
-                          {moduleContent?.learningPoints && (
-                            <>
-                              <p style={{
-                                color: '#8B4513',
-                                fontSize: '0.85rem',
-                                fontWeight: 'bold',
-                                marginTop: '0.5rem',
-                                marginBottom: '0.25rem'
-                              }}>
-                                Learning Objectives:
-                              </p>
-                              <ul style={{
-                                color: '#5D2E0F',
-                                fontSize: '0.8rem',
-                                lineHeight: '1.4',
-                                paddingLeft: '1.25rem'
-                              }}>
-                                {moduleContent.learningPoints.map((point: string, idx: number) => (
-                                  <li key={idx} style={{ marginBottom: '0.15rem' }}>• {point}</li>
-                                ))}
-                              </ul>
-                            </>
-                          )}
-                        </div>
-
-                        {/* Video Link if available */}
-                        {educator.videoUrl && (
-                          <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                            <h4 className="flex items-center gap-2 mb-2" style={{
-                              fontSize: '1rem',
-                              fontWeight: 'bold',
-                              color: '#8B4513'
-                            }}>
-                              <PlayCircle className="h-4 w-4" />
-                              Featured Video
-                            </h4>
-                            <a 
-                              href={educator.videoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-block px-4 py-2 rounded-lg transition-all hover:scale-105"
-                              style={{
-                                backgroundColor: '#8B4513',
-                                color: '#FFF8E6',
-                                fontFamily: 'serif',
-                                fontSize: '0.85rem',
-                                textDecoration: 'none'
-                              }}
-                            >
-                              Watch Video Presentation
-                            </a>
-                          </div>
-                        )}
-                      </>
-                    ) : (
-                      /* Fallback if no educator data */
-                      <div className="text-center py-8">
-                        <h2 style={{ 
-                          fontFamily: 'Playfair Display, serif',
-                          fontSize: '1.75rem',
-                          fontWeight: 700,
-                          color: '#5D2E0F',
-                          marginBottom: '0.75rem'
-                        }}>{module.title}</h2>
-                        
-                        <p style={{ 
-                          fontFamily: 'serif',
-                          fontSize: '1rem',
-                          color: '#8B4513',
-                          fontStyle: 'italic',
-                          lineHeight: '1.6'
-                        }}>{module.description}</p>
-                      </div>
-                    )}
+                  {/* Module Content */}
+                  <div className="flex-1 flex flex-col">
+                    <h2 style={{ 
+                      fontFamily: 'Playfair Display, serif',
+                      fontSize: '1.75rem',
+                      fontWeight: 700,
+                      color: '#5D2E0F',
+                      marginBottom: '0.75rem',
+                      textAlign: 'center'
+                    }}>{module.title}</h2>
+                    
+                    <p style={{ 
+                      fontFamily: 'serif',
+                      fontSize: '1rem',
+                      color: '#8B4513',
+                      fontStyle: 'italic',
+                      lineHeight: '1.6',
+                      textAlign: 'center'
+                    }}>{module.description}</p>
                   </div>
                   
-                  {/* Module Action Button */}
-                  <div className="flex justify-center mt-4">
+                  {/* Module Action Buttons */}
+                  <div className="flex flex-col items-center gap-3 mt-4">
+                    {/* Educator Spotlight Button */}
+                    <button 
+                      onClick={() => {
+                        setSelectedModuleId(module.id);
+                        setShowEducatorSpotlight(true);
+                      }}
+                      className="px-6 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+                      style={{
+                        backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                        color: '#8B4513',
+                        fontFamily: 'Playfair Display, serif',
+                        fontWeight: 600,
+                        border: '2px solid #8B4513',
+                        boxShadow: '0 2px 4px rgba(139, 69, 19, 0.2)',
+                        fontSize: '0.95rem'
+                      }}
+                    >
+                      <PlayCircle className="h-4 w-4" />
+                      Educator Spotlight
+                    </button>
+                    
+                    {/* Start Module Button */}
                     <button 
                       onClick={() => {
                         if (!isAuthenticated) {
@@ -549,11 +402,11 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                       style={{ 
                         backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
                         color: '#FFF8E6',
-                                fontFamily: 'Playfair Display, serif',
-                                fontSize: '1.25rem',
-                                border: '3px solid #5D2E0F',
-                                boxShadow: '0 4px 8px rgba(93, 46, 15, 0.4)'
-                              }}>
+                        fontFamily: 'Playfair Display, serif',
+                        fontSize: '1.25rem',
+                        border: '3px solid #5D2E0F',
+                        boxShadow: '0 4px 8px rgba(93, 46, 15, 0.4)'
+                      }}>
                         {isCompleted ? 'Review Module' : progress ? 'Continue Learning' : 'Start Module'}
                       </button>
                   </div>
@@ -584,6 +437,17 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
         title="Sign in to Start Module"
         description="Please sign in with your Google or Microsoft account to save your progress and access the learning modules."
       />
+      
+      {/* Educator Spotlight Modal */}
+      {showEducatorSpotlight && selectedModuleId && (
+        <EducatorSpotlightModal 
+          moduleId={selectedModuleId}
+          onClose={() => {
+            setShowEducatorSpotlight(false);
+            setSelectedModuleId(null);
+          }}
+        />
+      )}
     </div>
   );
 }
