@@ -237,6 +237,23 @@ export default function Module() {
   const getModuleSections = () => {
     if (!module) return [];
     
+    // Customize phase names based on module
+    if (module.id === '1.3') {
+      // Cynefin Framework phases for Module 1.3
+      return [
+        { name: "Welcome & Onboarding", component: "grounding-ritual" },
+        { name: "Team Timeline Guide", component: "timeline" },
+        { name: "Overview", component: "overview" },
+        { name: "Phase 1: Simple Domain", component: "sensing" },
+        { name: "Phase 2: Complicated Domain", component: "tracking" },
+        { name: "Phase 3: Complex Domain", component: "aligning" },
+        { name: "Phase 4: Chaotic Domain", component: "restoring" },
+        { name: "Phase 5: Applying Cynefin", component: "application" },
+        { name: "Module Artifact", component: "artifact" },
+        { name: "Completion", component: "completion" }
+      ];
+    }
+    
     return [
       { name: "Welcome & Onboarding", component: "grounding-ritual" },
       { name: "Team Timeline Guide", component: "timeline" },
@@ -1228,11 +1245,15 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
-                                {module.id === '1.1' ? 'Collaborative Exercise: WHY Stories' : module.id === '1.2' ? 'Collaborative Exercise: Shared Values' : 'Collaborative Exercise'}
+                                {module.id === '1.1' ? 'Collaborative Exercise: WHY Stories' : 
+                                 module.id === '1.2' ? 'Collaborative Exercise: Shared Values' : 
+                                 module.id === '1.3' ? 'Collaborative Exercise: Domain Classification' : 
+                                 'Collaborative Exercise'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
                                 {module.id === '1.1' ? 'Share a story from your life that illustrates your WHY. Listen to your team members\' stories and identify common themes.' :
                                  module.id === '1.2' ? 'Share stories of when you felt most connected to your community. What values and experiences bind you together?' :
+                                 module.id === '1.3' ? 'As a team, classify 5 current challenges into Cynefin domains. Discuss which domain each belongs to and why.' :
                                  'Work together to identify key insights and learnings from this phase.'}
                               </p>
                               <textarea 
@@ -1287,7 +1308,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>{module.id === '1.1' ? 'Phase 2: HOW - Building Your Process' : module.id === '1.2' ? 'Phase 2: Story of Us - Building Community' : 'Phase 2: Tracking - Monitoring Progress'}</h3>
+                          }}>{module.id === '1.1' ? 'Phase 2: HOW - Building Your Process' : module.id === '1.2' ? 'Phase 2: Story of Us - Building Community' : module.id === '1.3' ? 'Phase 2: Complicated Domain - Good Practices Through Expertise' : 'Phase 2: Tracking - Monitoring Progress'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1295,29 +1316,55 @@ export default function Module() {
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
                                 {module.id === '1.1' ? 'Define HOW you bring your WHY to life - the specific actions, values, and principles that guide your behavior.' :
                                  module.id === '1.2' ? 'Build your Story of Us - the narrative that creates shared identity and collective purpose within your community.' :
+                                 module.id === '1.3' ? 'Master the Complicated domain where good practices exist but require expertise. Learn to sense, analyze, and respond using expert knowledge.' :
                                  'Monitor and track your progress, adjusting strategies based on data and feedback.'}
                               </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>From Purpose to Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
-                                Your HOW is the bridge between your beliefs and your actions (Sinek, 2009). It's the set of guiding principles that bring your WHY to life. While many organizations share similar WHYs (to serve customers, to make a difference), it's HOW they do it that sets them apart. Your HOWs are your values in action - the specific behaviors that make your purpose tangible.
-                              </p>
-                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
-                                <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>✈️ The Southwest Way</p>
-                                <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
-                                  Southwest Airlines' WHY is to democratize air travel (Gittell, 2003). Their HOW? They operate with warrior spirit, servant's heart, and fun-loving attitude. Every decision - from no assigned seating to flight attendants who sing safety instructions - flows from these principles. They don't just fly planes; they embody their values at 30,000 feet.
-                                </p>
-                              </div>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
-                                "Your HOWs are not aspirational values posted on a wall. They are the lived behaviors that everyone can observe" (Sinek, 2009, p. 65). When your team knows HOW to act, they don't need constant supervision - they have principles to guide them.
-                              </p>
-                              <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
-                                <p style={{ fontWeight: 600 }}>References:</p>
-                                <p>Gittell, J. H. (2003). <em>The Southwest Airlines way</em>. McGraw-Hill.</p>
-                                <p>Sinek, S. (2009). <em>Start with why: How great leaders inspire everyone to take action</em>. Portfolio.</p>
-                              </div>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Understanding the Complicated Domain' : 'From Purpose to Practice'}
+                              </h5>
+                              {module.id === '1.3' ? (
+                                <>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    In the Complicated domain, problems may have multiple right answers, but expertise is required to find them. This is the realm of good practices rather than best practices. Here, you "sense, analyze, and respond" - gathering data, consulting experts, and applying sophisticated analysis before acting (Snowden & Boone, 2007).
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🔧 Example: Implementing a New Curriculum</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      Adopting a new math curriculum is complicated but knowable. You need curriculum experts, teacher training specialists, and assessment designers. Multiple good approaches exist - Singapore Math, Common Core, Montessori. The key is matching the right expertise to your specific context and constraints.
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "In the complicated context, at least one right answer exists. Here, expertise matters most. Create panels of experts and listen to their advice" (Snowden & Boone, 2007).
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Snowden, D. F., & Boone, M. E. (2007). <em>A Leader's Framework for Decision Making</em>. Harvard Business Review.</p>
+                                  </div>
+                                </>
+                              ) : (
+                                <>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Your HOW is the bridge between your beliefs and your actions (Sinek, 2009). It's the set of guiding principles that bring your WHY to life. While many organizations share similar WHYs (to serve customers, to make a difference), it's HOW they do it that sets them apart. Your HOWs are your values in action - the specific behaviors that make your purpose tangible.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>✈️ The Southwest Way</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      Southwest Airlines' WHY is to democratize air travel (Gittell, 2003). Their HOW? They operate with warrior spirit, servant's heart, and fun-loving attitude. Every decision - from no assigned seating to flight attendants who sing safety instructions - flows from these principles. They don't just fly planes; they embody their values at 30,000 feet.
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "Your HOWs are not aspirational values posted on a wall. They are the lived behaviors that everyone can observe" (Sinek, 2009, p. 65). When your team knows HOW to act, they don't need constant supervision - they have principles to guide them.
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Gittell, J. H. (2003). <em>The Southwest Airlines way</em>. McGraw-Hill.</p>
+                                    <p>Sinek, S. (2009). <em>Start with why: How great leaders inspire everyone to take action</em>. Portfolio.</p>
+                                  </div>
+                                </>
+                              )}
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
@@ -1421,7 +1468,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>{module.id === '1.1' ? 'Phase 3: WHAT - Creating Your Impact' : module.id === '1.2' ? 'Phase 3: Story of Now - Urgent Call to Action' : 'Phase 3: Aligning - Creating Coherence'}</h3>
+                          }}>{module.id === '1.1' ? 'Phase 3: WHAT - Creating Your Impact' : module.id === '1.2' ? 'Phase 3: Story of Now - Urgent Call to Action' : module.id === '1.3' ? 'Phase 3: Complex Domain - Emergent Practices' : 'Phase 3: Aligning - Creating Coherence'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1429,6 +1476,7 @@ export default function Module() {
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
                                 {module.id === '1.1' ? 'Identify WHAT you do - the tangible products, services, and results that prove your WHY.' :
                                  module.id === '1.2' ? 'Craft your Story of Now - the urgent challenge that requires immediate collective action.' :
+                                 module.id === '1.3' ? 'Navigate the Complex domain where cause and effect can only be understood in retrospect. Learn to probe, sense, and respond through safe-to-fail experiments.' :
                                  'Create alignment between values, actions, and outcomes across your organization.'}
                               </p>
                             </div>
@@ -1591,7 +1639,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>{module.id === '1.1' ? 'Phase 4: Integration - Living the Golden Circle' : module.id === '1.2' ? 'Phase 4: Integration - Weaving Your Complete Narrative' : 'Phase 4: Restoring - Sustaining Your Leadership'}</h3>
+                          }}>{module.id === '1.1' ? 'Phase 4: Integration - Living the Golden Circle' : module.id === '1.2' ? 'Phase 4: Integration - Weaving Your Complete Narrative' : module.id === '1.3' ? 'Phase 4: Chaotic Domain - Crisis Response' : 'Phase 4: Restoring - Sustaining Your Leadership'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1599,6 +1647,7 @@ export default function Module() {
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
                                 {module.id === '1.1' ? 'Integrate WHY, HOW, and WHAT into a cohesive leadership framework that inspires authentic action.' :
                                  module.id === '1.2' ? 'Weave your Story of Self, Story of Us, and Story of Now into a compelling public narrative.' :
+                                 module.id === '1.3' ? 'Master crisis leadership in the Chaotic domain. Learn to act first, then sense and respond to establish order and move toward complexity.' :
                                  'Build sustainable practices that restore and maintain your leadership energy.'}
                               </p>
                             </div>
@@ -1761,12 +1810,15 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>Phase 5: Application - Leading from Inside Out</h3>
+                          }}>{module.id === '1.3' ? 'Phase 5: Applying Cynefin - Context-Aware Leadership' : 'Phase 5: Application - Leading from Inside Out'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Learning Objective</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Apply the Golden Circle framework to real-world leadership challenges and inspire others through purpose-driven action.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                {module.id === '1.3' ? 'Apply the complete Cynefin Framework to your educational leadership context, developing the ability to shift between domains as situations evolve.' :
+                                 'Apply the Golden Circle framework to real-world leadership challenges and inspire others through purpose-driven action.'}
+                              </p>
                             </div>
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
