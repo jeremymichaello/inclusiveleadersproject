@@ -16,6 +16,7 @@ import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scro
 // Authentication modal removed - no longer needed
 import { Button } from "@/components/ui/button";
 import { AuthModal } from "@/components/auth-modal";
+import ModuleSpecificTimeline from "@/components/module-specific-timeline";
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import leatherTexture from '@assets/image_1754388545134.png';
 
@@ -238,6 +239,7 @@ export default function Module() {
     
     return [
       { name: "Welcome & Onboarding", component: "grounding-ritual" },
+      { name: "Team Timeline Guide", component: "timeline" },
       { name: "Overview", component: "overview" },
       { name: "Phase 1: WHY - Your Purpose", component: "sensing" },
       { name: "Phase 2: HOW - Your Process", component: "tracking" },
@@ -876,6 +878,13 @@ export default function Module() {
                           </div>
                         </div>
                       </div>
+                    )}
+                    
+                    {section.component === "timeline" && (
+                      <ModuleSpecificTimeline 
+                        moduleId={module.id} 
+                        moduleTitle={module.title}
+                      />
                     )}
                     
                     {section.component === "overview" && (
