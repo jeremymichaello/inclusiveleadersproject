@@ -254,6 +254,22 @@ export default function Module() {
       ];
     }
     
+    if (module.id === '1.4') {
+      // Art of Gathering phases for Module 1.4
+      return [
+        { name: "Welcome & Onboarding", component: "grounding-ritual" },
+        { name: "Team Timeline Guide", component: "timeline" },
+        { name: "Overview", component: "overview" },
+        { name: "Phase 1: Specific Purpose", component: "sensing" },
+        { name: "Phase 2: Generous Authority", component: "tracking" },
+        { name: "Phase 3: Never Start with Logistics", component: "aligning" },
+        { name: "Phase 4: Creating Rituals", component: "restoring" },
+        { name: "Phase 5: Transformative Gatherings", component: "application" },
+        { name: "Module Artifact", component: "artifact" },
+        { name: "Completion", component: "completion" }
+      ];
+    }
+    
     return [
       { name: "Welcome & Onboarding", component: "grounding-ritual" },
       { name: "Team Timeline Guide", component: "timeline" },
@@ -1066,7 +1082,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>{module.id === '1.1' ? 'Phase 1: WHY - Discovering Your Purpose' : module.id === '1.2' ? 'Phase 1: Story of Self - Your Leadership Journey' : module.id === '1.3' ? 'Phase 1: Understanding Complexity - The Cynefin Domains' : 'Phase 1: Sensing - Understanding the Current State'}</h3>
+                          }}>{module.id === '1.1' ? 'Phase 1: WHY - Discovering Your Purpose' : module.id === '1.2' ? 'Phase 1: Story of Self - Your Leadership Journey' : module.id === '1.3' ? 'Phase 1: Understanding Complexity - The Cynefin Domains' : module.id === '1.4' ? 'Phase 1: Embracing Specific Purpose' : 'Phase 1: Sensing - Understanding the Current State'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1075,13 +1091,14 @@ export default function Module() {
                                 {module.id === '1.1' ? 'Discover your personal and organizational WHY - the purpose, cause, or belief that drives everything you do.' :
                                  module.id === '1.2' ? 'Craft your Story of Self - the narrative of why you were called to leadership, rooted in your values and experiences.' :
                                  module.id === '1.3' ? 'Master the Cynefin Framework to identify whether your challenges are simple, complicated, complex, or chaotic - and respond appropriately.' :
+                                 module.id === '1.4' ? 'Learn to create specific, disputable purposes for your gatherings that transform routine meetings into meaningful experiences.' :
                                  'Assess and understand the current state of your organization and leadership context.'}
                               </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
-                                {module.id === '1.1' ? 'The Science of Purpose' : module.id === '1.2' ? 'The Power of Narrative' : module.id === '1.3' ? 'The Five Domains of Cynefin' : 'Key Concepts'}
+                                {module.id === '1.1' ? 'The Science of Purpose' : module.id === '1.2' ? 'The Power of Narrative' : module.id === '1.3' ? 'The Five Domains of Cynefin' : module.id === '1.4' ? 'The Power of Specific Purpose' : 'Key Concepts'}
                               </h5>
                               {module.id === '1.1' ? (
                                 // Simon Sinek content for Module 1.1
@@ -1149,6 +1166,28 @@ export default function Module() {
                                     <p>Snowden, D. F., & Boone, M. E. (2007). <em>A Leader's Framework for Decision Making</em>. Harvard Business Review, 85(11), 68-76.</p>
                                   </div>
                                 </>
+                              ) : module.id === '1.4' ? (
+                                // Priya Parker content for Module 1.4
+                                <>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Priya Parker reveals that most gatherings fail because they lack a specific, disputable purpose. "Category is not purpose," she emphasizes. A faculty meeting, parent conference, or team huddle - these are categories. Purpose is the specific need your gathering addresses in the world.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🎯 Specific & Disputable Purpose</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      Instead of: "Weekly staff meeting to share updates"<br/>
+                                      Try: "To collectively identify barriers preventing student success and commit to removing them"<br/><br/>
+                                      A disputable purpose means some might disagree - that's good! It creates energy and focus that generic purposes never achieve.
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "The more specific and unique your purpose, the more your gathering will be able to create a moment that matters" (Parker, 2018).
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Parker, P. (2018). <em>The Art of Gathering: How We Meet and Why It Matters</em>. Riverhead Books.</p>
+                                  </div>
+                                </>
                               ) : (
                                 // Generic content for other modules
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
@@ -1162,12 +1201,14 @@ export default function Module() {
                                 {module.id === '1.1' ? 'Core Activity: Discovering Your WHY' : 
                                  module.id === '1.2' ? 'Core Activity: Crafting Your Story of Self' : 
                                  module.id === '1.3' ? 'Core Activity: Mapping Challenges to Cynefin Domains' : 
+                                 module.id === '1.4' ? 'Core Activity: Creating Specific Purpose' :
                                  'Core Activity'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
                                 {module.id === '1.1' ? 'In collaboration with your team, explore these questions to uncover your shared purpose:' :
                                  module.id === '1.2' ? 'Develop your Story of Self using Marshall Ganz\'s framework. Focus on choice points that shaped your values:' :
                                  module.id === '1.3' ? 'Apply the Cynefin Framework to categorize your current challenges and develop appropriate response strategies:' :
+                                 module.id === '1.4' ? 'Transform a routine gathering by creating a specific, disputable purpose using Priya Parker\'s framework:' :
                                  'Explore these reflective questions with your team:'}
                               </p>
                               <div className="space-y-3">
@@ -1176,10 +1217,11 @@ export default function Module() {
                                     {module.id === '1.1' ? '1. What gets you out of bed every morning?' :
                                      module.id === '1.2' ? '1. What life experience first called you to leadership?' :
                                      module.id === '1.3' ? '1. Identify a Simple/Clear challenge (best practices apply):' :
+                                     module.id === '1.4' ? '1. Choose a routine gathering that needs transformation:' :
                                      '1. What is your current leadership context?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe a simple challenge with clear best practices..." : "Share your team's morning motivations...") : (module.id === '1.3' ? "Describe a simple challenge..." : "What motivates you each morning...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe a simple challenge with clear best practices..." : module.id === '1.4' ? "Name a recurring gathering your team wants to transform..." : "Share your team's morning motivations...") : (module.id === '1.3' ? "Describe a simple challenge..." : module.id === '1.4' ? "Name a gathering to transform..." : "What motivates you each morning...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-morning'] || ''}
@@ -1198,10 +1240,11 @@ export default function Module() {
                                     {module.id === '1.1' ? '2. What impact do you want to have on the world?' :
                                      module.id === '1.2' ? '2. What values emerged from that experience?' :
                                      module.id === '1.3' ? '2. What best practice applies to this situation?' :
+                                     module.id === '1.4' ? '2. What is the specific need this gathering should address?' :
                                      '2. What challenges are you facing?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Explain the best practice for this situation..." : "Describe your team's desired impact...") : (module.id === '1.3' ? "Explain the best practice..." : "What impact do you want to create...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Explain the best practice for this situation..." : module.id === '1.4' ? "What specific need will your gathering address..." : "Describe your team's desired impact...") : (module.id === '1.3' ? "Explain the best practice..." : module.id === '1.4' ? "What need will it address..." : "What impact do you want to create...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-impact'] || ''}
@@ -1220,10 +1263,11 @@ export default function Module() {
                                     {module.id === '1.1' ? '3. What do you believe that others might not?' :
                                      module.id === '1.2' ? '3. How do those values guide your leadership today?' :
                                      module.id === '1.3' ? '3. How can you implement this best practice effectively?' :
+                                     module.id === '1.4' ? '3. Write a disputable purpose statement (some might disagree):' :
                                      '3. What opportunities do you see?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "How will your team implement this best practice..." : "Share your team's unique beliefs...") : (module.id === '1.3' ? "How will you implement this..." : "What unique beliefs do you hold...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "How will your team implement this best practice..." : module.id === '1.4' ? "Create a bold purpose that some might challenge..." : "Share your team's unique beliefs...") : (module.id === '1.3' ? "How will you implement this..." : module.id === '1.4' ? "Create a bold purpose..." : "What unique beliefs do you hold...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-beliefs'] || ''}

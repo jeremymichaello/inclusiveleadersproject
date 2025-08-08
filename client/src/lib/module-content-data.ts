@@ -280,73 +280,87 @@ const moduleContentMap: Record<string, ModuleContentData> = {
 
   "1.4": {
     educator: {
-      name: "Dr. Patricia Martinez",
-      title: "Deputy Superintendent",
-      school: "Hazelwood School District",
-      bio: "Dr. Martinez brings 25 years of experience in educational leadership with a focus on emotional intelligence and interpersonal dynamics. She earned her Ed.D. from Saint Louis University and is known for her innovative approaches to building emotionally intelligent school cultures.",
-      videoUrl: "https://www.youtube.com/watch?v=n9hJOJnLZvY",
+      name: "Art McCoy",
+      title: "Superintendent",
+      school: "Jennings School District",
+      bio: "Art McCoy leads with a focus on creating meaningful connections and transformative gatherings within educational communities. His innovative approach to school leadership emphasizes the power of purposeful gatherings to build culture and drive change.",
+      videoUrl: "https://youtu.be/tNNUQHdAyrc",
       imageUrl: "/assets/educator-placeholder.jpg",
-      imageCitation: "Hazelwood School District",
-      relevance: "Dr. Martinez's expertise in emotional intelligence directly supports this module's exploration of emotions in leadership. Her work demonstrates how understanding and managing emotions leads to more effective leadership and stronger school communities."
+      imageCitation: "Jennings School District",
+      relevance: "Art McCoy's leadership exemplifies how intentional gatherings can transform school culture. His work aligns perfectly with Priya Parker's framework for creating meaningful connections that drive educational excellence."
     },
     professional: {
-      name: "Dr. Marc Brackett",
-      title: "Director, Yale Center for Emotional Intelligence",
-      expertise: "Emotional Intelligence in Education",
-      description: "Dr. Brackett's RULER approach provides evidence-based strategies for developing emotional intelligence in educational settings.",
-      videoUrl: "https://www.youtube.com/watch?v=KuXr7pwSXMI",
-      videoTitle: "The Power of Emotional Intelligence in Schools"
+      name: "Priya Parker",
+      title: "Conflict Facilitator and Author",
+      expertise: "The Art of Gathering",
+      description: "Priya Parker's revolutionary approach to gatherings helps leaders create transformative experiences that build community and drive meaningful change.",
+      videoUrl: "https://www.ted.com/talks/priya_parker_3_steps_to_turn_everyday_get_togethers_into_transformative_gatherings",
+      videoTitle: "3 Steps to Turn Everyday Get-Togethers into Transformative Gatherings"
     },
     readings: [
       {
-        title: "Permission to Feel",
-        author: "Marc Brackett",
-        source: "Celadon Books",
+        title: "The Art of Gathering: How We Meet and Why It Matters",
+        author: "Priya Parker",
+        source: "Riverhead Books",
         type: "book-excerpt",
-        url: "https://www.marcbrackett.com/about/book-permission-to-feel/",
-        description: "Discover how emotional intelligence transforms educational environments and enhances both teaching and learning.",
+        url: "https://www.priyaparker.com/book",
+        description: "Learn how to turn routine meetings and gatherings into transformative experiences that build community and drive change.",
         discussionPrompts: [
-          "How do emotions influence your leadership decisions?",
-          "What emotional skills do you most need to develop?"
+          "What gatherings in your school need to be transformed?",
+          "How can you create more meaningful connections in meetings?"
+        ]
+      },
+      {
+        title: "Want to Really Connect at Your Next Family Gathering? Try This",
+        author: "Priya Parker",
+        source: "TED Ideas",
+        type: "article",
+        url: "https://ideas.ted.com/want-to-really-connect-at-your-next-family-gathering-try-this/",
+        description: "Practical strategies for creating deeper connections through intentional gathering design.",
+        discussionPrompts: [
+          "How can these principles apply to faculty meetings?",
+          "What rituals could transform your team gatherings?"
         ]
       }
     ],
     learningPoints: [
-      "Understanding emotional intelligence components",
-      "Managing personal emotions effectively",
-      "Reading and responding to others' emotions",
-      "Creating emotionally safe environments"
+      "Understanding the three steps to transformative gatherings",
+      "Creating specific, disputable purposes for meetings",
+      "Designing generous authority in leadership gatherings",
+      "Building meaningful connections through intentional structure"
     ],
-    activityDescription: "Create an emotional intelligence development plan using the RULER framework: Recognizing, Understanding, Labeling, Expressing, and Regulating emotions.",
+    activityDescription: "Design a transformative gathering for your school community using Priya Parker's three-step framework: Embrace a specific purpose, create generous authority, and never start with logistics.",
     activityPrompts: [
-      "Identify three recent emotional triggers in your leadership",
-      "How did you respond and what was the impact?",
-      "What alternative responses might have been more effective?"
+      "Identify a routine gathering that needs transformation",
+      "Define a specific, disputable purpose for this gathering",
+      "How will you exercise generous authority as the host?"
     ],
     reflectionPrompts: [
-      "How has your emotional awareness changed through this module?",
-      "What emotional patterns do you want to shift?",
-      "How will you model emotional intelligence for others?"
+      "How can transformative gatherings change your school culture?",
+      "What gatherings have been most meaningful in your experience?",
+      "How will you apply these principles to your next meeting?"
     ],
-    starCompassValues: ["Empathy", "Self-Regulation", "Social Awareness", "Emotional Wisdom"],
+    starCompassValues: ["Connection", "Purpose", "Generosity", "Transformation"],
     narrativeContent: [
-      "Module 1.4: Emotional Intelligence in Leadership delves into the critical role emotions play in effective leadership. This module develops your capacity to recognize, understand, and manage both your own emotions and those of others, enhancing your leadership effectiveness.",
+      "Module 1.4: The Art of Gathering - Transformative Leadership Through Meaningful Connection explores Priya Parker's revolutionary approach to creating gatherings that transform communities and drive change. This module teaches you to turn routine meetings into powerful experiences that build culture and catalyze action.",
       
-      "Emotional intelligence represents perhaps the most significant predictor of leadership success, surpassing technical skills and cognitive intelligence in determining who excels in leadership roles. In educational settings, where relationships form the foundation of all learning and growth, the ability to navigate emotional landscapes becomes essential. This module provides comprehensive frameworks and practical tools for developing emotional intelligence as a core leadership competency.",
+      "Every school leader facilitates countless gatherings - faculty meetings, parent conferences, professional development sessions, team huddles, and community events. Yet most of these gatherings fail to achieve their potential, falling into predictable patterns that neither inspire nor transform. Priya Parker's framework reveals how to reimagine these moments as opportunities for genuine connection and meaningful change.",
       
-      "The science of emotions reveals their profound influence on decision-making, relationship-building, and organizational climate. Contrary to traditional views that emotions interfere with rational thinking, modern neuroscience demonstrates that emotions provide critical information and energy for effective action. This module teaches you to view emotions as data rather than disturbances, transforming emotional experiences into leadership insights.",
+      "The first principle of transformative gathering is embracing a specific, disputable purpose. Too often, our meetings have vague goals like 'share updates' or 'discuss the budget.' Parker challenges us to ask: What is the specific need this gathering addresses? What would be different in the world if this gathering succeeds? A faculty meeting might transform from 'reviewing policies' to 'reimagining how we support struggling students.' This specificity creates energy and focus that generic purposes never achieve.",
       
-      "Self-awareness forms the foundation of emotional intelligence. Through guided self-assessment tools, you'll map your emotional patterns, identifying triggers, typical responses, and the impact of your emotional states on others. You'll learn to recognize the physical sensations that signal different emotions, creating an early warning system that allows for conscious choice rather than automatic reaction.",
+      "Generous authority represents the second pillar of meaningful gatherings. As a leader, you're not just managing logistics; you're creating and protecting the conditions for transformation. This means setting clear boundaries, making bold choices about who's included and excluded, and taking responsibility for the group's experience. Generous authority isn't about control - it's about service to the gathering's purpose and care for its participants.",
       
-      "Emotional regulation strategies extend beyond simple suppression or control. This module introduces evidence-based techniques for working with difficult emotions, including cognitive reappraisal, mindful awareness, and somatic practices. You'll learn to create space between emotional stimulus and response, allowing for intentional action aligned with your values and goals.",
+      "The third principle - never start with logistics - challenges conventional meeting planning. Instead of beginning with when and where, start with why and how. Design the emotional arc of your gathering. Create rituals that mark beginnings and endings. Introduce elements of surprise or vulnerability that break people out of their usual patterns. Only after you've designed the experience should you consider the practical details.",
       
-      "Social awareness—the ability to read and respond to others' emotions—transforms leadership from a solo act to a relational dance. You'll develop skills in emotional attunement, learning to pick up subtle cues in facial expressions, body language, and vocal tone. This heightened awareness enables you to respond with appropriate support, challenge, or intervention based on others' emotional states.",
+      "In educational settings, transformative gatherings become particularly powerful. A back-to-school faculty meeting transformed through these principles might begin with teachers sharing stories of their own transformative learning experiences, creating emotional connection before diving into curriculum planning. A parent-teacher conference reimagined might start with both parties sharing their hopes for the child, establishing common ground before addressing challenges.",
       
-      "The module addresses the particular challenges of emotional labor in educational leadership. Leaders often must display emotions they don't feel or suppress emotions that seem inappropriate for the situation. You'll explore strategies for managing this emotional labor while maintaining authenticity and preventing burnout. Special attention is given to the cumulative impact of emotional demands and the importance of emotional recovery.",
+      "Parker's framework extends to virtual gatherings, increasingly important in modern education. Online meetings aren't inferior versions of in-person gatherings; they're different mediums with unique possibilities. The intimacy of seeing into people's homes, the democracy of equal-sized video boxes, the creative possibilities of breakout rooms - all offer opportunities for connection that in-person meetings lack.",
       
-      "Creating emotionally intelligent cultures requires systematic attention to emotional norms, practices, and supports. This module provides frameworks for establishing psychological safety, where team members feel free to express emotions, take risks, and learn from failures. You'll learn to facilitate emotional check-ins, design meetings that honor emotional dimensions, and create policies that support emotional well-being.",
+      "The module addresses common gathering challenges in schools: the resistant participant, the dominating voice, the checked-out attendee. Through Parker's lens, these aren't problems to manage but symptoms of gatherings that lack clear purpose and generous authority. When people understand why they're gathered and trust the host's leadership, resistance transforms into engagement.",
       
-      "The comprehensive emotional intelligence development plan you create serves as a roadmap for ongoing growth. Using the RULER framework and other evidence-based models, you'll identify specific emotional competencies to develop, design practice opportunities, and establish accountability structures. This plan evolves as you deepen your emotional intelligence, becoming a living document that guides your continued development as an emotionally intelligent leader."
+      "Creating gathering rituals becomes a powerful tool for culture-building. Opening rituals that help people transition from their previous mindset into the gathering space. Closing rituals that help participants carry insights forward. These aren't empty traditions but purposeful practices that deepen impact and meaning. Schools that master the art of gathering create cultures where every interaction has the potential for transformation.",
+      
+      "By module's end, you'll possess a new lens for viewing every gathering as an opportunity for transformation. You'll understand how to craft purposes that inspire, exercise authority that serves, and design experiences that connect. Most importantly, you'll see gatherings not as obligations to endure but as powerful tools for building the communities and cultures that enable educational excellence."
     ]
   },
 
