@@ -982,6 +982,36 @@ export default function Module() {
                                 create the emotional foundation for collective action and social change.
                               </p>
                             </div>
+                          ) : module.id === '1.3' ? (
+                            // Dave Snowden's Cynefin Framework for Module 1.3
+                            <div className="mt-4">
+                              <h5 style={{ 
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                color: '#5D2E0F',
+                                marginBottom: '1rem'
+                              }}>Featured Video: The Cynefin Framework for Decision-Making</h5>
+                              <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                                <iframe
+                                  src="https://www.youtube.com/embed/N7oz366X0-8"
+                                  title="Dave Snowden: The Cynefin Framework"
+                                  className="w-full h-full"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                  allowFullScreen
+                                />
+                              </div>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '0.9rem',
+                                fontStyle: 'italic',
+                                marginTop: '0.75rem'
+                              }}>
+                                Dave Snowden explains the Cynefin Framework, a revolutionary approach to understanding complexity 
+                                that helps leaders navigate different contexts - from the simple to the chaotic.
+                              </p>
+                            </div>
                           ) : (
                             // Generic for other modules
                             <div className="mt-4">
@@ -1019,7 +1049,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>{module.id === '1.1' ? 'Phase 1: WHY - Discovering Your Purpose' : module.id === '1.2' ? 'Phase 1: Story of Self - Your Leadership Journey' : 'Phase 1: Sensing - Understanding the Current State'}</h3>
+                          }}>{module.id === '1.1' ? 'Phase 1: WHY - Discovering Your Purpose' : module.id === '1.2' ? 'Phase 1: Story of Self - Your Leadership Journey' : module.id === '1.3' ? 'Phase 1: Understanding Complexity - The Cynefin Domains' : 'Phase 1: Sensing - Understanding the Current State'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1027,13 +1057,14 @@ export default function Module() {
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
                                 {module.id === '1.1' ? 'Discover your personal and organizational WHY - the purpose, cause, or belief that drives everything you do.' :
                                  module.id === '1.2' ? 'Craft your Story of Self - the narrative of why you were called to leadership, rooted in your values and experiences.' :
+                                 module.id === '1.3' ? 'Master the Cynefin Framework to identify whether your challenges are simple, complicated, complex, or chaotic - and respond appropriately.' :
                                  'Assess and understand the current state of your organization and leadership context.'}
                               </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
-                                {module.id === '1.1' ? 'The Science of Purpose' : module.id === '1.2' ? 'The Power of Narrative' : 'Key Concepts'}
+                                {module.id === '1.1' ? 'The Science of Purpose' : module.id === '1.2' ? 'The Power of Narrative' : module.id === '1.3' ? 'The Five Domains of Cynefin' : 'Key Concepts'}
                               </h5>
                               {module.id === '1.1' ? (
                                 // Simon Sinek content for Module 1.1
@@ -1077,6 +1108,30 @@ export default function Module() {
                                     <p>Ganz, M. (2011). <em>Public Narrative, Collective Action, and Power</em>. Harvard Kennedy School.</p>
                                   </div>
                                 </>
+                              ) : module.id === '1.3' ? (
+                                // Dave Snowden's Cynefin Framework for Module 1.3
+                                <>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Dave Snowden's Cynefin Framework revolutionizes decision-making by recognizing that different problems require fundamentally different approaches. Not all problems are created equal - some have clear solutions, others require expertise, and some demand experimentation in the face of uncertainty.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🧭 The Five Domains</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      <strong>Simple/Clear:</strong> Best practices exist - sense, categorize, respond<br/>
+                                      <strong>Complicated:</strong> Good practices require expertise - sense, analyze, respond<br/>
+                                      <strong>Complex:</strong> Emergent practices through experimentation - probe, sense, respond<br/>
+                                      <strong>Chaotic:</strong> Crisis requires action - act, sense, respond<br/>
+                                      <strong>Disorder:</strong> Unclear which domain applies - gather more information
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "In the complex domain, the right answer emerges from experimentation and the pattern can only be perceived in retrospect. This is where most of educational leadership operates" (Snowden & Boone, 2007).
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Snowden, D. F., & Boone, M. E. (2007). <em>A Leader's Framework for Decision Making</em>. Harvard Business Review, 85(11), 68-76.</p>
+                                  </div>
+                                </>
                               ) : (
                                 // Generic content for other modules
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
@@ -1087,11 +1142,15 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
-                                {module.id === '1.1' ? 'Core Activity: Discovering Your WHY' : module.id === '1.2' ? 'Core Activity: Crafting Your Story of Self' : 'Core Activity'}
+                                {module.id === '1.1' ? 'Core Activity: Discovering Your WHY' : 
+                                 module.id === '1.2' ? 'Core Activity: Crafting Your Story of Self' : 
+                                 module.id === '1.3' ? 'Core Activity: Mapping Challenges to Cynefin Domains' : 
+                                 'Core Activity'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
                                 {module.id === '1.1' ? 'In collaboration with your team, explore these questions to uncover your shared purpose:' :
                                  module.id === '1.2' ? 'Develop your Story of Self using Marshall Ganz\'s framework. Focus on choice points that shaped your values:' :
+                                 module.id === '1.3' ? 'Apply the Cynefin Framework to categorize your current challenges and develop appropriate response strategies:' :
                                  'Explore these reflective questions with your team:'}
                               </p>
                               <div className="space-y-3">
@@ -1099,6 +1158,7 @@ export default function Module() {
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
                                     {module.id === '1.1' ? '1. What gets you out of bed every morning?' :
                                      module.id === '1.2' ? '1. What life experience first called you to leadership?' :
+                                     module.id === '1.3' ? '1. Identify a Simple/Clear challenge (best practices apply):' :
                                      '1. What is your current leadership context?'}
                                   </p>
                                   <textarea 
