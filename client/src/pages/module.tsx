@@ -2,7 +2,7 @@ import { useEffect, useState, useRef, useCallback } from "react";
 // Authentication removed - public access enabled
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, CheckCircle, Lock, LogIn, Users, Plus } from "lucide-react";
+import { ArrowLeft, CheckCircle, Lock, LogIn, Users, Plus, UserCircle } from "lucide-react";
 // Auth utilities removed - no longer needed
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -16,6 +16,8 @@ import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scro
 // Authentication modal removed - no longer needed
 import { Button } from "@/components/ui/button";
 import { AuthModal } from "@/components/auth-modal";
+import ProfessionalSpotlightCard from "@/components/professional-spotlight-card";
+import { getEducatorSpotlight } from "@/lib/educator-spotlight-data";
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import leatherTexture from '@assets/image_1754388545134.png';
 
@@ -48,6 +50,7 @@ export default function Module() {
   const containerRef = useRef<HTMLDivElement>(null);
   // Authentication modal removed
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showEducatorSpotlight, setShowEducatorSpotlight] = useState(false);
   
   // Team collaboration state
   const [selectedTeam, setSelectedTeam] = useState<Team | null>(null);
@@ -342,6 +345,58 @@ export default function Module() {
            backgroundPosition: 'center',
            backgroundAttachment: 'fixed'
          }}>
+      {/* Educator Spotlight Hover Button - Top Left */}
+      <div className="absolute top-4 left-4 z-30">
+        <div className="relative group">
+          {/* Glowing background animation */}
+          <div className="absolute inset-0 rounded-full animate-pulse"
+               style={{
+                 background: 'radial-gradient(circle, rgba(255,215,0,0.3) 0%, rgba(255,165,0,0.2) 50%, transparent 70%)',
+                 filter: 'blur(8px)',
+                 transform: 'scale(1.5)'
+               }}
+          />
+          
+          {/* Hover Button */}
+          <button
+            onMouseEnter={() => setShowEducatorSpotlight(true)}
+            onMouseLeave={() => setShowEducatorSpotlight(false)}
+            className="relative w-16 h-16 rounded-full transition-all duration-300 hover:scale-110 hover:rotate-12 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+            style={{
+              background: 'linear-gradient(135deg, #8B4513, #5D2E0F)',
+              border: '3px solid #FFD700',
+              boxShadow: '0 6px 20px rgba(139, 69, 19, 0.8), inset 0 -2px 4px rgba(0,0,0,0.4), 0 0 30px rgba(255, 215, 0, 0.3)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          >
+            <UserCircle className="w-8 h-8" style={{ color: '#FFD700' }} />
+          </button>
+          
+          {/* Tooltip */}
+          <div className="absolute top-full left-0 mt-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            <div className="bg-gray-900 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+              Educator Spotlight
+            </div>
+          </div>
+          
+          {/* Spotlight Card - Shows on Hover */}
+          {showEducatorSpotlight && (
+            <div
+              className="absolute top-0 left-20 w-96 transition-all duration-300"
+              onMouseEnter={() => setShowEducatorSpotlight(true)}
+              onMouseLeave={() => setShowEducatorSpotlight(false)}
+            >
+              <ProfessionalSpotlightCard
+                professional={getEducatorSpotlight(moduleId || '')}
+                moduleId={moduleId || ''}
+              />
+            </div>
+          )}
+        </div>
+      </div>
+      
       {/* Top Banner */}
       <div className="relative z-20 w-full flex-shrink-0"
            style={{ 
