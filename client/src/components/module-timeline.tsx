@@ -227,6 +227,82 @@ export default function ModuleTimeline({ onClose }: { onClose: () => void }) {
             description: "Analyze first week's data and identify patterns"
           }
         ]
+      },
+      {
+        week: "Week 2: Implementation",
+        title: "Applying Insights",
+        activities: [
+          {
+            day: "Monday",
+            activity: "Weekly Planning Session",
+            type: "team",
+            duration: "45 minutes",
+            icon: <Target className="h-4 w-4" />,
+            description: "Review tracking data and plan implementation strategies"
+          },
+          {
+            day: "Tuesday-Wednesday",
+            activity: "Field Application",
+            type: "individual",
+            duration: "60 minutes daily",
+            icon: <PlayCircle className="h-4 w-4" />,
+            description: "Apply tracking insights to real leadership situations"
+          },
+          {
+            day: "Thursday",
+            activity: "Peer Review Session",
+            type: "hybrid",
+            duration: "45 minutes",
+            icon: <Users className="h-4 w-4" />,
+            description: "Exchange feedback on tracking methods and outcomes"
+          },
+          {
+            day: "Friday",
+            activity: "Progress Documentation",
+            type: "individual",
+            duration: "30 minutes",
+            icon: <BookOpen className="h-4 w-4" />,
+            description: "Document key learnings and prepare weekly report"
+          }
+        ]
+      },
+      {
+        week: "Week 3: Mastery & Integration",
+        title: "Excellence Through Tracking",
+        activities: [
+          {
+            day: "Monday-Tuesday",
+            activity: "Advanced Tracking Methods",
+            type: "individual",
+            duration: "45 minutes daily",
+            icon: <Target className="h-4 w-4" />,
+            description: "Explore advanced metrics and measurement techniques"
+          },
+          {
+            day: "Wednesday",
+            activity: "Team Analytics Workshop",
+            type: "team",
+            duration: "90 minutes",
+            icon: <Users className="h-4 w-4" />,
+            description: "Analyze team data collectively and identify improvement areas"
+          },
+          {
+            day: "Thursday",
+            activity: "Create Tracking Artifact",
+            type: "individual",
+            duration: "60 minutes",
+            icon: <Award className="h-4 w-4" />,
+            description: "Develop a personal tracking system or dashboard as your EAST artifact"
+          },
+          {
+            day: "Friday",
+            activity: "Showcase & Celebration",
+            type: "team",
+            duration: "60 minutes",
+            icon: <CheckCircle className="h-4 w-4" />,
+            description: "Present tracking systems, share insights, and celebrate EAST completion"
+          }
+        ]
       }
     ],
     south: [
@@ -259,6 +335,112 @@ export default function ModuleTimeline({ onClose }: { onClose: () => void }) {
             description: "Deep introductions and sharing of personal leadership stories"
           }
         ]
+      },
+      {
+        week: "Week 1: WHY - Your Purpose",
+        title: "Alignment Foundation",
+        activities: [
+          {
+            day: "Monday",
+            activity: "Values Alignment Workshop",
+            type: "team",
+            duration: "75 minutes",
+            icon: <Users className="h-4 w-4" />,
+            description: "Explore personal and organizational values for authentic alignment"
+          },
+          {
+            day: "Tuesday-Wednesday",
+            activity: "Relationship Building Exercises",
+            type: "individual",
+            duration: "45 minutes daily",
+            icon: <BookOpen className="h-4 w-4" />,
+            description: "Practice empathy-building and active listening techniques"
+          },
+          {
+            day: "Thursday",
+            activity: "Partner Conversations",
+            type: "hybrid",
+            duration: "60 minutes",
+            icon: <MessageSquare className="h-4 w-4" />,
+            description: "One-on-one dialogues with team members to deepen connections"
+          },
+          {
+            day: "Friday",
+            activity: "Reflection & Integration",
+            type: "individual",
+            duration: "30 minutes",
+            icon: <CheckCircle className="h-4 w-4" />,
+            description: "Journal about alignment discoveries and relationship insights"
+          }
+        ]
+      },
+      {
+        week: "Week 2: HOW - Your Process",
+        title: "Building Bridges",
+        activities: [
+          {
+            day: "Monday",
+            activity: "Communication Styles Assessment",
+            type: "team",
+            duration: "60 minutes",
+            icon: <Users className="h-4 w-4" />,
+            description: "Understand diverse communication preferences within the team"
+          },
+          {
+            day: "Tuesday-Thursday",
+            activity: "Bridge-Building Activities",
+            type: "individual",
+            duration: "40 minutes daily",
+            icon: <Target className="h-4 w-4" />,
+            description: "Practice conflict resolution and collaborative problem-solving"
+          },
+          {
+            day: "Friday",
+            activity: "Team Alignment Session",
+            type: "team",
+            duration: "90 minutes",
+            icon: <PlayCircle className="h-4 w-4" />,
+            description: "Collaborative workshop to align team goals and create shared vision"
+          }
+        ]
+      },
+      {
+        week: "Week 3: WHAT - Your Impact",
+        title: "Collective Impact",
+        activities: [
+          {
+            day: "Monday-Tuesday",
+            activity: "Impact Mapping",
+            type: "individual",
+            duration: "50 minutes daily",
+            icon: <BookOpen className="h-4 w-4" />,
+            description: "Identify how aligned relationships create broader organizational impact"
+          },
+          {
+            day: "Wednesday",
+            activity: "Collaboration Lab",
+            type: "hybrid",
+            duration: "75 minutes",
+            icon: <Users className="h-4 w-4" />,
+            description: "Co-create solutions to real organizational challenges"
+          },
+          {
+            day: "Thursday",
+            activity: "Create Alignment Artifact",
+            type: "individual",
+            duration: "60 minutes",
+            icon: <Award className="h-4 w-4" />,
+            description: "Develop a team charter or collaboration framework as your SOUTH artifact"
+          },
+          {
+            day: "Friday",
+            activity: "Unity Celebration",
+            type: "team",
+            duration: "60 minutes",
+            icon: <CheckCircle className="h-4 w-4" />,
+            description: "Share artifacts, celebrate relationships built, and complete SOUTH journey"
+          }
+        ]
       }
     ],
     west: [
@@ -289,6 +471,112 @@ export default function ModuleTimeline({ onClose }: { onClose: () => void }) {
             duration: "45 minutes",
             icon: <Users className="h-4 w-4" />,
             description: "Discuss team wellbeing and establish support structures"
+          }
+        ]
+      },
+      {
+        week: "Week 1: WHY - Your Purpose",
+        title: "Understanding Restoration",
+        activities: [
+          {
+            day: "Monday",
+            activity: "Resilience Workshop",
+            type: "team",
+            duration: "75 minutes",
+            icon: <Users className="h-4 w-4" />,
+            description: "Explore personal and collective resilience strategies"
+          },
+          {
+            day: "Tuesday-Wednesday",
+            activity: "Self-Care Planning",
+            type: "individual",
+            duration: "40 minutes daily",
+            icon: <BookOpen className="h-4 w-4" />,
+            description: "Develop personalized restoration and self-care practices"
+          },
+          {
+            day: "Thursday",
+            activity: "Peer Support Circle",
+            type: "hybrid",
+            duration: "60 minutes",
+            icon: <MessageSquare className="h-4 w-4" />,
+            description: "Share challenges and offer mutual support in small groups"
+          },
+          {
+            day: "Friday",
+            activity: "Restoration Reflection",
+            type: "individual",
+            duration: "30 minutes",
+            icon: <CheckCircle className="h-4 w-4" />,
+            description: "Journal about restoration needs and renewal opportunities"
+          }
+        ]
+      },
+      {
+        week: "Week 2: HOW - Your Process",
+        title: "Practicing Renewal",
+        activities: [
+          {
+            day: "Monday",
+            activity: "Energy Management Session",
+            type: "team",
+            duration: "60 minutes",
+            icon: <Users className="h-4 w-4" />,
+            description: "Learn techniques for sustainable energy and avoiding burnout"
+          },
+          {
+            day: "Tuesday-Thursday",
+            activity: "Renewal Practices",
+            type: "individual",
+            duration: "30 minutes daily",
+            icon: <Target className="h-4 w-4" />,
+            description: "Implement daily renewal rituals and mindfulness practices"
+          },
+          {
+            day: "Friday",
+            activity: "Team Renewal Workshop",
+            type: "team",
+            duration: "90 minutes",
+            icon: <PlayCircle className="h-4 w-4" />,
+            description: "Create team rituals for collective restoration and celebration"
+          }
+        ]
+      },
+      {
+        week: "Week 3: WHAT - Your Impact",
+        title: "Rejoicing & Integration",
+        activities: [
+          {
+            day: "Monday-Tuesday",
+            activity: "Integration Exercises",
+            type: "individual",
+            duration: "45 minutes daily",
+            icon: <BookOpen className="h-4 w-4" />,
+            description: "Synthesize learnings from all four directions into unified practice"
+          },
+          {
+            day: "Wednesday",
+            activity: "Wisdom Sharing Circle",
+            type: "hybrid",
+            duration: "75 minutes",
+            icon: <Users className="h-4 w-4" />,
+            description: "Share key insights and wisdom gained from the full journey"
+          },
+          {
+            day: "Thursday",
+            activity: "Create Restoration Artifact",
+            type: "individual",
+            duration: "60 minutes",
+            icon: <Award className="h-4 w-4" />,
+            description: "Develop a personal renewal plan or team wellness framework as your WEST artifact"
+          },
+          {
+            day: "Friday",
+            activity: "Journey Celebration",
+            type: "team",
+            duration: "90 minutes",
+            icon: <CheckCircle className="h-4 w-4" />,
+            description: "Grand celebration of completing all four directions, share artifacts, and rejoice in transformation"
           }
         ]
       }
