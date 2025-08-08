@@ -8,11 +8,11 @@ interface ModuleTimelineProps {
 export default function ModuleSpecificTimeline({ moduleId, moduleTitle }: ModuleTimelineProps) {
   const getModuleTimeline = () => {
     return {
-      overview: `This 3-week journey through Module ${moduleId}: ${moduleTitle} is designed for teams to work through together, balancing individual reflection with collaborative learning.`,
+      overview: `This journey through Module ${moduleId}: ${moduleTitle} is designed for teams to work through together, balancing individual reflection with collaborative learning. It is broken into chunks that you may assign over days, weeks, or months as necessary for your schedule.`,
       phases: [
         {
-          title: "Pre-Week: Individual Preparation",
-          duration: "Complete 7 days before team meeting",
+          title: "Phase 1: Individual Preparation",
+          duration: "Complete before team meeting",
           color: "from-gray-700/30 to-gray-800/30",
           activities: [
             {
@@ -39,99 +39,99 @@ export default function ModuleSpecificTimeline({ moduleId, moduleTitle }: Module
           ]
         },
         {
-          title: "Week 1: WHY - Discover Your Purpose",
-          duration: "Days 1-7",
+          title: "Phase 2: WHY - Discover Your Purpose",
+          duration: "Flexible timeline",
           color: "from-blue-700/30 to-blue-800/30",
           activities: [
             {
               icon: <Users className="h-4 w-4" />,
               title: "Team Kickoff Meeting",
               duration: "60 minutes",
-              description: "Monday: Gather to share insights from pre-work and explore the WHY together",
+              description: "Gather to share insights from pre-work and explore the WHY together",
               type: "team"
             },
             {
               icon: <BookOpen className="h-4 w-4" />,
               title: "Individual WHY Exercises",
               duration: "45 min/day",
-              description: "Tuesday-Wednesday: Complete Phase 1 activities and reflection questions",
+              description: "Complete WHY activities and reflection questions",
               type: "individual"
             },
             {
               icon: <MessageSquare className="h-4 w-4" />,
               title: "Peer Discussion",
               duration: "30 minutes",
-              description: "Thursday: Share your WHY discoveries in team forum or chat",
+              description: "Share your WHY discoveries in team forum or chat",
               type: "team"
             },
             {
               icon: <Coffee className="h-4 w-4" />,
               title: "Reflection & Integration",
               duration: "20 minutes",
-              description: "Friday: Journal your insights and prepare for next week",
+              description: "Journal your insights and prepare for next phase",
               type: "individual"
             }
           ]
         },
         {
-          title: "Week 2: HOW - Build Your Process",
-          duration: "Days 8-14",
+          title: "Phase 3: HOW - Build Your Process",
+          duration: "Flexible timeline",
           color: "from-green-700/30 to-green-800/30",
           activities: [
             {
               icon: <Users className="h-4 w-4" />,
-              title: "Monday Check-in",
+              title: "Team Check-in",
               duration: "30 minutes",
-              description: "Share Week 1 reflections and align on HOW principles",
+              description: "Share Phase 2 reflections and align on HOW principles",
               type: "team"
             },
             {
               icon: <Target className="h-4 w-4" />,
               title: "Process Development",
               duration: "40 min/day",
-              description: "Tuesday-Thursday: Work through Phase 2 exercises on values and principles",
+              description: "Work through HOW exercises on values and principles",
               type: "individual"
             },
             {
               icon: <Lightbulb className="h-4 w-4" />,
               title: "Team Workshop",
               duration: "90 minutes",
-              description: "Friday: Collaborative session to practice and refine your HOWs together",
+              description: "Collaborative session to practice and refine your HOWs together",
               type: "team"
             }
           ]
         },
         {
-          title: "Week 3: WHAT - Create Your Impact",
-          duration: "Days 15-21",
+          title: "Phase 4: WHAT - Create Your Impact",
+          duration: "Flexible timeline",
           color: "from-orange-700/30 to-orange-800/30",
           activities: [
             {
               icon: <BookOpen className="h-4 w-4" />,
               title: "Impact Exercises",
               duration: "45 min/day",
-              description: "Monday-Tuesday: Complete Phase 3 activities on tangible outcomes",
+              description: "Complete WHAT activities on tangible outcomes",
               type: "individual"
             },
             {
               icon: <Users className="h-4 w-4" />,
               title: "Peer Coaching",
               duration: "60 minutes",
-              description: "Wednesday: Partner sessions for feedback and support",
+              description: "Partner sessions for feedback and support",
               type: "team"
             },
             {
               icon: <Target className="h-4 w-4" />,
               title: "Create Module Artifact",
               duration: "60 minutes",
-              description: "Thursday: Develop your personal artifact representing module learnings",
+              description: "Develop your personal artifact representing module learnings",
               type: "individual"
             },
             {
               icon: <MessageSquare className="h-4 w-4" />,
               title: "Celebration & Completion",
               duration: "60 minutes",
-              description: "Friday: Present artifacts, celebrate achievements, complete module",
+              description: "Present artifacts, celebrate achievements, complete module",
               type: "team"
             }
           ]
