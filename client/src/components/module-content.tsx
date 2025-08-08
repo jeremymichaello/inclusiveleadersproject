@@ -12,6 +12,7 @@ import MeaningfulReadingsCard from "@/components/meaningful-readings-card";
 import InteractiveActivityCard from "@/components/interactive-activity-card";
 import ReflectionNotesCard from "@/components/reflection-notes-card";
 import ModuleNarrativeCard from "@/components/module-narrative-card";
+import LeadershipFrameworkVisual from "@/components/leadership-framework-visual";
 import { useToast } from "@/hooks/use-toast";
 import { getModuleContentData } from "../lib/module-content-data";
 
@@ -219,6 +220,9 @@ Inclusive Leaders Project - Module ${module.id}
 
           {/* Learning Objectives - Embedded for this module */}
           <MicroLearningObjectives moduleId={module.id} unitId={unitId} />
+          
+          {/* Leadership Framework Visual */}
+          <LeadershipFrameworkVisual />
 
           {/* Module Narrative Content */}
           {moduleContent?.narrativeContent && (
@@ -227,6 +231,9 @@ Inclusive Leaders Project - Module ${module.id}
               moduleId={module.id} 
             />
           )}
+          
+          {/* Embedded Reading Summaries - No External Links Required */}
+          <MeaningfulReadingsCard moduleId={module.id} />
           
           {/* Module Overview Card with Edgar Schein Video */}
           <Card className="content-card border-orange-400/20">
@@ -761,13 +768,7 @@ Inclusive Leaders Project - Module ${module.id}
             </CardContent>
           </Card>
 
-          {/* Meaningful Readings */}
-          {moduleContent?.readings && moduleContent.readings.length > 0 && (
-            <MeaningfulReadingsCard 
-              readings={moduleContent.readings} 
-              moduleId={module.id} 
-            />
-          )}
+          {/* Meaningful Readings are now embedded above with full summaries */}
 
           {/* Enhanced Reflection & Notes with Team Visibility */}
           <ReflectionNotesCard
