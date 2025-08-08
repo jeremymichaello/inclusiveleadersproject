@@ -17,6 +17,7 @@ import HorizontalVictorianScrollbar from '@/components/horizontal-victorian-scro
 import { Button } from "@/components/ui/button";
 import { AuthModal } from "@/components/auth-modal";
 import ModuleSpecificTimeline from "@/components/module-specific-timeline";
+import { getModuleContentData } from "@/lib/module-content-data";
 import parchmentBackground from '@assets/10c3f30c-3075-42e0-823c-1916d43780e3_1754433381841.png';
 import leatherTexture from '@assets/image_1754388545134.png';
 
@@ -889,34 +890,143 @@ export default function Module() {
                     
                     {section.component === "overview" && (
                       <div className="space-y-6">
-                        <div style={{ 
-                          fontFamily: 'serif',
-                          fontSize: '1.125rem',
-                          color: '#8B4513',
-                          lineHeight: '1.8',
-                          marginBottom: '2rem'
-                        }}>
-                          {module?.description}
-                        </div>
-                        
-                        
+                        {/* Module Purpose */}
                         <div className="p-6 rounded-lg"
                              style={{
-                               backgroundColor: 'rgba(139, 69, 19, 0.1)',
+                               backgroundColor: 'rgba(255, 248, 230, 0.95)',
+                               border: '2px solid rgba(139, 69, 19, 0.3)',
+                               boxShadow: '0 4px 8px rgba(139, 69, 19, 0.2)'
+                             }}>
+                          <h4 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.5rem',
+                            fontWeight: 700,
+                            color: '#5D2E0F',
+                            marginBottom: '1rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem'
+                          }}>
+                            Module Purpose
+                          </h4>
+                          <p style={{ 
+                            fontFamily: 'serif',
+                            fontSize: '1.125rem',
+                            color: '#8B4513',
+                            lineHeight: '1.8',
+                            fontStyle: 'italic'
+                          }}>
+                            {(() => {
+                              const content = getModuleContentData(module.id);
+                              const narrativeIntro = content?.narrativeContent?.[0];
+                              if (narrativeIntro) {
+                                // Extract the first 2-3 sentences as the purpose
+                                const sentences = narrativeIntro.split('. ');
+                                return sentences.slice(0, 2).join('. ') + '.';
+                              }
+                              return module?.description || 'To develop essential leadership skills and foster inclusive practices.';
+                            })()}
+                          </p>
+                        </div>
+
+                        {/* Learning Objectives */}
+                        <div className="p-6 rounded-lg"
+                             style={{
+                               backgroundColor: 'rgba(139, 69, 19, 0.05)',
                                border: '2px solid rgba(139, 69, 19, 0.3)'
                              }}>
                           <h4 style={{ 
                             fontFamily: 'Playfair Display, serif',
-                            fontSize: '1.25rem',
-                            fontWeight: 600,
+                            fontSize: '1.5rem',
+                            fontWeight: 700,
                             color: '#5D2E0F',
-                            marginBottom: '1rem'
-                          }}>Module Overview</h4>
+                            marginBottom: '1.5rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem'
+                          }}>
+                            Learning Objectives
+                          </h4>
+                          <div className="space-y-3">
+                            {(() => {
+                              const content = getModuleContentData(module.id);
+                              const objectives = content?.learningPoints || [];
+                              if (objectives.length > 0) {
+                                return objectives.map((objective, index) => (
+                                  <div key={index} className="flex items-start gap-3">
+                                    <div style={{
+                                      minWidth: '28px',
+                                      height: '28px',
+                                      borderRadius: '50%',
+                                      backgroundColor: '#8B4513',
+                                      color: '#FFF8E6',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      fontFamily: 'serif',
+                                      fontWeight: 600,
+                                      fontSize: '0.875rem'
+                                    }}>
+                                      {index + 1}
+                                    </div>
+                                    <p style={{
+                                      fontFamily: 'serif',
+                                      fontSize: '1.05rem',
+                                      color: '#5D2E0F',
+                                      lineHeight: '1.6',
+                                      flex: 1
+                                    }}>
+                                      {objective}
+                                    </p>
+                                  </div>
+                                ));
+                              }
+                              return (
+                                <p style={{
+                                  fontFamily: 'serif',
+                                  fontSize: '1rem',
+                                  color: '#8B4513',
+                                  fontStyle: 'italic'
+                                }}>
+                                  Objectives will be loaded as you progress through the module.
+                                </p>
+                              );
+                            })()}
+                          </div>
+                        </div>
+
+                        {/* Module Description */}
+                        <div className="p-6 rounded-lg"
+                             style={{
+                               backgroundColor: 'rgba(255, 248, 230, 0.9)',
+                               border: '2px solid rgba(139, 69, 19, 0.3)'
+                             }}>
+                          <h4 style={{ 
+                            fontFamily: 'Playfair Display, serif',
+                            fontSize: '1.5rem',
+                            fontWeight: 700,
+                            color: '#5D2E0F',
+                            marginBottom: '1rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem'
+                          }}>
+                            Module Description
+                          </h4>
+                          <p style={{ 
+                            fontFamily: 'serif',
+                            fontSize: '1.05rem',
+                            color: '#8B4513',
+                            lineHeight: '1.8',
+                            marginBottom: '1.5rem'
+                          }}>
+                            {module?.description}
+                          </p>
                           <p style={{ 
                             fontFamily: 'serif',
                             color: '#8B4513',
                             lineHeight: '1.6',
-                            marginBottom: '1.5rem'
+                            fontSize: '0.95rem'
                           }}>
                             This module is designed to guide you through key leadership concepts with interactive content, 
                             practical activities, and reflective exercises. Navigate through each section using the scrollbar below.
