@@ -1,4 +1,5 @@
 // Module content data following the comprehensive ILP template
+import sharonicaImage from '@assets/download_1754606715402.jpg';
 
 interface ModuleContentData {
   educator?: {
@@ -44,7 +45,7 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       school: "University City School District",
       bio: "An outspoken advocate for equity, trauma-informed practices and student voice in education, Dr. Hardin-Bartley has served as superintendent of The School District of University City since July 2016. She is a native of St. Louis who grew up in north city and is a graduate of Lafayette High School. Dr. Hardin-Bartley holds an undergraduate degree in elementary education and special education from Harris-Stowe State University, an M.A. in Education Administration from Saint Louis University, and a Ph.D. in Educational Leadership and Policy Studies from the University of Missouri-St. Louis.",
       videoUrl: "https://youtu.be/fytMEuJsDaQ?feature=shared",
-      imageUrl: "/assets/download_1754606715402.jpg",
+      imageUrl: sharonicaImage,
       imageCitation: "University City School District Facebook",
       relevance: "Dr. Hardin-Bartley exemplifies the self-awareness principles central to this module. Her leadership journey from growing up in north St. Louis to becoming a superintendent demonstrates deep personal reflection and understanding of how one's background shapes leadership perspective. By integrating student voice and equity into every decision, she models how self-aware leaders use their understanding of themselves to create inclusive spaces where all stakeholders can thrive."
     },
