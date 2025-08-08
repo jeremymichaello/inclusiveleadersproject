@@ -697,7 +697,7 @@ export default function Module() {
                                         </div>
                                       ) : (
                                         <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem', fontStyle: 'italic' }}>
-                                          No teams found. Create a team first in your dashboard.
+                                          No teams found. Create or join a team at the unit page first.
                                         </p>
                                       )}
                                       <button 
@@ -717,19 +717,167 @@ export default function Module() {
                                 </div>
                               )}
                             </div>
-                            <div>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Individual Reflection</h5>
-                              <input 
-                                type="text" 
-                                placeholder="Enter your personal reflection or notes"
-                                className="w-full p-3 rounded-lg"
-                                style={{
-                                  backgroundColor: 'rgba(255, 248, 230, 0.9)',
-                                  border: '2px solid #8B4513',
-                                  color: '#5D2E0F',
-                                  fontFamily: 'serif'
-                                }}
-                              />
+                            {/* Deep Reflection Section */}
+                            <div className="space-y-6">
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, fontSize: '1.3rem', color: '#5D2E0F', marginBottom: '1rem' }}>🌟 Comprehensive Grounding & Reflection</h5>
+                              
+                              {/* Breathing Exercise */}
+                              <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '1px solid rgba(139, 69, 19, 0.3)' }}>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>🌬️ Centering Breath</h6>
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+                                  Take 3 deep breaths: Inhale for 4 counts, hold for 4, exhale for 6, pause for 2.
+                                </p>
+                                <button 
+                                  className="px-3 py-1 rounded text-sm hover:opacity-80 transition-opacity"
+                                  style={{ backgroundColor: '#8B4513', color: '#FFF8E6' }}
+                                  onClick={() => alert('Starting guided breathing exercise...')}
+                                >
+                                  Start Guided Breathing
+                                </button>
+                              </div>
+                              
+                              {/* Body Scan */}
+                              <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>🧘 Body Awareness Check</h6>
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
+                                  Notice your physical presence. Release tension from your shoulders, jaw, and hands.
+                                </p>
+                                <textarea 
+                                  placeholder="What sensations do you notice in your body right now?"
+                                  className="w-full p-2 rounded"
+                                  rows={2}
+                                  style={{
+                                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                    border: '1px solid rgba(139, 69, 19, 0.3)',
+                                    color: '#5D2E0F',
+                                    fontFamily: 'serif',
+                                    fontSize: '0.9rem',
+                                    resize: 'vertical'
+                                  }}
+                                />
+                              </div>
+                              
+                              {/* Intention Setting */}
+                              <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '1px solid rgba(139, 69, 19, 0.3)' }}>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>🎯 Learning Intention</h6>
+                                <textarea 
+                                  placeholder="What do you hope to learn or discover in this module?"
+                                  className="w-full p-2 rounded"
+                                  rows={2}
+                                  style={{
+                                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                    border: '1px solid rgba(139, 69, 19, 0.3)',
+                                    color: '#5D2E0F',
+                                    fontFamily: 'serif',
+                                    fontSize: '0.9rem',
+                                    resize: 'vertical'
+                                  }}
+                                />
+                              </div>
+                              
+                              {/* Gratitude */}
+                              <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>💝 Gratitude Practice</h6>
+                                <div className="space-y-2">
+                                  <input 
+                                    type="text"
+                                    placeholder="Name one person who inspires your leadership..."
+                                    className="w-full p-2 rounded"
+                                    style={{
+                                      backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      fontSize: '0.9rem'
+                                    }}
+                                  />
+                                  <input 
+                                    type="text"
+                                    placeholder="Acknowledge one recent growth moment..."
+                                    className="w-full p-2 rounded"
+                                    style={{
+                                      backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                      border: '1px solid rgba(139, 69, 19, 0.3)',
+                                      color: '#5D2E0F',
+                                      fontFamily: 'serif',
+                                      fontSize: '0.9rem'
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                              
+                              {/* Deep Reflection Questions */}
+                              <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '1px solid rgba(139, 69, 19, 0.3)' }}>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.75rem' }}>📝 Deep Reflection Prompts</h6>
+                                <div className="space-y-3">
+                                  <div>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontSize: '0.9rem', fontWeight: 600, marginBottom: '0.25rem' }}>
+                                      "What aspect of my leadership feels most alive right now?"
+                                    </p>
+                                    <textarea 
+                                      className="w-full p-2 rounded"
+                                      rows={2}
+                                      style={{
+                                        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                        border: '1px solid rgba(139, 69, 19, 0.3)',
+                                        color: '#5D2E0F',
+                                        fontFamily: 'serif',
+                                        fontSize: '0.9rem',
+                                        resize: 'vertical'
+                                      }}
+                                    />
+                                  </div>
+                                  <div>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontSize: '0.9rem', fontWeight: 600, marginBottom: '0.25rem' }}>
+                                      "Where do I feel called to grow?"
+                                    </p>
+                                    <textarea 
+                                      className="w-full p-2 rounded"
+                                      rows={2}
+                                      style={{
+                                        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                        border: '1px solid rgba(139, 69, 19, 0.3)',
+                                        color: '#5D2E0F',
+                                        fontFamily: 'serif',
+                                        fontSize: '0.9rem',
+                                        resize: 'vertical'
+                                      }}
+                                    />
+                                  </div>
+                                  <div>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontSize: '0.9rem', fontWeight: 600, marginBottom: '0.25rem' }}>
+                                      "What wisdom from my experience can I bring to this learning?"
+                                    </p>
+                                    <textarea 
+                                      className="w-full p-2 rounded"
+                                      rows={2}
+                                      style={{
+                                        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                        border: '1px solid rgba(139, 69, 19, 0.3)',
+                                        color: '#5D2E0F',
+                                        fontFamily: 'serif',
+                                        fontSize: '0.9rem',
+                                        resize: 'vertical'
+                                      }}
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+                              
+                              {/* Affirmation */}
+                              <div className="p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(139, 69, 19, 0.1)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
+                                <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>✨ Closing Affirmation</h6>
+                                <p style={{ 
+                                  fontFamily: 'Playfair Display, serif',
+                                  color: '#8B4513',
+                                  fontSize: '1rem',
+                                  lineHeight: '1.6',
+                                  fontStyle: 'italic'
+                                }}>
+                                  "I am grounded, present, and open to new insights. 
+                                  I trust my journey and embrace this opportunity for growth."
+                                </p>
+                              </div>
                             </div>
                             <div>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem', fontStyle: 'italic' }}>

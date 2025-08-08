@@ -42,7 +42,6 @@ export default function Medallion() {
   
   // Pages (formerly sections)
   const pages = [
-    { id: 'team-management', title: 'Team Management', icon: Users },
     { id: 'dr-maclin', title: 'Dr. Maclin on Granitification™', icon: Star },
     { id: 'medallion', title: 'Your Leadership Badge', icon: Award },
     { id: 'ssd-star', title: 'The SSD Star Framework', icon: Star },
@@ -220,7 +219,6 @@ export default function Medallion() {
                     {/* Get custom button label */}
                     {(() => {
                       const buttonLabels = [
-                        'Create/Join Team',
                         'Dr. Maclin',
                         'Leadership', 
                         'STAR',
@@ -273,9 +271,9 @@ export default function Medallion() {
           setCurrentPageIndex(newIndex);
         }}
       >
-        {/* Page 1: Team Management */}
+        {/* Page 1: Dr. Maclin on Granitification™ */}
         <div
-          key="team-management"
+          key="dr-maclin"
           data-module-index={0}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
@@ -301,229 +299,6 @@ export default function Medallion() {
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
                    boxShadow: currentPageIndex === 0 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
-                   backfaceVisibility: 'hidden'
-                 }}>
-              <h2 style={{ 
-                fontFamily: 'Playfair Display, serif',
-                fontSize: '2.5rem',
-                fontWeight: 700,
-                color: '#5D2E0F',
-                marginBottom: '2rem',
-                textAlign: 'center',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.5rem'
-              }}>
-                <Users className="h-10 w-10" style={{ color: '#8B4513' }} />
-                Create/Join Team
-              </h2>
-              
-              {isAuthenticated ? (
-                <div className="space-y-6">
-                  {/* Create/Join Team Actions */}
-                  <div className="flex gap-4 justify-center">
-                    <button
-                      onClick={() => setShowCreateTeam(true)}
-                      className="px-6 py-3 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
-                      style={{
-                        backgroundColor: '#8B4513',
-                        color: '#FFF8E6',
-                        fontFamily: 'Playfair Display, serif',
-                        fontWeight: 600,
-                        border: '2px solid #5D2E0F',
-                        boxShadow: '0 4px 8px rgba(139, 69, 19, 0.3)'
-                      }}
-                    >
-                      <Plus className="h-5 w-5" />
-                      Create Team
-                    </button>
-                    
-                    <button
-                      onClick={() => setShowJoinTeam(true)}
-                      className="px-6 py-3 rounded-lg transition-all hover:scale-105 flex items-center gap-2"
-                      style={{
-                        backgroundColor: 'rgba(139, 69, 19, 0.1)',
-                        color: '#5D2E0F',
-                        fontFamily: 'Playfair Display, serif',
-                        fontWeight: 600,
-                        border: '2px solid #8B4513',
-                        boxShadow: '0 4px 8px rgba(139, 69, 19, 0.2)'
-                      }}
-                    >
-                      <UserPlus className="h-5 w-5" />
-                      Join Team
-                    </button>
-                  </div>
-                  
-                  {/* Your Teams */}
-                  <div>
-                    <h3 style={{
-                      fontFamily: 'Playfair Display, serif',
-                      fontSize: '1.5rem',
-                      fontWeight: 600,
-                      color: '#5D2E0F',
-                      marginBottom: '1rem'
-                    }}>Your Teams</h3>
-                    
-                    {userTeams.length > 0 ? (
-                      <div className="space-y-4">
-                        {userTeams.map((team) => (
-                          <div
-                            key={team.id}
-                            className="p-4 rounded-lg flex items-center justify-between"
-                            style={{
-                              backgroundColor: 'rgba(139, 69, 19, 0.05)',
-                              border: '2px solid rgba(139, 69, 19, 0.2)'
-                            }}
-                          >
-                            <div>
-                              <h4 style={{
-                                fontFamily: 'Playfair Display, serif',
-                                fontSize: '1.2rem',
-                                fontWeight: 600,
-                                color: '#5D2E0F'
-                              }}>{team.name}</h4>
-                              <div className="flex items-center gap-4 mt-2">
-                                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '0.9rem' }}>
-                                  Code: {team.code}
-                                </span>
-                                <button
-                                  onClick={() => handleCopyCode(team.code)}
-                                  className="flex items-center gap-1 text-sm hover:scale-105 transition-all"
-                                  style={{ color: '#8B4513' }}
-                                >
-                                  {copiedCode === team.code ? (
-                                    <>
-                                      <CheckCircle className="h-4 w-4" />
-                                      Copied!
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Copy className="h-4 w-4" />
-                                      Copy
-                                    </>
-                                  )}
-                                </button>
-                              </div>
-                            </div>
-                            
-                            <div className="flex gap-2">
-                              <Link href={`/team/${team.id}`}>
-                                <button
-                                  className="px-3 py-1 rounded-lg transition-all hover:scale-105"
-                                  style={{
-                                    backgroundColor: 'rgba(139, 69, 19, 0.1)',
-                                    color: '#5D2E0F',
-                                    fontFamily: 'serif',
-                                    fontWeight: 600,
-                                    border: '1px solid #8B4513'
-                                  }}
-                                >
-                                  View
-                                </button>
-                              </Link>
-                              
-                              <button
-                                onClick={() => {
-                                  setSelectedTeam(team);
-                                  leaveTeamMutation.mutate(team.id);
-                                }}
-                                className="px-3 py-1 rounded-lg transition-all hover:scale-105"
-                                style={{
-                                  backgroundColor: 'rgba(220, 38, 38, 0.1)',
-                                  color: '#DC2626',
-                                  fontFamily: 'serif',
-                                  fontWeight: 600,
-                                  border: '1px solid #DC2626'
-                                }}
-                              >
-                                Leave
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p style={{
-                        fontFamily: 'serif',
-                        color: '#8B4513',
-                        fontStyle: 'italic',
-                        textAlign: 'center',
-                        padding: '2rem'
-                      }}>
-                        You haven't joined any teams yet. Create a new team or join an existing one to start collaborating!
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <div className="flex-1 flex flex-col items-center justify-center">
-                  <Shield className="h-16 w-16 mb-4" style={{ color: '#8B4513' }} />
-                  <h3 style={{
-                    fontFamily: 'Playfair Display, serif',
-                    fontSize: '1.5rem',
-                    fontWeight: 600,
-                    color: '#5D2E0F',
-                    marginBottom: '0.5rem'
-                  }}>Sign In Required</h3>
-                  <p style={{
-                    fontFamily: 'serif',
-                    color: '#8B4513',
-                    marginBottom: '1.5rem',
-                    textAlign: 'center'
-                  }}>
-                    Please sign in to create or join teams and collaborate with other leaders.
-                  </p>
-                  <Link href="/auth">
-                    <button
-                      className="px-6 py-3 rounded-lg transition-all hover:scale-105"
-                      style={{
-                        backgroundColor: '#8B4513',
-                        color: '#FFF8E6',
-                        fontFamily: 'Playfair Display, serif',
-                        fontWeight: 600,
-                        border: '2px solid #5D2E0F',
-                        boxShadow: '0 4px 8px rgba(139, 69, 19, 0.3)'
-                      }}
-                    >
-                      Sign In to Continue
-                    </button>
-                  </Link>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-        
-        {/* Page 2: Dr. Maclin on Granitification™ */}
-        <div
-          key="dr-maclin"
-          data-module-index={1}
-          className="min-w-full snap-center flex items-center justify-center p-8"
-          style={{ perspective: '1000px' }}
-        >
-          <div
-            className="relative transition-all transform-gpu"
-            style={{
-              width: '90%',
-              maxWidth: '800px',
-              height: '75vh',
-              transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 1 
-                ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 1 
-                  ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
-                  : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 1 ? 1 : 0.5,
-              transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
-            }}
-          >
-            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
-                 style={{
-                   backgroundColor: 'rgba(255, 248, 230, 0.95)',
-                   border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 1 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <div className="text-center">
@@ -830,10 +605,10 @@ export default function Medallion() {
           </div>
         </div>
         
-        {/* Page 5: Four Directions of Leadership */}
+        {/* Page 4: Four Directions of Leadership */}
         <div
           key="four-directions"
-          data-module-index={4}
+          data-module-index={3}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -844,12 +619,12 @@ export default function Medallion() {
               maxWidth: '800px',
               height: '75vh',
               transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 4 
+              transform: currentPageIndex === 3 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 4 
+                : currentPageIndex < 3 
                   ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
                   : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 4 ? 1 : 0.5,
+              opacity: currentPageIndex === 3 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
@@ -857,7 +632,7 @@ export default function Medallion() {
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 4 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   boxShadow: currentPageIndex === 3 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <h2 style={{ 
@@ -919,10 +694,10 @@ export default function Medallion() {
           </div>
         </div>
         
-        {/* Page 6: ILP Implementation Philosophy */}
+        {/* Page 5: ILP Implementation Philosophy */}
         <div
           key="implementation"
-          data-module-index={5}
+          data-module-index={4}
           className="min-w-full snap-center flex items-center justify-center p-8"
           style={{ perspective: '1000px' }}
         >
@@ -933,12 +708,12 @@ export default function Medallion() {
               maxWidth: '800px',
               height: '75vh',
               transformStyle: 'preserve-3d',
-              transform: currentPageIndex === 5 
+              transform: currentPageIndex === 4 
                 ? 'rotateY(0deg) scale(1) translateZ(0)' 
-                : currentPageIndex < 5 
+                : currentPageIndex < 4 
                   ? 'rotateY(90deg) scale(0.85) translateX(100px) translateZ(-50px)' 
                   : 'rotateY(-90deg) scale(0.85) translateX(-100px) translateZ(-50px)',
-              opacity: currentPageIndex === 5 ? 1 : 0.5,
+              opacity: currentPageIndex === 4 ? 1 : 0.5,
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
@@ -946,7 +721,7 @@ export default function Medallion() {
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
-                   boxShadow: currentPageIndex === 5 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
+                   boxShadow: currentPageIndex === 4 ? '0 20px 40px rgba(139, 69, 19, 0.6)' : '0 10px 20px rgba(139, 69, 19, 0.4)',
                    backfaceVisibility: 'hidden'
                  }}>
               <h2 style={{ 
