@@ -419,24 +419,24 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                             );
                           }
                           
-                          // Fallback to enhanced description based on module
+                          // Fallback to enhanced description based on module - Using Simon Sinek's Golden Circle framework
                           const descriptions: Record<string, string> = {
-                            '1.1': 'You will complete a self-awareness assessment, create your personal leadership map, and engage in guided reflection exercises to identify your core values and emotional patterns.',
-                            '1.2': 'You will craft your leadership story, identify pivotal moments that shaped your approach, and share experiences with your team to build deeper connections.',
-                            '1.3': 'You will conduct a comprehensive values audit, align personal and organizational values, and develop strategies for values-based decision making.',
-                            '1.4': 'You will practice emotional regulation techniques, map your emotional triggers, and develop your emotional intelligence action plan using the RULER framework.',
-                            '2.1': 'You will assess your current systems, identify inefficiencies, and design streamlined processes that enhance productivity and team effectiveness.',
-                            '2.2': 'You will create performance metrics, establish tracking systems, and develop dashboards to monitor progress toward your goals.',
-                            '2.3': 'You will analyze workflow patterns, implement optimization strategies, and establish continuous improvement practices.',
-                            '2.4': 'You will evaluate data systems, implement quality controls, and develop protocols for maintaining data integrity.',
-                            '3.1': 'You will map stakeholder relationships, develop engagement strategies, and create communication plans for alignment.',
-                            '3.2': 'You will conduct resource assessments, optimize allocation strategies, and develop sustainable resource management plans.',
-                            '3.3': 'You will design change initiatives, build coalition support, and implement transformation strategies with measurable outcomes.',
-                            '3.4': 'You will establish impact metrics, measure program effectiveness, and create sustainability plans for long-term success.',
-                            '4.1': 'You will conduct retrospective analysis, identify lessons learned, and develop improvement strategies based on experience.',
-                            '4.2': 'You will assess team wellness, implement restoration practices, and create balance between productivity and wellbeing.',
-                            '4.3': 'You will document achievements, celebrate milestones, and establish recognition systems that motivate continued excellence.',
-                            '4.4': 'You will synthesize learnings, plan future initiatives, and create roadmaps for sustained growth and development.'
+                            '1.1': 'Using Simon Sinek\'s Golden Circle, you will discover your personal WHY through guided questions about what drives you, define your HOW (your unique process), and articulate your WHAT (tangible outcomes). You\'ll share WHY stories with your team and create your leadership purpose statement.',
+                            '1.2': 'Following the Golden Circle framework, you will explore your leadership journey to identify moments that shaped your WHY, document your unique HOW approach, and connect your WHAT actions to your deeper purpose. Team collaboration will reveal shared values and beliefs.',
+                            '1.3': 'You will apply the Golden Circle to align personal and organizational values. Starting with WHY (core beliefs), defining HOW (values in action), and demonstrating WHAT (specific behaviors). You\'ll create a values alignment map and practice values-based decision making.',
+                            '1.4': 'Through the Golden Circle lens, you will explore WHY emotional intelligence matters to your leadership, develop your HOW (emotional regulation strategies), and implement WHAT (specific EQ practices). You\'ll map emotional triggers and create response protocols.',
+                            '2.1': 'You will use the Golden Circle to transform systems: clarify WHY efficiency matters to your mission, design HOW to optimize processes uniquely, and specify WHAT systems to implement. Team exercises will align operational improvements with purpose.',
+                            '2.2': 'Applying Golden Circle principles, you will establish WHY tracking matters for your goals, develop HOW to measure meaningfully, and determine WHAT metrics to monitor. You\'ll create dashboards that connect data to your deeper purpose.',
+                            '2.3': 'You will optimize workflows through the Golden Circle: understanding WHY flow matters, crafting HOW to achieve it, and implementing WHAT specific improvements. Team collaboration will identify bottlenecks and design purposeful solutions.',
+                            '2.4': 'Using the framework, you will explore WHY data integrity serves your mission, establish HOW to ensure quality uniquely, and implement WHAT protocols and controls. You\'ll develop systems that reflect your core values.',
+                            '3.1': 'Through the Golden Circle, you will identify WHY stakeholder alignment matters, develop HOW to engage authentically, and specify WHAT communication strategies to use. You\'ll map relationships and create purpose-driven engagement plans.',
+                            '3.2': 'You will apply the framework to resources: clarifying WHY resource optimization serves your purpose, defining HOW to allocate uniquely, and determining WHAT specific strategies to implement. Team exercises will align resources with mission.',
+                            '3.3': 'Using Golden Circle thinking, you will articulate WHY change is necessary, design HOW to lead transformation authentically, and specify WHAT initiatives to launch. You\'ll build coalitions around shared purpose and values.',
+                            '3.4': 'You will measure impact through the lens of WHY (purpose alignment), HOW (unique approach), and WHAT (tangible outcomes). Creating sustainability plans that ensure long-term purpose fulfillment and mission achievement.',
+                            '4.1': 'Applying the framework retrospectively, you will reflect on WHY certain approaches worked, analyze HOW you uniquely solved problems, and document WHAT specific lessons to carry forward. Team sharing will reveal collective wisdom.',
+                            '4.2': 'You will explore WHY balance and restoration matter to sustainable leadership, develop HOW to maintain wellness uniquely, and implement WHAT specific practices. Creating team agreements that honor both productivity and wellbeing.',
+                            '4.3': 'Through the Golden Circle, you will celebrate WHY achievements matter, recognize HOW success was uniquely achieved, and acknowledge WHAT specific contributions made impact. Establishing recognition systems aligned with core values.',
+                            '4.4': 'You will integrate all learning through WHY (renewed purpose clarity), HOW (refined unique approach), and WHAT (future action plans). Creating a comprehensive roadmap that connects past learning to future growth.'
                           };
                           
                           return (
