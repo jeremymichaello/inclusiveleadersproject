@@ -133,6 +133,29 @@ export default function EducatorSpotlightModal({ moduleId, onClose }: EducatorSp
             </div>
           )}
 
+          {/* Module Overview */}
+          {moduleContent?.narrativeContent && moduleContent.narrativeContent.length > 0 && (
+            <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+              <h4 className="flex items-center gap-2 mb-3" style={{
+                fontSize: '1.25rem',
+                fontWeight: 'bold',
+                color: '#8B4513',
+                fontFamily: 'Playfair Display, serif'
+              }}>
+                <Target className="h-5 w-5" />
+                Module Overview
+              </h4>
+              <p style={{
+                color: '#5D2E0F',
+                fontSize: '0.95rem',
+                lineHeight: '1.7',
+                fontFamily: 'serif'
+              }}>
+                {moduleContent.narrativeContent[0]}
+              </p>
+            </div>
+          )}
+
           {/* Biography */}
           <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.03)' }}>
             <h4 className="flex items-center gap-2 mb-3" style={{
@@ -142,7 +165,7 @@ export default function EducatorSpotlightModal({ moduleId, onClose }: EducatorSp
               fontFamily: 'Playfair Display, serif'
             }}>
               <GraduationCap className="h-5 w-5" />
-              Biography
+              Educator Biography
             </h4>
             <p style={{
               color: '#5D2E0F',
@@ -177,7 +200,7 @@ export default function EducatorSpotlightModal({ moduleId, onClose }: EducatorSp
             </div>
           )}
 
-          {/* Module Learning Points */}
+          {/* Module Learning Objectives */}
           {moduleContent?.learningPoints && (
             <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.03)' }}>
               <h4 className="flex items-center gap-2 mb-3" style={{
@@ -187,7 +210,7 @@ export default function EducatorSpotlightModal({ moduleId, onClose }: EducatorSp
                 fontFamily: 'Playfair Display, serif'
               }}>
                 <Target className="h-5 w-5" />
-                Learning Objectives
+                Module Learning Objectives
               </h4>
               <ul style={{
                 color: '#5D2E0F',
@@ -200,6 +223,29 @@ export default function EducatorSpotlightModal({ moduleId, onClose }: EducatorSp
                   <li key={idx} style={{ marginBottom: '0.5rem' }}>• {point}</li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {/* Module Activity */}
+          {moduleContent?.activityDescription && (
+            <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+              <h4 className="flex items-center gap-2 mb-3" style={{
+                fontSize: '1.25rem',
+                fontWeight: 'bold',
+                color: '#8B4513',
+                fontFamily: 'Playfair Display, serif'
+              }}>
+                <Target className="h-5 w-5" />
+                Module Activity
+              </h4>
+              <p style={{
+                color: '#5D2E0F',
+                fontSize: '0.95rem',
+                lineHeight: '1.7',
+                fontFamily: 'serif'
+              }}>
+                {moduleContent.activityDescription}
+              </p>
             </div>
           )}
 
