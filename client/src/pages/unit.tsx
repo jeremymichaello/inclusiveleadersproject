@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useLocation } from "wouter";
-import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap, X, Target, FileText, ClipboardList } from "lucide-react";
+import { ArrowLeft, PlayCircle, CheckCircle, LogIn, User, Video, BookOpen, GraduationCap, X, Target, FileText, ClipboardList, Award } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { AuthModal } from "@/components/auth-modal";
@@ -321,18 +321,14 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                     borderImage: 'linear-gradient(135deg, #8B4513, #5D2E0F) 1'
                   }}
                 >
-                  {/* Module Header */}
+                  {/* Educator Spotlight Header */}
                   <div className="flex items-center justify-between mb-6">
                     <div className={`w-16 h-16 rounded-full flex items-center justify-center transition-all hover:scale-110`}
                          style={{
-                           backgroundColor: isCompleted ? '#2ECC40' : '#8B4513',
+                           backgroundColor: '#8B4513',
                            border: '3px solid #5D2E0F'
                          }}>
-                      {isCompleted ? (
-                        <CheckCircle className="h-8 w-8" style={{ color: '#FFF8E6' }} />
-                      ) : (
-                        <PlayCircle className="h-8 w-8" style={{ color: '#FFF8E6' }} />
-                      )}
+                      <User className="h-8 w-8" style={{ color: '#FFF8E6' }} />
                     </div>
                     <span style={{
                       fontFamily: 'Playfair Display, serif',
@@ -340,105 +336,203 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                       fontWeight: 700,
                       color: '#5D2E0F'
                     }}>
-                      Module {modulePrefix}.{index + 1}
+                      Educator Spotlight
                     </span>
                   </div>
                   
-                  {/* Module Content with Internal Vertical Scrollbar */}
+                  {/* Educator Spotlight Content with Vertical Scrollbar */}
                   <div className="flex-1 overflow-y-auto custom-vertical-scrollbar" 
                        style={{ 
                          maxHeight: 'calc(100vh - 280px)',
                          paddingRight: '10px',
                          marginRight: '5px'
                        }}>
-                    <h2 style={{ 
-                      fontFamily: 'Playfair Display, serif',
-                      fontSize: '1.75rem',
-                      fontWeight: 700,
-                      color: '#5D2E0F',
-                      marginBottom: '0.75rem',
-                      textAlign: 'center'
-                    }}>{module.title}</h2>
-                    
-                    <p style={{ 
-                      fontFamily: 'serif',
-                      fontSize: '1rem',
-                      color: '#8B4513',
-                      fontStyle: 'italic',
-                      marginBottom: '1rem',
-                      textAlign: 'center',
-                      lineHeight: '1.6'
-                    }}>{module.description}</p>
-
-                    {/* Module Description */}
-                    {moduleContent?.narrativeContent && moduleContent.narrativeContent[0] && (
-                      <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.03)' }}>
-                        <h4 className="flex items-center gap-2 mb-2" style={{
-                          fontSize: '1rem',
-                          fontWeight: 'bold',
-                          color: '#8B4513'
-                        }}>
-                          <FileText className="h-4 w-4" />
-                          Module Overview
-                        </h4>
-                        <p style={{
+                    {educator ? (
+                      <>
+                        {/* Educator Name and Title */}
+                        <h2 style={{ 
+                          fontFamily: 'Playfair Display, serif',
+                          fontSize: '1.75rem',
+                          fontWeight: 700,
                           color: '#5D2E0F',
-                          fontSize: '0.85rem',
-                          lineHeight: '1.5',
-                          maxHeight: '80px',
-                          overflow: 'auto',
-                          paddingRight: '0.5rem'
-                        }}>
-                          {moduleContent.narrativeContent[0].substring(0, 300)}...
-                        </p>
+                          marginBottom: '0.25rem',
+                          textAlign: 'center'
+                        }}>{educator.name}</h2>
+                        
+                        <p style={{ 
+                          fontFamily: 'serif',
+                          fontSize: '1rem',
+                          color: '#8B4513',
+                          fontStyle: 'italic',
+                          marginBottom: '0.5rem',
+                          textAlign: 'center',
+                          lineHeight: '1.4'
+                        }}>{educator.title}</p>
+                        
+                        <p style={{ 
+                          fontFamily: 'serif',
+                          fontSize: '0.9rem',
+                          color: '#8B4513',
+                          marginBottom: '1rem',
+                          textAlign: 'center',
+                          lineHeight: '1.4'
+                        }}>{educator.school}</p>
+
+                        {/* Educator Image if available */}
+                        {educator.imageUrl && (
+                          <div className="mb-3 rounded-lg overflow-hidden" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                            <img 
+                              src={educator.imageUrl}
+                              alt={educator.name}
+                              className="w-full h-auto object-cover"
+                              style={{ maxHeight: '200px' }}
+                            />
+                            {educator.imageCitation && (
+                              <p style={{
+                                padding: '0.5rem',
+                                fontSize: '0.7rem',
+                                color: '#8B7355',
+                                fontStyle: 'italic',
+                                textAlign: 'right'
+                              }}>
+                                Source: {educator.imageCitation}
+                              </p>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Biography */}
+                        <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.03)' }}>
+                          <h4 className="flex items-center gap-2 mb-2" style={{
+                            fontSize: '1rem',
+                            fontWeight: 'bold',
+                            color: '#8B4513'
+                          }}>
+                            <GraduationCap className="h-4 w-4" />
+                            Biography
+                          </h4>
+                          <p style={{
+                            color: '#5D2E0F',
+                            fontSize: '0.85rem',
+                            lineHeight: '1.5'
+                          }}>
+                            {educator.bio}
+                          </p>
+                        </div>
+
+                        {/* Relevance to Module */}
+                        {educator.relevance && (
+                          <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                            <h4 className="flex items-center gap-2 mb-2" style={{
+                              fontSize: '1rem',
+                              fontWeight: 'bold',
+                              color: '#8B4513'
+                            }}>
+                              <Award className="h-4 w-4" />
+                              Relevance to Module {modulePrefix}.{index + 1}
+                            </h4>
+                            <p style={{
+                              color: '#5D2E0F',
+                              fontSize: '0.85rem',
+                              lineHeight: '1.5'
+                            }}>
+                              {educator.relevance}
+                            </p>
+                          </div>
+                        )}
+
+                        {/* Module Information */}
+                        <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.03)' }}>
+                          <h4 className="flex items-center gap-2 mb-2" style={{
+                            fontSize: '1rem',
+                            fontWeight: 'bold',
+                            color: '#8B4513'
+                          }}>
+                            <Target className="h-4 w-4" />
+                            Module: {module.title}
+                          </h4>
+                          <p style={{
+                            color: '#5D2E0F',
+                            fontSize: '0.85rem',
+                            lineHeight: '1.5',
+                            marginBottom: '0.5rem'
+                          }}>
+                            {module.description}
+                          </p>
+                          {moduleContent?.learningPoints && (
+                            <>
+                              <p style={{
+                                color: '#8B4513',
+                                fontSize: '0.85rem',
+                                fontWeight: 'bold',
+                                marginTop: '0.5rem',
+                                marginBottom: '0.25rem'
+                              }}>
+                                Learning Objectives:
+                              </p>
+                              <ul style={{
+                                color: '#5D2E0F',
+                                fontSize: '0.8rem',
+                                lineHeight: '1.4',
+                                paddingLeft: '1.25rem'
+                              }}>
+                                {moduleContent.learningPoints.map((point: string, idx: number) => (
+                                  <li key={idx} style={{ marginBottom: '0.15rem' }}>• {point}</li>
+                                ))}
+                              </ul>
+                            </>
+                          )}
+                        </div>
+
+                        {/* Video Link if available */}
+                        {educator.videoUrl && (
+                          <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                            <h4 className="flex items-center gap-2 mb-2" style={{
+                              fontSize: '1rem',
+                              fontWeight: 'bold',
+                              color: '#8B4513'
+                            }}>
+                              <PlayCircle className="h-4 w-4" />
+                              Featured Video
+                            </h4>
+                            <a 
+                              href={educator.videoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-block px-4 py-2 rounded-lg transition-all hover:scale-105"
+                              style={{
+                                backgroundColor: '#8B4513',
+                                color: '#FFF8E6',
+                                fontFamily: 'serif',
+                                fontSize: '0.85rem',
+                                textDecoration: 'none'
+                              }}
+                            >
+                              Watch Video Presentation
+                            </a>
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      /* Fallback if no educator data */
+                      <div className="text-center py-8">
+                        <h2 style={{ 
+                          fontFamily: 'Playfair Display, serif',
+                          fontSize: '1.75rem',
+                          fontWeight: 700,
+                          color: '#5D2E0F',
+                          marginBottom: '0.75rem'
+                        }}>{module.title}</h2>
+                        
+                        <p style={{ 
+                          fontFamily: 'serif',
+                          fontSize: '1rem',
+                          color: '#8B4513',
+                          fontStyle: 'italic',
+                          lineHeight: '1.6'
+                        }}>{module.description}</p>
                       </div>
                     )}
-
-                    {/* Description Box (Empty for now) */}
-                    <div className="mb-3 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                      <h4 className="flex items-center gap-2 mb-2" style={{
-                        fontSize: '1rem',
-                        fontWeight: 'bold',
-                        color: '#8B4513'
-                      }}>
-                        <ClipboardList className="h-4 w-4" />
-                        Description
-                      </h4>
-                      <div style={{
-                        color: '#5D2E0F',
-                        fontSize: '0.85rem',
-                        lineHeight: '1.5',
-                        minHeight: '40px'
-                      }}>
-                        {/* Empty for now - to be filled when module is complete */}
-                      </div>
-                    </div>
-
-                    {/* Learning Objectives */}
-                    {moduleContent?.learningPoints && (
-                      <div className="mb-4 p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
-                        <h4 className="flex items-center gap-2 mb-2" style={{
-                          fontSize: '1rem',
-                          fontWeight: 'bold',
-                          color: '#8B4513'
-                        }}>
-                          <Target className="h-4 w-4" />
-                          Learning Objectives
-                        </h4>
-                        <ul style={{
-                          color: '#5D2E0F',
-                          fontSize: '0.85rem',
-                          lineHeight: '1.5',
-                          paddingLeft: '1.25rem'
-                        }}>
-                          {moduleContent.learningPoints.map((point: string, idx: number) => (
-                            <li key={idx} style={{ marginBottom: '0.2rem' }}>• {point}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    
-                    
                   </div>
                   
                   {/* Module Action Button */}
