@@ -1218,6 +1218,28 @@ export default function Module() {
                                     <p>Parker, P. (2018). <em>The Art of Gathering: How We Meet and Why It Matters</em>. Riverhead Books.</p>
                                   </div>
                                 </>
+                              ) : module.id === '1.5' ? (
+                                // Value Network Analysis content for Module 1.5
+                                <>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Verna Allee's Value Network Analysis reveals the invisible exchanges that actually run your organization. Beyond org charts and reporting lines, value flows through networks of trust, information, influence, and care - the intangible assets that determine whether initiatives succeed or fail.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🔄 Mapping Value Exchanges</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      <strong>Tangible:</strong> Budgets, resources, reports, formal communications<br/>
+                                      <strong>Intangible:</strong> Trust, knowledge, influence, mentoring, emotional support<br/><br/>
+                                      The most critical flows - who trusts whom, where knowledge actually travels, how influence operates - never appear on any org chart yet determine organizational success.
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "Value networks make visible the hidden patterns of exchange that create or destroy value in organizations" (Allee, 2008).
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Allee, V. (2008). <em>Value Network Analysis and Value Conversion of Tangible and Intangible Assets</em>. Journal of Intellectual Capital, 9(1), 5-24.</p>
+                                  </div>
+                                </>
                               ) : (
                                 // Generic content for other modules
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
@@ -1232,6 +1254,7 @@ export default function Module() {
                                  module.id === '1.2' ? 'Core Activity: Crafting Your Story of Self' : 
                                  module.id === '1.3' ? 'Core Activity: Mapping Challenges to Cynefin Domains' : 
                                  module.id === '1.4' ? 'Core Activity: Creating Specific Purpose' :
+                                 module.id === '1.5' ? 'Core Activity: Mapping Your Value Network' :
                                  'Core Activity'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
@@ -1239,6 +1262,7 @@ export default function Module() {
                                  module.id === '1.2' ? 'Develop your Story of Self using Marshall Ganz\'s framework. Focus on choice points that shaped your values:' :
                                  module.id === '1.3' ? 'Apply the Cynefin Framework to categorize your current challenges and develop appropriate response strategies:' :
                                  module.id === '1.4' ? 'Transform a routine gathering by creating a specific, disputable purpose using Priya Parker\'s framework:' :
+                                 module.id === '1.5' ? 'Begin mapping the actual value exchanges in your organization using Verna Allee\'s framework:' :
                                  'Explore these reflective questions with your team:'}
                               </p>
                               <div className="space-y-3">
@@ -1248,10 +1272,11 @@ export default function Module() {
                                      module.id === '1.2' ? '1. What life experience first called you to leadership?' :
                                      module.id === '1.3' ? '1. Identify a Simple/Clear challenge (best practices apply):' :
                                      module.id === '1.4' ? '1. Choose a routine gathering that needs transformation:' :
+                                     module.id === '1.5' ? '1. Map tangible exchanges in your organization:' :
                                      '1. What is your current leadership context?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe a simple challenge with clear best practices..." : module.id === '1.4' ? "Name a recurring gathering your team wants to transform..." : "Share your team's morning motivations...") : (module.id === '1.3' ? "Describe a simple challenge..." : module.id === '1.4' ? "Name a gathering to transform..." : "What motivates you each morning...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe a simple challenge with clear best practices..." : module.id === '1.4' ? "Name a recurring gathering your team wants to transform..." : module.id === '1.5' ? "List formal exchanges: budgets, reports, resources, official communications..." : "Share your team's morning motivations...") : (module.id === '1.3' ? "Describe a simple challenge..." : module.id === '1.4' ? "Name a gathering to transform..." : module.id === '1.5' ? "List tangible exchanges..." : "What motivates you each morning...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-morning'] || ''}
@@ -1271,10 +1296,11 @@ export default function Module() {
                                      module.id === '1.2' ? '2. What values emerged from that experience?' :
                                      module.id === '1.3' ? '2. What best practice applies to this situation?' :
                                      module.id === '1.4' ? '2. What is the specific need this gathering should address?' :
+                                     module.id === '1.5' ? '2. Map intangible exchanges that actually drive work:' :
                                      '2. What challenges are you facing?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Explain the best practice for this situation..." : module.id === '1.4' ? "What specific need will your gathering address..." : "Describe your team's desired impact...") : (module.id === '1.3' ? "Explain the best practice..." : module.id === '1.4' ? "What need will it address..." : "What impact do you want to create...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Explain the best practice for this situation..." : module.id === '1.4' ? "What specific need will your gathering address..." : module.id === '1.5' ? "List flows of trust, knowledge, influence, mentoring, emotional support..." : "Describe your team's desired impact...") : (module.id === '1.3' ? "Explain the best practice..." : module.id === '1.4' ? "What need will it address..." : module.id === '1.5' ? "Map intangible value flows..." : "What impact do you want to create...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-impact'] || ''}
@@ -1294,10 +1320,11 @@ export default function Module() {
                                      module.id === '1.2' ? '3. How do those values guide your leadership today?' :
                                      module.id === '1.3' ? '3. How can you implement this best practice effectively?' :
                                      module.id === '1.4' ? '3. Write a disputable purpose statement (some might disagree):' :
+                                     module.id === '1.5' ? '3. Circle flows that never appear on the org chart:' :
                                      '3. What opportunities do you see?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "How will your team implement this best practice..." : module.id === '1.4' ? "Create a bold purpose that some might challenge..." : "Share your team's unique beliefs...") : (module.id === '1.3' ? "How will you implement this..." : module.id === '1.4' ? "Create a bold purpose..." : "What unique beliefs do you hold...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "How will your team implement this best practice..." : module.id === '1.4' ? "Create a bold purpose that some might challenge..." : module.id === '1.5' ? "Identify hidden value exchanges that determine actual success or failure..." : "Share your team's unique beliefs...") : (module.id === '1.3' ? "How will you implement this..." : module.id === '1.4' ? "Create a bold purpose..." : module.id === '1.5' ? "Circle hidden value flows..." : "What unique beliefs do you hold...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-beliefs'] || ''}
@@ -1323,6 +1350,7 @@ export default function Module() {
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
                                 {module.id === '1.1' ? 'Collaborative Exercise: WHY Stories' : 
                                  module.id === '1.2' ? 'Collaborative Exercise: Shared Values' : 
+                                 module.id === '1.5' ? 'Collaborative Exercise: Value Network Discovery' : 
                                  module.id === '1.3' ? 'Collaborative Exercise: Domain Classification' : 
                                  module.id === '1.4' ? 'Collaborative Exercise: Gathering Purpose Workshop' :
                                  'Collaborative Exercise'}

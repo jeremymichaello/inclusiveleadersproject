@@ -2,6 +2,7 @@
 import sharonicaImage from '@assets/download_1754606715402.jpg';
 import susanColongeloImage from '@assets/download_1754669391272.jpg';
 import kelvinAdamsImage from '@assets/download_1754673144530.jpg';
+import yemiAkandeImage from '@assets/Akande_Bartsch_Yemi_1754679615337.jpg';
 
 interface ModuleContentData {
   educator?: {
@@ -366,73 +367,99 @@ const moduleContentMap: Record<string, ModuleContentData> = {
 
   "1.5": {
     educator: {
-      name: "Dr. Robert Chang",
-      title: "Superintendent",
-      school: "Ladue School District",
-      bio: "Dr. Chang has led multiple districts through significant cultural transformations. With a Ph.D. in Organizational Leadership from Mizzou, he specializes in understanding and reshaping organizational culture to support equity and excellence.",
-      videoUrl: "https://www.youtube.com/watch?v=7YznrjLZGvE",
-      imageUrl: "/assets/educator-placeholder.jpg",
-      imageCitation: "Ladue School District",
-      relevance: "Dr. Chang's extensive experience in cultural transformation makes him an ideal guide for this module on cultural awareness. His systematic approach to understanding and evolving school culture provides practical frameworks for leaders."
+      name: "Dr. Yemi Akande-Bartsch",
+      title: "CEO & Founder",
+      school: "Focus STL",
+      bio: "Dr. Yemi Akande-Bartsch is the founder and CEO of Focus STL, a leadership development organization dedicated to advancing equity and social justice through transformative leadership programs. With over 20 years of experience in organizational development, diversity, equity, and inclusion work, she brings a unique perspective on cultural transformation that centers marginalized voices and challenges traditional power structures. Her work integrates value network analysis, cultural diagnostics, and intersectional approaches to create more inclusive and equitable organizations.",
+      videoUrl: "https://www.youtube.com/watch?v=nFuaR9gIe3E",
+      imageUrl: yemiAkandeImage,
+      imageCitation: "Focus STL",
+      relevance: "Dr. Akande-Bartsch's expertise in organizational culture transformation through an intersectional lens makes her uniquely qualified to guide this module. Her work demonstrates how value network analysis, cultural diagnostics, and intersectionality frameworks can reveal hidden dynamics and create pathways for genuine cultural change in educational institutions."
     },
     professional: {
-      name: "Dr. Zaretta Hammond",
-      title: "Education Consultant and Author",
-      expertise: "Culturally Responsive Teaching",
-      description: "Dr. Hammond's work on culturally responsive education provides neuroscience-based strategies for creating inclusive learning environments.",
-      videoUrl: "https://www.youtube.com/watch?v=MJEfNCXlq3s",
-      videoTitle: "Culturally Responsive Teaching and The Brain"
+      name: "Verna Allee",
+      title: "Value Network Pioneer",
+      expertise: "Value Network Analysis",
+      description: "Verna Allee pioneered value network analysis, revealing how tangible and intangible value flows through organizations, exposing hidden dynamics that traditional org charts miss.",
+      videoUrl: "https://www.youtube.com/watch?v=DYzpuGywaz0",
+      videoTitle: "What is a Value Network?"
     },
     readings: [
       {
-        title: "Culturally Responsive Teaching: Theory, Research, and Practice",
-        author: "Geneva Gay",
-        source: "Teachers College Press",
-        type: "research",
-        url: "https://www.tcpress.com/culturally-responsive-teaching-9780807758762",
-        description: "Foundational text on creating culturally responsive educational environments that honor all students' backgrounds.",
+        title: "Value Network Analysis & Value Conversion",
+        author: "Verna Allee",
+        source: "TU Delft Open CourseWare",
+        type: "article",
+        url: "https://ocw.tudelft.nl/wp-content/uploads/Value_Network_Analysis_and_value_conversion_of_tangible_and_intangible_assets.pdf",
+        description: "Learn to map tangible and intangible flows (information, trust, access, care) in your organization to reveal hidden value exchanges.",
         discussionPrompts: [
-          "How does culture influence learning and leadership styles?",
-          "What cultural assumptions shape your leadership practices?"
+          "What value flows in your organization never appear on the org chart?",
+          "Where do trust and information flow differently than formal structures suggest?"
+        ]
+      },
+      {
+        title: "The Leader's Guide to Corporate Culture",
+        author: "Boris Groysberg et al.",
+        source: "Harvard Business Review",
+        type: "article",
+        url: "https://hbr.org/2018/01/the-leaders-guide-to-corporate-culture",
+        description: "Explore eight distinct culture styles and assess how they manifest in your organization's artifacts and behaviors.",
+        discussionPrompts: [
+          "Which culture styles dominate in your organization?",
+          "How do espoused values align or conflict with observed behaviors?"
+        ]
+      },
+      {
+        title: "Design Justice Network Principles",
+        author: "Design Justice Network",
+        source: "Design Justice Network",
+        type: "article",
+        url: "https://designjustice.org/read-the-principles",
+        description: "Actionable principles for centering marginalized voices and identifying gatekeeping nodes that block access.",
+        discussionPrompts: [
+          "Who is centered and who is marginalized in your organizational processes?",
+          "Where do gatekeeping nodes prevent equitable participation?"
         ]
       }
     ],
     learningPoints: [
-      "Assessing organizational culture",
-      "Understanding cultural dynamics",
-      "Identifying cultural blind spots",
-      "Leading cultural change initiatives"
+      "Mapping value networks to reveal hidden organizational dynamics",
+      "Applying Schein's three levels of culture analysis",
+      "Using intersectionality to identify marginalized flows",
+      "Designing interventions that address systemic inequities"
     ],
-    activityDescription: "Conduct a cultural audit of your organization, mapping visible artifacts, espoused values, and underlying assumptions.",
+    activityDescription: "Create a comprehensive cultural value map combining Allee's value network analysis, Schein's culture diagnostics, and Crenshaw's intersectionality framework to reveal hidden dynamics and design equity-centered interventions.",
     activityPrompts: [
-      "What cultural norms are celebrated in your organization?",
-      "Which voices are centered and which are marginalized?",
-      "How do cultural practices impact different groups?"
+      "Map who exchanges what (info, trust, access, care) - circle flows that never show up on org charts",
+      "Tag each artifact to a culture style and note mismatches between espoused values and observed flows",
+      "Highlight flows tied to marginalized identities and mark gatekeeping nodes that block access"
     ],
     reflectionPrompts: [
-      "What cultural blind spots have you discovered?",
-      "How will you expand your cultural competence?",
-      "What steps will you take to create more inclusive cultures?"
+      "What invisible value exchanges most surprised you?",
+      "Where do cultural styles conflict with equity goals?",
+      "How will you dismantle gatekeeping nodes you've identified?"
     ],
-    starCompassValues: ["Cultural Humility", "Inclusivity", "Respect", "Global Perspective"],
+    starCompassValues: ["Systems Thinking", "Intersectionality", "Value Recognition", "Equity-Centered Design"],
     narrativeContent: [
-      "Module 1.5: Cultural Awareness and Competence examines how culture shapes every aspect of educational leadership. This module builds your capacity to recognize, understand, and work effectively across different cultural contexts while creating inclusive environments.",
+      "Module 1.5: Organizational Culture Assessment Through Value Networks and Intersectionality unveils the hidden dynamics that shape your educational institution. By combining Verna Allee's value network analysis, Edgar Schein's culture diagnostics, and Kimberlé Crenshaw's intersectionality framework, this module equips you to see beyond org charts and mission statements to the actual flows of power, resources, and opportunity in your organization.",
       
-      "Culture operates as the invisible water in which we swim, shaping perceptions, values, and behaviors in ways we rarely consciously recognize. For educational leaders working in increasingly diverse communities, cultural competence becomes not merely an asset but an essential leadership capability. This module develops your ability to see culture's influence, understand its impacts, and lead in ways that honor and leverage cultural diversity.",
+      "Traditional organizational assessments focus on visible structures - reporting lines, departments, committees. But the real work of schools happens through invisible networks of trust, information, influence, and care. Verna Allee's value network analysis provides a revolutionary lens for mapping these intangible exchanges. You'll learn to trace how knowledge flows between teachers, how trust builds or erodes between administrators and staff, how access to resources really gets determined, and where informal mentoring relationships create or limit opportunities.",
       
-      "The module begins by unpacking the concept of culture itself. Moving beyond surface-level definitions focused on food, festivals, and flags, you'll explore culture as a complex system of shared meanings, values, and practices that shape how groups interpret and respond to the world. You'll examine how culture influences communication styles, conflict resolution approaches, views of authority, concepts of time, and definitions of success.",
+      "The power of value network mapping lies in its ability to reveal disconnects between formal structures and actual practice. That curriculum committee that meets monthly but never influences decisions - the value network shows why. The assistant principal who seems to have outsized influence - the trust and information flows explain it. The innovative teachers whose ideas never gain traction - the network reveals the missing connections. By making these invisible dynamics visible, you gain leverage points for meaningful change.",
       
-      "Personal cultural self-awareness forms the foundation for cultural competence. Through structured reflection exercises, you'll examine your own cultural identity, including the privileges and limitations it creates. You'll explore how your cultural background influences your leadership style, decision-making processes, and unconscious expectations of others. This honest self-examination reveals the cultural lens through which you view the world.",
+      "Edgar Schein's three-level culture analysis adds depth to your assessment. At the artifact level, you observe visible behaviors, symbols, and practices - the dress code, the staff meeting format, the celebration rituals. At the espoused values level, you examine what the organization claims to value - equity, excellence, innovation. But it's at the basic assumptions level where real culture lives - the unconscious beliefs about human nature, relationships, and reality that actually drive behavior. This module teaches you to excavate these hidden assumptions that often contradict stated values.",
       
-      "Organizational culture assessment provides tools for understanding the cultural dynamics within your school or district. Using frameworks from anthropology and organizational psychology, you'll learn to identify cultural artifacts (visible symbols and behaviors), espoused values (stated beliefs and goals), and basic assumptions (unconscious, taken-for-granted beliefs). This three-level analysis reveals how culture shapes everything from hiring practices to student discipline approaches.",
+      "The Harvard Business Review's eight culture styles framework provides a practical taxonomy for your analysis. Is your school results-driven or caring? Learning-focused or safety-oriented? Most importantly, you'll identify where multiple culture styles create friction. The principal who values results working with teachers who prioritize caring. The data-driven district mandates meeting relationship-centered school culture. Understanding these style conflicts helps explain why well-intentioned initiatives fail and how to bridge cultural divides.",
       
-      "The module addresses the critical distinction between cultural appreciation and cultural appropriation, helping you navigate the complexities of honoring diverse cultures while avoiding tokenism or superficial multiculturalism. You'll learn to create inclusive spaces that go beyond representation to genuine power-sharing and collaborative decision-making across cultural differences.",
+      "Kimberlé Crenshaw's intersectionality framework transforms how you see organizational culture by centering the experiences of those at the margins. Who thrives in your current culture? Whose voices shape decisions? Whose needs drive priorities? Intersectionality reveals how race, class, gender, language, ability, and other identities combine to create unique experiences of marginalization or privilege within your organization. This isn't about checking diversity boxes - it's about understanding how cultural norms systematically advantage some while creating barriers for others.",
       
-      "Intercultural communication skills receive special attention, as misunderstandings across cultural differences can derail even well-intentioned initiatives. You'll develop competence in high-context versus low-context communication, direct versus indirect feedback styles, and individual versus collective decision-making approaches. These skills enable you to adapt your communication style while maintaining authenticity.",
+      "The Design Justice Network principles operationalize intersectionality for organizational change. You'll learn to identify gatekeeping nodes - those points where access gets restricted, often invisibly. The informal pre-meeting where real decisions happen. The unwritten rules about who gets heard in discussions. The social capital requirements for accessing opportunities. By mapping these gatekeepers onto your value network, you see exactly where and how marginalization occurs.",
       
-      "The module explores specific strategies for leading cultural change initiatives that promote equity and inclusion. You'll learn to identify and interrupt cultural practices that marginalize certain groups, design inclusive policies and procedures, and facilitate difficult conversations about culture, race, and identity. Special attention is given to the resistance that often accompanies cultural change efforts and strategies for building coalitions across difference.",
+      "Combining these three frameworks creates a powerful diagnostic tool. Your value network map reveals who exchanges what. Schein's levels show why these patterns persist. Intersectionality highlights who benefits and who's excluded. Together, they provide a complete picture of your organizational culture - not the one in your mission statement, but the one people actually experience every day.",
       
-      "The cultural audit activity synthesizes module learning into practical application. You'll systematically assess your organization's culture, identifying strengths to build upon and areas requiring transformation. This audit examines whose voices are heard, whose stories are told, whose achievements are celebrated, and whose needs drive decision-making. The resulting action plan provides concrete steps for creating more culturally responsive and inclusive educational environments."
+      "The module's core activity - creating your comprehensive cultural value map - transforms analysis into action. You'll start by mapping tangible exchanges (budgets, resources, formal communications) then add intangible flows (trust, influence, care, recognition). You'll tag each flow with culture styles, noting where espoused values align or conflict with actual practice. Finally, you'll overlay an intersectional analysis, highlighting which identities have access to which value flows and where gatekeeping nodes create barriers.",
+      
+      "This integrated assessment reveals leverage points for systemic change. Instead of surface-level diversity training, you'll see exactly where to intervene to shift value flows toward equity. Rather than generic culture initiatives, you'll identify specific gatekeeping nodes to dismantle. Beyond aspirational statements, you'll have a clear map of how to align actual practices with espoused values. Module 1.5 doesn't just help you understand your culture - it shows you how to transform it."
     ]
   },
 
