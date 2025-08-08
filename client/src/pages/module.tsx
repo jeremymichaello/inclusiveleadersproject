@@ -1045,6 +1045,36 @@ export default function Module() {
                                 that helps leaders navigate different contexts - from the simple to the chaotic.
                               </p>
                             </div>
+                          ) : module.id === '1.4' ? (
+                            // Priya Parker for Module 1.4
+                            <div className="mt-4">
+                              <h5 style={{ 
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                color: '#5D2E0F',
+                                marginBottom: '1rem'
+                              }}>Featured Video: 3 Steps to Transform Gatherings</h5>
+                              <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                                <iframe
+                                  src="https://www.youtube.com/embed/d0K_sJcbWAI"
+                                  title="Priya Parker: 3 Steps to Turn Everyday Get-Togethers into Transformative Gatherings"
+                                  className="w-full h-full"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                  allowFullScreen
+                                />
+                              </div>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '0.9rem',
+                                fontStyle: 'italic',
+                                marginTop: '0.75rem'
+                              }}>
+                                Priya Parker reveals how to turn routine meetings and gatherings into transformative experiences 
+                                through specific purpose, generous authority, and meaningful connection.
+                              </p>
+                            </div>
                           ) : (
                             // Generic for other modules
                             <div className="mt-4">

@@ -9,6 +9,7 @@ interface EducatorSpotlightModalProps {
 export default function EducatorSpotlightModal({ moduleId, onClose }: EducatorSpotlightModalProps) {
   const moduleContent = getModuleContentData(moduleId);
   const educator = moduleContent?.educator;
+  const professional = moduleContent?.professional;
 
   if (!educator) {
     return null;
@@ -249,7 +250,7 @@ export default function EducatorSpotlightModal({ moduleId, onClose }: EducatorSp
             </div>
           )}
 
-          {/* Video Link if available */}
+          {/* Educator Video Link if available */}
           {educator.videoUrl && (
             <div className="mb-6 p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
               <h4 className="flex items-center justify-center gap-2 mb-3" style={{
@@ -259,7 +260,7 @@ export default function EducatorSpotlightModal({ moduleId, onClose }: EducatorSp
                 fontFamily: 'Playfair Display, serif'
               }}>
                 <PlayCircle className="h-5 w-5" />
-                Featured Video Presentation
+                Educator Video Presentation
               </h4>
               <a 
                 href={educator.videoUrl}
@@ -277,9 +278,90 @@ export default function EducatorSpotlightModal({ moduleId, onClose }: EducatorSp
                   boxShadow: '0 2px 8px rgba(139, 69, 19, 0.3)'
                 }}
               >
-                Watch Video Presentation
+                Watch {educator.name}'s Presentation
               </a>
             </div>
+          )}
+
+          {/* Professional Content Section */}
+          {professional && (
+            <>
+              {/* Professional Header */}
+              <div className="mb-6 p-6 rounded-lg" style={{ 
+                backgroundColor: 'rgba(139, 69, 19, 0.08)',
+                border: '2px solid rgba(139, 69, 19, 0.3)'
+              }}>
+                <h3 className="text-center mb-4" style={{
+                  fontFamily: 'Playfair Display, serif',
+                  fontSize: '1.75rem',
+                  fontWeight: 700,
+                  color: '#5D2E0F'
+                }}>
+                  Featured Expert: {professional.name}
+                </h3>
+                
+                <p className="text-center mb-2" style={{
+                  fontFamily: 'serif',
+                  fontSize: '1.1rem',
+                  color: '#8B4513',
+                  fontStyle: 'italic'
+                }}>
+                  {professional.title}
+                </p>
+                
+                <p className="text-center mb-4" style={{
+                  fontFamily: 'serif',
+                  fontSize: '1rem',
+                  color: '#8B4513',
+                  fontWeight: 600
+                }}>
+                  Expertise: {professional.expertise}
+                </p>
+                
+                <p style={{
+                  fontFamily: 'serif',
+                  fontSize: '0.95rem',
+                  color: '#5D2E0F',
+                  lineHeight: '1.7',
+                  textAlign: 'center'
+                }}>
+                  {professional.description}
+                </p>
+              </div>
+
+              {/* Professional Video */}
+              {professional.videoUrl && (
+                <div className="mb-6 p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)' }}>
+                  <h4 className="flex items-center justify-center gap-2 mb-3" style={{
+                    fontSize: '1.25rem',
+                    fontWeight: 'bold',
+                    color: '#8B4513',
+                    fontFamily: 'Playfair Display, serif'
+                  }}>
+                    <PlayCircle className="h-5 w-5" />
+                    Expert Video: {professional.videoTitle || 'Featured Presentation'}
+                  </h4>
+                  <a 
+                    href={professional.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block px-6 py-3 rounded-lg transition-all hover:scale-105"
+                    style={{
+                      backgroundColor: '#5D2E0F',
+                      color: '#FFF8E6',
+                      fontFamily: 'Playfair Display, serif',
+                      fontSize: '1rem',
+                      fontWeight: 600,
+                      textDecoration: 'none',
+                      border: '2px solid #8B4513',
+                      boxShadow: '0 2px 8px rgba(93, 46, 15, 0.3)'
+                    }}
+                  >
+                    Watch {professional.name}'s TED Talk
+                  </a>
+                </div>
+              )}
+            </>
           )}
 
         </div>
