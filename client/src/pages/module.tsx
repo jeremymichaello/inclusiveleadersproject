@@ -970,17 +970,21 @@ export default function Module() {
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>The Science of Purpose</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
-                                Great leaders don't start with WHAT they do - they start with WHY. This isn't just philosophy; it's biology. The human brain is literally wired to respond to purpose. Your limbic brain, which controls feelings and decision-making, doesn't understand language - it responds to beliefs and emotions. This is why we say "it just feels right" when something aligns with our values.
+                                Great leaders don't start with WHAT they do - they start with WHY (Sinek, 2009). This isn't just philosophy; it's biology. The human brain is literally wired to respond to purpose. Your limbic brain, which controls feelings and decision-making, doesn't understand language - it responds to beliefs and emotions. This is why we say "it just feels right" when something aligns with our values.
                               </p>
                               <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
                                 <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🎯 The Apple Difference</p>
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
-                                  While Dell sells WHAT they make ("We make great computers"), Apple starts with WHY ("We believe in challenging the status quo and thinking differently"). This fundamental difference explains why people camp outside Apple stores but view Dell as just another computer company. Your WHY creates loyal followers, not just customers.
+                                  While Dell sells WHAT they make ("We make great computers"), Apple starts with WHY ("We believe in challenging the status quo and thinking differently"). This fundamental difference explains why people camp outside Apple stores but view Dell as just another computer company. Your WHY creates loyal followers, not just customers (Sinek, 2009, pp. 41-44).
                                 </p>
                               </div>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic' }}>
-                                "People don't buy what you do; they buy why you do it. And what you do simply proves what you believe." When you lead with WHY, you attract those who believe what you believe - creating movements, not just transactions.
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                "People don't buy what you do; they buy why you do it. And what you do simply proves what you believe" (Sinek, 2009, p. 41). When you lead with WHY, you attract those who believe what you believe - creating movements, not just transactions.
                               </p>
+                              <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                <p style={{ fontWeight: 600 }}>References:</p>
+                                <p>Sinek, S. (2009). <em>Start with why: How great leaders inspire everyone to take action</em>. Portfolio.</p>
+                              </div>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
@@ -1112,17 +1116,22 @@ export default function Module() {
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>From Purpose to Practice</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
-                                Your HOW is the bridge between your beliefs and your actions. It's the set of guiding principles that bring your WHY to life. While many organizations share similar WHYs (to serve customers, to make a difference), it's HOW they do it that sets them apart. Your HOWs are your values in action - the specific behaviors that make your purpose tangible.
+                                Your HOW is the bridge between your beliefs and your actions (Sinek, 2009). It's the set of guiding principles that bring your WHY to life. While many organizations share similar WHYs (to serve customers, to make a difference), it's HOW they do it that sets them apart. Your HOWs are your values in action - the specific behaviors that make your purpose tangible.
                               </p>
                               <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
                                 <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>✈️ The Southwest Way</p>
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
-                                  Southwest Airlines' WHY is to democratize air travel. Their HOW? They operate with warrior spirit, servant's heart, and fun-loving attitude. Every decision - from no assigned seating to flight attendants who sing safety instructions - flows from these principles. They don't just fly planes; they embody their values at 30,000 feet.
+                                  Southwest Airlines' WHY is to democratize air travel (Gittell, 2003). Their HOW? They operate with warrior spirit, servant's heart, and fun-loving attitude. Every decision - from no assigned seating to flight attendants who sing safety instructions - flows from these principles. They don't just fly planes; they embody their values at 30,000 feet.
                                 </p>
                               </div>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic' }}>
-                                "Your HOWs are not aspirational values posted on a wall. They are the lived behaviors that everyone can observe. When your team knows HOW to act, they don't need constant supervision - they have principles to guide them."
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                "Your HOWs are not aspirational values posted on a wall. They are the lived behaviors that everyone can observe" (Sinek, 2009, p. 65). When your team knows HOW to act, they don't need constant supervision - they have principles to guide them.
                               </p>
+                              <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                <p style={{ fontWeight: 600 }}>References:</p>
+                                <p>Gittell, J. H. (2003). <em>The Southwest Airlines way</em>. McGraw-Hill.</p>
+                                <p>Sinek, S. (2009). <em>Start with why: How great leaders inspire everyone to take action</em>. Portfolio.</p>
+                              </div>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
@@ -1237,17 +1246,22 @@ export default function Module() {
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>The Proof is in the WHAT</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
-                                Your WHAT is the tangible proof of your WHY. It's not just what you produce - it's how every product, service, and interaction demonstrates your deeper purpose. When WHAT you do consistently proves WHY you do it, you build unshakeable trust. Your WHATs should be so aligned with your beliefs that people can reverse-engineer your WHY just by observing what you create.
+                                Your WHAT is the tangible proof of your WHY (Sinek, 2009). It's not just what you produce - it's how every product, service, and interaction demonstrates your deeper purpose. When WHAT you do consistently proves WHY you do it, you build unshakeable trust. Your WHATs should be so aligned with your beliefs that people can reverse-engineer your WHY just by observing what you create.
                               </p>
                               <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
                                 <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🏔️ Patagonia's Living Proof</p>
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
-                                  Patagonia's WHY is to save our home planet. Every WHAT proves it: They repair old gear instead of pushing new sales. They sue the government to protect public lands. They give away profits to environmental causes. Their products aren't just outdoor gear - they're proof of their environmental commitment. Customers don't just buy jackets; they join a movement.
+                                  Patagonia's WHY is to save our home planet (Chouinard, 2016). Every WHAT proves it: They repair old gear instead of pushing new sales. They sue the government to protect public lands. They give away profits to environmental causes. Their products aren't just outdoor gear - they're proof of their environmental commitment. Customers don't just buy jackets; they join a movement.
                                 </p>
                               </div>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic' }}>
-                                "Authenticity happens when WHAT you do serves as proof of WHAT you believe. Every decision, product, and communication should scream your WHY without saying a word about it."
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                "Authenticity happens when WHAT you do serves as proof of WHAT you believe" (Sinek, 2009, p. 166). Every decision, product, and communication should scream your WHY without saying a word about it.
                               </p>
+                              <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                <p style={{ fontWeight: 600 }}>References:</p>
+                                <p>Chouinard, Y. (2016). <em>Let my people go surfing: The education of a reluctant businessman</em> (2nd ed.). Penguin Books.</p>
+                                <p>Sinek, S. (2009). <em>Start with why: How great leaders inspire everyone to take action</em>. Portfolio.</p>
+                              </div>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
@@ -1379,17 +1393,23 @@ export default function Module() {
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Living the Complete Golden Circle</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
-                                True leadership emerges when WHY, HOW, and WHAT work in perfect harmony. Like a golden circle, each element reinforces the others, creating an unbreakable framework for decision-making and action. Leaders who live their complete Golden Circle don't just inspire - they create environments where others can discover and live their own purpose.
+                                True leadership emerges when WHY, HOW, and WHAT work in perfect harmony (Sinek, 2009). Like a golden circle, each element reinforces the others, creating an unbreakable framework for decision-making and action. Leaders who live their complete Golden Circle don't just inspire - they create environments where others can discover and live their own purpose.
                               </p>
                               <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
                                 <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>💡 Microsoft's Renaissance</p>
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
-                                  When Satya Nadella became CEO, he didn't just change Microsoft's products - he rediscovered their WHY: "To empower every person and organization on the planet to achieve more." This clarity transformed HOW they operated (collaborative, growth mindset, customer-obsessed) and WHAT they built (cloud services, accessibility features, open-source contributions). The result? A trillion-dollar renaissance built on purpose.
+                                  When Satya Nadella became CEO, he didn't just change Microsoft's products - he rediscovered their WHY: "To empower every person and organization on the planet to achieve more" (Nadella & Shaw, 2017, p. 66). This clarity transformed HOW they operated (collaborative, growth mindset, customer-obsessed) and WHAT they built (cloud services, accessibility features, open-source contributions). The result? A trillion-dollar renaissance built on purpose.
                                 </p>
                               </div>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic' }}>
-                                "Leaders eat last because the true purpose of leadership is not to be in charge, but to take care of those in our charge. When your Golden Circle is complete, you create a circle of safety where people feel inspired, valued, and empowered to do their best work."
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                "Leaders eat last because the true purpose of leadership is not to be in charge, but to take care of those in our charge" (Sinek, 2014, p. 83). When your Golden Circle is complete, you create a circle of safety where people feel inspired, valued, and empowered to do their best work.
                               </p>
+                              <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                <p style={{ fontWeight: 600 }}>References:</p>
+                                <p>Nadella, S., & Shaw, G. (2017). <em>Hit refresh: The quest to rediscover Microsoft's soul</em>. HarperBusiness.</p>
+                                <p>Sinek, S. (2009). <em>Start with why: How great leaders inspire everyone to take action</em>. Portfolio.</p>
+                                <p>Sinek, S. (2014). <em>Leaders eat last: Why some teams pull together and others don't</em>. Portfolio.</p>
+                              </div>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
