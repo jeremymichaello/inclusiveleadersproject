@@ -27,7 +27,7 @@ export default function EducatorSpotlightCard({ educator, moduleId }: EducatorSp
       <CardHeader>
         <CardTitle className="font-serif text-2xl gradient-text flex items-center gap-2">
           <User className="h-5 w-5" />
-          Educator Spotlight {currentPage === 0 ? "- Part 1" : "- Part 2"}
+          Educator Spotlight
         </CardTitle>
       </CardHeader>
       
