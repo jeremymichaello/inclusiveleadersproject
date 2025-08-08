@@ -1451,9 +1451,11 @@ export default function Module() {
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>"Your HOWs are your values or principles that guide HOW to bring your cause to life. How do your HOWs differentiate you from others with a similar WHY?"</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? '"Good practice is only appropriate in complicated contexts. In complex contexts, good practice can prevent you from seeing emergent opportunities. How do you balance expertise with openness to emergence?"' : '"Your HOWs are your values or principles that guide HOW to bring your cause to life. How do your HOWs differentiate you from others with a similar WHY?"'}
+                              </p>
                               <textarea 
-                                placeholder={selectedTeam ? "Share your team's reflection on this question..." : "Write your reflection here..."}
+                                placeholder={selectedTeam ? (module.id === '1.3' ? "Reflect on balancing expertise with emergence in your team's context..." : "Share your team's reflection on this question...") : (module.id === '1.3' ? "Reflect on balancing expertise with emergence..." : "Write your reflection here...")}
                                 className="w-full p-3 rounded-lg"
                                 rows={3}
                                 value={teamContributions['how-reflection'] || ''}
