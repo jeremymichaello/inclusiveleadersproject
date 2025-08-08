@@ -43,7 +43,7 @@ export default function Module() {
   // Public access enabled - no authentication required
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [startTime] = useState(Date.now());
+  // Time tracking removed per user request
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   // Authentication modal removed
@@ -156,24 +156,20 @@ export default function Module() {
   const handleComplete = () => {
     if (!moduleId) return;
     
-    const timeSpent = Math.round((Date.now() - startTime) / 60000); // Convert to minutes
-    
     updateProgressMutation.mutate({
       moduleId,
       completed: true,
-      timeSpent,
+      timeSpent: 0,
     });
   };
 
   const handleSaveProgress = (data?: any) => {
     if (!moduleId) return;
     
-    const timeSpent = Math.round((Date.now() - startTime) / 60000);
-    
     updateProgressMutation.mutate({
       moduleId,
       completed: false,
-      timeSpent,
+      timeSpent: 0,
       data,
     });
   };
@@ -610,16 +606,6 @@ export default function Module() {
                           }}>{module?.description}</p>
                           
                           <div className="flex justify-center gap-8 flex-wrap">
-                            <div className="text-center">
-                              <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '1rem' }}>Duration: </span>
-                              <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, fontSize: '1rem' }}>{module?.estimatedDuration || 60} min</span>
-                            </div>
-                            {currentProgress?.timeSpent && (
-                              <div className="text-center">
-                                <span style={{ fontFamily: 'serif', color: '#8B4513', fontSize: '1rem' }}>Time spent: </span>
-                                <span style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, fontSize: '1rem' }}>{currentProgress.timeSpent} min</span>
-                              </div>
-                            )}
                             {isCompleted && (
                               <div className="flex items-center gap-2">
                                 <CheckCircle className="h-5 w-5" style={{ color: '#2ECC40' }} />
@@ -904,18 +890,6 @@ export default function Module() {
                           {module?.description}
                         </div>
                         
-                        <div className="space-y-4">
-                          <div className="flex justify-between" style={{ fontSize: '1rem', color: '#8B4513' }}>
-                            <span style={{ fontWeight: 600 }}>Duration:</span>
-                            <span>{module?.estimatedDuration || 60} minutes</span>
-                          </div>
-                          {currentProgress?.timeSpent && (
-                            <div className="flex justify-between" style={{ fontSize: '1rem', color: '#8B4513' }}>
-                              <span style={{ fontWeight: 600 }}>Time spent:</span>
-                              <span>{currentProgress.timeSpent} minutes</span>
-                            </div>
-                          )}
-                        </div>
                         
                         <div className="p-6 rounded-lg"
                              style={{
@@ -1607,9 +1581,9 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: Elevator Pitch</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Create a 60-second pitch for your initiative that starts with WHY. Practice with your team and refine based on feedback.</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Create an elevator pitch for your initiative that starts with WHY. Practice with your team and refine based on feedback.</p>
                               <textarea 
-                                placeholder={selectedTeam ? "Write your team's 60-second pitch starting with WHY..." : "Write your elevator pitch..."}
+                                placeholder={selectedTeam ? "Write your team's elevator pitch starting with WHY..." : "Write your elevator pitch..."}
                                 className="w-full p-3 rounded-lg"
                                 rows={4}
                                 value={teamContributions['application-pitch'] || ''}
