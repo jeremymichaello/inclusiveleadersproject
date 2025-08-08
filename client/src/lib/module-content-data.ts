@@ -285,7 +285,7 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       school: "Gephardt Institute for Civic and Community Engagement, Washington University in St. Louis",
       bio: "Art McCoy leads the Gephardt Institute's efforts to deepen civic engagement and strengthen community partnerships. With extensive experience in educational leadership and community transformation, he brings unique insights into creating gatherings that build authentic connections and drive meaningful change.",
       videoUrl: "https://youtu.be/tNNUQHdAyrc",
-      imageUrl: "@assets/download_1754677203085.jpg",
+      imageUrl: "/assets/download_1754677203085.jpg",
       imageCitation: "Washington University in St. Louis",
       relevance: "Art McCoy's leadership in civic engagement and community building exemplifies how intentional gatherings can transform educational communities. His work at the Gephardt Institute demonstrates the power of purposeful connections to drive social change and educational excellence."
     },
