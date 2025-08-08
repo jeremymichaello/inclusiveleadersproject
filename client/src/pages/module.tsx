@@ -1179,7 +1179,7 @@ export default function Module() {
                                      '1. What is your current leadership context?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "Share your team's morning motivations..." : "What motivates you each morning..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe a simple challenge with clear best practices..." : "Share your team's morning motivations...") : (module.id === '1.3' ? "Describe a simple challenge..." : "What motivates you each morning...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-morning'] || ''}
@@ -1197,10 +1197,11 @@ export default function Module() {
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
                                     {module.id === '1.1' ? '2. What impact do you want to have on the world?' :
                                      module.id === '1.2' ? '2. What values emerged from that experience?' :
+                                     module.id === '1.3' ? '2. What best practice applies to this situation?' :
                                      '2. What challenges are you facing?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "Describe your team's desired impact..." : "What impact do you want to create..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Explain the best practice for this situation..." : "Describe your team's desired impact...") : (module.id === '1.3' ? "Explain the best practice..." : "What impact do you want to create...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-impact'] || ''}
@@ -1218,10 +1219,11 @@ export default function Module() {
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
                                     {module.id === '1.1' ? '3. What do you believe that others might not?' :
                                      module.id === '1.2' ? '3. How do those values guide your leadership today?' :
+                                     module.id === '1.3' ? '3. How can you implement this best practice effectively?' :
                                      '3. What opportunities do you see?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "Share your team's unique beliefs..." : "What unique beliefs do you hold..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "How will your team implement this best practice..." : "Share your team's unique beliefs...") : (module.id === '1.3' ? "How will you implement this..." : "What unique beliefs do you hold...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-beliefs'] || ''}
@@ -1257,7 +1259,7 @@ export default function Module() {
                                  'Work together to identify key insights and learnings from this phase.'}
                               </p>
                               <textarea 
-                                placeholder={selectedTeam ? "Share your team's WHY stories and common themes..." : "Write your WHY story here..."}
+                                placeholder={selectedTeam ? (module.id === '1.3' ? "List and classify your team's challenges by Cynefin domain..." : "Share your team's WHY stories and common themes...") : (module.id === '1.3' ? "List and classify challenges..." : "Write your WHY story here...")}
                                 className="w-full p-3 rounded-lg"
                                 rows={4}
                                 value={teamContributions['why-stories'] || ''}
@@ -1275,7 +1277,7 @@ export default function Module() {
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? '"In complicated contexts, the key is finding the right expertise and creating space for analysis before action. What expertise do you need to cultivate?"' : 
+                                {module.id === '1.3' ? '"In the Simple domain, best practices are clear and proven. The key is recognizing when a situation truly is simple versus when it appears simple but hides complexity."' : 
                                  '"Great leaders don\'t talk about what they do or how they do it. They talk about WHY they do it. How can your WHY inspire others to action?"'}
                               </p>
                               <textarea 
@@ -1383,7 +1385,7 @@ export default function Module() {
                                     {module.id === '1.3' ? 'Challenge requiring expertise:' : 'Our Top 3 Guiding Principles:'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "List your team's 3 core principles (e.g., 'We always put people first', 'We embrace transparency', 'We innovate with purpose')..." : "List your 3 core principles..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe the complicated challenge requiring expert analysis..." : "List your team's 3 core principles (e.g., 'We always put people first', 'We embrace transparency', 'We innovate with purpose')...") : (module.id === '1.3' ? "Describe the complicated challenge..." : "List your 3 core principles...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={4}
                                     value={teamContributions['how-principles'] || ''}
@@ -1402,7 +1404,7 @@ export default function Module() {
                                     {module.id === '1.3' ? 'Experts needed for this challenge:' : 'Our Decision-Making Framework:'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "Describe how your team makes decisions aligned with your WHY..." : "How do you make decisions that align with your WHY..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List the experts or expertise needed to analyze this challenge..." : "Describe how your team makes decisions aligned with your WHY...") : (module.id === '1.3' ? "List the experts needed..." : "How do you make decisions that align with your WHY...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['how-decisions'] || ''}
@@ -1432,7 +1434,7 @@ export default function Module() {
                                 {module.id === '1.3' ? 'Share examples of complicated problems you\'ve solved using expert knowledge. What expertise was crucial?' : 'Share specific examples of when you\'ve lived these principles. Discuss challenges and successes.'}
                               </p>
                               <textarea 
-                                placeholder={selectedTeam ? "Document your team's examples of living your principles..." : "Share examples of living your principles..."}
+                                placeholder={selectedTeam ? (module.id === '1.3' ? "Share your team's examples of solving complicated problems with expertise..." : "Document your team's examples of living your principles...") : (module.id === '1.3' ? "Share examples of expert problem-solving..." : "Share examples of living your principles...")}
                                 className="w-full p-3 rounded-lg"
                                 rows={4}
                                 value={teamContributions['how-examples'] || ''}
@@ -1549,7 +1551,7 @@ export default function Module() {
                                     {module.id === '1.3' ? 'Complex challenge to explore:' : 'Our Products/Services (WHAT we offer):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "List your team's tangible offerings that embody your WHY..." : "List your tangible offerings..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe the complex challenge your team wants to explore..." : "List your team's tangible offerings that embody your WHY...") : (module.id === '1.3' ? "Describe a complex challenge..." : "List your tangible offerings...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['what-offerings'] || ''}
@@ -1568,7 +1570,7 @@ export default function Module() {
                                     {module.id === '1.3' ? 'Experiment design (probe first):' : 'Our Measurable Results (Proof of our WHY):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "Describe measurable outcomes that prove your team is living its WHY..." : "Describe your measurable outcomes..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Design a safe-to-fail experiment to probe this complex challenge..." : "Describe measurable outcomes that prove your team is living its WHY...") : (module.id === '1.3' ? "Design a safe-to-fail experiment..." : "Describe your measurable outcomes...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['what-results'] || ''}
@@ -1587,7 +1589,7 @@ export default function Module() {
                                     {module.id === '1.3' ? 'Patterns emerging from experiments:' : 'Our Success Stories (WHAT in action):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "Share specific examples where your WHAT proved your WHY..." : "Share your success stories..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Identify patterns emerging from your team's experiments..." : "Share specific examples where your WHAT proved your WHY...") : (module.id === '1.3' ? "Identify emerging patterns..." : "Share your success stories...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['what-stories'] || ''}
@@ -1617,7 +1619,7 @@ export default function Module() {
                                 {module.id === '1.3' ? 'As a team, identify patterns emerging from your experiments in complex situations. What insights are emerging?' : 'As a team, evaluate: Does every WHAT clearly connect back to your WHY through your HOW?'}
                               </p>
                               <textarea 
-                                placeholder={selectedTeam ? "Document how each WHAT connects to your WHY and HOW..." : "Explain the connections..."}
+                                placeholder={selectedTeam ? (module.id === '1.3' ? "Document patterns your team has identified from complex experiments..." : "Document how each WHAT connects to your WHY and HOW...") : (module.id === '1.3' ? "Document identified patterns..." : "Explain the connections...")}
                                 className="w-full p-3 rounded-lg"
                                 rows={4}
                                 value={teamContributions['what-alignment'] || ''}
@@ -1737,7 +1739,7 @@ export default function Module() {
                                     {module.id === '1.3' ? 'Crisis situation identified:' : 'Our WHY Statement (one clear sentence):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "Write your team's complete WHY statement..." : "Write your WHY statement..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe the crisis situation your team faces..." : "Write your team's complete WHY statement...") : (module.id === '1.3' ? "Describe the crisis situation..." : "Write your WHY statement...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={2}
                                     value={teamContributions['integration-why'] || ''}
@@ -1756,7 +1758,7 @@ export default function Module() {
                                     {module.id === '1.3' ? 'Immediate actions to establish order:' : 'Our HOW Principles (3-5 key principles):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "List your team's HOW principles..." : "List your HOW principles..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List immediate actions to establish order in the crisis..." : "List your team's HOW principles...") : (module.id === '1.3' ? "List immediate actions..." : "List your HOW principles...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['integration-how'] || ''}
@@ -1775,7 +1777,7 @@ export default function Module() {
                                     {module.id === '1.3' ? 'Transition plan to move from chaos:' : 'Our WHAT Results (tangible proof):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "List your team's WHAT results..." : "List your WHAT results..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe your team's plan to transition from chaos..." : "List your team's WHAT results...") : (module.id === '1.3' ? "Describe transition plan..." : "List your WHAT results...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['integration-what'] || ''}
@@ -1805,7 +1807,7 @@ export default function Module() {
                                 {module.id === '1.3' ? 'Practice crisis response with your team. How quickly can you establish order and stabilize the situation?' : 'Review with your team: Is there perfect alignment between all three levels? Where might there be gaps?'}
                               </p>
                               <textarea 
-                                placeholder={selectedTeam ? "Document your team's consistency analysis and improvement areas..." : "Analyze your consistency..."}
+                                placeholder={selectedTeam ? (module.id === '1.3' ? "Practice your team's crisis response protocols..." : "Document your team's consistency analysis and improvement areas...") : (module.id === '1.3' ? "Practice crisis response..." : "Analyze your consistency...")}
                                 className="w-full p-3 rounded-lg"
                                 rows={4}
                                 value={teamContributions['integration-consistency'] || ''}
@@ -1890,13 +1892,19 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Real-World Application</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Design a real initiative or project using the Golden Circle framework:</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Core Activity: Cynefin Framework Application' : 'Core Activity: Real-World Application'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Apply the complete Cynefin Framework to analyze your leadership context:' : 'Design a real initiative or project using the Golden Circle framework:'}
+                              </p>
                               <div className="space-y-3">
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Initiative/Project Name:</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Leadership context to analyze:' : 'Our Initiative/Project Name:'}
+                                  </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "Name your team's initiative..." : "Name your initiative..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe your team's current leadership context..." : "Name your team's initiative...") : (module.id === '1.3' ? "Describe your leadership context..." : "Name your initiative...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={2}
                                     value={teamContributions['application-name'] || ''}
@@ -1911,9 +1919,11 @@ export default function Module() {
                                   />
                                 </div>
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>WHY we're doing this (Purpose):</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Simple/Clear challenges (best practices):' : 'WHY we\'re doing this (Purpose):'}
+                                  </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "Explain your team's WHY for this initiative..." : "Explain your WHY..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List simple/clear challenges with known best practices..." : "Explain your team's WHY for this initiative...") : (module.id === '1.3' ? "List simple challenges..." : "Explain your WHY...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['application-why'] || ''}
@@ -1928,9 +1938,11 @@ export default function Module() {
                                   />
                                 </div>
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>HOW we'll achieve it (Process):</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Complicated challenges (expert analysis needed):' : 'HOW we\'ll achieve it (Process):'}
+                                  </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "Describe your team's HOW approach..." : "Describe your HOW..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List complicated challenges requiring expert analysis..." : "Describe your team's HOW approach...") : (module.id === '1.3' ? "List complicated challenges..." : "Describe your HOW...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['application-how'] || ''}
@@ -1945,9 +1957,11 @@ export default function Module() {
                                   />
                                 </div>
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>WHAT we'll deliver (Results):</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Complex/Chaotic challenges (emerging patterns):' : 'WHAT we\'ll deliver (Results):'}
+                                  </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? "List your team's deliverables..." : "List your deliverables..."}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Identify complex/chaotic challenges with emerging patterns..." : "List your team's deliverables...") : (module.id === '1.3' ? "Identify complex/chaotic challenges..." : "List your deliverables...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['application-what'] || ''}
@@ -1970,10 +1984,14 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: Elevator Pitch</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Create an elevator pitch for your initiative that starts with WHY. Practice with your team and refine based on feedback.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
+                                {module.id === '1.3' ? 'Collaborative Exercise: Domain Assessment' : 'Collaborative Exercise: Elevator Pitch'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'With your team, assess which Cynefin domains your current challenges fall into and discuss appropriate response strategies.' : 'Create an elevator pitch for your initiative that starts with WHY. Practice with your team and refine based on feedback.'}
+                              </p>
                               <textarea 
-                                placeholder={selectedTeam ? "Write your team's elevator pitch starting with WHY..." : "Write your elevator pitch..."}
+                                placeholder={selectedTeam ? (module.id === '1.3' ? "Document your team's domain assessment and response strategies..." : "Write your team's elevator pitch starting with WHY...") : (module.id === '1.3' ? "Document your domain assessment..." : "Write your elevator pitch...")}
                                 className="w-full p-3 rounded-lg"
                                 rows={4}
                                 value={teamContributions['application-pitch'] || ''}
@@ -1989,10 +2007,14 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Final Challenge: Inspire Action</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>How will you use the Golden Circle to inspire your team, organization, or community? Document your action plan:</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
+                                {module.id === '1.3' ? 'Final Challenge: Context-Aware Leadership' : 'Final Challenge: Inspire Action'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'How will you adapt your leadership approach based on the Cynefin domain? Create your action plan for navigating different contexts:' : 'How will you use the Golden Circle to inspire your team, organization, or community? Document your action plan:'}
+                              </p>
                               <textarea 
-                                placeholder={selectedTeam ? "Describe your team's plan to inspire others through the Golden Circle..." : "Describe your inspiration plan..."}
+                                placeholder={selectedTeam ? (module.id === '1.3' ? "Describe your team's plan for context-aware leadership using Cynefin..." : "Describe your team's plan to inspire others through the Golden Circle...") : (module.id === '1.3' ? "Describe your context-aware leadership plan..." : "Describe your inspiration plan...")}
                                 className="w-full p-3 rounded-lg"
                                 rows={4}
                                 value={teamContributions['application-inspire'] || ''}
@@ -2009,9 +2031,11 @@ export default function Module() {
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>"People don't buy WHAT you do, they buy WHY you do it. The goal is not to do business with everybody who needs what you have. The goal is to do business with people who believe what you believe."</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? '"Best practice is, by definition, past practice. The Cynefin framework teaches us that what is appropriate depends on context - simple contexts require best practice, complicated contexts require good practice, complex contexts require emergent practice."' : '"People don\'t buy WHAT you do, they buy WHY you do it. The goal is not to do business with everybody who needs what you have. The goal is to do business with people who believe what you believe."'}
+                              </p>
                               <textarea 
-                                placeholder={selectedTeam ? "Share your team's reflection on this question..." : "Write your reflection here..."}
+                                placeholder={selectedTeam ? (module.id === '1.3' ? "Share your team's reflection on context-aware leadership..." : "Share your team's reflection on this question...") : (module.id === '1.3' ? "Reflect on context-aware leadership..." : "Write your reflection here...")}
                                 className="w-full p-3 rounded-lg"
                                 rows={3}
                                 value={teamContributions['application-reflection'] || ''}
