@@ -61,7 +61,7 @@ export default function Team() {
 
   if (teams.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-900">
+      <div className="min-h-screen bg-gray-900 overflow-auto custom-vertical-scrollbar">
         <div className="container mx-auto px-4 py-8">
           <div className="flex items-center gap-4 mb-8">
             <Link href="/">
@@ -92,7 +92,7 @@ export default function Team() {
   const currentTeam = teams[0];
 
   return (
-    <div className="min-h-screen bg-gray-900">
+    <div className="min-h-screen bg-gray-900 overflow-auto custom-vertical-scrollbar">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -203,28 +203,28 @@ export default function Team() {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="discussions" className="space-y-6">
+          <TabsContent value="discussions" className="space-y-6 max-h-[60vh] overflow-y-auto custom-vertical-scrollbar p-2">
             <TeamDiscussions 
               moduleId="team-general" 
               teamId={currentTeam.id} 
             />
           </TabsContent>
 
-          <TabsContent value="polls" className="space-y-6">
+          <TabsContent value="polls" className="space-y-6 max-h-[60vh] overflow-y-auto custom-vertical-scrollbar p-2">
             <TeamPolls 
               moduleId="team-general" 
               teamId={currentTeam.id} 
             />
           </TabsContent>
 
-          <TabsContent value="recognition" className="space-y-6">
+          <TabsContent value="recognition" className="space-y-6 max-h-[60vh] overflow-y-auto custom-vertical-scrollbar p-2">
             <PeerRecognition 
               teamId={currentTeam.id} 
               moduleId="team-general" 
             />
           </TabsContent>
 
-          <TabsContent value="members" className="space-y-6">
+          <TabsContent value="members" className="space-y-6 max-h-[60vh] overflow-y-auto custom-vertical-scrollbar p-2">
             <Card className="bg-gray-800/50 border-gray-700">
               <CardHeader>
                 <CardTitle className="text-orange-400 flex items-center gap-2">
@@ -236,7 +236,7 @@ export default function Team() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid gap-4">
+                <div className="grid gap-4 max-h-[50vh] overflow-y-auto custom-vertical-scrollbar pr-2">
                   {teamMembers.map((member: any) => (
                     <div key={member.id} className="flex items-center gap-3 p-3 bg-gray-700/30 rounded-lg">
                       <div className="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center">

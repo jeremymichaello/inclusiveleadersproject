@@ -504,7 +504,7 @@ export default function Module() {
       </div>
       
       {/* Main Content */}
-      <div className="flex-1 overflow-auto">
+      <div className="flex-1 overflow-auto custom-vertical-scrollbar">
         {/* Horizontal Module Sections Container */}
       <div 
         ref={containerRef}
@@ -552,7 +552,7 @@ export default function Module() {
               >
                 {/* Section Card */}
                 <div
-                  className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
+                  className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto custom-vertical-scrollbar"
                   style={{
                     backgroundColor: 'rgba(255, 248, 230, 0.95)',
                     border: '3px solid #8B4513',

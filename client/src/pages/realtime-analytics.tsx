@@ -341,7 +341,7 @@ const RealTimeAnalytics = memo(() => {
   }
 
   return (
-    <div className="relative min-h-screen overflow-auto bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+    <div className="relative min-h-screen overflow-auto custom-vertical-scrollbar bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
         <div className="max-w-7xl mx-auto">
@@ -490,7 +490,7 @@ const RealTimeAnalytics = memo(() => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-3 max-h-64 overflow-y-auto">
+                    <div className="space-y-3 max-h-64 overflow-y-auto custom-vertical-scrollbar">
                       {mockLiveActivities.map((activity) => (
                         <div key={activity.id} className="flex items-start gap-3 p-3 bg-gray-700/30 rounded-lg">
                           {getActivityIcon(activity.type)}

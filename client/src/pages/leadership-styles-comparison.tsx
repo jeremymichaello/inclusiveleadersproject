@@ -201,7 +201,7 @@ export default function LeadershipStylesComparison() {
   ];
 
   return (
-    <div className="relative min-h-screen overflow-auto">
+    <div className="relative min-h-screen overflow-auto custom-vertical-scrollbar">
       <Starfield />
       
       {/* Header */}

@@ -341,7 +341,7 @@ export default function Dashboard() {
       {/* Leadership Assessment Modal */}
       {isAssessmentOpen && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
-          <div className="bg-slate-900 rounded-lg w-full max-w-3xl max-h-[95vh] overflow-auto shadow-2xl border border-gold-leaf/20">
+          <div className="bg-slate-900 rounded-lg w-full max-w-3xl max-h-[95vh] overflow-auto custom-vertical-scrollbar shadow-2xl border border-gold-leaf/20">
             <LeadershipAssessment
               onComplete={() => {
                 setIsAssessmentOpen(false);

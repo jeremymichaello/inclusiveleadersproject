@@ -220,7 +220,7 @@ const AdminAnalytics = memo(() => {
   }
 
   return (
-    <div className="relative min-h-screen overflow-auto bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+    <div className="relative min-h-screen overflow-auto custom-vertical-scrollbar bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
       {/* Header */}
       <div className="relative z-10 py-8 px-4">
         <div className="max-w-7xl mx-auto">
