@@ -397,14 +397,16 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                   <div className="flex flex-col items-center gap-3 mt-4">
                     {/* Educator Spotlight Medallion */}
                     <div className="flex flex-col items-center mb-2">
-                      <p style={{
-                        fontFamily: 'Playfair Display, serif',
-                        fontSize: '0.9rem',
-                        fontWeight: 600,
-                        color: '#5D2E0F',
-                        marginBottom: '0.5rem',
-                        letterSpacing: '0.05em'
-                      }}>Educator Spotlight</p>
+                      <p
+                        style={{
+                          fontFamily: 'Playfair Display, serif',
+                          fontSize: '0.9rem',
+                          fontWeight: 600,
+                          color: '#5D2E0F',
+                          marginBottom: '0.5rem',
+                          letterSpacing: '0.05em'
+                        }}
+                        className="font-bold text-[25px]">Educator Spotlight</p>
                       <button 
                         onClick={() => {
                           setSelectedModuleId(module.id);
@@ -499,7 +501,6 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
         title="Sign in to Start Module"
         description="Please sign in with your Google or Microsoft account to save your progress and access the learning modules."
       />
-      
       {/* Educator Spotlight Modal */}
       {showEducatorSpotlight && selectedModuleId && (
         <EducatorSpotlightModal 
