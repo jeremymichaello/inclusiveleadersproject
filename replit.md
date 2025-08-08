@@ -39,6 +39,21 @@ An advanced professional development platform creating an immersive, interactive
 
 ## Recent Changes
 
+### August 8, 2025 - Module 1.4 Framework Implementation
+- **Added**: Complete Priya Parker "Art of Gathering" framework to Module 1.4
+- **Framework Implementation**:
+  - Narrative content: 9 comprehensive paragraphs on transformative gatherings
+  - Phase names: Specific Purpose, Generous Authority, Never Start with Logistics, Creating Rituals, Transformative Gatherings
+  - Phase 1 content: Creating specific, disputable purposes for meetings
+  - Core activities: Questions focused on transforming routine gatherings
+  - Key concepts: Emphasis on purpose over logistics
+- **Educator Spotlight Update**:
+  - Art McCoy: Executive Director, Gephardt Institute for Civic and Community Engagement
+  - Institution: Washington University in St. Louis
+  - Image: Professional photo from Washington University
+  - Bio: Focus on civic engagement and community transformation
+- **Result**: Module 1.4 now fully implements Priya Parker's framework with Art McCoy as educator spotlight
+
 ### August 6, 2025 - Complete Mobile Responsiveness Audit
 - **Issue**: Content was cut off on iPhone screens due to fixed sizing and poor responsive design
 - **Comprehensive Mobile Fixes**:

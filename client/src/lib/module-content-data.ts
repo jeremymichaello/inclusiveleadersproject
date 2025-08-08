@@ -281,13 +281,13 @@ const moduleContentMap: Record<string, ModuleContentData> = {
   "1.4": {
     educator: {
       name: "Art McCoy",
-      title: "Superintendent",
-      school: "Jennings School District",
-      bio: "Art McCoy leads with a focus on creating meaningful connections and transformative gatherings within educational communities. His innovative approach to school leadership emphasizes the power of purposeful gatherings to build culture and drive change.",
+      title: "Executive Director",
+      school: "Gephardt Institute for Civic and Community Engagement, Washington University in St. Louis",
+      bio: "Art McCoy leads the Gephardt Institute's efforts to deepen civic engagement and strengthen community partnerships. With extensive experience in educational leadership and community transformation, he brings unique insights into creating gatherings that build authentic connections and drive meaningful change.",
       videoUrl: "https://youtu.be/tNNUQHdAyrc",
-      imageUrl: "/assets/educator-placeholder.jpg",
-      imageCitation: "Jennings School District",
-      relevance: "Art McCoy's leadership exemplifies how intentional gatherings can transform school culture. His work aligns perfectly with Priya Parker's framework for creating meaningful connections that drive educational excellence."
+      imageUrl: "@assets/download_1754677203085.jpg",
+      imageCitation: "Washington University in St. Louis",
+      relevance: "Art McCoy's leadership in civic engagement and community building exemplifies how intentional gatherings can transform educational communities. His work at the Gephardt Institute demonstrates the power of purposeful connections to drive social change and educational excellence."
     },
     professional: {
       name: "Priya Parker",
