@@ -321,21 +321,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                   }}
                 >
                   {/* Module Header */}
-                  <div className="flex items-center justify-between mb-6">
-                    <button 
-                      onClick={() => {
-                        setSelectedModuleId(module.id);
-                        setShowEducatorSpotlight(true);
-                      }}
-                      className={`w-16 h-16 rounded-full flex items-center justify-center transition-all hover:scale-110 cursor-pointer ${isLocked ? 'opacity-50' : ''}`}
-                      style={{
-                        backgroundColor: '#8B4513',
-                        border: '3px solid #5D2E0F'
-                      }}
-                      title="Educator Spotlight"
-                    >
-                      <PlayCircle className="h-8 w-8 text-white" />
-                    </button>
+                  <div className="flex items-center justify-center mb-6">
                     <span style={{
                       fontFamily: 'Playfair Display, serif',
                       fontSize: '1.5rem',
@@ -409,6 +395,62 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                   
                   {/* Module Action Button */}
                   <div className="flex flex-col items-center gap-3 mt-4">
+                    {/* Educator Spotlight Medallion */}
+                    <div className="flex flex-col items-center mb-2">
+                      <p style={{
+                        fontFamily: 'Playfair Display, serif',
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                        color: '#5D2E0F',
+                        marginBottom: '0.5rem',
+                        letterSpacing: '0.05em'
+                      }}>Educator Spotlight</p>
+                      <button 
+                        onClick={() => {
+                          setSelectedModuleId(module.id);
+                          setShowEducatorSpotlight(true);
+                        }}
+                        className="relative transition-all hover:scale-110 cursor-pointer"
+                        style={{
+                          width: '80px',
+                          height: '80px',
+                          borderRadius: '50%',
+                          background: 'radial-gradient(circle, #FFD700 0%, #B8860B 50%, #8B4513 100%)',
+                          border: '4px solid #5D2E0F',
+                          boxShadow: `
+                            0 0 20px rgba(255, 215, 0, 0.6),
+                            0 0 40px rgba(255, 215, 0, 0.4),
+                            0 0 60px rgba(255, 215, 0, 0.2),
+                            inset 0 0 20px rgba(139, 69, 19, 0.3)
+                          `,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          position: 'relative'
+                        }}
+                        title="View Educator Spotlight"
+                      >
+                        {/* Inner medallion design */}
+                        <div style={{
+                          position: 'absolute',
+                          width: '90%',
+                          height: '90%',
+                          borderRadius: '50%',
+                          border: '2px solid rgba(255, 215, 0, 0.5)',
+                          pointerEvents: 'none'
+                        }} />
+                        <div style={{
+                          position: 'absolute',
+                          width: '70%',
+                          height: '70%',
+                          borderRadius: '50%',
+                          border: '1px solid rgba(184, 134, 11, 0.5)',
+                          pointerEvents: 'none'
+                        }} />
+                        <PlayCircle className="h-8 w-8" style={{ color: '#5D2E0F', zIndex: 1 }} />
+                      </button>
+                    </div>
+                    
                     {/* Start Module Button */}
                     <button 
                       onClick={() => {
