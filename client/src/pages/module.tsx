@@ -1274,7 +1274,10 @@ export default function Module() {
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>"Great leaders don't talk about what they do or how they do it. They talk about WHY they do it. How can your WHY inspire others to action?"</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? '"In complicated contexts, the key is finding the right expertise and creating space for analysis before action. What expertise do you need to cultivate?"' : 
+                                 '"Great leaders don\'t talk about what they do or how they do it. They talk about WHY they do it. How can your WHY inspire others to action?"'}
+                              </p>
                               <textarea 
                                 placeholder={selectedTeam ? "Share your team's reflection on this question..." : "Write your reflection here..."}
                                 className="w-full p-3 rounded-lg"
@@ -1368,11 +1371,17 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Defining Your HOW - Guiding Principles</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>With your team, identify the key principles and values that guide HOW you achieve your WHY:</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Core Activity: Analyzing Complicated Challenges' : 'Core Activity: Defining Your HOW - Guiding Principles'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Identify complicated challenges in your organization that require expert analysis:' : 'With your team, identify the key principles and values that guide HOW you achieve your WHY:'}
+                              </p>
                               <div className="space-y-3">
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Top 3 Guiding Principles:</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Challenge requiring expertise:' : 'Our Top 3 Guiding Principles:'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "List your team's 3 core principles (e.g., 'We always put people first', 'We embrace transparency', 'We innovate with purpose')..." : "List your 3 core principles..."}
                                     className="w-full p-3 rounded-lg"
@@ -1389,7 +1398,9 @@ export default function Module() {
                                   />
                                 </div>
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Decision-Making Framework:</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Experts needed for this challenge:' : 'Our Decision-Making Framework:'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "Describe how your team makes decisions aligned with your WHY..." : "How do you make decisions that align with your WHY..."}
                                     className="w-full p-3 rounded-lg"
@@ -1414,8 +1425,12 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: Values in Action</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Share specific examples of when you've lived these principles. Discuss challenges and successes.</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
+                                {module.id === '1.3' ? 'Collaborative Exercise: Expert Analysis' : 'Collaborative Exercise: Values in Action'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Share examples of complicated problems you\'ve solved using expert knowledge. What expertise was crucial?' : 'Share specific examples of when you\'ve lived these principles. Discuss challenges and successes.'}
+                              </p>
                               <textarea 
                                 placeholder={selectedTeam ? "Document your team's examples of living your principles..." : "Share examples of living your principles..."}
                                 className="w-full p-3 rounded-lg"
@@ -1522,11 +1537,17 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Defining Your WHAT - Tangible Impact</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Collaborate to identify the concrete results and offerings that demonstrate your WHY and HOW:</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Core Activity: Safe-to-Fail Experiments' : 'Core Activity: Defining Your WHAT - Tangible Impact'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Design safe-to-fail experiments to navigate complex challenges:' : 'Collaborate to identify the concrete results and offerings that demonstrate your WHY and HOW:'}
+                              </p>
                               <div className="space-y-3">
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Products/Services (WHAT we offer):</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Complex challenge to explore:' : 'Our Products/Services (WHAT we offer):'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "List your team's tangible offerings that embody your WHY..." : "List your tangible offerings..."}
                                     className="w-full p-3 rounded-lg"
@@ -1543,7 +1564,9 @@ export default function Module() {
                                   />
                                 </div>
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Measurable Results (Proof of our WHY):</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Experiment design (probe first):' : 'Our Measurable Results (Proof of our WHY):'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "Describe measurable outcomes that prove your team is living its WHY..." : "Describe your measurable outcomes..."}
                                     className="w-full p-3 rounded-lg"
@@ -1560,7 +1583,9 @@ export default function Module() {
                                   />
                                 </div>
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our Success Stories (WHAT in action):</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Patterns emerging from experiments:' : 'Our Success Stories (WHAT in action):'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "Share specific examples where your WHAT proved your WHY..." : "Share your success stories..."}
                                     className="w-full p-3 rounded-lg"
@@ -1585,8 +1610,12 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: Alignment Check</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>As a team, evaluate: Does every WHAT clearly connect back to your WHY through your HOW?</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
+                                {module.id === '1.3' ? 'Collaborative Exercise: Pattern Recognition' : 'Collaborative Exercise: Alignment Check'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'As a team, identify patterns emerging from your experiments in complex situations. What insights are emerging?' : 'As a team, evaluate: Does every WHAT clearly connect back to your WHY through your HOW?'}
+                              </p>
                               <textarea 
                                 placeholder={selectedTeam ? "Document how each WHAT connects to your WHY and HOW..." : "Explain the connections..."}
                                 className="w-full p-3 rounded-lg"
@@ -1605,7 +1634,10 @@ export default function Module() {
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>"WHAT you do serves as the proof of WHAT you believe. Everything you say and do must prove what you believe. A WHY is just a belief, HOWs are the actions you take to realize that belief, and WHATs are the results of those actions."</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? '"In complex contexts, the relationship between cause and effect can only be perceived in retrospect. How comfortable are you with ambiguity and emergence?"' :
+                                 '"WHAT you do serves as the proof of WHAT you believe. Everything you say and do must prove what you believe. A WHY is just a belief, HOWs are the actions you take to realize that belief, and WHATs are the results of those actions."'}
+                              </p>
                               <textarea 
                                 placeholder={selectedTeam ? "Share your team's reflection on this question..." : "Write your reflection here..."}
                                 className="w-full p-3 rounded-lg"
@@ -1693,11 +1725,17 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Core Activity: Your Complete Golden Circle</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Synthesize your work into a complete Golden Circle statement:</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Core Activity: Crisis Response Protocol' : 'Core Activity: Your Complete Golden Circle'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Develop your crisis response framework for chaotic situations:' : 'Synthesize your work into a complete Golden Circle statement:'}
+                              </p>
                               <div className="space-y-3">
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our WHY Statement (one clear sentence):</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Crisis situation identified:' : 'Our WHY Statement (one clear sentence):'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "Write your team's complete WHY statement..." : "Write your WHY statement..."}
                                     className="w-full p-3 rounded-lg"
@@ -1714,7 +1752,9 @@ export default function Module() {
                                   />
                                 </div>
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our HOW Principles (3-5 key principles):</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Immediate actions to establish order:' : 'Our HOW Principles (3-5 key principles):'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "List your team's HOW principles..." : "List your HOW principles..."}
                                     className="w-full p-3 rounded-lg"
@@ -1731,7 +1771,9 @@ export default function Module() {
                                   />
                                 </div>
                                 <div>
-                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>Our WHAT Results (tangible proof):</p>
+                                  <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
+                                    {module.id === '1.3' ? 'Transition plan to move from chaos:' : 'Our WHAT Results (tangible proof):'}
+                                  </p>
                                   <textarea 
                                     placeholder={selectedTeam ? "List your team's WHAT results..." : "List your WHAT results..."}
                                     className="w-full p-3 rounded-lg"
@@ -1756,8 +1798,12 @@ export default function Module() {
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Collaborative Exercise: Consistency Check</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>Review with your team: Is there perfect alignment between all three levels? Where might there be gaps?</p>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
+                                {module.id === '1.3' ? 'Collaborative Exercise: Crisis Simulation' : 'Collaborative Exercise: Consistency Check'}
+                              </h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? 'Practice crisis response with your team. How quickly can you establish order and stabilize the situation?' : 'Review with your team: Is there perfect alignment between all three levels? Where might there be gaps?'}
+                              </p>
                               <textarea 
                                 placeholder={selectedTeam ? "Document your team's consistency analysis and improvement areas..." : "Analyze your consistency..."}
                                 className="w-full p-3 rounded-lg"
@@ -1776,7 +1822,10 @@ export default function Module() {
                             
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
-                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>"When WHY, HOW, and WHAT are in balance, authenticity happens. The Golden Circle provides a way to communicate that is in complete alignment with how individuals and organizations actually act."</p>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                {module.id === '1.3' ? '"In chaotic situations, leaders must act decisively to establish order, then sense the situation before determining the appropriate response path."' :
+                                 '"When WHY, HOW, and WHAT are in balance, authenticity happens. The Golden Circle provides a way to communicate that is in complete alignment with how individuals and organizations actually act."'}
+                              </p>
                               <textarea 
                                 placeholder={selectedTeam ? "Share your team's reflection on this question..." : "Write your reflection here..."}
                                 className="w-full p-3 rounded-lg"
@@ -1824,9 +1873,19 @@ export default function Module() {
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Required Reading</h5>
                               <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
-                                <li>Simon Sinek - "Find Your Why" (Practical Guide)</li>
-                                <li>Article: "Inspiring Action Through WHY" - Communication Strategies</li>
-                                <li>Case Study: Starbucks' Howard Schultz - Leading with WHY</li>
+                                {module.id === '1.3' ? (
+                                  <>
+                                    <li>Dave Snowden - "A Leader's Framework for Decision Making" (HBR Article)</li>
+                                    <li>Article: "Managing Complexity with the Cynefin Framework"</li>
+                                    <li>Case Study: Using Cynefin in School Crisis Management</li>
+                                  </>
+                                ) : (
+                                  <>
+                                    <li>Simon Sinek - "Find Your Why" (Practical Guide)</li>
+                                    <li>Article: "Inspiring Action Through WHY" - Communication Strategies</li>
+                                    <li>Case Study: Starbucks' Howard Schultz - Leading with WHY</li>
+                                  </>
+                                )}
                               </ul>
                             </div>
                             
