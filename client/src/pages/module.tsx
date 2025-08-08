@@ -967,13 +967,20 @@ export default function Module() {
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Discover your personal and organizational WHY - the purpose, cause, or belief that drives everything you do.</p>
                             </div>
                             
-                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Required Reading</h5>
-                              <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
-                                <li>Simon Sinek - "Start With Why" (Chapters 1-3)</li>
-                                <li>Article: "The Biology of Purpose" - How WHY Drives Human Behavior</li>
-                                <li>Case Study: Apple's WHY vs. Dell's WHAT</li>
-                              </ul>
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>The Science of Purpose</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                Great leaders don't start with WHAT they do - they start with WHY. This isn't just philosophy; it's biology. The human brain is literally wired to respond to purpose. Your limbic brain, which controls feelings and decision-making, doesn't understand language - it responds to beliefs and emotions. This is why we say "it just feels right" when something aligns with our values.
+                              </p>
+                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🎯 The Apple Difference</p>
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                  While Dell sells WHAT they make ("We make great computers"), Apple starts with WHY ("We believe in challenging the status quo and thinking differently"). This fundamental difference explains why people camp outside Apple stores but view Dell as just another computer company. Your WHY creates loyal followers, not just customers.
+                                </p>
+                              </div>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic' }}>
+                                "People don't buy what you do; they buy why you do it. And what you do simply proves what you believe." When you lead with WHY, you attract those who believe what you believe - creating movements, not just transactions.
+                              </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
@@ -1102,13 +1109,20 @@ export default function Module() {
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Define HOW you bring your WHY to life - the specific actions, values, and principles that guide your behavior.</p>
                             </div>
                             
-                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Required Reading</h5>
-                              <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
-                                <li>Simon Sinek - "Start With Why" (Chapters 4-6)</li>
-                                <li>Article: "From Purpose to Practice" - Operationalizing Your WHY</li>
-                                <li>Case Study: Southwest Airlines' HOW in Action</li>
-                              </ul>
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>From Purpose to Practice</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                Your HOW is the bridge between your beliefs and your actions. It's the set of guiding principles that bring your WHY to life. While many organizations share similar WHYs (to serve customers, to make a difference), it's HOW they do it that sets them apart. Your HOWs are your values in action - the specific behaviors that make your purpose tangible.
+                              </p>
+                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>✈️ The Southwest Way</p>
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                  Southwest Airlines' WHY is to democratize air travel. Their HOW? They operate with warrior spirit, servant's heart, and fun-loving attitude. Every decision - from no assigned seating to flight attendants who sing safety instructions - flows from these principles. They don't just fly planes; they embody their values at 30,000 feet.
+                                </p>
+                              </div>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic' }}>
+                                "Your HOWs are not aspirational values posted on a wall. They are the lived behaviors that everyone can observe. When your team knows HOW to act, they don't need constant supervision - they have principles to guide them."
+                              </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
@@ -1220,13 +1234,20 @@ export default function Module() {
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Identify WHAT you do - the tangible products, services, and results that prove your WHY.</p>
                             </div>
                             
-                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Required Reading</h5>
-                              <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
-                                <li>Simon Sinek - "Start With Why" (Chapters 7-9)</li>
-                                <li>Article: "The Proof is in the WHAT" - Tangible Results of Purpose</li>
-                                <li>Case Study: Patagonia's WHAT Proves Their WHY</li>
-                              </ul>
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>The Proof is in the WHAT</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                Your WHAT is the tangible proof of your WHY. It's not just what you produce - it's how every product, service, and interaction demonstrates your deeper purpose. When WHAT you do consistently proves WHY you do it, you build unshakeable trust. Your WHATs should be so aligned with your beliefs that people can reverse-engineer your WHY just by observing what you create.
+                              </p>
+                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🏔️ Patagonia's Living Proof</p>
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                  Patagonia's WHY is to save our home planet. Every WHAT proves it: They repair old gear instead of pushing new sales. They sue the government to protect public lands. They give away profits to environmental causes. Their products aren't just outdoor gear - they're proof of their environmental commitment. Customers don't just buy jackets; they join a movement.
+                                </p>
+                              </div>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic' }}>
+                                "Authenticity happens when WHAT you do serves as proof of WHAT you believe. Every decision, product, and communication should scream your WHY without saying a word about it."
+                              </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
@@ -1355,13 +1376,20 @@ export default function Module() {
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>Integrate WHY, HOW, and WHAT into a cohesive leadership framework that inspires authentic action.</p>
                             </div>
                             
-                            <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
-                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Required Reading</h5>
-                              <ul style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', listStyleType: 'disc', paddingLeft: '1.5rem' }}>
-                                <li>Simon Sinek - "Leaders Eat Last" (Introduction)</li>
-                                <li>Article: "The Complete Golden Circle" - Integration in Practice</li>
-                                <li>Case Study: Microsoft's Transformation Through WHY</li>
-                              </ul>
+                            <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
+                              <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Living the Complete Golden Circle</h5>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                True leadership emerges when WHY, HOW, and WHAT work in perfect harmony. Like a golden circle, each element reinforces the others, creating an unbreakable framework for decision-making and action. Leaders who live their complete Golden Circle don't just inspire - they create environments where others can discover and live their own purpose.
+                              </p>
+                              <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>💡 Microsoft's Renaissance</p>
+                                <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                  When Satya Nadella became CEO, he didn't just change Microsoft's products - he rediscovered their WHY: "To empower every person and organization on the planet to achieve more." This clarity transformed HOW they operated (collaborative, growth mindset, customer-obsessed) and WHAT they built (cloud services, accessibility features, open-source contributions). The result? A trillion-dollar renaissance built on purpose.
+                                </p>
+                              </div>
+                              <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic' }}>
+                                "Leaders eat last because the true purpose of leadership is not to be in charge, but to take care of those in our charge. When your Golden Circle is complete, you create a circle of safety where people feel inspired, valued, and empowered to do their best work."
+                              </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
