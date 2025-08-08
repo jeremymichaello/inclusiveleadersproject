@@ -294,7 +294,7 @@ export default function Medallion() {
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
-            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
+            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto custom-vertical-scrollbar"
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
@@ -435,7 +435,7 @@ export default function Medallion() {
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
-            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
+            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto custom-vertical-scrollbar"
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
@@ -515,7 +515,7 @@ export default function Medallion() {
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
-            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
+            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto custom-vertical-scrollbar"
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
@@ -628,7 +628,7 @@ export default function Medallion() {
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
-            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
+            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto custom-vertical-scrollbar"
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',
@@ -717,7 +717,7 @@ export default function Medallion() {
               transition: 'all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1)'
             }}
           >
-            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto"
+            <div className="absolute inset-0 rounded-lg p-8 flex flex-col overflow-y-auto custom-vertical-scrollbar"
                  style={{
                    backgroundColor: 'rgba(255, 248, 230, 0.95)',
                    border: '3px solid #8B4513',

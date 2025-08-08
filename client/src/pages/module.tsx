@@ -582,8 +582,13 @@ export default function Module() {
                     </span>
                   </div>
                   
-                  {/* Section Content */}
-                  <div className="flex-1 overflow-y-auto">
+                  {/* Section Content with Internal Vertical Scrollbar */}
+                  <div className="flex-1 overflow-y-auto custom-vertical-scrollbar" 
+                       style={{
+                         maxHeight: 'calc(100vh - 260px)',
+                         paddingRight: '10px',
+                         marginRight: '5px'
+                       }}>
                     {section.component === "grounding-ritual" && (
                       <div className="space-y-6">
                         <div className="text-center space-y-6">

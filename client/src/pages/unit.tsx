@@ -344,8 +344,13 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
                     </span>
                   </div>
                   
-                  {/* Module Content */}
-                  <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: 'none' }}>
+                  {/* Module Content with Internal Vertical Scrollbar */}
+                  <div className="flex-1 overflow-y-auto custom-vertical-scrollbar" 
+                       style={{ 
+                         maxHeight: 'calc(100vh - 280px)',
+                         paddingRight: '10px',
+                         marginRight: '5px'
+                       }}>
                     <h2 style={{ 
                       fontFamily: 'Playfair Display, serif',
                       fontSize: '1.75rem',
