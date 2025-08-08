@@ -156,16 +156,16 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       }
     ],
     learningPoints: [
-      "The power of personal narratives in leadership",
-      "Building empathy through shared stories",
-      "Creating psychological safety for authentic expression",
-      "Connecting individual experiences to collective purpose"
+      "Marshall Ganz's Public Narrative framework: Story of Self, Story of Us, Story of Now",
+      "Crafting compelling leadership narratives that inspire action",
+      "Building collective identity through shared storytelling",
+      "Using narrative structure to mobilize communities for change"
     ],
-    activityDescription: "Gather and share key moments from your leadership journey that have shaped who you are today.",
+    activityDescription: "Using Marshall Ganz's Public Narrative framework, craft your Story of Self, Story of Us, and Story of Now to create a compelling leadership narrative that inspires action.",
     activityPrompts: [
-      "What pivotal moments defined your leadership path?",
-      "Which experiences taught you the most about inclusion?",
-      "How have challenges shaped your leadership philosophy?"
+      "Story of Self: What pivotal moments shaped your values and leadership calling?",
+      "Story of Us: What shared values and experiences connect you with your community?",
+      "Story of Now: What urgent challenges require collective action today?"
     ],
     reflectionPrompts: [
       "What patterns emerged from examining your leadership journey?",
@@ -176,7 +176,7 @@ const moduleContentMap: Record<string, ModuleContentData> = {
     narrativeContent: [
       "Module 1.2: The Power of Your Leadership Journey introduces a transformative approach to leadership development through the lens of personal narrative. This module recognizes that every leader's journey is unique, shaped by experiences, challenges, triumphs, and failures that form the foundation of their leadership philosophy. By examining and articulating your leadership story, you gain powerful insights into your values, motivations, and the authentic leadership style that emerges from your lived experiences.",
       
-      "The concept of narrative leadership draws from extensive research in psychology, neuroscience, and organizational behavior. Stories are how humans make sense of complex experiences and transmit wisdom across generations. When leaders share their authentic stories—including vulnerabilities and failures alongside successes—they create profound connections with their teams. This module, featuring insights from Brené Brown's groundbreaking work on vulnerability and courage, demonstrates how sharing your leadership journey builds trust, inspires others, and creates cultures of psychological safety essential for innovation and growth.",
+      "The concept of narrative leadership draws from extensive research in psychology, neuroscience, and organizational behavior. Stories are how humans make sense of complex experiences and transmit wisdom across generations. When leaders share their authentic stories—including vulnerabilities and failures alongside successes—they create profound connections with their teams. This module, featuring insights from Marshall Ganz's revolutionary 'Public Narrative' framework, demonstrates how the strategic use of Story of Self, Story of Us, and Story of Now builds trust, inspires collective action, and creates the emotional foundation necessary for sustainable social change and organizational transformation.",
       
       "Your leadership journey began long before your first formal leadership role. The experiences of your childhood, your early observations of authority figures, moments of injustice or inspiration—all these elements contribute to your leadership worldview. This module guides you through a structured exploration of these formative experiences, helping you identify the pivotal moments that shaped your understanding of power, influence, and responsibility. Through guided reflection exercises, you'll uncover the often-unconscious beliefs and assumptions that drive your leadership decisions today.",
       
