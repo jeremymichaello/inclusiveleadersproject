@@ -7,7 +7,6 @@ import { CheckCircle, Save, Download } from "lucide-react";
 import type { Module, UserProgress } from "@shared/schema";
 import MicroLearningObjectives from "@/components/micro-learning-objectives";
 import UnifiedBackground from "@/components/unified-background";
-import EducatorSpotlightCard from "@/components/educator-spotlight-card";
 import ProfessionalSpotlightCard from "@/components/professional-spotlight-card";
 import MeaningfulReadingsCard from "@/components/meaningful-readings-card";
 import InteractiveActivityCard from "@/components/interactive-activity-card";
