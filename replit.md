@@ -39,6 +39,19 @@ An advanced professional development platform creating an immersive, interactive
 
 ## Recent Changes
 
+### August 9, 2025 - Table of Contents Navigation Bars
+- **Added TOC Bar to Unit Pages**: Added a horizontal navigation bar below the main header showing all 8 modules
+  - Shows module titles on desktop, module numbers (e.g., "1.1") on mobile
+  - Active module highlighted with darker background
+  - Completed modules shown with green check mark and border
+  - Click navigation to jump between modules
+- **Added TOC Bar to Module Pages**: Added a horizontal navigation bar for section navigation
+  - Shows full section names on desktop, abbreviated names on mobile  
+  - Active section highlighted with darker background
+  - Supports custom phase names for different modules (e.g., Cynefin domains for 1.3, Art of Gathering phases for 1.4)
+- **No TOC for Dashboard**: Dashboard uses compass navigation system with unit plates
+- **Result**: Improved navigation and orientation for users browsing through content
+
 ### August 9, 2025 - Database Cleanup & Optimization
 - **Database Optimization**: Reduced from 52 tables to 9 essential tables
 - **Tables Removed**: 43 unused tables including achievements, badges, simulations, analytics, etc.

@@ -260,12 +260,69 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
           )}
         </div>
       </div>
+      
+      {/* Table of Contents Bar */}
+      <div className="relative z-20 w-full flex-shrink-0"
+           style={{
+             background: 'rgba(255, 243, 210, 0.95)',
+             borderBottom: '2px solid #8B4513',
+             boxShadow: '0 2px 8px rgba(139, 69, 19, 0.3)',
+             padding: 'clamp(0.5rem, 1vw, 1rem) clamp(1rem, 2vw, 2rem)'
+           }}>
+        <nav className="flex items-center justify-center gap-1 md:gap-2 overflow-x-auto">
+          {modules.map((module, index) => {
+            const isActive = currentModuleIndex === index;
+            const progress = progressMap.get(module.id);
+            const isCompleted = progress?.completed || false;
+            
+            return (
+              <button
+                key={module.id}
+                onClick={() => handleScroll(index)}
+                className="flex items-center gap-1 px-2 md:px-3 py-1 md:py-2 rounded-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-amber-400/50 flex-shrink-0"
+                title={module.title}
+                style={{
+                  backgroundColor: isActive 
+                    ? 'rgba(139, 69, 19, 0.2)' 
+                    : isCompleted
+                    ? 'rgba(34, 197, 94, 0.1)'
+                    : 'rgba(255, 248, 230, 0.9)',
+                  border: isActive 
+                    ? '2px solid #8B4513' 
+                    : isCompleted
+                    ? '2px solid #22c55e'
+                    : '2px solid #D2691E',
+                  color: isActive 
+                    ? '#8B4513' 
+                    : isCompleted
+                    ? '#16a34a'
+                    : '#5D2E0F',
+                  fontFamily: 'Playfair Display, serif',
+                  fontWeight: isActive ? 700 : 600,
+                  fontSize: 'clamp(0.7rem, 1.5vw, 0.9rem)',
+                  boxShadow: isActive 
+                    ? '0 4px 12px rgba(139, 69, 19, 0.4)' 
+                    : '0 2px 6px rgba(139, 69, 19, 0.2)',
+                  minWidth: 'fit-content'
+                }}
+              >
+                <span className="flex items-center gap-1">
+                  {isCompleted && <CheckCircle className="h-3 w-3 md:h-4 md:w-4" />}
+                  <span className="hidden sm:inline">{module.title}</span>
+                  <span className="sm:hidden">{modulePrefix}.{index + 1}</span>
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+      
       {/* Horizontal Module Pages Container */}
       <div 
         ref={containerRef}
         className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide relative"
         style={{
-          height: 'calc(100vh - clamp(180px, 25vw, 240px))',
+          height: 'calc(100vh - clamp(220px, 30vw, 320px))',
           scrollBehavior: 'smooth',
           perspective: '2000px',
           perspectiveOrigin: 'center center'

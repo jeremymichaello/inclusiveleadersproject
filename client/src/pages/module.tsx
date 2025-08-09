@@ -532,6 +532,59 @@ export default function Module() {
         </div>
       </div>
       
+      {/* Table of Contents Bar */}
+      <div className="relative z-20 w-full flex-shrink-0"
+           style={{
+             background: 'rgba(255, 243, 210, 0.95)',
+             borderBottom: '2px solid #8B4513',
+             boxShadow: '0 2px 8px rgba(139, 69, 19, 0.3)',
+             padding: 'clamp(0.5rem, 1vw, 1rem) clamp(1rem, 2vw, 2rem)'
+           }}>
+        <nav className="flex items-center justify-center gap-1 md:gap-2 overflow-x-auto">
+          {moduleSections.map((section, index) => {
+            const isActive = currentSectionIndex === index;
+            
+            return (
+              <button
+                key={section.name}
+                onClick={() => handleSectionScroll(index)}
+                className="px-2 md:px-3 py-1 md:py-2 rounded-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-amber-400/50 flex-shrink-0"
+                title={section.name}
+                style={{
+                  backgroundColor: isActive 
+                    ? 'rgba(139, 69, 19, 0.2)' 
+                    : 'rgba(255, 248, 230, 0.9)',
+                  border: isActive 
+                    ? '2px solid #8B4513' 
+                    : '2px solid #D2691E',
+                  color: isActive 
+                    ? '#8B4513' 
+                    : '#5D2E0F',
+                  fontFamily: 'Playfair Display, serif',
+                  fontWeight: isActive ? 700 : 600,
+                  fontSize: 'clamp(0.65rem, 1.2vw, 0.85rem)',
+                  boxShadow: isActive 
+                    ? '0 4px 12px rgba(139, 69, 19, 0.4)' 
+                    : '0 2px 6px rgba(139, 69, 19, 0.2)',
+                  minWidth: 'fit-content'
+                }}
+              >
+                <span className="whitespace-nowrap">
+                  <span className="hidden lg:inline">{section.name}</span>
+                  <span className="lg:hidden">
+                    {section.name.includes('Phase') ? section.name.split(':')[0] : 
+                     section.name === 'Welcome & Onboarding' ? 'Welcome' :
+                     section.name === 'Team Timeline Guide' ? 'Timeline' :
+                     section.name === 'Module Artifact' ? 'Artifact' :
+                     section.name}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+      
       {/* Main Content */}
       <div className="flex-1 overflow-auto custom-vertical-scrollbar">
         {/* Horizontal Module Sections Container */}
@@ -539,7 +592,7 @@ export default function Module() {
         ref={containerRef}
         className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide relative"
         style={{
-          height: 'calc(100vh - clamp(140px, 20vw, 180px))',
+          height: 'calc(100vh - clamp(180px, 25vw, 260px))',
           scrollBehavior: 'smooth',
           perspective: '2000px',
           perspectiveOrigin: 'center center'
