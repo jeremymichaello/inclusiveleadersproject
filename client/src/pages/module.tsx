@@ -1194,7 +1194,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>{module.id === '1.1' ? 'Phase 1: WHY - Discovering Your Purpose' : module.id === '1.2' ? 'Phase 1: Story of Self - Your Leadership Journey' : module.id === '1.3' ? 'Phase 1: Understanding Complexity - The Cynefin Domains' : module.id === '1.4' ? 'Phase 1: Embracing Specific Purpose' : 'Phase 1: Sensing - Understanding the Current State'}</h3>
+                          }}>{module.id === '1.1' ? 'Phase 1: WHY - Discovering Your Purpose' : module.id === '1.2' ? 'Phase 1: Story of Self - Your Leadership Journey' : module.id === '1.3' ? 'Phase 1: Understanding Complexity - The Cynefin Domains' : module.id === '1.4' ? 'Phase 1: Embracing Specific Purpose' : module.id === '1.6' ? 'Phase 1: Heuristics & Cognitive Distortions' : 'Phase 1: Sensing - Understanding the Current State'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1204,13 +1204,14 @@ export default function Module() {
                                  module.id === '1.2' ? 'Craft your Story of Self - the narrative of why you were called to leadership, rooted in your values and experiences.' :
                                  module.id === '1.3' ? 'Master the Cynefin Framework to identify whether your challenges are simple, complicated, complex, or chaotic - and respond appropriately.' :
                                  module.id === '1.4' ? 'Learn to create specific, disputable purposes for your gatherings that transform routine meetings into meaningful experiences.' :
+                                 module.id === '1.6' ? 'Understand how cognitive shortcuts (heuristics) and thinking errors (distortions) create and maintain bias in decision-making.' :
                                  'Assess and understand the current state of your organization and leadership context.'}
                               </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
-                                {module.id === '1.1' ? 'The Science of Purpose' : module.id === '1.2' ? 'The Power of Narrative' : module.id === '1.3' ? 'The Five Domains of Cynefin' : module.id === '1.4' ? 'The Power of Specific Purpose' : 'Key Concepts'}
+                                {module.id === '1.1' ? 'The Science of Purpose' : module.id === '1.2' ? 'The Power of Narrative' : module.id === '1.3' ? 'The Five Domains of Cynefin' : module.id === '1.4' ? 'The Power of Specific Purpose' : module.id === '1.6' ? 'Heuristics → Bias' : 'Key Concepts'}
                               </h5>
                               {module.id === '1.1' ? (
                                 // Simon Sinek content for Module 1.1
@@ -1349,6 +1350,31 @@ export default function Module() {
                                     <p>Allee, V. (2008). <em>Value Network Analysis and Value Conversion of Tangible and Intangible Assets</em>. Journal of Intellectual Capital, 9(1), 5-24.</p>
                                   </div>
                                 </>
+                              ) : module.id === '1.6' ? (
+                                // Bias Interruption content for Module 1.6 Phase 1
+                                <>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Your brain uses heuristics (mental shortcuts) to make 35,000 daily decisions efficiently. But these shortcuts—representativeness (stereotyping), availability (overweighting recent examples), and anchoring (first impressions)—predictably skew judgment and create systematic biases.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🧠 CBT Thinking Traps</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      <strong>Mind-reading:</strong> "I know what they're thinking"<br/>
+                                      <strong>Catastrophizing:</strong> "This will be a disaster"<br/>
+                                      <strong>Overgeneralizing:</strong> "They always do this"<br/>
+                                      <strong>Filtering:</strong> Focusing only on negative aspects<br/><br/>
+                                      These aren't just errors—they're bias accelerators. Name them to tame them.
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "Consider the opposite" is a classic debiasing move—ask "What evidence would convince me I'm wrong?" This single question measurably reduces judgment errors.
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Kahneman, D. (2011). <em>Thinking, Fast and Slow</em>. Farrar, Straus and Giroux.</p>
+                                    <p>Beck, J. S. (2011). <em>Cognitive Behavior Therapy: Basics and Beyond</em>. Guilford Press.</p>
+                                  </div>
+                                </>
                               ) : (
                                 // Generic content for other modules
                                 <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
@@ -1364,6 +1390,7 @@ export default function Module() {
                                  module.id === '1.3' ? 'Core Activity: Mapping Challenges to Cynefin Domains' : 
                                  module.id === '1.4' ? 'Core Activity: Creating Specific Purpose' :
                                  module.id === '1.5' ? 'Core Activity: Mapping Your Value Network' :
+                                 module.id === '1.6' ? 'Core Activity: Thought Record Exercise' :
                                  'Core Activity'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
@@ -1372,6 +1399,7 @@ export default function Module() {
                                  module.id === '1.3' ? 'Apply the Cynefin Framework to categorize your current challenges and develop appropriate response strategies:' :
                                  module.id === '1.4' ? 'Transform a routine gathering by creating a specific, disputable purpose using Priya Parker\'s framework:' :
                                  module.id === '1.5' ? 'Begin mapping the actual value exchanges in your organization using Verna Allee\'s framework:' :
+                                 module.id === '1.6' ? 'Use this CBT thought record to capture and challenge biased thinking patterns:' :
                                  'Explore these reflective questions with your team:'}
                               </p>
                               <div className="space-y-3">
@@ -1382,10 +1410,11 @@ export default function Module() {
                                      module.id === '1.3' ? '1. Identify a Simple/Clear challenge (best practices apply):' :
                                      module.id === '1.4' ? '1. Choose a routine gathering that needs transformation:' :
                                      module.id === '1.5' ? '1. Map tangible exchanges in your organization:' :
+                                     module.id === '1.6' ? '1. Capture a "hot thought" - a quick judgment about a person or situation:' :
                                      '1. What is your current leadership context?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe a simple challenge with clear best practices..." : module.id === '1.4' ? "Name a recurring gathering your team wants to transform..." : module.id === '1.5' ? "List formal exchanges: budgets, reports, resources, official communications..." : "Share your team's morning motivations...") : (module.id === '1.3' ? "Describe a simple challenge..." : module.id === '1.4' ? "Name a gathering to transform..." : module.id === '1.5' ? "List tangible exchanges..." : "What motivates you each morning...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe a simple challenge with clear best practices..." : module.id === '1.4' ? "Name a recurring gathering your team wants to transform..." : module.id === '1.5' ? "List formal exchanges: budgets, reports, resources, official communications..." : module.id === '1.6' ? "Example: 'They're not engaged in meetings' or 'This student is always disruptive'..." : "Share your team's morning motivations...") : (module.id === '1.3' ? "Describe a simple challenge..." : module.id === '1.4' ? "Name a gathering to transform..." : module.id === '1.5' ? "List tangible exchanges..." : module.id === '1.6' ? "Example: 'They're not engaged'..." : "What motivates you each morning...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-morning'] || ''}
@@ -1406,10 +1435,11 @@ export default function Module() {
                                      module.id === '1.3' ? '2. What best practice applies to this situation?' :
                                      module.id === '1.4' ? '2. What is the specific need this gathering should address?' :
                                      module.id === '1.5' ? '2. Map intangible exchanges that actually drive work:' :
+                                     module.id === '1.6' ? '2. Identify the cognitive distortion (mind-reading, catastrophizing, overgeneralizing):' :
                                      '2. What challenges are you facing?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Explain the best practice for this situation..." : module.id === '1.4' ? "What specific need will your gathering address..." : module.id === '1.5' ? "List flows of trust, knowledge, influence, mentoring, emotional support..." : "Describe your team's desired impact...") : (module.id === '1.3' ? "Explain the best practice..." : module.id === '1.4' ? "What need will it address..." : module.id === '1.5' ? "Map intangible value flows..." : "What impact do you want to create...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Explain the best practice for this situation..." : module.id === '1.4' ? "What specific need will your gathering address..." : module.id === '1.5' ? "List flows of trust, knowledge, influence, mentoring, emotional support..." : module.id === '1.6' ? "Name the thinking trap: Is this mind-reading? Catastrophizing? Overgeneralizing?" : "Describe your team's desired impact...") : (module.id === '1.3' ? "Explain the best practice..." : module.id === '1.4' ? "What need will it address..." : module.id === '1.5' ? "Map intangible value flows..." : module.id === '1.6' ? "Name the thinking trap..." : "What impact do you want to create...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-impact'] || ''}
@@ -1430,10 +1460,11 @@ export default function Module() {
                                      module.id === '1.3' ? '3. How can you implement this best practice effectively?' :
                                      module.id === '1.4' ? '3. Write a disputable purpose statement (some might disagree):' :
                                      module.id === '1.5' ? '3. Circle flows that never appear on the org chart:' :
+                                     module.id === '1.6' ? '3. Apply "Consider the Opposite" - What evidence would convince you you\'re wrong?' :
                                      '3. What opportunities do you see?'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "How will your team implement this best practice..." : module.id === '1.4' ? "Create a bold purpose that some might challenge..." : module.id === '1.5' ? "Identify hidden value exchanges that determine actual success or failure..." : "Share your team's unique beliefs...") : (module.id === '1.3' ? "How will you implement this..." : module.id === '1.4' ? "Create a bold purpose..." : module.id === '1.5' ? "Circle hidden value flows..." : "What unique beliefs do you hold...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "How will your team implement this best practice..." : module.id === '1.4' ? "Create a bold purpose that some might challenge..." : module.id === '1.5' ? "Identify hidden value exchanges that determine actual success or failure..." : module.id === '1.6' ? "List evidence that would change your mind about this judgment..." : "Share your team's unique beliefs...") : (module.id === '1.3' ? "How will you implement this..." : module.id === '1.4' ? "Create a bold purpose..." : module.id === '1.5' ? "Circle hidden value flows..." : module.id === '1.6' ? "What evidence would change your mind..." : "What unique beliefs do you hold...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['why-beliefs'] || ''}
@@ -1527,7 +1558,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>{module.id === '1.1' ? 'Phase 2: HOW - Building Your Process' : module.id === '1.2' ? 'Phase 2: Story of Us - Building Community' : module.id === '1.3' ? 'Phase 2: Complicated Domain - Good Practices Through Expertise' : module.id === '1.4' ? 'Phase 2: Generous Authority - Leading with Care' : 'Phase 2: Tracking - Monitoring Progress'}</h3>
+                          }}>{module.id === '1.1' ? 'Phase 2: HOW - Building Your Process' : module.id === '1.2' ? 'Phase 2: Story of Us - Building Community' : module.id === '1.3' ? 'Phase 2: Complicated Domain - Good Practices Through Expertise' : module.id === '1.4' ? 'Phase 2: Generous Authority - Leading with Care' : module.id === '1.6' ? 'Phase 2: Neuroscience of Bias' : 'Phase 2: Tracking - Monitoring Progress'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1537,13 +1568,14 @@ export default function Module() {
                                  module.id === '1.2' ? 'Build your Story of Us - the narrative that creates shared identity and collective purpose within your community.' :
                                  module.id === '1.3' ? 'Master the Complicated domain where good practices exist but require expertise. Learn to sense, analyze, and respond using expert knowledge.' :
                                  module.id === '1.4' ? 'Exercise generous authority by creating and protecting the conditions for transformation. Learn to lead with both power and care.' :
+                                 module.id === '1.6' ? 'Understand how bias operates at the neural level. Learn why awareness alone fails and how to design systems that work with, not against, your brain\'s architecture.' :
                                  'Monitor and track your progress, adjusting strategies based on data and feedback.'}
                               </p>
                             </div>
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'Understanding the Complicated Domain' : module.id === '1.4' ? 'The Power of Generous Authority' : 'From Purpose to Practice'}
+                                {module.id === '1.3' ? 'Understanding the Complicated Domain' : module.id === '1.4' ? 'The Power of Generous Authority' : module.id === '1.6' ? 'How Bias Works in Your Brain' : 'From Purpose to Practice'}
                               </h5>
                               {module.id === '1.4' ? (
                                 // Priya Parker content for Module 1.4 Phase 2
@@ -1587,6 +1619,28 @@ export default function Module() {
                                     <p>Snowden, D. F., & Boone, M. E. (2007). <em>A Leader's Framework for Decision Making</em>. Harvard Business Review.</p>
                                   </div>
                                 </>
+                              ) : module.id === '1.6' ? (
+                                <>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    When you encounter someone from a stereotyped group, your amygdala fires within milliseconds—before conscious thought. This triggers a cascade: stress hormones release, prefrontal cortex (rational thinking) goes offline, and snap judgments emerge. Dr. Jennifer Eberhardt's fMRI studies show this happens even in people who consciously reject prejudice.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>🧬 The Neural Pathway</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      <strong>1. Amygdala:</strong> Threat detection, emotional response (50ms)<br/>
+                                      <strong>2. ACC:</strong> Conflict detection "Something's different" (200ms)<br/>
+                                      <strong>3. Prefrontal cortex:</strong> Control attempt "Don't be biased" (500ms)<br/><br/>
+                                      The damage is done before step 3. That's why "just be aware" fails.
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "The good news: We can interrupt bias at the system level, not the neural level. Change the context, change the response" (Eberhardt, 2019).
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Eberhardt, J. L. (2019). <em>Biased: Uncovering the Hidden Prejudice That Shapes What We See, Think, and Do</em>. Viking.</p>
+                                  </div>
+                                </>
                               ) : (
                                 <>
                                   <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
@@ -1620,10 +1674,10 @@ export default function Module() {
                               <div className="space-y-3">
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Challenge requiring expertise:' : module.id === '1.4' ? 'Protection boundaries you will set:' : 'Our Top 3 Guiding Principles:'}
+                                    {module.id === '1.3' ? 'Challenge requiring expertise:' : module.id === '1.4' ? 'Protection boundaries you will set:' : module.id === '1.6' ? 'Identify your bias triggers (what activates your amygdala?):' : 'Our Top 3 Guiding Principles:'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe the complicated challenge requiring expert analysis..." : module.id === '1.4' ? "What will you protect this gathering from? (e.g., devices, outside agendas, old patterns)" : "List your team's 3 core principles (e.g., 'We always put people first', 'We embrace transparency', 'We innovate with purpose')...") : (module.id === '1.3' ? "Describe the complicated challenge..." : module.id === '1.4' ? "What boundaries will you set?" : "List your 3 core principles...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe the complicated challenge requiring expert analysis..." : module.id === '1.4' ? "What will you protect this gathering from? (e.g., devices, outside agendas, old patterns)" : module.id === '1.6' ? "List situations that trigger fast thinking: unfamiliar accents, appearance differences, time pressure..." : "List your team's 3 core principles (e.g., 'We always put people first', 'We embrace transparency', 'We innovate with purpose')...") : (module.id === '1.3' ? "Describe the complicated challenge..." : module.id === '1.4' ? "What boundaries will you set?" : module.id === '1.6' ? "What triggers your fast thinking?" : "List your 3 core principles...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={4}
                                     value={teamContributions['how-principles'] || ''}
@@ -1639,10 +1693,10 @@ export default function Module() {
                                 </div>
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Experts needed for this challenge:' : module.id === '1.4' ? 'How will you equalize the space?' : 'Our Decision-Making Framework:'}
+                                    {module.id === '1.3' ? 'Experts needed for this challenge:' : module.id === '1.4' ? 'How will you equalize the space?' : module.id === '1.6' ? 'Map the neural hijack (what happens in your brain):' : 'Our Decision-Making Framework:'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List the experts or expertise needed to analyze this challenge..." : module.id === '1.4' ? "How will you temporarily dissolve hierarchies that don't serve the gathering's purpose?" : "Describe how your team makes decisions aligned with your WHY...") : (module.id === '1.3' ? "List the experts needed..." : module.id === '1.4' ? "How will you equalize the space?" : "How do you make decisions that align with your WHY...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List the experts or expertise needed to analyze this challenge..." : module.id === '1.4' ? "How will you temporarily dissolve hierarchies that don't serve the gathering's purpose?" : module.id === '1.6' ? "Describe the cascade: emotional reaction, lost focus, snap judgment, regret..." : "Describe how your team makes decisions aligned with your WHY...") : (module.id === '1.3' ? "List the experts needed..." : module.id === '1.4' ? "How will you equalize the space?" : module.id === '1.6' ? "Map your neural hijack..." : "How do you make decisions that align with your WHY...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['how-decisions'] || ''}
@@ -1666,10 +1720,10 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
-                                {module.id === '1.3' ? 'Collaborative Exercise: Expert Analysis' : module.id === '1.4' ? 'Collaborative Exercise: Authority Scenarios' : 'Collaborative Exercise: Values in Action'}
+                                {module.id === '1.3' ? 'Collaborative Exercise: Expert Analysis' : module.id === '1.4' ? 'Collaborative Exercise: Authority Scenarios' : module.id === '1.6' ? 'Collaborative Exercise: Neural Pattern Recognition' : 'Collaborative Exercise: Values in Action'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'Share examples of complicated problems you\'ve solved using expert knowledge. What expertise was crucial?' : module.id === '1.4' ? 'Practice scenarios where you must exercise generous authority. How would you handle disruptions while maintaining care?' : 'Share specific examples of when you\'ve lived these principles. Discuss challenges and successes.'}
+                                {module.id === '1.3' ? 'Share examples of complicated problems you\'ve solved using expert knowledge. What expertise was crucial?' : module.id === '1.4' ? 'Practice scenarios where you must exercise generous authority. How would you handle disruptions while maintaining care?' : module.id === '1.6' ? 'In pairs, share a recent "amygdala hijack" moment. Partner identifies the neural sequence and suggests a circuit breaker.' : 'Share specific examples of when you\'ve lived these principles. Discuss challenges and successes.'}
                               </p>
                               <textarea 
                                 placeholder={selectedTeam ? (module.id === '1.3' ? "Share your team's examples of solving complicated problems with expertise..." : module.id === '1.4' ? "Share scenarios where your team needs to exercise generous authority..." : "Document your team's examples of living your principles...") : (module.id === '1.3' ? "Share examples of expert problem-solving..." : module.id === '1.4' ? "Practice exercising generous authority..." : "Share examples of living your principles...")}
@@ -1690,7 +1744,7 @@ export default function Module() {
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? '"Good practice is only appropriate in complicated contexts. In complex contexts, good practice can prevent you from seeing emergent opportunities. How do you balance expertise with openness to emergence?"' : module.id === '1.4' ? '"The host creates the social contract and the guests accept it. How can you exercise authority in service of transformation rather than control?"' : '"Your HOWs are your values or principles that guide HOW to bring your cause to life. How do your HOWs differentiate you from others with a similar WHY?"'}
+                                {module.id === '1.3' ? '"Good practice is only appropriate in complicated contexts. In complex contexts, good practice can prevent you from seeing emergent opportunities. How do you balance expertise with openness to emergence?"' : module.id === '1.4' ? '"The host creates the social contract and the guests accept it. How can you exercise authority in service of transformation rather than control?"' : module.id === '1.6' ? '"The brain that does the discriminating is not the same brain that controls the discriminating. How does understanding this neuroscience change your approach to bias interruption?"' : '"Your HOWs are your values or principles that guide HOW to bring your cause to life. How do your HOWs differentiate you from others with a similar WHY?"'}
                               </p>
                               <textarea 
                                 placeholder={selectedTeam ? (module.id === '1.3' ? "Reflect on balancing expertise with emergence in your team's context..." : "Share your team's reflection on this question...") : (module.id === '1.3' ? "Reflect on balancing expertise with emergence..." : "Write your reflection here...")}
@@ -1725,7 +1779,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>{module.id === '1.1' ? 'Phase 3: WHAT - Creating Your Impact' : module.id === '1.2' ? 'Phase 3: Story of Now - Urgent Call to Action' : module.id === '1.3' ? 'Phase 3: Complex Domain - Emergent Practices' : module.id === '1.4' ? 'Phase 3: Never Start with Logistics' : 'Phase 3: Aligning - Creating Coherence'}</h3>
+                          }}>{module.id === '1.1' ? 'Phase 3: WHAT - Creating Your Impact' : module.id === '1.2' ? 'Phase 3: Story of Now - Urgent Call to Action' : module.id === '1.3' ? 'Phase 3: Complex Domain - Emergent Practices' : module.id === '1.4' ? 'Phase 3: Never Start with Logistics' : module.id === '1.6' ? 'Phase 3: Systematic Protocols' : 'Phase 3: Aligning - Creating Coherence'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1735,6 +1789,7 @@ export default function Module() {
                                  module.id === '1.2' ? 'Craft your Story of Now - the urgent challenge that requires immediate collective action.' :
                                  module.id === '1.3' ? 'Navigate the Complex domain where cause and effect can only be understood in retrospect. Learn to probe, sense, and respond through safe-to-fail experiments.' :
                                  module.id === '1.4' ? 'Move beyond logistics to craft meaningful invitations and entrances that prime transformation from the first moment.' :
+                                 module.id === '1.6' ? 'Design systematic protocols that interrupt bias at decision points. Build structures that prevent bias from influencing outcomes in hiring, discipline, and resource allocation.' :
                                  'Create alignment between values, actions, and outcomes across your organization.'}
                               </p>
                             </div>
@@ -1789,6 +1844,30 @@ export default function Module() {
                                     <p>Parker, P. (2018). <em>The Art of Gathering: How We Meet and Why It Matters</em>. Riverhead Books.</p>
                                   </div>
                                 </>
+                              ) : module.id === '1.6' ? (
+                                // Bias Interruption Protocols for Module 1.6 Phase 3
+                                <>
+                                  <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>Joan C. Williams' Bias Interrupters</h5>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Stop trying to change hearts and minds—change systems. Joan C. Williams' research shows that simple "tweaks" to existing processes can dramatically reduce bias without requiring anyone to admit they're biased. These protocols work because they interrupt bias at the decision point, not the belief level.
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>📋 Three Core Protocol Areas</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      <strong>1. Hiring:</strong> Structured interviews, diverse panels, "flip it to test it"<br/>
+                                      <strong>2. Performance:</strong> Clear criteria before evaluation, calibration meetings<br/>
+                                      <strong>3. Assignments:</strong> Track who gets stretch opportunities, rotate glamour work<br/><br/>
+                                      Each protocol includes metrics to measure if bias decreased.
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "The goal isn't to eliminate bias—it's to interrupt its expression at critical decision points" (Williams, 2021).
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Williams, J. C. (2021). <em>Bias Interrupted: Creating Inclusion for Real and for Good</em>. Harvard Business Review Press.</p>
+                                  </div>
+                                </>
                               ) : (
                                 // Generic content for other modules
                                 <>
@@ -1802,18 +1881,18 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'Core Activity: Safe-to-Fail Experiments' : module.id === '1.4' ? 'Core Activity: Crafting Transformative Invitations' : 'Core Activity: Defining Your WHAT - Tangible Impact'}
+                                {module.id === '1.3' ? 'Core Activity: Safe-to-Fail Experiments' : module.id === '1.4' ? 'Core Activity: Crafting Transformative Invitations' : module.id === '1.6' ? 'Core Activity: Design Your Bias Interrupters' : 'Core Activity: Defining Your WHAT - Tangible Impact'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'Design safe-to-fail experiments to navigate complex challenges:' : module.id === '1.4' ? 'Move beyond logistics to create invitations that prime transformation:' : 'Collaborate to identify the concrete results and offerings that demonstrate your WHY and HOW:'}
+                                {module.id === '1.3' ? 'Design safe-to-fail experiments to navigate complex challenges:' : module.id === '1.4' ? 'Move beyond logistics to create invitations that prime transformation:' : module.id === '1.6' ? 'Create specific protocols for your three highest-risk bias areas:' : 'Collaborate to identify the concrete results and offerings that demonstrate your WHY and HOW:'}
                               </p>
                               <div className="space-y-3">
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Complex challenge to explore:' : module.id === '1.4' ? 'What experience do you want to create?' : 'Our Products/Services (WHAT we offer):'}
+                                    {module.id === '1.3' ? 'Complex challenge to explore:' : module.id === '1.4' ? 'What experience do you want to create?' : module.id === '1.6' ? '1. Hiring/Staffing Protocol:' : 'Our Products/Services (WHAT we offer):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe the complex challenge your team wants to explore..." : module.id === '1.4' ? "Describe the transformation you want participants to experience..." : "List your team's tangible offerings that embody your WHY...") : (module.id === '1.3' ? "Describe a complex challenge..." : module.id === '1.4' ? "What transformation will occur?" : "List your tangible offerings...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe the complex challenge your team wants to explore..." : module.id === '1.4' ? "Describe the transformation you want participants to experience..." : module.id === '1.6' ? "Design: Resume redaction? Structured interviews? Diverse panels? 'Flip it to test it'?" : "List your team's tangible offerings that embody your WHY...") : (module.id === '1.3' ? "Describe a complex challenge..." : module.id === '1.4' ? "What transformation will occur?" : module.id === '1.6' ? "Design your hiring protocol..." : "List your tangible offerings...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['what-offerings'] || ''}
@@ -1829,10 +1908,10 @@ export default function Module() {
                                 </div>
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Experiment design (probe first):' : module.id === '1.4' ? 'Your invitation message (not logistics):' : 'Our Measurable Results (Proof of our WHY):'}
+                                    {module.id === '1.3' ? 'Experiment design (probe first):' : module.id === '1.4' ? 'Your invitation message (not logistics):' : module.id === '1.6' ? '2. Student Discipline Protocol:' : 'Our Measurable Results (Proof of our WHY):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Design a safe-to-fail experiment to probe this complex challenge..." : module.id === '1.4' ? "Write an invitation that reveals the transformation, not just the time and place..." : "Describe measurable outcomes that prove your team is living its WHY...") : (module.id === '1.3' ? "Design a safe-to-fail experiment..." : module.id === '1.4' ? "Craft your transformative invitation..." : "Describe your measurable outcomes...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Design a safe-to-fail experiment to probe this complex challenge..." : module.id === '1.4' ? "Write an invitation that reveals the transformation, not just the time and place..." : module.id === '1.6' ? "Design: Clear criteria before incidents? Review panels? Track patterns by demographics?" : "Describe measurable outcomes that prove your team is living its WHY...") : (module.id === '1.3' ? "Design a safe-to-fail experiment..." : module.id === '1.4' ? "Craft your transformative invitation..." : module.id === '1.6' ? "Design your discipline protocol..." : "Describe your measurable outcomes...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['what-results'] || ''}
@@ -1848,10 +1927,10 @@ export default function Module() {
                                 </div>
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Patterns emerging from experiments:' : module.id === '1.4' ? 'How will you design the entrance?' : 'Our Success Stories (WHAT in action):'}
+                                    {module.id === '1.3' ? 'Patterns emerging from experiments:' : module.id === '1.4' ? 'How will you design the entrance?' : module.id === '1.6' ? '3. Resource Allocation Protocol:' : 'Our Success Stories (WHAT in action):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Identify patterns emerging from your team's experiments..." : module.id === '1.4' ? "How will you help participants cross the threshold into transformation?" : "Share specific examples where your WHAT proved your WHY...") : (module.id === '1.3' ? "Identify emerging patterns..." : module.id === '1.4' ? "Design your entrance moment..." : "Share your success stories...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Identify patterns emerging from your team's experiments..." : module.id === '1.4' ? "How will you help participants cross the threshold into transformation?" : module.id === '1.6' ? "Design: Transparent criteria? Rotation systems? Track distribution patterns?" : "Share specific examples where your WHAT proved your WHY...") : (module.id === '1.3' ? "Identify emerging patterns..." : module.id === '1.4' ? "Design your entrance moment..." : module.id === '1.6' ? "Design your resource protocol..." : "Share your success stories...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['what-stories'] || ''}
@@ -1875,10 +1954,10 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
-                                {module.id === '1.3' ? 'Collaborative Exercise: Pattern Recognition' : module.id === '1.4' ? 'Collaborative Exercise: Invitation Workshop' : 'Collaborative Exercise: Alignment Check'}
+                                {module.id === '1.3' ? 'Collaborative Exercise: Pattern Recognition' : module.id === '1.4' ? 'Collaborative Exercise: Invitation Workshop' : module.id === '1.6' ? 'Collaborative Exercise: Protocol Testing' : 'Collaborative Exercise: Alignment Check'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'As a team, identify patterns emerging from your experiments in complex situations. What insights are emerging?' : module.id === '1.4' ? 'Practice crafting invitations for upcoming gatherings. Focus on the transformation, not the logistics.' : 'As a team, evaluate: Does every WHAT clearly connect back to your WHY through your HOW?'}
+                                {module.id === '1.3' ? 'As a team, identify patterns emerging from your experiments in complex situations. What insights are emerging?' : module.id === '1.4' ? 'Practice crafting invitations for upcoming gatherings. Focus on the transformation, not the logistics.' : module.id === '1.6' ? 'Test your protocols with "Flip it to Test it": Would you make the same decision if demographics were reversed?' : 'As a team, evaluate: Does every WHAT clearly connect back to your WHY through your HOW?'}
                               </p>
                               <textarea 
                                 placeholder={selectedTeam ? (module.id === '1.3' ? "Document patterns your team has identified from complex experiments..." : module.id === '1.4' ? "Create transformative invitations for your team's gatherings..." : "Document how each WHAT connects to your WHY and HOW...") : (module.id === '1.3' ? "Document identified patterns..." : module.id === '1.4' ? "Craft transformative invitations..." : "Explain the connections...")}
@@ -1901,6 +1980,7 @@ export default function Module() {
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>
                                 {module.id === '1.3' ? '"In complex contexts, the relationship between cause and effect can only be perceived in retrospect. How comfortable are you with ambiguity and emergence?"' :
                                  module.id === '1.4' ? '"Your opening sets the depth of your gathering. Too shallow and you\'ll have a nice time with nothing to remember. Too deep and you\'ll scare people away. Where is your edge?"' :
+                                 module.id === '1.6' ? '"Bias lives in the system, not just the soul. What would change if you stopped trying to fix people and started fixing processes?"' :
                                  '"WHAT you do serves as the proof of WHAT you believe. Everything you say and do must prove what you believe. A WHY is just a belief, HOWs are the actions you take to realize that belief, and WHATs are the results of those actions."'}
                               </p>
                               <textarea 
@@ -1936,7 +2016,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>{module.id === '1.1' ? 'Phase 4: Integration - Living the Golden Circle' : module.id === '1.2' ? 'Phase 4: Integration - Weaving Your Complete Narrative' : module.id === '1.3' ? 'Phase 4: Chaotic Domain - Crisis Response' : module.id === '1.4' ? 'Phase 4: Creating Sacred Space' : 'Phase 4: Restoring - Sustaining Your Leadership'}</h3>
+                          }}>{module.id === '1.1' ? 'Phase 4: Integration - Living the Golden Circle' : module.id === '1.2' ? 'Phase 4: Integration - Weaving Your Complete Narrative' : module.id === '1.3' ? 'Phase 4: Chaotic Domain - Crisis Response' : module.id === '1.4' ? 'Phase 4: Creating Sacred Space' : module.id === '1.6' ? 'Phase 4: Implementation Intentions' : 'Phase 4: Restoring - Sustaining Your Leadership'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -1946,6 +2026,7 @@ export default function Module() {
                                  module.id === '1.2' ? 'Weave your Story of Self, Story of Us, and Story of Now into a compelling public narrative.' :
                                  module.id === '1.3' ? 'Master crisis leadership in the Chaotic domain. Learn to act first, then sense and respond to establish order and move toward complexity.' :
                                  module.id === '1.4' ? 'Design rituals and create sacred moments that deepen connection and meaning in your gatherings.' :
+                                 module.id === '1.6' ? 'Create if-then plans that automatically trigger bias interruption. Build new neural pathways through deliberate practice and environmental design.' :
                                  'Build sustainable practices that restore and maintain your leadership energy.'}
                               </p>
                             </div>
@@ -2000,6 +2081,31 @@ export default function Module() {
                                     <p>Parker, P. (2018). <em>The Art of Gathering: How We Meet and Why It Matters</em>. Riverhead Books.</p>
                                   </div>
                                 </>
+                              ) : module.id === '1.6' ? (
+                                // Implementation Intentions for Module 1.6 Phase 4
+                                <>
+                                  <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>If-Then Planning for Automatic Bias Interruption</h5>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', marginBottom: '1rem' }}>
+                                    Implementation intentions bypass conscious control by creating automatic responses. When you pre-decide "If X happens, then I will do Y," your brain executes the plan without deliberation. This works because it engages the basal ganglia (habit center) rather than the prefrontal cortex (conscious control).
+                                  </p>
+                                  <div className="p-3 rounded" style={{ backgroundColor: 'rgba(255, 248, 230, 0.7)', marginBottom: '1rem' }}>
+                                    <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>⚡ Example If-Then Plans</p>
+                                    <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
+                                      <strong>IF</strong> reviewing resumes, <strong>THEN</strong> cover names first<br/>
+                                      <strong>IF</strong> someone interrupts, <strong>THEN</strong> say "Let them finish"<br/>
+                                      <strong>IF</strong> assigning work, <strong>THEN</strong> check distribution chart<br/>
+                                      <strong>IF</strong> making assumptions, <strong>THEN</strong> ask "What evidence?"<br/><br/>
+                                      Research shows 94% compliance with if-then plans vs 35% with goals alone.
+                                    </p>
+                                  </div>
+                                  <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
+                                    "The beauty of if-then plans: They work even when you're tired, stressed, or distracted—exactly when bias is most likely" (Gollwitzer, 1999).
+                                  </p>
+                                  <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
+                                    <p style={{ fontWeight: 600 }}>References:</p>
+                                    <p>Gollwitzer, P. M. (1999). <em>Implementation intentions: Strong effects of simple plans</em>. American Psychologist, 54(7), 493-503.</p>
+                                  </div>
+                                </>
                               ) : (
                                 // Generic content for other modules
                                 <>
@@ -2013,18 +2119,18 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'Core Activity: Crisis Response Protocol' : module.id === '1.4' ? 'Core Activity: Designing Meaningful Rituals' : 'Core Activity: Your Complete Golden Circle'}
+                                {module.id === '1.3' ? 'Core Activity: Crisis Response Protocol' : module.id === '1.4' ? 'Core Activity: Designing Meaningful Rituals' : module.id === '1.6' ? 'Core Activity: Create Your If-Then Plans' : 'Core Activity: Your Complete Golden Circle'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'Develop your crisis response framework for chaotic situations:' : module.id === '1.4' ? 'Create rituals that deepen meaning and mark transformation:' : 'Synthesize your work into a complete Golden Circle statement:'}
+                                {module.id === '1.3' ? 'Develop your crisis response framework for chaotic situations:' : module.id === '1.4' ? 'Create rituals that deepen meaning and mark transformation:' : module.id === '1.6' ? 'Design specific if-then plans for your highest-risk bias situations:' : 'Synthesize your work into a complete Golden Circle statement:'}
                               </p>
                               <div className="space-y-3">
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Crisis situation identified:' : module.id === '1.4' ? 'What transition needs marking?' : 'Our WHY Statement (one clear sentence):'}
+                                    {module.id === '1.3' ? 'Crisis situation identified:' : module.id === '1.4' ? 'What transition needs marking?' : module.id === '1.6' ? 'If-Then Plan #1 (Hiring/Recruitment):' : 'Our WHY Statement (one clear sentence):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe the crisis situation your team faces..." : module.id === '1.4' ? "What moment or transition in your gathering needs sacred attention?" : "Write your team's complete WHY statement...") : (module.id === '1.3' ? "Describe the crisis situation..." : module.id === '1.4' ? "What needs marking?" : "Write your WHY statement...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe the crisis situation your team faces..." : module.id === '1.4' ? "What moment or transition in your gathering needs sacred attention?" : module.id === '1.6' ? "IF [specific situation], THEN I will [specific action]..." : "Write your team's complete WHY statement...") : (module.id === '1.3' ? "Describe the crisis situation..." : module.id === '1.4' ? "What needs marking?" : module.id === '1.6' ? "Create your if-then plan..." : "Write your WHY statement...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={2}
                                     value={teamContributions['integration-why'] || ''}
@@ -2040,10 +2146,10 @@ export default function Module() {
                                 </div>
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Immediate actions to establish order:' : module.id === '1.4' ? 'Your ritual design:' : 'Our HOW Principles (3-5 key principles):'}
+                                    {module.id === '1.3' ? 'Immediate actions to establish order:' : module.id === '1.4' ? 'Your ritual design:' : module.id === '1.6' ? 'If-Then Plan #2 (Performance/Evaluation):' : 'Our HOW Principles (3-5 key principles):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List immediate actions to establish order in the crisis..." : module.id === '1.4' ? "Describe the ritual that will mark this transition (actions, symbols, meaning)..." : "List your team's HOW principles...") : (module.id === '1.3' ? "List immediate actions..." : module.id === '1.4' ? "Design your ritual..." : "List your HOW principles...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List immediate actions to establish order in the crisis..." : module.id === '1.4' ? "Describe the ritual that will mark this transition (actions, symbols, meaning)..." : module.id === '1.6' ? "IF [evaluation situation], THEN I will [specific action]..." : "List your team's HOW principles...") : (module.id === '1.3' ? "List immediate actions..." : module.id === '1.4' ? "Design your ritual..." : module.id === '1.6' ? "Create your if-then plan..." : "List your HOW principles...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['integration-how'] || ''}
@@ -2059,10 +2165,10 @@ export default function Module() {
                                 </div>
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Transition plan to move from chaos:' : 'Our WHAT Results (tangible proof):'}
+                                    {module.id === '1.3' ? 'Transition plan to move from chaos:' : module.id === '1.4' ? 'Meaning created:' : module.id === '1.6' ? 'If-Then Plan #3 (Meeting/Collaboration):' : 'Our WHAT Results (tangible proof):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe your team's plan to transition from chaos..." : "List your team's WHAT results...") : (module.id === '1.3' ? "Describe transition plan..." : "List your WHAT results...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe your team's plan to transition from chaos..." : module.id === '1.4' ? "What transformation will this ritual enable?" : module.id === '1.6' ? "IF [meeting situation], THEN I will [specific action]..." : "List your team's WHAT results...") : (module.id === '1.3' ? "Describe transition plan..." : module.id === '1.4' ? "Describe the meaning..." : module.id === '1.6' ? "Create your if-then plan..." : "List your WHAT results...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['integration-what'] || ''}
@@ -2086,10 +2192,10 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
-                                {module.id === '1.3' ? 'Collaborative Exercise: Crisis Simulation' : 'Collaborative Exercise: Consistency Check'}
+                                {module.id === '1.3' ? 'Collaborative Exercise: Crisis Simulation' : module.id === '1.4' ? 'Collaborative Exercise: Ritual Practice' : module.id === '1.6' ? 'Collaborative Exercise: If-Then Accountability' : 'Collaborative Exercise: Consistency Check'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'Practice crisis response with your team. How quickly can you establish order and stabilize the situation?' : 'Review with your team: Is there perfect alignment between all three levels? Where might there be gaps?'}
+                                {module.id === '1.3' ? 'Practice crisis response with your team. How quickly can you establish order and stabilize the situation?' : module.id === '1.4' ? 'Practice your ritual with the team. Does it create the sacred space you intended?' : module.id === '1.6' ? 'Share if-then plans with your team for accountability. Support each other in implementation.' : 'Review with your team: Is there perfect alignment between all three levels? Where might there be gaps?'}
                               </p>
                               <textarea 
                                 placeholder={selectedTeam ? (module.id === '1.3' ? "Practice your team's crisis response protocols..." : "Document your team's consistency analysis and improvement areas...") : (module.id === '1.3' ? "Practice crisis response..." : "Analyze your consistency...")}
@@ -2111,6 +2217,8 @@ export default function Module() {
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>Reflective Practice</h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', fontStyle: 'italic', marginBottom: '1rem' }}>
                                 {module.id === '1.3' ? '"In chaotic situations, leaders must act decisively to establish order, then sense the situation before determining the appropriate response path."' :
+                                 module.id === '1.4' ? '"Sacred moments don\'t have to be solemn. They are simply moments when we collectively agree that something matters."' :
+                                 module.id === '1.6' ? '"The biggest predictor of success isn\'t awareness of bias—it\'s having automatic responses ready when bias appears. What will you do in the moment?"' :
                                  '"When WHY, HOW, and WHAT are in balance, authenticity happens. The Golden Circle provides a way to communicate that is in complete alignment with how individuals and organizations actually act."'}
                               </p>
                               <textarea 
@@ -2146,7 +2254,7 @@ export default function Module() {
                             fontWeight: 700,
                             color: '#5D2E0F',
                             marginBottom: '1.5rem'
-                          }}>{module.id === '1.3' ? 'Phase 5: Applying Cynefin - Context-Aware Leadership' : module.id === '1.4' ? 'Phase 5: Transformative Gatherings' : 'Phase 5: Application - Leading from Inside Out'}</h3>
+                          }}>{module.id === '1.3' ? 'Phase 5: Applying Cynefin - Context-Aware Leadership' : module.id === '1.4' ? 'Phase 5: Transformative Gatherings' : module.id === '1.6' ? 'Phase 5: Measuring Success' : 'Phase 5: Application - Leading from Inside Out'}</h3>
                           
                           <div className="space-y-4">
                             <div className="p-3 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
@@ -2154,6 +2262,7 @@ export default function Module() {
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6' }}>
                                 {module.id === '1.3' ? 'Apply the complete Cynefin Framework to your educational leadership context, developing the ability to shift between domains as situations evolve.' :
                                  module.id === '1.4' ? 'Integrate all elements of transformative gathering to create meaningful experiences that change participants and achieve purpose.' :
+                                 module.id === '1.6' ? 'Track progress and measure impact. Use data to identify remaining gaps and celebrate wins. Build momentum through visible change.' :
                                  'Apply the Golden Circle framework to real-world leadership challenges and inspire others through purpose-driven action.'}
                               </p>
                             </div>
@@ -2173,6 +2282,12 @@ export default function Module() {
                                     <li>Article: "How to Create Transformative Meetings"</li>
                                     <li>Case Study: Redesigning Staff Meetings for Deep Connection</li>
                                   </>
+                                ) : module.id === '1.6' ? (
+                                  <>
+                                    <li>Article: "Measuring What Matters: Equity Metrics That Drive Change"</li>
+                                    <li>Tool: Bias Interrupters Data Dashboard Template</li>
+                                    <li>Case Study: Microsoft's Successful Bias Reduction Initiative</li>
+                                  </>
                                 ) : (
                                   <>
                                     <li>Simon Sinek - "Find Your Why" (Practical Guide)</li>
@@ -2185,18 +2300,18 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid #8B4513' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'Core Activity: Cynefin Framework Application' : 'Core Activity: Real-World Application'}
+                                {module.id === '1.3' ? 'Core Activity: Cynefin Framework Application' : module.id === '1.4' ? 'Core Activity: Design Your Transformative Gathering' : module.id === '1.6' ? 'Core Activity: Impact Assessment' : 'Core Activity: Real-World Application'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'Apply the complete Cynefin Framework to analyze your leadership context:' : 'Design a real initiative or project using the Golden Circle framework:'}
+                                {module.id === '1.3' ? 'Apply the complete Cynefin Framework to analyze your leadership context:' : module.id === '1.4' ? 'Design a complete transformative gathering from start to finish:' : module.id === '1.6' ? 'Assess current state and plan measurement strategy:' : 'Design a real initiative or project using the Golden Circle framework:'}
                               </p>
                               <div className="space-y-3">
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Leadership context to analyze:' : 'Our Initiative/Project Name:'}
+                                    {module.id === '1.3' ? 'Leadership context to analyze:' : module.id === '1.4' ? 'Gathering to transform:' : module.id === '1.6' ? 'Current baseline metrics:' : 'Our Initiative/Project Name:'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe your team's current leadership context..." : "Name your team's initiative...") : (module.id === '1.3' ? "Describe your leadership context..." : "Name your initiative...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Describe your team's current leadership context..." : module.id === '1.4' ? "What gathering will you transform?" : module.id === '1.6' ? "What % diverse candidates? What % diverse hires? Distribution patterns?" : "Name your team's initiative...") : (module.id === '1.3' ? "Describe your leadership context..." : module.id === '1.4' ? "Name your gathering..." : module.id === '1.6' ? "List current metrics..." : "Name your initiative...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={2}
                                     value={teamContributions['application-name'] || ''}
@@ -2212,10 +2327,10 @@ export default function Module() {
                                 </div>
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Simple/Clear challenges (best practices):' : 'WHY we\'re doing this (Purpose):'}
+                                    {module.id === '1.3' ? 'Simple/Clear challenges (best practices):' : module.id === '1.4' ? 'Specific disputable purpose:' : module.id === '1.6' ? 'Success metrics (30/60/90 day):' : 'WHY we\'re doing this (Purpose):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List simple/clear challenges with known best practices..." : "Explain your team's WHY for this initiative...") : (module.id === '1.3' ? "List simple challenges..." : "Explain your WHY...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List simple/clear challenges with known best practices..." : module.id === '1.4' ? "What specific transformation will occur?" : module.id === '1.6' ? "Define targets: What % improvement? By when?" : "Explain your team's WHY for this initiative...") : (module.id === '1.3' ? "List simple challenges..." : module.id === '1.4' ? "Define your purpose..." : module.id === '1.6' ? "Set targets..." : "Explain your WHY...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['application-why'] || ''}
@@ -2231,10 +2346,10 @@ export default function Module() {
                                 </div>
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Complicated challenges (expert analysis needed):' : 'HOW we\'ll achieve it (Process):'}
+                                    {module.id === '1.3' ? 'Complicated challenges (expert analysis needed):' : module.id === '1.4' ? 'Complete gathering design:' : module.id === '1.6' ? 'Measurement plan:' : 'HOW we\'ll achieve it (Process):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List complicated challenges requiring expert analysis..." : "Describe your team's HOW approach...") : (module.id === '1.3' ? "List complicated challenges..." : "Describe your HOW...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "List complicated challenges requiring expert analysis..." : module.id === '1.4' ? "Opening, middle, closing rituals..." : module.id === '1.6' ? "How will you track? Weekly audits? Monthly reviews?" : "Describe your team's HOW approach...") : (module.id === '1.3' ? "List complicated challenges..." : module.id === '1.4' ? "Design your gathering..." : module.id === '1.6' ? "Plan measurement..." : "Describe your HOW...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['application-how'] || ''}
@@ -2250,10 +2365,10 @@ export default function Module() {
                                 </div>
                                 <div>
                                   <p style={{ fontFamily: 'serif', color: '#5D2E0F', fontWeight: 600, marginBottom: '0.5rem' }}>
-                                    {module.id === '1.3' ? 'Complex/Chaotic challenges (emerging patterns):' : 'WHAT we\'ll deliver (Results):'}
+                                    {module.id === '1.3' ? 'Complex/Chaotic challenges (emerging patterns):' : module.id === '1.4' ? 'Expected transformation:' : module.id === '1.6' ? 'Celebration milestones:' : 'WHAT we\'ll deliver (Results):'}
                                   </p>
                                   <textarea 
-                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Identify complex/chaotic challenges with emerging patterns..." : "List your team's deliverables...") : (module.id === '1.3' ? "Identify complex/chaotic challenges..." : "List your deliverables...")}
+                                    placeholder={selectedTeam ? (module.id === '1.3' ? "Identify complex/chaotic challenges with emerging patterns..." : module.id === '1.4' ? "How will participants be different?" : module.id === '1.6' ? "What wins will you celebrate? How?" : "List your team's deliverables...") : (module.id === '1.3' ? "Identify complex/chaotic challenges..." : module.id === '1.4' ? "Define transformation..." : module.id === '1.6' ? "Plan celebrations..." : "List your deliverables...")}
                                     className="w-full p-3 rounded-lg"
                                     rows={3}
                                     value={teamContributions['application-what'] || ''}
@@ -2277,10 +2392,10 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 69, 19, 0.05)', border: '1px solid rgba(139, 69, 19, 0.2)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
-                                {module.id === '1.3' ? 'Collaborative Exercise: Domain Assessment' : 'Collaborative Exercise: Elevator Pitch'}
+                                {module.id === '1.3' ? 'Collaborative Exercise: Domain Assessment' : module.id === '1.4' ? 'Collaborative Exercise: Gathering Practice' : module.id === '1.6' ? 'Collaborative Exercise: Data Review' : 'Collaborative Exercise: Elevator Pitch'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'With your team, assess which Cynefin domains your current challenges fall into and discuss appropriate response strategies.' : 'Create an elevator pitch for your initiative that starts with WHY. Practice with your team and refine based on feedback.'}
+                                {module.id === '1.3' ? 'With your team, assess which Cynefin domains your current challenges fall into and discuss appropriate response strategies.' : module.id === '1.4' ? 'Run your gathering with your team. Test every element from opening to close.' : module.id === '1.6' ? 'Review baseline data together. Identify biggest gaps and quick wins.' : 'Create an elevator pitch for your initiative that starts with WHY. Practice with your team and refine based on feedback.'}
                               </p>
                               <textarea 
                                 placeholder={selectedTeam ? (module.id === '1.3' ? "Document your team's domain assessment and response strategies..." : "Write your team's elevator pitch starting with WHY...") : (module.id === '1.3' ? "Document your domain assessment..." : "Write your elevator pitch...")}
@@ -2300,10 +2415,10 @@ export default function Module() {
                             
                             <div className="p-4 rounded-lg" style={{ backgroundColor: 'rgba(255, 248, 230, 0.9)', border: '2px solid rgba(139, 69, 19, 0.3)' }}>
                               <h5 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.5rem' }}>
-                                {module.id === '1.3' ? 'Final Challenge: Context-Aware Leadership' : 'Final Challenge: Inspire Action'}
+                                {module.id === '1.3' ? 'Final Challenge: Context-Aware Leadership' : module.id === '1.4' ? 'Final Challenge: Transform Your Next Gathering' : module.id === '1.6' ? 'Final Challenge: 90-Day Commitment' : 'Final Challenge: Inspire Action'}
                               </h5>
                               <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.6', marginBottom: '1rem' }}>
-                                {module.id === '1.3' ? 'How will you adapt your leadership approach based on the Cynefin domain? Create your action plan for navigating different contexts:' : 'How will you use the Golden Circle to inspire your team, organization, or community? Document your action plan:'}
+                                {module.id === '1.3' ? 'How will you adapt your leadership approach based on the Cynefin domain? Create your action plan for navigating different contexts:' : module.id === '1.4' ? 'Choose your next important gathering. How will you transform it from routine meeting to meaningful experience?' : module.id === '1.6' ? 'Make a public commitment: What bias will you interrupt? What results will you achieve in 90 days?' : 'How will you use the Golden Circle to inspire your team, organization, or community? Document your action plan:'}
                               </p>
                               <textarea 
                                 placeholder={selectedTeam ? (module.id === '1.3' ? "Describe your team's plan for context-aware leadership using Cynefin..." : "Describe your team's plan to inspire others through the Golden Circle...") : (module.id === '1.3' ? "Describe your context-aware leadership plan..." : "Describe your inspiration plan...")}
