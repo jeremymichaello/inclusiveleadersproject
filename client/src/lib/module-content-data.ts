@@ -377,12 +377,12 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       relevance: "Dr. Akande-Bartsch's expertise in organizational culture transformation through an intersectional lens makes her uniquely qualified to guide this module. Her work demonstrates how value network analysis, cultural diagnostics, and intersectionality frameworks can reveal hidden dynamics and create pathways for genuine cultural change in educational institutions."
     },
     professional: {
-      name: "Verna Allee",
-      title: "Value Network Pioneer",
-      expertise: "Value Network Analysis",
-      description: "Verna Allee pioneered value network analysis, revealing how tangible and intangible value flows through organizations, exposing hidden dynamics that traditional org charts miss.",
-      videoUrl: "https://www.youtube.com/watch?v=DYzpuGywaz0",
-      videoTitle: "What is a Value Network?"
+      name: "Dr. Travis Maclin",
+      title: "Educational Innovator",
+      expertise: "Granitification vs Assimilation",
+      description: "Dr. Maclin's concept of 'granitification' challenges us to preserve and value differences rather than assimilating them, creating richer, more vibrant organizational cultures.",
+      videoUrl: "https://www.youtube.com/watch?v=JQQPLwg_nRo",
+      videoTitle: "Granitification (TEDxJesterCirED)"
     },
     readings: [
       {
@@ -423,29 +423,29 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       }
     ],
     learningPoints: [
-      "Mapping value networks to reveal hidden organizational dynamics",
-      "Applying Schein's three levels of culture analysis",
-      "Using intersectionality to identify marginalized flows",
-      "Designing interventions that address systemic inequities"
+      "Understanding 'granitification' vs 'assimilation' in value networks",
+      "Mapping tangible and intangible value flows using Verna Allee's framework",
+      "Identifying where difference is preserved (granitified) vs flattened (assimilated)",
+      "Designing network interventions that shift from assimilation to granitification"
     ],
-    activityDescription: "Create a comprehensive cultural value map combining Allee's value network analysis, Schein's culture diagnostics, and Crenshaw's intersectionality framework to reveal hidden dynamics and design equity-centered interventions.",
+    activityDescription: "Watch the Granitification TEDx talk, then use Verna Allee's value network mapping to identify where your organization granitifies (preserves difference) versus assimilates (flattens diversity). Design specific network tweaks to shift assimilation nodes toward granitification.",
     activityPrompts: [
-      "Map who exchanges what (info, trust, access, care) - circle flows that never show up on org charts",
-      "Tag each artifact to a culture style and note mismatches between espoused values and observed flows",
-      "Highlight flows tied to marginalized identities and mark gatekeeping nodes that block access"
+      "Where do we already 'granitify'—and where do we still 'assimilate'?",
+      "On your value map, mark nodes where difference is preserved and valued (granitified) vs. nodes where difference is flattened (assimilated)",
+      "Name 2 specific network tweaks to shift assimilation nodes toward granitification"
     ],
     reflectionPrompts: [
-      "What invisible value exchanges most surprised you?",
-      "Where do cultural styles conflict with equity goals?",
-      "How will you dismantle gatekeeping nodes you've identified?"
+      "What patterns emerged when mapping granitification vs assimilation in your network?",
+      "How do tangible and intangible value flows differ between granitified and assimilated nodes?",
+      "What resistance might you face when shifting from assimilation to granitification?"
     ],
     starCompassValues: ["Systems Thinking", "Intersectionality", "Value Recognition", "Equity-Centered Design"],
     narrativeContent: [
-      "Module 1.5: Organizational Culture Assessment Through Value Networks and Intersectionality unveils the hidden dynamics that shape your educational institution. By combining Verna Allee's value network analysis, Edgar Schein's culture diagnostics, and Kimberlé Crenshaw's intersectionality framework, this module equips you to see beyond org charts and mission statements to the actual flows of power, resources, and opportunity in your organization.",
+      "Module 1.5: Granitification in Value Networks - Preserving Difference While Building Unity explores a revolutionary approach to organizational culture. Through Dr. Travis Maclin's concept of 'granitification' versus 'assimilation,' combined with Verna Allee's value network analysis, this module reveals where your organization preserves and values differences (like distinct grains in granite) versus where it flattens diversity into sameness.",
       
       "Traditional organizational assessments focus on visible structures - reporting lines, departments, committees. But the real work of schools happens through invisible networks of trust, information, influence, and care. Verna Allee's value network analysis provides a revolutionary lens for mapping these intangible exchanges. You'll learn to trace how knowledge flows between teachers, how trust builds or erodes between administrators and staff, how access to resources really gets determined, and where informal mentoring relationships create or limit opportunities.",
       
-      "The power of value network mapping lies in its ability to reveal disconnects between formal structures and actual practice. That curriculum committee that meets monthly but never influences decisions - the value network shows why. The assistant principal who seems to have outsized influence - the trust and information flows explain it. The innovative teachers whose ideas never gain traction - the network reveals the missing connections. By making these invisible dynamics visible, you gain leverage points for meaningful change.",
+      "The granitification concept transforms how we view diversity in organizations. Like granite rock where each grain maintains its distinct properties while contributing to overall strength, granitified organizations preserve individual differences while building collective power. In contrast, assimilation melts differences into sameness - like mixing colors until they become uniform gray. Your value network map will reveal both patterns: nodes where unique perspectives enrich the whole (granitification) and nodes where conformity pressure flattens diversity (assimilation).",
       
       "Edgar Schein's three-level culture analysis adds depth to your assessment. At the artifact level, you observe visible behaviors, symbols, and practices - the dress code, the staff meeting format, the celebration rituals. At the espoused values level, you examine what the organization claims to value - equity, excellence, innovation. But it's at the basic assumptions level where real culture lives - the unconscious beliefs about human nature, relationships, and reality that actually drive behavior. This module teaches you to excavate these hidden assumptions that often contradict stated values.",
       

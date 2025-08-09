@@ -7,6 +7,114 @@ interface ModuleTimelineProps {
 
 export default function ModuleSpecificTimeline({ moduleId, moduleTitle }: ModuleTimelineProps) {
   const getModuleTimeline = () => {
+    // Special timeline for Module 1.5 - Granitification
+    if (moduleId === "1.5") {
+      return {
+        overview: `Module 1.5 follows a specific learning journey: First, watch Dr. Travis Maclin's TEDx talk on "Granitification" to understand how organizations can preserve difference (like grains in granite) rather than assimilate it. Then, use Verna Allee's value network mapping to identify where your organization granitifies versus assimilates. Finally, design network interventions to shift from assimilation to granitification.`,
+        phases: [
+          {
+            title: "Phase 1: Watch - Understanding Granitification",
+            duration: "20 minutes",
+            color: "from-gray-700/30 to-gray-800/30",
+            activities: [
+              {
+                icon: <Video className="h-4 w-4" />,
+                title: "Watch: Granitification (TEDxJesterCirED)",
+                duration: "15 minutes",
+                description: "Watch Dr. Maclin's TEDx talk to understand granitification vs assimilation",
+                type: "individual"
+              },
+              {
+                icon: <MessageSquare className="h-4 w-4" />,
+                title: "Initial Reflection",
+                duration: "5 minutes",
+                description: "Ask yourself: 'Where do we already granitify—and where do we still assimilate?'",
+                type: "individual"
+              }
+            ]
+          },
+          {
+            title: "Phase 2: Read & Map - Value Network Analysis",
+            duration: "30 minutes",
+            color: "from-blue-700/30 to-blue-800/30",
+            activities: [
+              {
+                icon: <BookOpen className="h-4 w-4" />,
+                title: "Read Verna Allee's Value Network PDF",
+                duration: "15 minutes",
+                description: "Study mapping of tangible/intangible value flows",
+                type: "individual"
+              },
+              {
+                icon: <Target className="h-4 w-4" />,
+                title: "Create Initial Value Map",
+                duration: "15 minutes",
+                description: "Map your organization's value exchanges (info, trust, access, care)",
+                type: "individual"
+              }
+            ]
+          },
+          {
+            title: "Phase 3: Overlay - Granitification Analysis",
+            duration: "20 minutes",
+            color: "from-green-700/30 to-green-800/30",
+            activities: [
+              {
+                icon: <Lightbulb className="h-4 w-4" />,
+                title: "Apply Maclin's Framework",
+                duration: "10 minutes",
+                description: "Overlay granitification concept onto your value audit (artifacts → espoused values → assumptions)",
+                type: "individual"
+              },
+              {
+                icon: <Target className="h-4 w-4" />,
+                title: "Mark Granitified vs Assimilated Nodes",
+                duration: "10 minutes",
+                description: "On your map, identify where difference is preserved (granitified) vs flattened (assimilated)",
+                type: "individual"
+              }
+            ]
+          },
+          {
+            title: "Phase 4: Mini-Task - Network Interventions",
+            duration: "8-10 minutes",
+            color: "from-orange-700/30 to-orange-800/30",
+            activities: [
+              {
+                icon: <Target className="h-4 w-4" />,
+                title: "Identify 2 Network Tweaks",
+                duration: "8-10 minutes",
+                description: "Name 2 specific network tweaks to shift assimilation nodes toward granitification",
+                type: "individual"
+              }
+            ]
+          },
+          {
+            title: "Phase 5: Team Discussion",
+            duration: "30 minutes",
+            color: "from-purple-700/30 to-purple-800/30",
+            activities: [
+              {
+                icon: <Users className="h-4 w-4" />,
+                title: "Share Findings",
+                duration: "15 minutes",
+                description: "Present your granitified vs assimilated nodes to the team",
+                type: "team"
+              },
+              {
+                icon: <MessageSquare className="h-4 w-4" />,
+                title: "Collective Strategy",
+                duration: "15 minutes",
+                description: "Develop team strategies for shifting organizational culture toward granitification",
+                type: "team"
+              }
+            ]
+          }
+        ]
+      };
+    }
+    
+    // Default timeline for other modules
     return {
       overview: `This journey through Module ${moduleId}: ${moduleTitle} focuses on understanding and building value networks - interconnected systems where stakeholders create and exchange value for mutual benefit. Through five progressive phases, you'll learn to map, build, and sustain value networks that amplify collective impact. This module is designed for teams to work through together, balancing individual network analysis with collaborative value creation.`,
       phases: [
