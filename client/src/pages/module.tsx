@@ -249,7 +249,7 @@ export default function Module() {
         { name: "Phase 3: Complex Domain", component: "aligning" },
         { name: "Phase 4: Chaotic Domain", component: "restoring" },
         { name: "Phase 5: Applying Cynefin", component: "application" },
-        { name: "Module Artifact", component: "artifact" },
+        { name: "Artifact", component: "artifact" },
         { name: "Completion", component: "completion" }
       ];
     }
@@ -265,7 +265,7 @@ export default function Module() {
         { name: "Phase 3: Never Start with Logistics", component: "aligning" },
         { name: "Phase 4: Creating Rituals", component: "restoring" },
         { name: "Phase 5: Transformative Gatherings", component: "application" },
-        { name: "Module Artifact", component: "artifact" },
+        { name: "Artifact", component: "artifact" },
         { name: "Completion", component: "completion" }
       ];
     }
@@ -279,7 +279,7 @@ export default function Module() {
       { name: "Phase 3: WHAT - Your Impact", component: "aligning" },
       { name: "Phase 4: Integration", component: "restoring" },
       { name: "Phase 5: Application", component: "application" },
-      { name: "Module Artifact", component: "artifact" },
+      { name: "Artifact", component: "artifact" },
       { name: "Completion", component: "completion" }
     ];
   };
@@ -575,7 +575,6 @@ export default function Module() {
                     {section.name.includes('Phase') ? section.name.split(':')[0] : 
                      section.name === 'Welcome & Onboarding' ? 'Welcome' :
                      section.name === 'Team Timeline Guide' ? 'Timeline' :
-                     section.name === 'Module Artifact' ? 'Artifact' :
                      section.name}
                   </span>
                 </span>
@@ -2362,7 +2361,7 @@ export default function Module() {
                             color: '#5D2E0F',
                             marginBottom: '1.5rem',
                             textAlign: 'center'
-                          }}>Module Artifact</h3>
+                          }}>Artifact</h3>
                           
                           <h4 style={{ 
                             fontFamily: 'Playfair Display, serif',

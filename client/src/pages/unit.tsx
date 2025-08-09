@@ -308,7 +308,7 @@ export default function Unit({ unitId: propUnitId }: UnitProps = {}) {
               >
                 <span className="flex items-center gap-1">
                   {isCompleted && <CheckCircle className="h-3 w-3 md:h-4 md:w-4" />}
-                  <span className="hidden sm:inline">{module.title}</span>
+                  <span className="hidden sm:inline">{module.title.replace('Module ', '')}</span>
                   <span className="sm:hidden">{modulePrefix}.{index + 1}</span>
                 </span>
               </button>
