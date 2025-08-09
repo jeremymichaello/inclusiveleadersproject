@@ -264,6 +264,45 @@ Inclusive Leaders Project - Module ${module.id}
                       Simon Sinek explains how great leaders inspire everyone to take action by starting with why - the Golden Circle framework.
                     </p>
                   </>
+                ) : module.id === '1.5' ? (
+                  // Two videos for Module 1.5 - Granitification and Value Networks
+                  <>
+                    <h4 className="font-semibold text-orange-400 mb-3">Featured Videos: Granitification & Value Networks</h4>
+                    
+                    {/* First Video - Granitification */}
+                    <div className="mb-6">
+                      <h5 className="font-medium text-orange-300 mb-2">1. Granitification - Dr. Travis Maclin</h5>
+                      <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden mb-2">
+                        <iframe
+                          src="https://www.youtube.com/embed/QXsWFgWQr_Y"
+                          title="Granitification"
+                          className="w-full h-full"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      </div>
+                      <p className="text-gray-400 text-sm mb-4">
+                        Dr. Maclin's concept of 'granitification' challenges us to preserve and value differences rather than assimilating them, creating richer, more vibrant organizational cultures.
+                      </p>
+                    </div>
+                    
+                    {/* Second Video - Value Networks */}
+                    <div>
+                      <h5 className="font-medium text-orange-300 mb-2">2. Value Networks - Verna Allee</h5>
+                      <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden mb-2">
+                        <iframe
+                          src="https://www.youtube.com/embed/-PMUvbBtpAY"
+                          title="Value Networks"
+                          className="w-full h-full"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      </div>
+                      <p className="text-gray-400 text-sm">
+                        Verna Allee explains value networks and how to map tangible and intangible value flows in organizations.
+                      </p>
+                    </div>
+                  </>
                 ) : moduleContent?.professional ? (
                   // Module-specific professional content for other modules
                   <>
