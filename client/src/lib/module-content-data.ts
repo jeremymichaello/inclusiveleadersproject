@@ -381,7 +381,7 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       title: "Educational Innovator",
       expertise: "Granitification vs Assimilation",
       description: "Dr. Maclin's concept of 'granitification' challenges us to preserve and value differences rather than assimilating them, creating richer, more vibrant organizational cultures.",
-      videoUrl: "https://youtu.be/QXsWFgWQr_Y?feature=shared",
+      videoUrl: "https://www.youtube.com/watch?v=QXsWFgWQr_Y",
       videoTitle: "Granitification"
     },
     readings: [
