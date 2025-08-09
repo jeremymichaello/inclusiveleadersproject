@@ -1,0 +1,147 @@
+Anchor media (assign or screen)
+Video (primary): Jennifer Eberhardt — How racial bias works—and how to disrupt it (TED). Clear science → everyday protocols. 
+TED
+YouTube
+
+Short toolkit (for the activity): Joan C. Williams — Bias Interrupters (checklists for hiring/evals/meetings). 
+biasinterrupters.org
++1
+
+Optional “systems” add-on: Camara Phyllis Jones — Allegories on Race & Racism (TEDx) to connect individual bias to system outcomes. 
+YouTube
+Minnesota Department of Health
+
+Run of show (75–90 minutes)
+1) Heuristics → Bias (10–12 min)
+Mini-lesson: Fast thinking uses heuristics (representativeness, availability, anchoring). They’re efficient but predictably skew judgment. 
+Social Sciences at UCI
+home.cs.colorado.edu
+
+Quick practice (3 min): “Consider the opposite” on a live case (e.g., “quickly label” vs. “what evidence would convince me I’m wrong?”). This classic debiasing move measurably reduces judgment errors. 
+PubMed
+
+Leader takeaway: Add a premortem before big decisions to surface hidden failure modes and curb groupthink/confirmation bias. 
+Harvard Business Review
+
+Org layer: Bias isn’t the only problem; noise (inconsistent judgments across people/time) also drives unfair outcomes—run noise audits. 
+Harvard Business Review
+
+2) CBT “thinking traps” (10–12 min)
+Frame: In ourselves, bias often shows up as cognitive distortions (mind-reading, catastrophizing, overgeneralizing). Use CBT tools to slow down & reframe. 
+APA Dictionary
+
+Hands-on (5 min): Use a Beck Institute Thought Record / Testing Your Thoughts worksheet to capture a hot thought → find evidence → generate a balanced alternative. 
+Beck Institute
++1
+
+One-pager for participants: Distortion glossary (downloadable handout). 
+Psychology Tools
+
+3) Neuroscience snapshot (8–10 min)
+What’s happening in the brain? Rapid category cues can trigger amygdala responses; ACC flags conflict between intentions and impulses; dlPFC/vlPFC help regulate responses (the “brakes”). 
+PubMed
+PMC
++1
+
+Evidence review: Social neuroscience shows both expression and control of prejudice involve these networks; regulation improves with structured cues. 
+Nature
+Amodio Lab
+
+4) From bias to discrimination (10–12 min)
+Multiple axes, not just race: include gender, disability/ableism, age, language/accent, religion, socioeconomic status, sexual orientation. For a quick pulse-check, let participants try a relevant Project Implicit IAT (reflection tool, not a diagnostic). 
+implicit.harvard.edu
++1
+
+Accent bias example: Evaluators rate RP accents as “more competent”—training and structured criteria reduce this effect. 
+Accent Bias Britain
+
+Ableism in schools: Practical indicators + remedies. 
+Oregon
+
+Why it matters now (schools): Large, persistent disparities in discipline by race and disability status—documented nationally. 
+GAO
+CDC
+Learning Policy Institute
+
+Main activity (35–40 min): Design bias-interruption protocols
+Break into three tables (Hiring • Student Discipline • Resource Allocation). Each group outputs a one-page protocol with triggers, checks, and evidence.
+
+A) Hiring / staffing
+Risks: halo effect, “like-me” bias, accent/class bias, unstructured interviews.
+Protocol moves (pick 5+):
+
+Write must-have vs. nice-to-have before you see candidates.
+
+Structured interviews (same questions, anchored rubrics); independent scoring; deliberation after scores. 
+Harvard Business Review
++1
+
+Add a work sample / audition; remove identity cues where feasible (names, address). Blind processes can move representation. 
+Harvard Scholar
+
+Ensure a diverse slate/Rooney Rule variant; research shows such policies can improve both representation and overall selection quality under bias. 
+arXiv
+
+If-then plans for interviewers (implementation intentions). Example: If I catch myself rating “polish,” I will point to explicit evidence from the rubric. 
+CiteSeerX
+SPARQ
+
+B) Student discipline
+Risks: subjective categories (“disruption/defiance”), inconsistent thresholds, differential surveillance.
+Protocol moves (pick 5+):
+
+Decision tree: before any removal, require a 60-second pause + three questions (What rule? What evidence? What alternatives tried?).
+
+Second-reader rule for subjective referrals; require context fields (antecedents, supports attempted).
+
+Tiered alternatives (restorative options) prioritized for first incidents; track by incident type and student group.
+
+Weekly disparity check on suspensions/office referrals; escalate when ratios exceed threshold. 
+GAO
+CDC
+
+If-then plan: If I start a referral for “defiance,” then I will run the three questions and seek a peer consult. (Implementation intentions reduce biased responding.) 
+CiteSeerX
+
+C) Resource allocation (courses, programs, budget, supports)
+Risks: path dependence, availability bias (who’s loudest), “pilot drift” to already-advantaged groups.
+Protocol moves (pick 5+):
+
+Publish equity-weighted criteria (need, impact, access).
+
+Run a premortem: “It’s June and this allocation widened gaps—how did that happen?” 
+Harvard Business Review
+
+“Consider the opposite” round in approvals (one person argues the equity case against the proposal). 
+PubMed
+
+Noise audit: multiple independent raters score the same proposals to detect inconsistency. 
+Harvard Business Review
+
+Publish decisions + evidence table for transparency.
+
+Micro-skills the module teaches (leaders practice these)
+Spot the shortcut (name the heuristic) → name the trap (CBT distortion) → apply a brake (ACC/PFC language: “pause, test, re-rate”). 
+APA Dictionary
+PMC
+
+Implementation intentions (“If situation X, then I will do Y”) to automate bias checks at critical moments. 
+SPARQ
+CiteSeerX
+
+Decision hygiene: structure choices, independent judgments first, merge later. 
+Harvard Business Review
+
+Suggested prework & handouts
+Read/watch: Eberhardt TED (12 min). 
+TED
+
+1-page CBT worksheet: Beck Institute “Testing Your Thoughts.” 
+Beck Institute
+
+Bias Interrupters checklist pages relevant to your role. 
+biasinterrupters.org
+
+Optional reflection: Try one IAT (race, disability, weight, sexuality, age, etc.). Use for insight, not labeling. 
+implicit.harvard.edu
+
