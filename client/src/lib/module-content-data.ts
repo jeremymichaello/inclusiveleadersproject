@@ -490,9 +490,9 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       name: "Dr. Jennifer Eberhardt",
       title: "Professor of Psychology, Stanford University",
       expertise: "Implicit Bias and Racial Disparities",
-      description: "Dr. Eberhardt's groundbreaking research on implicit bias reveals how unconscious associations influence behavior and perpetuate inequity.",
-      videoUrl: "https://www.youtube.com/watch?v=AkvboZkmFHc",
-      videoTitle: "How Racial Bias Works and How to Disrupt It"
+      description: "Dr. Eberhardt's groundbreaking research on implicit bias reveals how unconscious associations influence behavior and perpetuate inequity. Her TED talk provides clear science and everyday protocols for disrupting bias.",
+      videoUrl: "https://www.youtube.com/watch?v=JISgLcf6sMw",
+      videoTitle: "How Racial Bias Works—and How to Disrupt It"
     },
     readings: [
       {
@@ -506,19 +506,33 @@ const moduleContentMap: Record<string, ModuleContentData> = {
           "What biases surprised you when you took the IAT?",
           "How might these biases influence your leadership decisions?"
         ]
+      },
+      {
+        title: "Bias Interrupters Toolkit",
+        author: "Joan C. Williams",
+        source: "Center for WorkLife Law",
+        type: "article",
+        url: "https://biasinterrupters.org",
+        description: "Practical checklists and protocols for interrupting bias in hiring, evaluations, and meetings.",
+        discussionPrompts: [
+          "Which bias interrupters could you implement immediately?",
+          "How will you measure the impact of these interventions?"
+        ]
       }
     ],
     learningPoints: [
-      "Recognizing different types of bias",
-      "Understanding how bias affects decisions",
-      "Developing bias interruption strategies",
-      "Creating systems to reduce bias impact"
+      "Understanding cognitive heuristics and thinking traps",
+      "Recognizing implicit bias across multiple dimensions",
+      "Applying neuroscience insights to bias interruption",
+      "Designing systematic protocols for key decision points",
+      "Building organizational capacity for bias awareness"
     ],
-    activityDescription: "Design bias interruption protocols for key decision points in your organization, including hiring, student discipline, and resource allocation.",
+    activityDescription: "Design comprehensive bias interruption protocols for three critical areas: hiring/staffing, student discipline, and resource allocation. Create if-then implementation plans and decision trees to automate bias checks.",
     activityPrompts: [
-      "Where do you see disparate outcomes in your organization?",
-      "What decision points are most vulnerable to bias?",
-      "How can you build in bias checks and balances?"
+      "What heuristics and cognitive distortions affect your decisions?",
+      "Where do disparate outcomes reveal systematic bias?",
+      "How can you build structured decision processes that reduce bias?",
+      "What implementation intentions will you create for bias-prone situations?"
     ],
     reflectionPrompts: [
       "What biases have you become aware of in yourself?",
@@ -527,25 +541,27 @@ const moduleContentMap: Record<string, ModuleContentData> = {
     ],
     starCompassValues: ["Equity", "Justice", "Awareness", "Accountability"],
     narrativeContent: [
-      "Module 1.6: Recognizing and Addressing Bias confronts the unconscious preferences and prejudices that influence leadership decisions. This module develops your ability to identify bias in yourself and your systems, and implement strategies to minimize its impact.",
+      "Module 1.6: Bias Interruption—From Neuroscience to Practice transforms how you recognize and disrupt bias in educational settings. Through cutting-edge neuroscience, cognitive behavioral insights, and systematic protocols, this module equips you with evidence-based tools to interrupt bias at both individual and organizational levels.",
       
-      "Bias operates as an invisible force shaping decisions, interactions, and outcomes in ways that often contradict our conscious values and intentions. Despite genuine commitments to equity and fairness, educational leaders may unknowingly perpetuate disparities through biased practices and policies. This module provides the knowledge, tools, and strategies necessary to recognize, interrupt, and systematically address bias in educational settings.",
+      "Your brain makes 35,000 decisions daily, most through automatic shortcuts called heuristics. The representativeness heuristic causes you to judge based on stereotypes. The availability heuristic overweights recent or memorable examples. The anchoring heuristic locks onto first impressions. These mental shortcuts evolved for survival but now perpetuate systematic biases that undermine equity. Understanding these mechanisms—and their neuroscience—is essential for interrupting their influence.",
       
-      "The neuroscience of bias reveals how our brains create shortcuts—heuristics—that enable rapid decision-making but can lead to systematic errors in judgment. These cognitive shortcuts, developed through evolution and shaped by experience, cause us to favor the familiar, stereotype the unfamiliar, and make decisions based on incomplete or distorted information. Understanding these mechanisms is the first step toward interrupting their influence.",
+      "The neuroscience reveals a fascinating interplay: rapid amygdala responses trigger category-based reactions before conscious thought engages. Your anterior cingulate cortex (ACC) flags conflicts between intentions and impulses—that uncomfortable feeling when bias contradicts your values. Meanwhile, your prefrontal cortex (dlPFC/vlPFC) acts as the brake system, enabling conscious override of automatic responses. This module teaches you to strengthen these neural brakes through structured practice and environmental design.",
       
-      "Implicit bias—the attitudes and stereotypes that unconsciously influence our perceptions and actions—receives particular attention in this module. Through interactive assessments and reflection exercises, you'll uncover your own implicit biases related to race, gender, class, ability, and other identity markers. This often uncomfortable process of self-discovery is essential for authentic leadership committed to equity.",
+      "Cognitive Behavioral Therapy offers powerful tools for catching bias in action. Mind-reading ('I know what they're thinking'), catastrophizing ('This will be a disaster'), and overgeneralizing ('They always do this') aren't just thinking errors—they're bias accelerators. You'll learn to use thought records to capture hot thoughts, examine evidence, and generate balanced alternatives. The simple act of naming the cognitive distortion ('That's mind-reading') activates your prefrontal regulation, creating space between impulse and action.",
       
-      "The module examines how bias manifests in educational settings through disparate disciplinary practices, inequitable resource distribution, differential expectations, and exclusive cultural norms. You'll analyze data from your own organization, looking for patterns that suggest bias in action. This evidence-based approach moves beyond good intentions to examine actual impacts on different student groups.",
+      "Implicit bias extends far beyond race to encompass gender, disability, age, language, accent, religion, socioeconomic status, and sexual orientation. Research shows evaluators consistently rate received pronunciation accents as 'more competent.' Students with disabilities face discipline at twice the rate of their peers. Girls receive less airtime in STEM discussions. These aren't individual failings but systematic patterns requiring systematic solutions. The Implicit Association Test provides one window into these unconscious associations—use it for insight, not labeling.",
       
-      "Confirmation bias—our tendency to seek and interpret information that confirms our existing beliefs—poses particular challenges for leaders. This module teaches you to actively seek disconfirming evidence, surround yourself with diverse perspectives, and create decision-making processes that challenge assumptions. You'll learn to view disagreement as a resource rather than a threat.",
+      "The transition from bias to discrimination happens at predictable decision points. In hiring, unstructured interviews and 'cultural fit' assessments open doors to bias. In student discipline, subjective categories like 'defiance' and 'disruption' show the largest racial disparities. In resource allocation, the loudest voices often prevail over greatest needs. This module teaches you to map these vulnerable moments and install bias interruption protocols precisely where they're needed most.",
       
-      "Strategies for interrupting bias focus on both individual and systemic interventions. At the individual level, you'll learn techniques such as perspective-taking, individuation (seeing people as individuals rather than group members), and implementation intentions (if-then planning for bias-prone situations). At the systemic level, you'll design protocols that reduce the influence of bias in critical decisions.",
+      "Your core activity—designing bias interruption protocols—focuses on three critical areas. For hiring and staffing, you'll implement structured interviews with anchored rubrics, blind resume reviews, diverse slate requirements, and work sample assessments. Each element targets specific bias mechanisms: structure reduces halo effects, blinding prevents stereotype activation, diverse slates disrupt homogeneity bias, and work samples prioritize performance over perception.",
       
-      "The module addresses the intersection of bias with power and privilege, examining how bias becomes particularly harmful when combined with institutional authority. You'll explore how seemingly neutral policies can have discriminatory impacts and learn to conduct equity audits that reveal hidden biases in organizational practices.",
+      "For student discipline, you'll create decision trees requiring specific evidence before any removal. A 60-second pause protocol engages prefrontal regulation. Three mandatory questions (What rule? What evidence? What alternatives?) force systematic thinking. Second-reader requirements for subjective referrals add accountability. Weekly disparity checks with automatic escalation ensure patterns don't persist. These aren't bureaucratic hurdles but neural circuit trainers, strengthening the pathways that override bias.",
       
-      "Creating bias-aware cultures requires more than individual vigilance; it demands systematic approaches to decision-making, policy development, and accountability. This module provides frameworks for establishing bias interruption protocols, including structured decision-making processes, diverse review panels, and data-driven accountability systems. You'll learn to normalize conversations about bias, making it safe to acknowledge and address biased behaviors.",
+      "Resource allocation protocols address different bias patterns. Publishing equity-weighted criteria prevents favoritism. Running premortems ('How could this widen gaps?') surfaces hidden assumptions. 'Consider the opposite' rounds force perspective-taking. Noise audits—having multiple raters score the same proposals—reveal inconsistency beyond bias. Transparent decision matrices show exactly how choices connect to values. Together, these tools transform resource distribution from political process to equity practice.",
       
-      "The comprehensive bias interruption plan you develop becomes a practical tool for ongoing equity work. This plan identifies specific bias-prone decision points in your organization, establishes interruption strategies, and creates accountability measures to track progress. As you implement this plan, you'll model the humility and commitment necessary for authentic anti-bias leadership."
+      "Implementation intentions—'if-then' plans—automate bias interruption at the neural level. 'If I start writing a referral for defiance, then I will pause and consult a colleague.' 'If I'm evaluating a candidate, then I will review the rubric before forming impressions.' These pre-commitments bypass the need for constant vigilance, encoding bias interruption directly into behavioral routines. Research shows implementation intentions significantly reduce biased responses even under cognitive load.",
+      
+      "Beyond individual tools, this module addresses systemic transformation. You'll learn to conduct equity audits that reveal how bias compounds across multiple decision points. You'll design accountability systems that make bias patterns visible and actionable. Most importantly, you'll create cultures where bias awareness becomes strength, not shame—where 'I might be biased here' opens productive dialogue rather than defensive denial. Module 1.6 doesn't eliminate bias—that's impossible. Instead, it gives you the neuroscience knowledge, cognitive tools, and systematic protocols to interrupt bias before it becomes discrimination."
     ]
   },
 

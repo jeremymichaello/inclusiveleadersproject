@@ -39,6 +39,22 @@ An advanced professional development platform creating an immersive, interactive
 
 ## Recent Changes
 
+### August 9, 2025 - Module 1.6 Enhanced with Bias Interruption Framework
+- **Updated Module 1.6 Content**: Incorporated comprehensive bias interruption framework based on neuroscience and cognitive behavioral insights
+  - Changed title to "Bias Interruption—From Neuroscience to Practice"
+  - Added Dr. Jennifer Eberhardt's TED talk on disrupting racial bias
+  - Included Joan C. Williams' Bias Interrupters Toolkit as additional reading
+  - Expanded learning points to include cognitive heuristics, neuroscience insights, and systematic protocols
+  - Enhanced activity to design protocols for hiring, student discipline, and resource allocation
+  - Added implementation intentions (if-then planning) for automatic bias interruption
+- **Narrative Enhancements**:
+  - Integrated neuroscience of bias (amygdala, ACC, prefrontal cortex roles)
+  - Added CBT thinking traps as bias recognition tools
+  - Included multiple bias dimensions (race, gender, disability, accent, etc.)
+  - Provided specific protocol examples (60-second pause, decision trees, noise audits)
+  - Emphasized systematic over individual solutions
+- **Result**: Module 1.6 now provides evidence-based, practical tools for bias interruption at neural, cognitive, and organizational levels
+
 ### August 9, 2025 - Table of Contents Navigation Bars
 - **Added TOC Bar to Unit Pages**: Added a horizontal navigation bar below the main header showing all 8 modules
   - Shows module titles on desktop, module numbers (e.g., "1.1") on mobile
