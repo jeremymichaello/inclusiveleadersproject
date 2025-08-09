@@ -482,7 +482,7 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       school: "Saint Louis University",
       bio: "Dr. Banks is a Professor of Psychology at Saint Louis University and co-founder of the Institute for Healing Justice and Equity. She served as a racial equity consultant for the Ferguson Commission and continues as Racial Equity Catalyst for Forward Through Ferguson. Her research focuses on discrimination experiences, racial identity, and diversity in higher education. She hosts the 'Raising Equity' podcast and YouTube series.",
       videoUrl: "https://www.youtube.com/watch?v=iXvNW2b4NHI",
-      imageUrl: "/assets/educator-placeholder.jpg",
+      imageUrl: "/assets/download_1754733069000.jpg",
       imageCitation: "Saint Louis University",
       relevance: "Dr. Banks brings critical expertise in racial equity and bias interruption through her work with the Ferguson Commission and her consulting firm, The Mouse and the Elephant. Her research on discrimination and intergroup relations provides evidence-based strategies for creating more equitable educational environments."
     },
