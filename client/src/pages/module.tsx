@@ -1318,6 +1318,33 @@ export default function Module() {
                                   <p style={{ fontFamily: 'serif', color: '#8B4513', lineHeight: '1.8', fontStyle: 'italic', marginBottom: '1rem' }}>
                                     "Value networks make visible the hidden patterns of exchange that create or destroy value in organizations" (Allee, 2008).
                                   </p>
+                                  
+                                  {/* Verna Allee Video */}
+                                  <div className="mt-4 mb-4">
+                                    <h6 style={{ fontFamily: 'serif', fontWeight: 600, color: '#5D2E0F', marginBottom: '0.75rem' }}>
+                                      Watch: Verna Allee Explains Value Networks
+                                    </h6>
+                                    <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                                      <iframe
+                                        src="https://www.youtube.com/embed/-PMUvbBtpAY"
+                                        title="Verna Allee: Value Networks Explained"
+                                        className="w-full h-full"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowFullScreen
+                                      />
+                                    </div>
+                                    <p style={{ 
+                                      fontFamily: 'serif',
+                                      color: '#8B4513',
+                                      fontSize: '0.85rem',
+                                      fontStyle: 'italic',
+                                      marginTop: '0.5rem'
+                                    }}>
+                                      Watch Verna Allee explain how to map tangible and intangible value flows to reveal 
+                                      your organization's hidden operating system.
+                                    </p>
+                                  </div>
+                                  
                                   <div className="text-xs" style={{ color: '#8B4513', fontFamily: 'serif', borderTop: '1px solid rgba(139, 69, 19, 0.2)', paddingTop: '0.5rem' }}>
                                     <p style={{ fontWeight: 600 }}>References:</p>
                                     <p>Allee, V. (2008). <em>Value Network Analysis and Value Conversion of Tangible and Intangible Assets</em>. Journal of Intellectual Capital, 9(1), 5-24.</p>
