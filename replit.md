@@ -39,27 +39,17 @@ An advanced professional development platform creating an immersive, interactive
 
 ## Recent Changes
 
-### August 9, 2025 - Module 1.6 Enhanced with Bias Interruption Framework
-- **Updated Module 1.6 Content**: Incorporated comprehensive bias interruption framework based on neuroscience and cognitive behavioral insights
-  - Changed title to "Bias Interruption—From Neuroscience to Practice"
-  - Added Dr. Jennifer Eberhardt's TED talk on disrupting racial bias
-  - Included Joan C. Williams' Bias Interrupters Toolkit as additional reading
-  - Expanded learning points to include cognitive heuristics, neuroscience insights, and systematic protocols
-  - Enhanced activity to design protocols for hiring, student discipline, and resource allocation
-  - Added implementation intentions (if-then planning) for automatic bias interruption
-- **Updated Educator Spotlight**: Changed to Dr. Kira Hudson Banks
-  - Professor of Psychology at Saint Louis University
-  - Co-founder of Institute for Healing Justice and Equity
-  - Ferguson Commission racial equity consultant
-  - Creator of "Raising Equity" podcast and YouTube series
-  - Expert in discrimination, racial identity, and intergroup relations
-- **Narrative Enhancements**:
-  - Integrated neuroscience of bias (amygdala, ACC, prefrontal cortex roles)
-  - Added CBT thinking traps as bias recognition tools
-  - Included multiple bias dimensions (race, gender, disability, accent, etc.)
-  - Provided specific protocol examples (60-second pause, decision trees, noise audits)
-  - Emphasized systematic over individual solutions
-- **Result**: Module 1.6 now provides evidence-based, practical tools for bias interruption at neural, cognitive, and organizational levels with expert guidance from Dr. Banks
+### August 9, 2025 - Module 1.6 Complete Phase Implementation
+- **Completed all 5 phases for Module 1.6**: Added comprehensive content for bias interruption framework
+  - Phase 1: Understanding Neuroscience - Brain mechanisms behind bias
+  - Phase 2: Recognizing Thinking Traps - CBT tools for catching bias  
+  - Phase 3: Protocol Design - Systems for hiring, discipline, resources
+  - Phase 4: Implementation Intentions - If-then automatic responses
+  - Phase 5: Measuring Success - Tracking progress and celebrating wins
+- **Educator Spotlight**: Dr. Kira Hudson Banks (Saint Louis University)
+  - Removed Jennifer Eberhardt content per user request
+  - Banks is sole featured educator with Ferguson Commission expertise
+- **Result**: Complete evidence-based bias interruption curriculum with Dr. Banks as expert guide
 
 ### August 9, 2025 - Table of Contents Navigation Bars
 - **Added TOC Bar to Unit Pages**: Added a horizontal navigation bar below the main header showing all 8 modules

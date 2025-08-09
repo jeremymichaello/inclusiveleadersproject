@@ -486,14 +486,7 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       imageCitation: "Saint Louis University",
       relevance: "Dr. Banks brings critical expertise in racial equity and bias interruption through her work with the Ferguson Commission and her consulting firm, The Mouse and the Elephant. Her research on discrimination and intergroup relations provides evidence-based strategies for creating more equitable educational environments."
     },
-    professional: {
-      name: "Dr. Jennifer Eberhardt",
-      title: "Professor of Psychology, Stanford University",
-      expertise: "Implicit Bias and Racial Disparities",
-      description: "Dr. Eberhardt's groundbreaking research on implicit bias reveals how unconscious associations influence behavior and perpetuate inequity. Her TED talk provides clear science and everyday protocols for disrupting bias.",
-      videoUrl: "https://www.youtube.com/watch?v=JISgLcf6sMw",
-      videoTitle: "How Racial Bias Works—and How to Disrupt It"
-    },
+
     readings: [
       {
         title: "Blindspot: Hidden Biases of Good People",
