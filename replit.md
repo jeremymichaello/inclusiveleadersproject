@@ -47,13 +47,19 @@ An advanced professional development platform creating an immersive, interactive
   - Expanded learning points to include cognitive heuristics, neuroscience insights, and systematic protocols
   - Enhanced activity to design protocols for hiring, student discipline, and resource allocation
   - Added implementation intentions (if-then planning) for automatic bias interruption
+- **Updated Educator Spotlight**: Changed to Dr. Kira Hudson Banks
+  - Professor of Psychology at Saint Louis University
+  - Co-founder of Institute for Healing Justice and Equity
+  - Ferguson Commission racial equity consultant
+  - Creator of "Raising Equity" podcast and YouTube series
+  - Expert in discrimination, racial identity, and intergroup relations
 - **Narrative Enhancements**:
   - Integrated neuroscience of bias (amygdala, ACC, prefrontal cortex roles)
   - Added CBT thinking traps as bias recognition tools
   - Included multiple bias dimensions (race, gender, disability, accent, etc.)
   - Provided specific protocol examples (60-second pause, decision trees, noise audits)
   - Emphasized systematic over individual solutions
-- **Result**: Module 1.6 now provides evidence-based, practical tools for bias interruption at neural, cognitive, and organizational levels
+- **Result**: Module 1.6 now provides evidence-based, practical tools for bias interruption at neural, cognitive, and organizational levels with expert guidance from Dr. Banks
 
 ### August 9, 2025 - Table of Contents Navigation Bars
 - **Added TOC Bar to Unit Pages**: Added a horizontal navigation bar below the main header showing all 8 modules

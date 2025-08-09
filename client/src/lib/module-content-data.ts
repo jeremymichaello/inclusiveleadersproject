@@ -477,14 +477,14 @@ const moduleContentMap: Record<string, ModuleContentData> = {
 
   "1.6": {
     educator: {
-      name: "Dr. Angela Davis",
-      title: "Assistant Superintendent for Equity",
-      school: "Ferguson-Florissant School District",
-      bio: "Dr. Davis has dedicated her career to advancing educational equity and addressing bias in schools. She holds a doctorate in Educational Psychology from UMSL and has published extensively on implicit bias and its impact on student outcomes.",
-      videoUrl: "https://www.youtube.com/watch?v=PzAr5BCJXJU",
+      name: "Dr. Kira Hudson Banks",
+      title: "Professor of Psychology & Co-founder, Institute for Healing Justice and Equity",
+      school: "Saint Louis University",
+      bio: "Dr. Banks is a Professor of Psychology at Saint Louis University and co-founder of the Institute for Healing Justice and Equity. She served as a racial equity consultant for the Ferguson Commission and continues as Racial Equity Catalyst for Forward Through Ferguson. Her research focuses on discrimination experiences, racial identity, and diversity in higher education. She hosts the 'Raising Equity' podcast and YouTube series.",
+      videoUrl: "https://www.youtube.com/watch?v=iXvNW2b4NHI",
       imageUrl: "/assets/educator-placeholder.jpg",
-      imageCitation: "Ferguson-Florissant School District",
-      relevance: "Dr. Davis's deep understanding of bias and its impacts makes her uniquely qualified to guide leaders through this module. Her research-based approaches to recognizing and interrupting bias provide practical tools for creating more equitable schools."
+      imageCitation: "Saint Louis University",
+      relevance: "Dr. Banks brings critical expertise in racial equity and bias interruption through her work with the Ferguson Commission and her consulting firm, The Mouse and the Elephant. Her research on discrimination and intergroup relations provides evidence-based strategies for creating more equitable educational environments."
     },
     professional: {
       name: "Dr. Jennifer Eberhardt",
