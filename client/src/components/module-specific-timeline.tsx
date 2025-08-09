@@ -10,7 +10,7 @@ export default function ModuleSpecificTimeline({ moduleId, moduleTitle }: Module
     // Special timeline for Module 1.5 - Granitification
     if (moduleId === "1.5") {
       return {
-        overview: `Module 1.5 follows a specific learning journey: First, watch Dr. Travis Maclin's TEDx talk on "Granitification" to understand how organizations can preserve difference (like grains in granite) rather than assimilate it. Then, use Verna Allee's value network mapping to identify where your organization granitifies versus assimilates. Finally, design network interventions to shift from assimilation to granitification.`,
+        overview: `Module 1.5 follows a specific learning journey: First, watch Dr. Travis Maclin's "Granitification" video to understand how organizations can preserve difference (like grains in granite) rather than assimilate it. Then, watch Verna Allee's value networks video and use her mapping framework to identify where your organization granitifies versus assimilates. Finally, design network interventions to shift from assimilation to granitification.`,
         phases: [
           {
             title: "Phase 1: Watch - Understanding Granitification",
@@ -19,9 +19,9 @@ export default function ModuleSpecificTimeline({ moduleId, moduleTitle }: Module
             activities: [
               {
                 icon: <Video className="h-4 w-4" />,
-                title: "Watch: Granitification (TEDxJesterCirED)",
+                title: "Watch: Granitification",
                 duration: "15 minutes",
-                description: "Watch Dr. Maclin's TEDx talk to understand granitification vs assimilation",
+                description: "Watch Dr. Maclin's video to understand granitification vs assimilation",
                 type: "individual"
               },
               {
@@ -39,10 +39,17 @@ export default function ModuleSpecificTimeline({ moduleId, moduleTitle }: Module
             color: "from-blue-700/30 to-blue-800/30",
             activities: [
               {
+                icon: <Video className="h-4 w-4" />,
+                title: "Watch Verna Allee's Value Networks Video",
+                duration: "10 minutes",
+                description: "Learn how to map tangible/intangible value flows",
+                type: "individual"
+              },
+              {
                 icon: <BookOpen className="h-4 w-4" />,
-                title: "Read Verna Allee's Value Network PDF",
-                duration: "15 minutes",
-                description: "Study mapping of tangible/intangible value flows",
+                title: "Read Value Network Analysis PDF",
+                duration: "5 minutes",
+                description: "Review key concepts from Allee's framework",
                 type: "individual"
               },
               {

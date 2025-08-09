@@ -381,17 +381,29 @@ const moduleContentMap: Record<string, ModuleContentData> = {
       title: "Educational Innovator",
       expertise: "Granitification vs Assimilation",
       description: "Dr. Maclin's concept of 'granitification' challenges us to preserve and value differences rather than assimilating them, creating richer, more vibrant organizational cultures.",
-      videoUrl: "https://www.youtube.com/watch?v=JQQPLwg_nRo",
-      videoTitle: "Granitification (TEDxJesterCirED)"
+      videoUrl: "https://youtu.be/QXsWFgWQr_Y?feature=shared",
+      videoTitle: "Granitification"
     },
     readings: [
+      {
+        title: "Value Networks Explained",
+        author: "Verna Allee",
+        source: "Video Presentation",
+        type: "article",
+        url: "https://youtu.be/-PMUvbBtpAY?feature=shared",
+        description: "Watch Verna Allee explain value networks and how to map tangible and intangible value flows in organizations.",
+        discussionPrompts: [
+          "What invisible value exchanges did you discover in your organization?",
+          "How do intangible flows (trust, knowledge, influence) differ from formal structures?"
+        ]
+      },
       {
         title: "Value Network Analysis & Value Conversion",
         author: "Verna Allee",
         source: "TU Delft Open CourseWare",
         type: "article",
         url: "https://ocw.tudelft.nl/wp-content/uploads/Value_Network_Analysis_and_value_conversion_of_tangible_and_intangible_assets.pdf",
-        description: "Learn to map tangible and intangible flows (information, trust, access, care) in your organization to reveal hidden value exchanges.",
+        description: "Detailed guide to mapping tangible and intangible flows (information, trust, access, care) in your organization.",
         discussionPrompts: [
           "What value flows in your organization never appear on the org chart?",
           "Where do trust and information flow differently than formal structures suggest?"
