@@ -1128,6 +1128,36 @@ export default function Module() {
                                 through specific purpose, generous authority, and meaningful connection.
                               </p>
                             </div>
+                          ) : module.id === '1.5' ? (
+                            // Dr. Travis Maclin for Module 1.5
+                            <div className="mt-4">
+                              <h5 style={{ 
+                                fontFamily: 'Playfair Display, serif',
+                                fontSize: '1.1rem',
+                                fontWeight: 600,
+                                color: '#5D2E0F',
+                                marginBottom: '1rem'
+                              }}>Featured Video: Granitification vs Assimilation</h5>
+                              <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                                <iframe
+                                  src="https://www.youtube.com/embed/QXsWFgWQr_Y"
+                                  title="Dr. Travis Maclin: Granitification"
+                                  className="w-full h-full"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                  allowFullScreen
+                                />
+                              </div>
+                              <p style={{ 
+                                fontFamily: 'serif',
+                                color: '#8B4513',
+                                fontSize: '0.9rem',
+                                fontStyle: 'italic',
+                                marginTop: '0.75rem'
+                              }}>
+                                Dr. Travis Maclin introduces the concept of 'granitification' - preserving and valuing differences 
+                                rather than assimilating them, creating richer, more vibrant organizational cultures where diversity strengthens unity.
+                              </p>
+                            </div>
                           ) : (
                             // Generic for other modules
                             <div className="mt-4">
